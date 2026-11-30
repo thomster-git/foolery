@@ -51,26 +51,32 @@
   }
   </script>
 
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F5F1E8">
   <!-- Theme Persistence -->
   <script>
     (function() {
       try {
-        var saved = localStorage.getItem('atlas-theme');
+        var saved = localStorage.getItem('atlas_theme') || localStorage.getItem('atlas-theme');
         if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
+          var cs = document.querySelector('meta[name="color-scheme"]');
+          if (cs) cs.content = 'dark';
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.content = '#141311';
         }
       } catch (e) {}
     })();
   </script>
 
-  <!-- Fonts -->
+  <!-- Fonts: Newsreader, IBM Plex Sans & IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 
   <!-- Core Styles -->
   <link rel="stylesheet" href="/css/normalize.css">
-  <link rel="stylesheet" href="/css/atlas.css?v=1.8.2">
+  <link rel="stylesheet" href="/css/atlas.css?v=1.9.0">
 
   <style>
     .contact-shell {
@@ -177,7 +183,7 @@
     <a href="/resume/">Resume</a>
     <a href="/interests/">Interests</a>
     <a href="/now/">Now</a>
-    <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle dark mode" aria-label="Dark mode" aria-pressed="false" type="button"><span aria-hidden="true">🌙</span></button>
+    <button id="theme-toggle-btn" class="theme-toggle-btn" title="Switch to dark mode" aria-label="Dark mode" aria-pressed="false" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg></button>
   </nav>
 </header>
 
@@ -226,7 +232,7 @@
 
       <section class="newsletter-signup footer-newsletter" aria-label="Newsletter signup" style="margin-top: 1.5rem; padding: 0;">
         <h3 class="newsletter-title" style="font-size: 1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
-          <span class="newsletter-icon" aria-hidden="true" style="font-size: 1.1rem; filter: none; background: none; -webkit-text-fill-color: initial;">✉️</span>
+          <span class="newsletter-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
           The Monday Dispatch
         </h3>
         <p class="newsletter-desc" style="font-size: 0.8rem; margin-bottom: 1rem; color: var(--text-dim); max-width: 300px;">
@@ -251,9 +257,9 @@
               required
               autocomplete="email"
               class="newsletter-input"
-              style="padding: 0.5rem 0.75rem; border-radius: 4px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.2); color: var(--text-color); font-size: 0.85rem; width: 100%; max-width: 200px;"
+              style="padding: 0.5rem 0.75rem; border-radius: 3px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); font-size: 0.85rem; width: 100%; max-width: 200px;"
             />
-            <button type="submit" class="newsletter-btn" id="footer-newsletter-submit" style="padding: 0.5rem 0.75rem; border-radius: 4px; border: none; background: var(--accent-indigo); color: white; cursor: pointer; font-size: 0.85rem; font-weight: bold; transition: background 0.2s;">
+            <button type="submit" class="newsletter-btn" id="footer-newsletter-submit" style="padding: 0.5rem 0.85rem; border-radius: 3px; border: none; background: var(--accent-indigo); color: #ffffff; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: opacity 0.2s;">
               Subscribe
             </button>
           </div>
@@ -306,7 +312,7 @@
   const y = document.getElementById("footer-year");
   if (y) y.textContent = new Date().getFullYear();
 </script>
-<script defer src="/js/atlas.js?v=1.8.3"></script>
+<script defer src="/js/atlas.js?v=1.9.0"></script>
 
 </body>
 </html>

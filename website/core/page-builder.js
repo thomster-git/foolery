@@ -997,7 +997,7 @@ export default class PageBuilder {
     <link rel="stylesheet" href="/css/atlas.css">
     ${jsonLd}
     <style>
-        body, html { margin: 0; padding: 0; overflow: hidden; background: #0b0f19; }
+        body, html { margin: 0; padding: 0; overflow: hidden; background: #141311; }
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     </style>
 </head>
@@ -1065,7 +1065,7 @@ export default class PageBuilder {
     <link rel="stylesheet" href="/css/atlas.css">
     ${jsonLd}
     <style>
-        body, html { margin: 0; padding: 0; overflow: hidden; background: #0b0f19; }
+        body, html { margin: 0; padding: 0; overflow: hidden; background: #141311; }
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     </style>
 </head>
@@ -1562,7 +1562,7 @@ export default class PageBuilder {
             audioPlayerHtml = `
             <div class="audio-player-card" data-audio-src="${article.metadata.audio}">
               <div class="audio-player-header">
-                <span class="audio-badge">🎙️ Voice Narration / Podcast</span>
+                <span class="audio-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg> Voice Narration</span>
                 <span class="audio-title">${article.metadata.title}</span>
               </div>
               <div class="audio-controls">
@@ -1651,7 +1651,8 @@ export default class PageBuilder {
                </a>`
             : `<div class="article-nav-card empty-card latest-card">
                  <div class="nav-card-label accent-glow">
-                   <span>✨ Latest Release</span>
+                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                   <span>Latest Release</span>
                  </div>
                  <div class="nav-card-title">You're reading the latest publication!</div>
                  <a href="/articles/" class="nav-card-action">Explore Complete Archive →</a>
@@ -1662,7 +1663,7 @@ export default class PageBuilder {
         <div class="article-graph-section">
             <div class="article-graph-header">
                 <div class="graph-title-group">
-                    <span class="graph-icon">🕸️</span>
+                    <svg class="graph-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></svg>
                     <span class="graph-title-text">Interactive Knowledge Map</span>
                 </div>
                 <span class="graph-hint-pill">Click &amp; drag nodes • Scroll to zoom</span>

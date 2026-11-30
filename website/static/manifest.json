@@ -4,8 +4,8 @@
   "description": "Jonathan Thoms' Digital Garden: Interactive gaming compendiums, 12-hole ocarina tuner & Zelda songbook, F1/MLB/NHL/NFL analytics tools, and essays.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0f19",
-  "theme_color": "#0b0f19",
+  "background_color": "#F5F1E8",
+  "theme_color": "#A63A0E",
   "icons": [
     {
       "src": "/images/logo-192.png",

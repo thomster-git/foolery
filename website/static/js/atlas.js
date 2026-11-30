@@ -61,14 +61,14 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
   tooltip.style.position = "absolute";
   tooltip.style.pointerEvents = "none";
   tooltip.style.display = "none";
-  tooltip.style.background = "rgba(19, 27, 46, 0.95)";
-  tooltip.style.border = "1px solid #38bdf8";
-  tooltip.style.borderRadius = "8px";
+  tooltip.style.background = "#1D1B18";
+  tooltip.style.border = "1px solid #35312B";
+  tooltip.style.borderRadius = "4px";
   tooltip.style.padding = "8px 12px";
-  tooltip.style.color = "#fff";
+  tooltip.style.color = "#F4F0E8";
   tooltip.style.fontSize = "12px";
   tooltip.style.zIndex = "10";
-  tooltip.style.boxShadow = "0 4px 15px rgba(0,0,0,0.5)";
+  tooltip.style.boxShadow = "0 4px 14px rgba(16, 15, 13, 0.35)";
   container.appendChild(tooltip);
 
   let width = (canvas.width = container.clientWidth || 800);
@@ -615,11 +615,11 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       const typeBadgeLabel = typeDisplayNames[hoveredNode.type] || hoveredNode.type;
 
       tooltip.innerHTML = `
-        <div style="font-weight:700; color:#38bdf8; font-size:13px;">${escapeHtml(hoveredNode.label || hoveredNode.id)}</div>
-        <div style="font-size:10px; text-transform:uppercase; color:#818cf8; margin-top:2px; font-weight:600;">${escapeHtml(typeBadgeLabel)}</div>
-        ${hoveredNode.summary ? `<div style="font-size:11px; color:#94a3b8; margin-top:4px; line-height:1.4;">${escapeHtml(hoveredNode.summary.slice(0, 120))}${hoveredNode.summary.length > 120 ? '...' : ''}</div>` : ''}
-        <div style="font-size:10px; color:#34d399; margin-top:6px; font-weight:600;">${actionText}</div>
-        ${isExpandable && hoveredNode.url ? '<div style="font-size:9px; color:#64748b; margin-top:2px;">Double-click to open section page</div>' : ''}
+        <div style="font-weight:600; color:#F4F0E8; font-size:13px;">${escapeHtml(hoveredNode.label || hoveredNode.id)}</div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.04em; color:#E57A44; margin-top:2px; font-weight:600;">${escapeHtml(typeBadgeLabel)}</div>
+        ${hoveredNode.summary ? `<div style="font-size:11px; color:#B5ADA0; margin-top:4px; line-height:1.45;">${escapeHtml(hoveredNode.summary.slice(0, 120))}${hoveredNode.summary.length > 120 ? '...' : ''}</div>` : ''}
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#62B088; margin-top:6px; font-weight:600;">${actionText}</div>
+        ${isExpandable && hoveredNode.url ? '<div style="font-size:10px; color:#9C9486; margin-top:2px;">Double-click to open section page</div>' : ''}
       `;
     } else {
       tooltip.style.display = "none";
@@ -676,16 +676,21 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
   function animate() {
     ctx.clearRect(0, 0, width, height);
 
-    // Draw grid
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.03)";
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const textColorPrimary = isDark ? "#F4F0E8" : "#181613";
+    const textColorSecondary = isDark ? "#B5ADA0" : "#4E4940";
+    const innerCenterFill = isDark ? "#1D1B18" : "#FAF8F3";
+
+    // Subtle cartographic survey grid inside graph canvas
+    ctx.strokeStyle = isDark ? "rgba(244, 240, 232, 0.032)" : "rgba(99, 93, 82, 0.065)";
     ctx.lineWidth = 1;
-    for (let x = 0; x < width; x += 40) {
+    for (let x = 0; x < width; x += 48) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
       ctx.lineTo(x, height);
       ctx.stroke();
     }
-    for (let y = 0; y < height; y += 40) {
+    for (let y = 0; y < height; y += 48) {
       ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(width, y);
@@ -701,18 +706,18 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       });
     }
 
-    // Draw links
+    // Draw cartographic ink links
     links.forEach(l => {
       const isConnectedToActive = activeNode && (l.source === activeNode || l.target === activeNode);
-      
+
       let isSourceMatch = false;
       let isTargetMatch = false;
       if (searchQuery) {
-          isSourceMatch = (l.source.label && l.source.label.toLowerCase().includes(searchQuery)) || 
-                          (l.source.id && l.source.id.toLowerCase().includes(searchQuery)) || 
+          isSourceMatch = (l.source.label && l.source.label.toLowerCase().includes(searchQuery)) ||
+                          (l.source.id && l.source.id.toLowerCase().includes(searchQuery)) ||
                           (l.source.type && l.source.type.toLowerCase().includes(searchQuery));
-          isTargetMatch = (l.target.label && l.target.label.toLowerCase().includes(searchQuery)) || 
-                          (l.target.id && l.target.id.toLowerCase().includes(searchQuery)) || 
+          isTargetMatch = (l.target.label && l.target.label.toLowerCase().includes(searchQuery)) ||
+                          (l.target.id && l.target.id.toLowerCase().includes(searchQuery)) ||
                           (l.target.type && l.target.type.toLowerCase().includes(searchQuery));
       }
       const isLinkDimmed = (activeNode && !isConnectedToActive) || (searchQuery && !(isSourceMatch || isTargetMatch));
@@ -722,18 +727,16 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       ctx.lineTo(l.target.x, l.target.y);
 
       if (isConnectedToActive) {
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.95)";
-        ctx.lineWidth = 2.4;
-        ctx.shadowColor = "#38bdf8";
-        ctx.shadowBlur = 10;
+        ctx.strokeStyle = isDark ? "rgba(229, 122, 68, 0.9)" : "rgba(166, 58, 14, 0.82)";
+        ctx.lineWidth = 2.1;
       } else {
-        ctx.strokeStyle = isLinkDimmed ? "rgba(56, 189, 248, 0.05)" : "rgba(56, 189, 248, 0.32)";
-        ctx.lineWidth = l.relation === 'site-pillar' ? 1.8 : 1.2;
-        ctx.shadowBlur = 0;
+        ctx.strokeStyle = isLinkDimmed
+          ? (isDark ? "rgba(156, 148, 134, 0.08)" : "rgba(99, 93, 82, 0.08)")
+          : (isDark ? "rgba(156, 148, 134, 0.34)" : "rgba(99, 93, 82, 0.28)");
+        ctx.lineWidth = l.relation === 'site-pillar' ? 1.6 : 1.1;
       }
       ctx.stroke();
     });
-    ctx.shadowBlur = 0;
 
     // Soft node-node repulsion to prevent overlap and maintain label legibility
     for (let i = 0; i < nodes.length; i++) {
@@ -766,22 +769,22 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       return getLayer(a) - getLayer(b);
     });
 
-    // Color resolver matching each of the 5 main pillars and their children
+    // Cartographic ink resolver matching each of the 5 main pillars and their children
     function getNodeColor(n) {
-      if (n.id === 'hub-global' || n.type === 'hub') return "#38bdf8"; // Bright Sky Blue
-      if (n.id === 'pillar-articles' || n.type === 'article') return "#60a5fa"; // Electric Blue
-      if (n.id === 'pillar-tools' || n.type === 'site-tool' || n.type === 'project') return "#a855f7"; // Vivid Purple
-      if (n.id === 'pillar-interests' || n.type === 'interest' || n.type === 'topic') return "#34d399"; // Mint Emerald
-      if (n.id === 'pillar-resume' || n.type === 'resume-item' || n.type === 'theme') return "#f59e0b"; // Warm Amber
-      if (n.id === 'pillar-workbench' || n.type === 'workbench-item') return "#fb7185"; // Warm Coral
-      return "#818cf8";
+      if (n.id === 'hub-global' || n.type === 'hub') return isDark ? "#E57A44" : "#A63A0E"; // Kiln Copper
+      if (n.id === 'pillar-articles' || n.type === 'article') return isDark ? "#6BA6B5" : "#265968"; // Atlantic Teal
+      if (n.id === 'pillar-tools' || n.type === 'site-tool' || n.type === 'project') return isDark ? "#DF8653" : "#BD4B19"; // Workshop Terracotta
+      if (n.id === 'pillar-interests' || n.type === 'interest' || n.type === 'topic') return isDark ? "#62B088" : "#286448"; // Spruce Moss
+      if (n.id === 'pillar-resume' || n.type === 'resume-item' || n.type === 'theme') return isDark ? "#DFA03A" : "#94600A"; // Aged Brass
+      if (n.id === 'pillar-workbench' || n.type === 'workbench-item') return isDark ? "#D98A7C" : "#7A3842"; // Garnet Hardwood
+      return isDark ? "#9C9486" : "#635D52";
     }
 
     // Update & draw nodes
     nodes.forEach(n => {
       if (!n.isFocused && n !== draggedNode) {
         if (n === hoveredNode) {
-          n.vx *= 0.5; // Dampen speed heavily while hovering
+          n.vx *= 0.5;
           n.vy *= 0.5;
         }
         n.x += n.vx;
@@ -796,42 +799,35 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
 
       const isActive = n === activeNode;
       const isNeighbor = activeNeighborSet.has(n);
-      
+
       let isSearchMatch = false;
       if (searchQuery) {
-        isSearchMatch = (n.label && n.label.toLowerCase().includes(searchQuery)) || 
-                        (n.id && n.id.toLowerCase().includes(searchQuery)) || 
+        isSearchMatch = (n.label && n.label.toLowerCase().includes(searchQuery)) ||
+                        (n.id && n.id.toLowerCase().includes(searchQuery)) ||
                         (n.type && n.type.toLowerCase().includes(searchQuery));
       }
-      
+
       const isDimmed = (activeNode && !isActive && !isNeighbor) || (searchQuery && !isSearchMatch);
       const isSearchHighlight = searchQuery && isSearchMatch;
 
-      ctx.globalAlpha = isDimmed ? 0.15 : 1.0;
+      ctx.globalAlpha = isDimmed ? 0.18 : 1.0;
 
-      const r = (isActive || isSearchHighlight) ? n.radius + 3.5 : isNeighbor ? n.radius + 1.5 : n.radius;
+      const r = (isActive || isSearchHighlight) ? n.radius + 3 : isNeighbor ? n.radius + 1.5 : n.radius;
+      const nodeColor = getNodeColor(n);
+
       ctx.beginPath();
       ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
 
-      // Get current theme from documentElement to decide colors dynamically
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const textColorPrimary = isDark ? "#ffffff" : "#0f172a";
-      const textColorSecondary = isDark ? "#cbd5e1" : "#334155";
-
-      const nodeColor = getNodeColor(n);
-
       if (isActive || isSearchHighlight) {
-        ctx.fillStyle = textColorPrimary;
-        ctx.shadowColor = nodeColor;
-        ctx.shadowBlur = 22;
-      } else if (isNeighbor) {
         ctx.fillStyle = nodeColor;
         ctx.shadowColor = nodeColor;
-        ctx.shadowBlur = 14;
+        ctx.shadowBlur = 8;
+      } else if (isNeighbor) {
+        ctx.fillStyle = nodeColor;
+        ctx.shadowBlur = 0;
       } else if (n.isFocused) {
-        ctx.fillStyle = "#38bdf8";
-        ctx.shadowColor = "#38bdf8";
-        ctx.shadowBlur = 18;
+        ctx.fillStyle = isDark ? "#E57A44" : "#A63A0E";
+        ctx.shadowBlur = 0;
       } else {
         ctx.fillStyle = nodeColor;
         ctx.shadowBlur = 0;
@@ -839,18 +835,25 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       ctx.fill();
       ctx.shadowBlur = 0;
 
+      // Crisp survey point center pinhole for hub & pillar nodes
+      if ((n.type === 'hub' || n.type === 'pillar' || n.isFocused) && r >= 6) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, Math.max(2, r * 0.36), 0, Math.PI * 2);
+        ctx.fillStyle = innerCenterFill;
+        ctx.fill();
+      }
+
       // Category expansion indicator ring
       if (n.expanded) {
         ctx.strokeStyle = nodeColor;
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(n.x, n.y, r + 5, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, r + 4.5, 0, Math.PI * 2);
         ctx.stroke();
       } else if (n.displayCount > 0) {
-        // Subtle dotted indicator ring for main pillars with expandable child nodes
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
-        ctx.lineWidth = 1.6;
-        ctx.setLineDash([3, 4]);
+        ctx.strokeStyle = isDark ? "rgba(229, 122, 68, 0.55)" : "rgba(166, 58, 14, 0.45)";
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([3, 3]);
         ctx.beginPath();
         ctx.arc(n.x, n.y, r + 4.5, 0, Math.PI * 2);
         ctx.stroke();
@@ -866,32 +869,25 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
         labelText += ` (${n.displayCount})`;
       }
 
-      // Node label with font expansion & contrast boost
+      // Node label with Newsreader / IBM Plex Sans hierarchy
       if (isActive) {
         ctx.fillStyle = textColorPrimary;
-        ctx.font = "bold 16px Outfit, system-ui, sans-serif";
-        if (isDark) {
-          ctx.shadowColor = nodeColor;
-          ctx.shadowBlur = 10;
-        } else {
-          ctx.shadowBlur = 0;
-        }
+        ctx.font = "600 14.5px 'IBM Plex Sans', system-ui, sans-serif";
       } else if (n.isFocused || n.type === 'hub') {
         ctx.fillStyle = textColorPrimary;
-        ctx.font = "bold 15px Outfit, system-ui, sans-serif";
+        ctx.font = "600 15.5px Newsreader, Georgia, serif";
       } else if (n.type === 'pillar') {
         ctx.fillStyle = textColorPrimary;
-        ctx.font = "bold 13.5px Outfit, system-ui, sans-serif";
+        ctx.font = "600 13.5px 'IBM Plex Sans', system-ui, sans-serif";
       } else if (isNeighbor) {
         ctx.fillStyle = nodeColor;
-        ctx.font = "600 13px Outfit, system-ui, sans-serif";
+        ctx.font = "600 12.5px 'IBM Plex Sans', system-ui, sans-serif";
       } else {
         ctx.fillStyle = textColorSecondary;
-        ctx.font = "12px Outfit, system-ui, sans-serif";
+        ctx.font = "12px 'IBM Plex Sans', system-ui, sans-serif";
       }
 
       ctx.fillText(labelText, n.x + r + 8, n.y + 4);
-      ctx.shadowBlur = 0;
       ctx.globalAlpha = 1.0;
     });
 
@@ -1169,7 +1165,7 @@ function initAudioPlayer() {
 }
 
 /* ============================================================
-   5. Visual Theme Switcher (Obsidian / Light / Cyberpunk)
+   5. Visual Theme Switcher (Scorebook Light / Riven Slate Dark)
    ============================================================ */
 
 function initThemeSwitcher() {
@@ -1177,20 +1173,36 @@ function initThemeSwitcher() {
   if (!btn) return;
 
   const themes = ["light", "dark"];
-  const icons = { light: "☀️", dark: "🌙" };
-  
-  let currentTheme = localStorage.getItem("atlas_theme") || "light";
-  document.documentElement.setAttribute("data-theme", currentTheme);
-  const syncThemeBtn = () => {
-    btn.textContent = icons[currentTheme] || "☀️";
-    btn.setAttribute("aria-pressed", currentTheme === "dark" ? "true" : "false");
+  const icons = {
+    light: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>',
+    dark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>'
   };
+
+  let currentTheme = localStorage.getItem("atlas_theme") || localStorage.getItem("atlas-theme") || "light";
+  if (currentTheme !== "dark") currentTheme = "light";
+
+  const applyThemeMeta = (theme) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    const cs = document.querySelector('meta[name="color-scheme"]');
+    if (cs) cs.content = theme === "dark" ? "dark" : "light";
+    const tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.content = theme === "dark" ? "#141311" : "#F5F1E8";
+  };
+
+  const syncThemeBtn = () => {
+    btn.innerHTML = icons[currentTheme] || icons.light;
+    const isDark = currentTheme === "dark";
+    btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    btn.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+  };
+
+  applyThemeMeta(currentTheme);
   syncThemeBtn();
 
   btn.addEventListener("click", () => {
     const idx = (themes.indexOf(currentTheme) + 1) % themes.length;
     currentTheme = themes[idx];
-    document.documentElement.setAttribute("data-theme", currentTheme);
+    applyThemeMeta(currentTheme);
     localStorage.setItem("atlas_theme", currentTheme);
     syncThemeBtn();
   });
