@@ -79,10 +79,7 @@ export default class Parser {
                     continue;
                 }
 
-                let val = line.replace("- ", "").trim();
-                if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-                    val = val.slice(1, -1);
-                }
+                const val = this.unquoteValue(line.replace("- ", "").trim());
                 metadata[currentKey].push(val);
 
                 continue;
@@ -91,12 +88,7 @@ export default class Parser {
             const parts = line.split(":");
 
             const key = parts.shift().trim();
-            let value = parts.join(":").trim();
-            
-            // Remove surrounding double or single quotes if present
-            if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
-                value = value.slice(1, -1);
-            }
+            const value = this.unquoteValue(parts.join(":").trim());
 
             if (value === "") {
 
@@ -114,6 +106,16 @@ export default class Parser {
 
         return metadata;
 
+    }
+
+    unquoteValue(val) {
+        if (val.length >= 2 && val.startsWith('"') && val.endsWith('"')) {
+            return val.slice(1, -1).replace(/\\(["\\])/g, "$1");
+        }
+        if (val.length >= 2 && val.startsWith("'") && val.endsWith("'")) {
+            return val.slice(1, -1).replace(/''/g, "'");
+        }
+        return val;
     }
 
 }

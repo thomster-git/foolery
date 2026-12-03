@@ -26,7 +26,7 @@ async function initGraphViewer() {
   if (!containers || containers.length === 0) return;
 
   try {
-    const res = await fetch("/graph.json?v=1.7.0", { cache: "no-store" });
+    const res = await fetch("/graph.json?v=1.9.1", { cache: "no-store" });
     if (!res.ok) return;
     const graphData = await res.json();
 
@@ -86,22 +86,40 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     searchInput.addEventListener("keyup", (e) => {
       searchQuery = e.target.value.toLowerCase().trim();
       if (searchQuery.length >= 2) {
-        // Automatically expand any collapsed pillar that contains a matching child node
+        // Automatically expand any collapsed ancestor pillar/topic containing a matching child node
+        const filteredById = new Map(filteredNodes.map(n => [n.id, n]));
+        const expandAncestors = (nodeData, visited = new Set()) => {
+          if (!nodeData || visited.has(nodeData.id)) return;
+          visited.add(nodeData.id);
+          const parentIds = [];
+          if (nodeData.parentPillar) parentIds.push(nodeData.parentPillar);
+          if (Array.isArray(nodeData.parentTopics)) {
+            nodeData.parentTopics.forEach(pid => {
+              if (!parentIds.includes(pid)) parentIds.push(pid);
+            });
+          }
+          parentIds.forEach(pid => {
+            const parentData = filteredById.get(pid);
+            if (parentData) {
+              expandAncestors(parentData, visited);
+            }
+            const parentNode = nodeMap.get(pid);
+            if (parentNode && !parentNode.expanded) {
+              const children = getCategoryChildren(parentNode.id);
+              if (children.length > 0) {
+                toggleCategoryExpansion(parentNode, children);
+              }
+            }
+          });
+        };
+
         const matchingChildren = filteredNodes.filter(n =>
-          n.parentPillar &&
+          (n.parentPillar || (Array.isArray(n.parentTopics) && n.parentTopics.length > 0)) &&
           ((n.label && n.label.toLowerCase().includes(searchQuery)) ||
            (n.id && n.id.toLowerCase().includes(searchQuery)) ||
            (n.summary && n.summary.toLowerCase().includes(searchQuery)))
         );
-        matchingChildren.forEach(child => {
-          const pillarNode = nodeMap.get(child.parentPillar);
-          if (pillarNode && !pillarNode.expanded) {
-            const children = getCategoryChildren(pillarNode.id);
-            if (children.length > 0) {
-              toggleCategoryExpansion(pillarNode, children);
-            }
-          }
-        });
+        matchingChildren.forEach(child => expandAncestors(child));
       }
       if (e.key === "Enter" && searchQuery) {
         const match = nodes.find(n => n.label?.toLowerCase().includes(searchQuery) || n.id.toLowerCase().includes(searchQuery));
@@ -120,6 +138,9 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
 
   if (focusId) {
     // Focused on a specific content item (e.g. article, topic, theme, project)
+    const focusNodeObj = (data.nodes || []).find(n => n.id === focusId);
+    const isTopicFocus = focusNodeObj && focusNodeObj.type === 'article-topic';
+
     const connectedNodeIds = new Set([focusId]);
     (data.edges || []).forEach(e => {
       const from = e.source || e.from;
@@ -128,16 +149,18 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       if (to === focusId) connectedNodeIds.add(from);
     });
 
-    // Exclude raw tags and top-level pillar hubs from individual article/project graphs when substantive connections exist
-    const hasSubstantiveConnections = (data.edges || []).some(e => {
+    // Exclude raw tags and structural pillar/topic wrappers from individual article/project graphs when substantive connections exist
+    const hasSubstantiveConnections = !isTopicFocus && (data.edges || []).some(e => {
       const from = e.source || e.from;
       const to = e.target || e.to;
-      return (from === focusId || to === focusId) && e.relation !== 'tags' && e.relation !== 'pillar-member';
+      return (from === focusId || to === focusId) && e.relation !== 'tags' && e.relation !== 'pillar-member' && e.relation !== 'topic-article';
     });
 
     filteredNodes = data.nodes.filter(n => {
       if (!connectedNodeIds.has(n.id)) return false;
-      if (hasSubstantiveConnections && (n.type === 'tag' || n.type === 'pillar' || n.id === 'hub-global')) return false;
+      if (n.id === focusId) return true;
+      if (isTopicFocus && (n.type === 'tag' || n.type === 'pillar' || n.id === 'hub-global')) return false;
+      if (hasSubstantiveConnections && (n.type === 'tag' || n.type === 'pillar' || n.type === 'article-topic' || n.id === 'hub-global')) return false;
       return true;
     });
 
@@ -145,7 +168,9 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     filteredEdges = (data.edges || []).filter(e => {
       const from = e.source || e.from;
       const to = e.target || e.to;
-      return activeNodeIds.has(from) && activeNodeIds.has(to) && (!hasSubstantiveConnections || (e.relation !== 'tags' && e.relation !== 'pillar-member'));
+      if (!activeNodeIds.has(from) || !activeNodeIds.has(to)) return false;
+      if (isTopicFocus) return e.relation !== 'tags' && e.relation !== 'pillar-member';
+      return !hasSubstantiveConnections || (e.relation !== 'tags' && e.relation !== 'pillar-member' && e.relation !== 'topic-article');
     });
 
   } else if (focusTag) {
@@ -170,13 +195,13 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
   } else if (focusType === 'global' || focusType === 'full') {
     // Homepage Interactive Knowledge Graph & Full Digital Garden Map:
     // Center: "Thoms Foolery" (hub-global)
-    // Ring 1 (Main Branch-Off): Strictly the 4 core site pillars:
-    //   1. Articles (/articles/)
+    // Ring 1 (Main Branch-Off): The 5 core site pillars:
+    //   1. Articles (/articles/) -> expands into Article Topics -> individual Articles
     //   2. Tools (/tools/)
     //   3. Interests (/interests/)
     //   4. Professional Resume (/resume/)
-    // Ring 2 (Expandable Children): Articles, Site Tools, Interests, and Professional Resume items
-    const validGlobalTypes = new Set(['hub', 'pillar', 'article', 'site-tool', 'interest', 'resume-item', 'workbench-item']);
+    //   5. Workbench (/now/, /uses/, /wishlist/)
+    const validGlobalTypes = new Set(['hub', 'pillar', 'article-topic', 'article', 'site-tool', 'interest', 'resume-item', 'workbench-item']);
     filteredNodes = data.nodes.filter(n => validGlobalTypes.has(n.type));
 
     // Ensure central hub exists even if loading an older cached graph.json
@@ -186,7 +211,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
         label: 'Thoms Foolery',
         type: 'hub',
         url: '/graph/',
-        summary: 'The Digital Garden — Articles, Interactive Tools, Interests, and Professional Resume.'
+        summary: 'The Digital Garden — Articles, Interactive Tools, Interests, Professional Resume, and Workbench.'
       });
     }
 
@@ -199,8 +224,57 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
 
     focusId = 'hub-global';
 
+  } else if (focusType === 'article') {
+    // Interactive Articles Knowledge Graph (/articles/):
+    // Center: Articles -> Ring 1: Active Article Topics -> Expand on click into individual Articles
+    const articleTopics = (data.nodes || []).filter(n => n.type === 'article-topic');
+    const articleNodes = (data.nodes || []).filter(n => n.type === 'article');
+    const hubNodeId = 'hub-article';
+    const hubNode = {
+      id: hubNodeId,
+      label: 'Articles',
+      type: 'hub',
+      url: '/articles/',
+      summary: 'Long-form essays grouped by topic — click any topic to expand its articles.'
+    };
+
+    filteredNodes = [hubNode, ...articleTopics, ...articleNodes];
+    const allowedIds = new Set(filteredNodes.map(n => n.id));
+    const topicIds = new Set(articleTopics.map(t => t.id));
+
+    filteredEdges = [];
+    articleTopics.forEach(t => {
+      filteredEdges.push({
+        source: hubNodeId,
+        target: t.id,
+        relation: 'site-pillar'
+      });
+    });
+
+    // Fallback: attach any article without an active topic directly to the Articles hub
+    articleNodes.forEach(a => {
+      const hasTopic = Array.isArray(a.parentTopics) && a.parentTopics.some(tid => topicIds.has(tid));
+      if (!hasTopic) {
+        filteredEdges.push({
+          source: hubNodeId,
+          target: a.id,
+          relation: 'hub-connection'
+        });
+      }
+    });
+
+    (data.edges || []).forEach(e => {
+      const from = e.source || e.from;
+      const to = e.target || e.to;
+      if (allowedIds.has(from) && allowedIds.has(to) && e.relation !== 'tags') {
+        filteredEdges.push(e);
+      }
+    });
+
+    focusId = hubNodeId;
+
   } else if (focusType) {
-    // Category index pages (e.g. /articles/, /topics/, /projects/, /library/)
+    // Category index pages (e.g. /topics/, /projects/, /library/)
     let baseNodes;
     let hubTitle = "Hub";
     if (focusType === "library") {
@@ -228,7 +302,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     }));
     focusId = hubNodeId;
   } else {
-    const validGlobalTypes = new Set(['hub', 'pillar', 'article', 'site-tool', 'interest', 'resume-item', 'workbench-item']);
+    const validGlobalTypes = new Set(['hub', 'pillar', 'article-topic', 'article', 'site-tool', 'interest', 'resume-item', 'workbench-item']);
     filteredNodes = data.nodes.filter(n => validGlobalTypes.has(n.type));
     const cIds = new Set(filteredNodes.map(n => n.id));
     filteredEdges = (data.edges || []).filter(e => {
@@ -253,11 +327,14 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     return `/${n.type}s/${n.id}.html`;
   };
 
-  // Find all child nodes belonging to a main pillar (or legacy topic/theme category)
+  // Find all child nodes belonging to a main pillar, article topic, or legacy category
   function getCategoryChildren(catId) {
-    const byParentPillar = filteredNodes.filter(n => n.parentPillar === catId && n.id !== catId);
-    if (byParentPillar.length > 0) {
-      return byParentPillar;
+    const byParent = filteredNodes.filter(n =>
+      n.id !== catId &&
+      (n.parentPillar === catId || (Array.isArray(n.parentTopics) && n.parentTopics.includes(catId)))
+    );
+    if (byParent.length > 0) {
+      return byParent;
     }
 
     const connectedEdges = (data.edges || []).filter(e => {
@@ -307,12 +384,31 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     links = newLinks;
   }
 
+  function collapseNodeRecursive(targetNode) {
+    if (!targetNode || !targetNode.expanded) return;
+    targetNode.expanded = false;
+    const toRemove = targetNode.spawnedNodeIds || [];
+    targetNode.spawnedNodeIds = [];
+
+    toRemove.forEach(id => {
+      const stillClaimed = nodes.some(n => n !== targetNode && n.expanded && (n.spawnedNodeIds || []).includes(id));
+      if (!stillClaimed) {
+        const childNode = nodeMap.get(id);
+        if (childNode && childNode.expanded) {
+          collapseNodeRecursive(childNode);
+        }
+        nodes = nodes.filter(n => n.id !== id);
+        nodeMap.delete(id);
+      }
+    });
+  }
+
   function toggleCategoryExpansion(catNode, children) {
     const cx = width / 2;
     const cy = height / 2;
 
     if (!catNode.expanded) {
-      // EXPAND: sprout child nodes outward from the pillar bubble
+      // EXPAND: sprout child nodes outward from the pillar/topic bubble
       catNode.expanded = true;
       const count = children.length;
       const baseAngle = Math.atan2(catNode.y - cy, catNode.x - cx);
@@ -329,6 +425,8 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
         if (!childNode) {
           const childAngle = count === 1 ? baseAngle : startAngle + i * angleStep;
           const dist = 115 + (i % 3) * 24; // Staggered radial distance for clean label legibility
+          const isChildExpandable = child.type === 'pillar' || child.type === 'article-topic' || child.type === 'topic' || child.type === 'theme';
+          const childSubItems = isChildExpandable ? getCategoryChildren(child.id) : [];
           childNode = {
             ...child,
             url: resolveUrl(child),
@@ -336,9 +434,11 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
             y: Math.max(36, Math.min(height - 36, catNode.y + Math.sin(childAngle) * dist)),
             vx: Math.cos(childAngle) * 0.1,
             vy: Math.sin(childAngle) * 0.1,
-            radius: child.type === 'article' ? 12 : 11,
+            radius: child.type === 'article-topic' ? 14 : (child.type === 'article' ? 12 : 11),
             isFocused: false,
-            expanded: false
+            expanded: false,
+            displayCount: childSubItems.length,
+            spawnedNodeIds: []
           };
           nodes.push(childNode);
           nodeMap.set(child.id, childNode);
@@ -349,19 +449,8 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       syncLinksForVisibleNodes();
 
     } else {
-      // COLLAPSE: retract children back into pillar bubble
-      catNode.expanded = false;
-      const toRemove = catNode.spawnedNodeIds || [];
-
-      toRemove.forEach(id => {
-        const stillClaimed = nodes.some(n => n !== catNode && n.expanded && (n.spawnedNodeIds || []).includes(id));
-        if (!stillClaimed) {
-          nodes = nodes.filter(n => n.id !== id);
-          nodeMap.delete(id);
-        }
-      });
-
-      catNode.spawnedNodeIds = [];
+      // COLLAPSE: recursively retract children (and any expanded sub-topics) back into the parent bubble
+      collapseNodeRecursive(catNode);
       syncLinksForVisibleNodes();
     }
   }
@@ -371,11 +460,12 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     const cy = height / 2;
     const minDim = Math.min(width, height);
     const isGlobalOrFull = focusType === 'global' || focusType === 'full';
+    const isArticlesTopicView = focusType === 'article' && filteredNodes.some(n => n.type === 'article-topic');
 
     // Layout hierarchy rings:
-    // Center (Ring 0): Thoms Foolery (hub-global) or focusId node
-    // Ring 1: The 4 Main Site Pillars (Articles, Tools, Interests, Professional Resume)
-    // Ring 2: Individual child nodes (collapsed inside their pillar by default on global/full graph)
+    // Center (Ring 0): Thoms Foolery (hub-global), Articles (hub-article), or focusId node
+    // Ring 1: Main Site Pillars (global/full) or Active Article Topics (/articles/)
+    // Ring 2: Individual child nodes (collapsed inside their pillar/topic by default)
     const ring1 = [];
     const ring2 = [];
     let centerNode = null;
@@ -383,7 +473,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     filteredNodes.forEach(n => {
       if (n.id === focusId) {
         centerNode = n;
-      } else if (isGlobalOrFull ? n.type === 'pillar' : (n.type === 'pillar' || n.type === 'topic' || n.type === 'theme')) {
+      } else if (isGlobalOrFull ? n.type === 'pillar' : (isArticlesTopicView ? n.type === 'article-topic' : (n.type === 'pillar' || n.type === 'article-topic' || n.type === 'topic' || n.type === 'theme'))) {
         ring1.push(n);
       } else {
         ring2.push(n);
@@ -409,7 +499,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       });
     }
 
-    // Position the 4 main pillars at balanced diagonal compass quadrants (-135°, -45°, +45°, +135°)
+    // Position Ring 1 pillars/topics evenly (balanced diagonal compass quadrants when 4)
     ring1.forEach((n, i) => {
       const angle = ring1.length === 4
         ? (-Math.PI * 0.75) + i * (Math.PI / 2)
@@ -430,11 +520,15 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       });
     });
 
-    // In global/full graph, child nodes start neatly tucked inside their 4 main pillars.
-    // In specific single-item/tag views, ring2 nodes are shown immediately.
+    // In global/full graph and topic-grouped /articles/ view, child nodes start neatly tucked inside their parent nodes.
+    // In specific single-item/tag views (or for untagged fallback articles), ring2 nodes are shown immediately.
     if (!isGlobalOrFull) {
-      ring2.forEach((n, i) => {
-        const angle = (i / Math.max(1, ring2.length)) * Math.PI * 2 + Math.PI / 4;
+      const visibleRing2 = isArticlesTopicView
+        ? ring2.filter(n => !Array.isArray(n.parentTopics) || n.parentTopics.length === 0)
+        : ring2;
+
+      visibleRing2.forEach((n, i) => {
+        const angle = (i / Math.max(1, visibleRing2.length)) * Math.PI * 2 + Math.PI / 4;
         nodes.push({
           ...n,
           url: resolveUrl(n),
@@ -537,6 +631,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
   const typeDisplayNames = {
     hub: "Digital Garden Hub",
     pillar: "Main Site Section",
+    "article-topic": "Article Topic",
     article: "Published Article",
     "site-tool": "Interactive Tool",
     interest: "Curiosity & Interest",
@@ -588,14 +683,17 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       tooltip.style.left = (mx + 15) + "px";
       tooltip.style.top = (my - 10) + "px";
       const isDrawerType = drawerTypes && drawerTypes.has(hoveredNode.type);
-      const isExpandable = hoveredNode.type === 'pillar' || hoveredNode.type === 'topic' || hoveredNode.type === 'theme';
+      const isExpandable = !hoveredNode.isFocused && (hoveredNode.type === 'pillar' || hoveredNode.type === 'article-topic' || hoveredNode.type === 'topic' || hoveredNode.type === 'theme');
       const children = isExpandable ? getCategoryChildren(hoveredNode.id) : [];
 
       let actionText = '';
       if (isExpandable && children.length > 0) {
+        const unitLabel = hoveredNode.type === 'article-topic'
+          ? (children.length === 1 ? 'article' : 'articles')
+          : (hoveredNode.id === 'pillar-articles' ? (children.length === 1 ? 'topic' : 'topics') : 'connected items');
         actionText = hoveredNode.expanded
           ? `Click to collapse (${children.length}) ▲`
-          : `Click to expand ${children.length} connected items ▼`;
+          : `Click to expand ${children.length} ${unitLabel} ▼`;
       } else if (hoveredNode.type === 'article') {
         actionText = 'Click to read article →';
       } else if (hoveredNode.type === 'site-tool') {
@@ -613,13 +711,14 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       }
 
       const typeBadgeLabel = typeDisplayNames[hoveredNode.type] || hoveredNode.type;
+      const dblClickLabel = hoveredNode.type === 'article-topic' ? 'Double-click to open topic page' : 'Double-click to open section page';
 
       tooltip.innerHTML = `
         <div style="font-weight:600; color:#F4F0E8; font-size:13px;">${escapeHtml(hoveredNode.label || hoveredNode.id)}</div>
         <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.04em; color:#E57A44; margin-top:2px; font-weight:600;">${escapeHtml(typeBadgeLabel)}</div>
         ${hoveredNode.summary ? `<div style="font-size:11px; color:#B5ADA0; margin-top:4px; line-height:1.45;">${escapeHtml(hoveredNode.summary.slice(0, 120))}${hoveredNode.summary.length > 120 ? '...' : ''}</div>` : ''}
         <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#62B088; margin-top:6px; font-weight:600;">${actionText}</div>
-        ${isExpandable && hoveredNode.url ? '<div style="font-size:10px; color:#9C9486; margin-top:2px;">Double-click to open section page</div>' : ''}
+        ${isExpandable && hoveredNode.url ? `<div style="font-size:10px; color:#9C9486; margin-top:2px;">${dblClickLabel}</div>` : ''}
       `;
     } else {
       tooltip.style.display = "none";
@@ -642,7 +741,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
         } else {
           openNodeDrawer(hoveredNode);
         }
-      } else if (hoveredNode.type === 'pillar' || hoveredNode.type === 'topic' || hoveredNode.type === 'theme') {
+      } else if (!hoveredNode.isFocused && (hoveredNode.type === 'pillar' || hoveredNode.type === 'article-topic' || hoveredNode.type === 'topic' || hoveredNode.type === 'theme')) {
         const children = getCategoryChildren(hoveredNode.id);
         if (children.length > 0) {
           toggleCategoryExpansion(hoveredNode, children);
@@ -765,14 +864,14 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
 
     // Sort nodes to ensure proper z-index (drawn from bottom to top)
     nodes.sort((a, b) => {
-      const getLayer = n => n.id === 'hub-global' ? 3 : (n.type === 'pillar' || n.type === 'hub' ? 2 : 1);
+      const getLayer = n => n.id === 'hub-global' ? 3 : (n.type === 'pillar' || n.type === 'hub' || n.type === 'article-topic' ? 2 : 1);
       return getLayer(a) - getLayer(b);
     });
 
     // Cartographic ink resolver matching each of the 5 main pillars and their children
     function getNodeColor(n) {
       if (n.id === 'hub-global' || n.type === 'hub') return isDark ? "#E57A44" : "#A63A0E"; // Kiln Copper
-      if (n.id === 'pillar-articles' || n.type === 'article') return isDark ? "#6BA6B5" : "#265968"; // Atlantic Teal
+      if (n.id === 'pillar-articles' || n.type === 'article-topic' || n.type === 'article') return isDark ? "#6BA6B5" : "#265968"; // Atlantic Teal
       if (n.id === 'pillar-tools' || n.type === 'site-tool' || n.type === 'project') return isDark ? "#DF8653" : "#BD4B19"; // Workshop Terracotta
       if (n.id === 'pillar-interests' || n.type === 'interest' || n.type === 'topic') return isDark ? "#62B088" : "#286448"; // Spruce Moss
       if (n.id === 'pillar-resume' || n.type === 'resume-item' || n.type === 'theme') return isDark ? "#DFA03A" : "#94600A"; // Aged Brass
@@ -835,8 +934,8 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      // Crisp survey point center pinhole for hub & pillar nodes
-      if ((n.type === 'hub' || n.type === 'pillar' || n.isFocused) && r >= 6) {
+      // Crisp survey point center pinhole for hub, pillar, and article-topic nodes
+      if ((n.type === 'hub' || n.type === 'pillar' || n.type === 'article-topic' || n.isFocused) && r >= 6) {
         ctx.beginPath();
         ctx.arc(n.x, n.y, Math.max(2, r * 0.36), 0, Math.PI * 2);
         ctx.fillStyle = innerCenterFill;
@@ -860,10 +959,11 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
         ctx.setLineDash([]);
       }
 
-      // Label text: truncate long titles when not active to prevent canvas clutter
+      // Label text: truncate long leaf titles when not active to prevent canvas clutter (keep full topic/pillar names)
       let labelText = n.label || n.title || n.id;
-      if (!isActive && labelText.length > 28) {
-        labelText = labelText.slice(0, 26) + "…";
+      const maxLabelLen = (n.type === 'article-topic' || n.type === 'pillar') ? 34 : 28;
+      if (!isActive && labelText.length > maxLabelLen) {
+        labelText = labelText.slice(0, maxLabelLen - 2) + "…";
       }
       if (!n.expanded && n.displayCount > 0) {
         labelText += ` (${n.displayCount})`;
@@ -876,7 +976,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       } else if (n.isFocused || n.type === 'hub') {
         ctx.fillStyle = textColorPrimary;
         ctx.font = "600 15.5px Newsreader, Georgia, serif";
-      } else if (n.type === 'pillar') {
+      } else if (n.type === 'pillar' || n.type === 'article-topic') {
         ctx.fillStyle = textColorPrimary;
         ctx.font = "600 13.5px 'IBM Plex Sans', system-ui, sans-serif";
       } else if (isNeighbor) {

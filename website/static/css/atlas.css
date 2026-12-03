@@ -3813,6 +3813,33 @@ details.code-rollup .rollup-body {
   color: var(--accent-cyan);
 }
 
+.tool-status {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  padding: 0.06rem 0.42rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.tool-status--beta {
+  color: var(--accent-cyan);
+  background: var(--bg-card-hover);
+}
+
+.tool-status--wip {
+  color: var(--text-muted);
+  background: transparent;
+  border-style: dashed;
+}
+
 .tool-row-desc {
   font-size: 0.9rem;
   line-height: 1.55;

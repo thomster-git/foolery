@@ -368,31 +368,71 @@ export default class GraphBuilder {
             });
         });
 
-        // Exclude library items, wishlist entries, and legacy topic/theme stubs from the knowledge graph
+        // Exclude library items, wishlist entries, and legacy topic/theme stubs from direct graph ingestion
         const excludedTypes = new Set(["book", "company", "course", "creator", "game", "hardware", "service", "software", "tool", "website", "documentation", "tv-show", "topic", "theme", "wishlist"]);
         const publishedContent = content.filter(obj => obj.metadata?.status !== "draft" && !excludedTypes.has(obj.metadata?.type));
         const publishedIds = new Set(publishedContent.map(obj => obj.metadata.id));
+        const publishedArticlesList = publishedContent.filter(obj => obj.metadata.type === "article");
+
+        // Tier 2E: Active Article Topics under pillar-articles (only topics with >= 1 published article)
+        const activeTopics = content
+            .filter(obj => obj.metadata?.type === "topic" && obj.metadata?.status !== "draft")
+            .filter(topic => publishedArticlesList.some(a => Array.isArray(a.metadata.topics) && a.metadata.topics.includes(topic.metadata.id)))
+            .sort((a, b) => String(a.metadata.title || a.metadata.id).localeCompare(String(b.metadata.title || b.metadata.id)));
+
+        const activeArticleTopicIds = new Set(activeTopics.map(t => t.metadata.id));
+
+        activeTopics.forEach(topic => {
+            graph.nodes.push({
+                id: topic.metadata.id,
+                label: topic.metadata.title,
+                type: "article-topic",
+                parentPillar: "pillar-articles",
+                url: topic.url || `/topics/${topic.metadata.id}.html`,
+                summary: topic.metadata.summary
+            });
+
+            graph.edges.push({
+                source: "pillar-articles",
+                target: topic.metadata.id,
+                relation: "pillar-member"
+            });
+        });
 
         publishedContent.forEach(object => {
             const isArticle = object.metadata.type === "article";
+            const matchedTopicIds = isArticle && Array.isArray(object.metadata.topics)
+                ? object.metadata.topics.filter(tid => activeArticleTopicIds.has(tid))
+                : [];
 
             graph.nodes.push({
                 id: object.metadata.id,
                 label: object.metadata.title,
                 type: object.metadata.type,
-                parentPillar: isArticle ? "pillar-articles" : undefined,
+                parentPillar: isArticle ? (matchedTopicIds[0] || "pillar-articles") : undefined,
+                parentTopics: isArticle && matchedTopicIds.length > 0 ? matchedTopicIds : undefined,
                 url: object.url,
                 summary: object.metadata.summary,
                 tags: object.metadata.tags || []
             });
 
-            // Connect every published article to the Articles pillar
+            // Connect every published article to its active topic(s), falling back to pillar-articles if untagged
             if (isArticle) {
-                graph.edges.push({
-                    source: "pillar-articles",
-                    target: object.metadata.id,
-                    relation: "pillar-member"
-                });
+                if (matchedTopicIds.length > 0) {
+                    matchedTopicIds.forEach(topicId => {
+                        graph.edges.push({
+                            source: topicId,
+                            target: object.metadata.id,
+                            relation: "topic-article"
+                        });
+                    });
+                } else {
+                    graph.edges.push({
+                        source: "pillar-articles",
+                        target: object.metadata.id,
+                        relation: "pillar-member"
+                    });
+                }
             }
 
             Object.entries(object.links || {})

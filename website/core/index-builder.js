@@ -771,9 +771,13 @@ export default class IndexBuilder {
         const cardsHtml = (type === "library" || folder === "shit-list" || folder === "projects" || folder === "articles") ? cards : `<div class="card-grid">${cards}</div>`;
 
         const isExcludedGraph = folder === "shit-list" || folder === "library" || folder.startsWith("library/") || type === "library";
+        const graphHint = type === "article"
+            ? `<p style="margin: -0.35rem 0 1rem 0; font-size: 0.88rem; color: var(--text-muted);">Click any topic node to expand its articles, or double-click a topic to open its hub page.</p>`
+            : "";
         const graphHtml = isExcludedGraph ? "" : `
 <section class="graph-container">
     <h2>Interactive ${title} Knowledge Graph</h2>
+    ${graphHint}
     <div id="graph-canvas" class="graph-canvas" data-focus-type="${type}" data-focus-tag=""></div>
 </section>`;
 

@@ -407,7 +407,7 @@ export default class PageBuilder {
             contentHtml,
             title,
             {
-                description: "Free interactive web tools by Jonathan Thoms: RuneScape: Dragonwilds Progression Guide, 12-Hole Ocarina Tuner & Zelda OoT Songbook, 2026 F1 Championship Calculator, MLB Umpire Simulator, and NHL/NFL/MLB Trend Analyzers.",
+                description: "Free interactive web tools by Jonathan Thoms: 3D MLB Umpire Pitch Simulator, 12-Hole Ocarina Tuner & Zelda OoT Songbook, 2026 F1 Championship Calculator, and NHL/NFL/MLB Trend Analyzers, plus game trackers still under construction.",
                 path: "/tools/",
                 ogType: "website"
             }
