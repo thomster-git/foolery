@@ -45,6 +45,10 @@ export default class SitemapBuilder {
         const staticRoutes = [
             "/",
             "/start/",
+            "/start/field-notes/",
+            "/start/build-logs/",
+            "/start/proof-of-work/",
+            "/start/workbench/",
             "/store/",
             "/contact/",
             "/resume/",

@@ -2376,8 +2376,341 @@ export default class PageBuilder {
     }
 
     //--------------------------------------------------
-    // Start Page
+    // Start Page & Venn Intersection Pages
     //--------------------------------------------------
+
+    getStartVennData() {
+        return {
+            articles: {
+                key: "articles",
+                formula: "Circle 1 · Articles",
+                title: "Articles",
+                description: "Long-form personal essays, culture notes, incident post-mortems, and technical architecture deep dives across the digital garden.",
+                url: "/articles/",
+                cta: "Read All Articles",
+                items: [
+                    {
+                        kind: "Essay",
+                        title: "The Quiet Cost of \"Low Support Needs\"",
+                        url: "/articles/the-quiet-cost-of-low-support-needs.html"
+                    },
+                    {
+                        kind: "Essay",
+                        title: "When Mister Rogers Gets an Instagram Account",
+                        url: "/articles/when-mister-rogers-gets-an-instagram-account.html"
+                    },
+                    {
+                        kind: "Essay",
+                        title: "The Grade 9 French Test: Zero Marks and My Dad's College Certificate",
+                        url: "/articles/my-story-with-the-grade-9-french-test.html"
+                    },
+                    {
+                        kind: "Essay",
+                        title: "The Breath I Didn't Know I Was Missing: Sleep Apnea, Medical Stigma & CPAP",
+                        url: "/articles/my-story-with-medical-stigma-and-advocacy.html"
+                    }
+                ]
+            },
+            tools: {
+                key: "tools",
+                formula: "Circle 2 · Tools",
+                title: "Interactive Tools",
+                description: "Browser-native simulators, live sports telemetry analyzers, musical pitch tools, and game completion trackers built with zero framework bloat.",
+                url: "/tools/",
+                cta: "Browse All Tools",
+                items: [
+                    {
+                        kind: "Featured",
+                        title: "3D MLB Umpire Pitch Simulator",
+                        url: "/tools/umpire-simulator/"
+                    },
+                    {
+                        kind: "Beta",
+                        title: "12-Hole Ocarina Practice Suite",
+                        url: "/tools/ocarina/"
+                    },
+                    {
+                        kind: "Beta",
+                        title: "F1 2026 Championship Clinch Calculator",
+                        url: "/tools/f1-championship-calculator/"
+                    },
+                    {
+                        kind: "Beta",
+                        title: "MLB / NHL / NFL Trend Analyzers",
+                        url: "/tools/baseball-trend-analyzer/"
+                    }
+                ]
+            },
+            resume: {
+                key: "resume",
+                formula: "Circle 3 · Resume",
+                title: "Professional Resume",
+                description: "Mechanical Engineering (B.Eng.), mining operations, enterprise IT coordination, EtchCentric studio, systems consulting, and a dynamic resume builder.",
+                url: "/resume/",
+                cta: "View Resume",
+                items: [
+                    {
+                        kind: "Interactive",
+                        title: "Dynamic Resume Builder & Skill History",
+                        url: "/resume/"
+                    },
+                    {
+                        kind: "Consulting",
+                        title: "Work With Me (Systems & IT Consulting)",
+                        url: "/hire/"
+                    },
+                    {
+                        kind: "Studio",
+                        title: "EtchCentric Laser Engraving Store",
+                        url: "/store/"
+                    },
+                    {
+                        kind: "Stack",
+                        title: "What I Use — Desk, Homelab & Software",
+                        url: "/uses/"
+                    }
+                ]
+            },
+            "field-notes": {
+                key: "field-notes",
+                slug: "field-notes",
+                isOverlap: true,
+                formula: "Articles ∩ Resume",
+                breadcrumb: "Field Notes",
+                title: "Field Notes & Case Studies",
+                description: "Essays written directly out of real enterprise IT incidents, infrastructure rebuilds, workplace realities, and studio production.",
+                intro: "These pieces sit where writing meets real-world work—first-hand incident response, white-box server economics, team communications consulting, workplace accommodations, and running a small laser-engraving studio.",
+                url: "/start/field-notes/",
+                cta: "Open Field Notes",
+                parents: [
+                    { label: "Articles", url: "/articles/" },
+                    { label: "Resume", url: "/resume/" },
+                    { label: "Work With Me", url: "/hire/" }
+                ],
+                items: [
+                    {
+                        kind: "Case Study",
+                        title: "Surviving the Akira Ransomware Attack: 14 Days of Bare-Metal Triage",
+                        url: "/articles/my-story-with-the-akira-ransomware-attack.html",
+                        desc: "Zero-ransom bare-metal recovery from an active ransomware attack at a remote mine site, from physical switch containment to clean reimaging.",
+                        why: "Mine IT Coordinator · Disaster Recovery"
+                    },
+                    {
+                        kind: "Architecture",
+                        title: "The White-Box Server Blueprint: Replacing an $80,000 MSP Quote",
+                        url: "/articles/sensible-infrastructure-and-white-box-servers.html",
+                        desc: "Why commodity Proxmox nodes, ZFS replication, and shelf-ready warm spares beat bloated enterprise vendor lock-in.",
+                        why: "Infrastructure Architecture · Cost Engineering"
+                    },
+                    {
+                        kind: "Consulting",
+                        title: "Rethinking Team Chat: Why Discord Often Beats Slack and Teams",
+                        url: "/articles/discord-vs-corporate-comms.html",
+                        desc: "A practical comparison of persistent channels, voice rooms, and webhook workflows for small technical teams.",
+                        why: "Systems & IT Consulting · Comms Design"
+                    },
+                    {
+                        kind: "Workshop",
+                        title: "DIY Product Photography: Shooting Laser-Engraved Slate with a Sony a6400 and Darktable",
+                        url: "/articles/diy-product-photography-sony-a6400-darktable.html",
+                        desc: "Building a repeatable, glare-free tabletop product photography pipeline for EtchCentric on open-source Linux tools.",
+                        why: "EtchCentric Studio · Production Workflow"
+                    },
+                    {
+                        kind: "Workplace",
+                        title: "The Quiet Cost of \"Low Support Needs\"",
+                        url: "/articles/the-quiet-cost-of-low-support-needs.html",
+                        desc: "How workplace rigidity turns reasonable accommodation requests into quiet burnout when someone is articulate enough to mask the strain.",
+                        why: "Workplace Culture · Self-Advocacy"
+                    }
+                ]
+            },
+            "build-logs": {
+                key: "build-logs",
+                slug: "build-logs",
+                isOverlap: true,
+                formula: "Articles ∩ Tools",
+                breadcrumb: "Build Logs",
+                title: "Systems & Build Logs",
+                description: "Where long-form technical writing directly explains, models, or pairs with the software tools and data pipelines behind them.",
+                intro: "Most tools on this site start as a question I wanted to write through—and several essays turned straight into code, data pipelines, or interactive models. Everything here bridges the prose and the running software.",
+                url: "/start/build-logs/",
+                cta: "Open Build Logs",
+                parents: [
+                    { label: "Articles", url: "/articles/" },
+                    { label: "Tools", url: "/tools/" }
+                ],
+                items: [
+                    {
+                        kind: "Data Pipeline",
+                        title: "Building a Self-Sustaining Discord Community with Python, SQLite & Live Sports Feeds",
+                        url: "/articles/building-a-comprehensive-discord-ecosystem.html",
+                        desc: "The automated Python + SQLite architecture powering live MLB/NHL/NFL telemetry embeds—the same sports-data thinking behind the browser analyzers.",
+                        why: "Write-Up ↔ Sports Trend Analyzers"
+                    },
+                    {
+                        kind: "Engine",
+                        title: "Why Everything on This Site Connects: The Project Atlas Manifesto",
+                        url: "/articles/manifesto.html",
+                        desc: "How a zero-dependency Node.js compiler turns Markdown frontmatter into a static digital garden, client search index, and live knowledge graph.",
+                        why: "Architecture Essay ↔ Knowledge Graph"
+                    },
+                    {
+                        kind: "Modeling",
+                        title: "The Great Clock Mistake: Why We Should Wait Until Spring for Permanent Standard Time",
+                        url: "/articles/the-case-for-permanent-standard-time.html",
+                        desc: "Sunrise-hour analysis and solar-noon geometry for Newfoundland's half-hour timezone, translating seasonal daylight curves into plain policy math.",
+                        why: "Essay ↔ Quantitative Modeling"
+                    },
+                    {
+                        kind: "Audio DSP",
+                        title: "12-Hole Ocarina Practice Suite",
+                        url: "/tools/ocarina/",
+                        desc: "Real-time microphone autocorrelation tuner, fingering chart, and songbook—connecting acoustic engineering notes with daily practice.",
+                        why: "Music Topic ↔ Web Audio Tool"
+                    },
+                    {
+                        kind: "Interactive Map",
+                        title: "The Digital Garden Knowledge Graph",
+                        url: "/graph/",
+                        desc: "Browse every essay, topic cluster, tool, and milestone visually as connected nodes in one interactive canvas.",
+                        why: "Visual Bridge Between Essays & Apps"
+                    }
+                ]
+            },
+            "proof-of-work": {
+                key: "proof-of-work",
+                slug: "proof-of-work",
+                isOverlap: true,
+                formula: "Tools ∩ Resume",
+                breadcrumb: "Proof of Work",
+                title: "Proof of Work",
+                description: "Interactive browser tools that double as live demonstrations of engineering kinematics, DSP, resilient data pipelines, and systems design.",
+                intro: "A resume tells you what someone claims they can build; interactive software lets you test it in the browser. These are the live tools and working setups that demonstrate engineering math, resilient API handling, and zero-dependency craft.",
+                url: "/start/proof-of-work/",
+                cta: "Open Proof of Work",
+                parents: [
+                    { label: "Tools", url: "/tools/" },
+                    { label: "Resume", url: "/resume/" },
+                    { label: "Work With Me", url: "/hire/" }
+                ],
+                items: [
+                    {
+                        kind: "Resume Tool",
+                        title: "Dynamic Resume Builder",
+                        url: "/resume/",
+                        desc: "Filter skills, inspect project history by competency, and tailor a clean printable resume directly inside the browser.",
+                        why: "Tool Built Directly Into /resume/"
+                    },
+                    {
+                        kind: "3D Kinematics",
+                        title: "3D MLB Umpire Pitch Simulator",
+                        url: "/tools/umpire-simulator/",
+                        desc: "First-person 3D canvas pitch physics, Statcast batter strike-zone geometry, ABS challenge review, and printable scorecards in vanilla JS.",
+                        why: "Featured Tool · Physics & Canvas Engineering"
+                    },
+                    {
+                        kind: "Data Systems",
+                        title: "MLB, NHL & NFL Trend Analyzers",
+                        url: "/tools/baseball-trend-analyzer/",
+                        desc: "Live ESPN/MLB API ingestion with timeout retries, stale-cache fallback, rolling-window metrics, and zero-framework charts (also live for NHL and NFL).",
+                        why: "Resilient API Architecture & KPI Design"
+                    },
+                    {
+                        kind: "Math Model",
+                        title: "F1 2026 Championship Clinch Calculator",
+                        url: "/tools/f1-championship-calculator/",
+                        desc: "Deterministic elimination and title-clinch solver across remaining Grands Prix and Sprint weekends.",
+                        why: "Combinatorial Modeling · Verified by Unit Tests"
+                    },
+                    {
+                        kind: "Signal Processing",
+                        title: "12-Hole Ocarina Practice Suite",
+                        url: "/tools/ocarina/",
+                        desc: "On-device Web Audio API autocorrelation pitch tracking with cents deviation feedback and zero server audio uploads.",
+                        why: "Acoustic DSP · Local-First Privacy"
+                    },
+                    {
+                        kind: "Hardware Stack",
+                        title: "What I Use — Desk, Homelab & Software Stack",
+                        url: "/uses/",
+                        desc: "The real Proxmox hardware, Linux tooling, camera kit, and workshop gear behind both client consulting and personal builds.",
+                        why: "Permanent Infrastructure Inventory"
+                    }
+                ]
+            },
+            workbench: {
+                key: "workbench",
+                slug: "workbench",
+                isOverlap: true,
+                formula: "Articles ∩ Tools ∩ Resume",
+                breadcrumb: "The Workbench",
+                title: "The Workbench",
+                description: "Where writing, live software, and engineering craft all converge—the core hub of Thoms Foolery.",
+                intro: "This is the center of the diagram: the places where how I think (Articles), what I build (Tools), and how I work (Resume) all meet in one spot.",
+                url: "/start/workbench/",
+                cta: "Open The Workbench",
+                parents: [
+                    { label: "Articles", url: "/articles/" },
+                    { label: "Tools", url: "/tools/" },
+                    { label: "Resume", url: "/resume/" }
+                ],
+                items: [
+                    {
+                        kind: "Knowledge Map",
+                        title: "Interactive Knowledge Graph",
+                        url: "/graph/",
+                        desc: "The full digital garden map wiring every published article topic, interactive tool, resume milestone, interest, and workbench page together.",
+                        why: "All 5 Pillars Connected Live"
+                    },
+                    {
+                        kind: "Core System",
+                        title: "Project Atlas Manifesto",
+                        url: "/articles/manifesto.html",
+                        desc: "The site you're reading: written about as an essay, architected from scratch in zero-dependency Node.js, and used daily as an interactive tool.",
+                        why: "Article + Software + Engineering Craft"
+                    },
+                    {
+                        kind: "Living Snapshot",
+                        title: "What I'm Doing Now (/now)",
+                        url: "/now/",
+                        desc: "Dated snapshot from Carbonear covering recent releases, what I'm playing and practicing, and what is currently sitting on the whiteboard.",
+                        why: "Active Writing, Building & Learning"
+                    },
+                    {
+                        kind: "Hardware & Next",
+                        title: "What I Use (/uses) & The Wishlist (/wishlist)",
+                        url: "/wishlist/",
+                        desc: "The permanent desk/homelab stack paired with the active hardware radar—from the Proxmox server rebuild and N150 firewall to DJ gear.",
+                        why: "Real Tools, Homelab & Next Builds"
+                    },
+                    {
+                        kind: "Collaborate",
+                        title: "Work With Me (/hire)",
+                        url: "/hire/",
+                        desc: "Systems mapping, pragmatic IT infrastructure, internal tooling, and honest KPI work—if you like the intersection of all three circles.",
+                        why: "Consulting & Engineering Engagement"
+                    }
+                ]
+            }
+        };
+    }
+
+    renderMiniVennSvg(activeKey) {
+        const activePaths = {
+            "build-logs": `<path d="M 152.56 204.88 A 148 148 0 0 1 300 217.75 A 148 148 0 0 0 237.43 326.12 A 148 148 0 0 1 152.56 204.88 Z" fill="var(--accent-emerald)" fill-opacity="0.45" stroke="var(--accent-emerald)" stroke-width="5" />`,
+            "field-notes": `<path d="M 447.44 204.88 A 148 148 0 0 1 362.57 326.12 A 148 148 0 0 0 300 217.75 A 148 148 0 0 1 447.44 204.88 Z" fill="var(--accent-blue)" fill-opacity="0.45" stroke="var(--accent-blue)" stroke-width="5" />`,
+            "proof-of-work": `<path d="M 300 460.25 A 148 148 0 0 1 237.43 326.12 A 148 148 0 0 0 362.57 326.12 A 148 148 0 0 1 300 460.25 Z" fill="var(--accent-amber)" fill-opacity="0.45" stroke="var(--accent-amber)" stroke-width="5" />`,
+            "workbench": `<path d="M 300 217.75 A 148 148 0 0 1 362.57 326.12 A 148 148 0 0 1 237.43 326.12 A 148 148 0 0 1 300 217.75 Z" fill="var(--accent-cyan)" fill-opacity="0.52" stroke="var(--accent-cyan)" stroke-width="5" />`
+        };
+
+        return `<svg viewBox="40 28 520 480" focusable="false">
+            <circle cx="300" cy="192" r="148" fill="var(--accent-blue)" fill-opacity="0.08" stroke="var(--accent-blue)" stroke-width="4" />
+            <circle cx="215.13" cy="339" r="148" fill="var(--accent-cyan)" fill-opacity="0.08" stroke="var(--accent-cyan)" stroke-width="4" />
+            <circle cx="384.87" cy="339" r="148" fill="var(--accent-amber)" fill-opacity="0.08" stroke="var(--accent-amber)" stroke-width="4" />
+            ${activePaths[activeKey] || ""}
+        </svg>`;
+    }
 
     async buildStartPage() {
 
@@ -2385,18 +2718,128 @@ export default class PageBuilder {
         await fs.mkdir(folder, { recursive: true });
 
         const template = await this.loadLayout("start.html");
+        const vennData = this.getStartVennData();
+
+        const defaultPreviewItems = vennData.workbench.items.map(item => `
+            <li>
+                <a href="${item.url}" class="venn-inspector-link">
+                    <span class="venn-inspector-kind">${escapeHtmlAttr(item.kind)}</span>
+                    <span class="venn-inspector-label">${escapeHtmlAttr(item.title)}</span>
+                </a>
+            </li>`).join("\n");
+
+        const overlapKeys = ["field-notes", "build-logs", "proof-of-work", "workbench"];
+        const mobileOverlapCards = overlapKeys.map(key => {
+            const r = vennData[key];
+            return `
+            <a href="${r.url}" class="start-dir-card start-dir-card--${r.key}">
+                <span class="start-dir-formula">${escapeHtmlAttr(r.formula)} · ${r.items.length} items</span>
+                <strong class="start-dir-title">${escapeHtmlAttr(r.title)}</strong>
+                <span class="start-dir-desc">${escapeHtmlAttr(r.description)}</span>
+                <span class="start-dir-cta">${escapeHtmlAttr(r.cta)} &rarr;</span>
+            </a>`;
+        }).join("\n");
+
+        const clientVennJson = JSON.stringify(
+            Object.fromEntries(
+                Object.entries(vennData).map(([k, v]) => [
+                    k,
+                    {
+                        formula: v.formula,
+                        title: v.title,
+                        description: v.description,
+                        url: v.url,
+                        cta: v.cta,
+                        items: v.items.map(i => ({ kind: i.kind, title: i.title, url: i.url }))
+                    }
+                ])
+            )
+        ).replace(/</g, "\\u003c");
+
+        const renderedStart = this.renderer.render(template, {
+            default_preview_items: defaultPreviewItems,
+            mobile_overlap_cards: mobileOverlapCards,
+            venn_data_json: clientVennJson
+        });
 
         const html = await this.wrapPage(
-            template,
+            renderedStart,
             "Start Here",
             {
-                description: "New to Thoms Foolery? Read the Project Atlas manifesto and explore early experiments in systems mapping.",
+                description: "Explore Thoms Foolery through an interactive Venn diagram of Articles, Tools, and Resume—plus the four places where they overlap.",
                 path: "/start/",
                 ogType: "website"
             }
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
+
+        await this.buildStartIntersections(vennData, overlapKeys);
+
+    }
+
+    async buildStartIntersections(vennData, overlapKeys) {
+
+        const template = await this.loadLayout("start-intersection.html");
+
+        for (const key of overlapKeys) {
+            const region = vennData[key];
+            const folder = path.join(this.output, "start", region.slug);
+            await fs.mkdir(folder, { recursive: true });
+
+            const parentLinksHtml = (region.parents || []).map(p =>
+                `<a href="${p.url}" class="start-ix-parent-pill">${escapeHtmlAttr(p.label)} &rarr;</a>`
+            ).join("\n");
+
+            const itemsHtml = region.items.map(item => `
+                <li>
+                    <a href="${item.url}" class="start-ix-item">
+                        <span class="start-ix-kind">${escapeHtmlAttr(item.kind)}</span>
+                        <span class="start-ix-item-body">
+                            <span class="start-ix-item-title">${escapeHtmlAttr(item.title)}</span>
+                            <span class="start-ix-item-desc">${escapeHtmlAttr(item.desc || "")}</span>
+                            ${item.why ? `<span class="start-ix-item-why">${escapeHtmlAttr(item.why)}</span>` : ""}
+                        </span>
+                        <span class="start-ix-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>`).join("\n");
+
+            const siblingLinksHtml = overlapKeys
+                .filter(k => k !== key)
+                .map(k => {
+                    const sib = vennData[k];
+                    return `
+                    <a href="${sib.url}" class="start-ix-sibling">
+                        <span class="start-ix-sibling-formula">${escapeHtmlAttr(sib.formula)}</span>
+                        <span class="start-ix-sibling-title">${escapeHtmlAttr(sib.title)}</span>
+                        <span class="start-ix-sibling-desc">${escapeHtmlAttr(sib.description)}</span>
+                    </a>`;
+                }).join("\n");
+
+            const contentHtml = this.renderer.render(template, {
+                breadcrumb_label: escapeHtmlAttr(region.breadcrumb || region.title),
+                formula: escapeHtmlAttr(region.formula),
+                title: escapeHtmlAttr(region.title),
+                intro: escapeHtmlAttr(region.intro || region.description),
+                parent_links: parentLinksHtml,
+                mini_venn_svg: this.renderMiniVennSvg(key),
+                item_count: String(region.items.length),
+                items_html: itemsHtml,
+                sibling_links: siblingLinksHtml
+            });
+
+            const html = await this.wrapPage(
+                contentHtml,
+                `${region.title} — Start Here`,
+                {
+                    description: region.description,
+                    path: region.url,
+                    ogType: "website"
+                }
+            );
+
+            await fs.writeFile(path.join(folder, "index.html"), html);
+        }
 
     }
 

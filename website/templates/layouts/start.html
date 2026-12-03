@@ -3,134 +3,621 @@
   <div class="start-hero">
     <div class="start-hero-inner">
       <h1 class="start-title">Welcome to Thoms Foolery</h1>
-      <p class="start-tagline">Everything is Connected. Where would you like to go?</p>
+      <p class="start-tagline">Everything is Connected. Pick a circle—or where they overlap.</p>
     </div>
   </div>
 
-  <div class="start-paths">
+  <!-- Interactive 3-Circle Venn Explorer (Desktop & Tablet) -->
+  <section class="venn-workspace" aria-label="Interactive site map">
+    <div class="venn-stage">
+      <svg class="venn-svg" viewBox="0 0 600 540" role="img" aria-label="Venn diagram of Articles, Tools, and Resume and their four overlapping sections">
+        <defs>
+          <pattern id="venn-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.07" />
+          </pattern>
+        </defs>
 
-    <a href="/articles/" class="start-card start-card--articles" id="start-path-articles">
-      <div class="start-card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
-      <div class="start-card-body">
-        <h2 class="start-card-title">Explore Early Nodes</h2>
-        <p class="start-card-desc">Dive into our published personal essays, incident response case studies, and systems architecture deep dives across the digital garden.</p>
-        <span class="start-card-cta">Read Articles &rarr;</span>
-      </div>
-    </a>
+        <!-- Subtle drafting paper grid & center crosshairs -->
+        <rect x="0" y="0" width="600" height="540" fill="url(#venn-grid)" pointer-events="none" />
+        <g class="venn-drafting-marks" pointer-events="none" aria-hidden="true">
+          <line x1="300" y1="22" x2="300" y2="518" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 5" opacity="0.14" />
+          <line x1="34" y1="290" x2="566" y2="290" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 5" opacity="0.14" />
+          <circle cx="300" cy="290" r="248" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 6" opacity="0.12" />
+        </g>
 
-    <a href="/tools/" class="start-card start-card--tools" id="start-path-tools">
-      <div class="start-card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg></div>
-      <div class="start-card-body">
-        <h2 class="start-card-title">Interactive Tools</h2>
-        <p class="start-card-desc">Interact with data visualization and early systems tracking tools, mapping everything from musical pitch to hockey momentum.</p>
-        <span class="start-card-cta">Try the Tools &rarr;</span>
-      </div>
-    </a>
+        <!-- 7 Mutually Exclusive Interactive Regions -->
+        <g class="venn-regions">
+          <!-- Outer Circle: Articles -->
+          <a href="/articles/" class="venn-region venn-region--articles" data-region="articles" aria-label="Articles: personal essays, reflections, and technical writing">
+            <path d="M 152.56 204.88 A 148 148 0 1 1 447.44 204.88 A 148 148 0 0 0 300 217.75 A 148 148 0 0 0 152.56 204.88 Z" />
+          </a>
 
-    <a href="/resume/" class="start-card start-card--resume" id="start-path-resume">
-      <div class="start-card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg></div>
-      <div class="start-card-body">
-        <h2 class="start-card-title">Professional Resume</h2>
-        <p class="start-card-desc">My professional timeline, consulting experience, and a dynamic resume builder to tailor my skills for specific projects.</p>
-        <span class="start-card-cta">View Resume &rarr;</span>
-      </div>
-    </a>
+          <!-- Outer Circle: Tools -->
+          <a href="/tools/" class="venn-region venn-region--tools" data-region="tools" aria-label="Tools: browser-native simulators, sports analyzers, and trackers">
+            <path d="M 300 460.25 A 148 148 0 1 1 152.56 204.88 A 148 148 0 0 0 237.43 326.12 A 148 148 0 0 0 300 460.25 Z" />
+          </a>
 
-    <div class="start-card start-card--socials" id="start-path-socials">
-      <div class="start-card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg></div>
-      <div class="start-card-body">
-        <h2 class="start-card-title">Find me elsewhere</h2>
-        <p class="start-card-desc">Links to everywhere I exist online. Come hang out.</p>
-        <div class="start-socials-grid">
-          <a href="https://x.com/ThomsFoolery" target="_blank" rel="noopener noreferrer" class="start-social-btn" id="start-social-twitter">
-            <span class="start-social-icon">𝕏</span>
-            <span>X / Twitter</span>
+          <!-- Outer Circle: Resume -->
+          <a href="/resume/" class="venn-region venn-region--resume" data-region="resume" aria-label="Resume: engineering background, IT leadership, consulting, and dynamic resume builder">
+            <path d="M 447.44 204.88 A 148 148 0 1 1 300 460.25 A 148 148 0 0 0 362.57 326.12 A 148 148 0 0 0 447.44 204.88 Z" />
           </a>
-          <a href="https://discord.gg/84c7ut6cg6" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--discord" id="start-social-discord">
-            <span class="start-social-icon">#</span>
-            <span>Discord Server</span>
+
+          <!-- Overlap: Articles ∩ Tools -->
+          <a href="/start/build-logs/" class="venn-region venn-region--build-logs" data-region="build-logs" aria-label="Articles and Tools overlap: Systems and Build Logs">
+            <path d="M 152.56 204.88 A 148 148 0 0 1 300 217.75 A 148 148 0 0 0 237.43 326.12 A 148 148 0 0 1 152.56 204.88 Z" />
           </a>
-          <a href="https://www.twitch.tv/thomsfoolery" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--twitch" id="start-social-twitch">
-            <span class="start-social-icon">TV</span>
-            <span>Twitch</span>
+
+          <!-- Overlap: Articles ∩ Resume -->
+          <a href="/start/field-notes/" class="venn-region venn-region--field-notes" data-region="field-notes" aria-label="Articles and Resume overlap: Field Notes and Case Studies">
+            <path d="M 447.44 204.88 A 148 148 0 0 1 362.57 326.12 A 148 148 0 0 0 300 217.75 A 148 148 0 0 1 447.44 204.88 Z" />
           </a>
-          <a href="https://kick.com/thomsfoolery" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--kick" id="start-social-kick">
-            <span class="start-social-icon" style="font-weight: 800; font-family: var(--font-mono); font-size: 0.8rem;">K</span>
-            <span>Kick</span>
+
+          <!-- Overlap: Tools ∩ Resume -->
+          <a href="/start/proof-of-work/" class="venn-region venn-region--proof-of-work" data-region="proof-of-work" aria-label="Tools and Resume overlap: Proof of Work">
+            <path d="M 300 460.25 A 148 148 0 0 1 237.43 326.12 A 148 148 0 0 0 362.57 326.12 A 148 148 0 0 1 300 460.25 Z" />
           </a>
-          <a href="https://www.youtube.com/@Thoms.Foolery" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--youtube" id="start-social-youtube">
-            <span class="start-social-icon">▶</span>
-            <span>YouTube</span>
+
+          <!-- Center Overlap: Articles ∩ Tools ∩ Resume -->
+          <a href="/start/workbench/" class="venn-region venn-region--workbench is-active" data-region="workbench" aria-label="All three circles combined: The Workbench">
+            <path d="M 300 217.75 A 148 148 0 0 1 362.57 326.12 A 148 148 0 0 1 237.43 326.12 A 148 148 0 0 1 300 217.75 Z" />
           </a>
-          <a href="https://www.instagram.com/thoms.foolery/" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--instagram" id="start-social-instagram">
-            <span class="start-social-icon">IG</span>
-            <span>Instagram</span>
-          </a>
-          <a href="https://www.threads.net/@thoms.foolery" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--threads" id="start-social-threads">
-            <span class="start-social-icon" style="font-weight: 800; font-family: var(--font-mono);">@</span>
-            <span>Threads</span>
-          </a>
-          <a href="https://www.linkedin.com/in/jonathan-thoms-a43b65a4/" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--linkedin" id="start-social-linkedin">
-            <span class="start-social-icon" style="font-family: var(--font-mono);">in</span>
-            <span>LinkedIn</span>
-          </a>
-          <a href="https://buttondown.com/thomsfoolery" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--newsletter" id="start-social-newsletter">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span>Newsletter</span>
-          </a>
-          <a href="/uses/" class="start-social-btn start-social-btn--donate" id="start-social-donate">
-            <span class="start-social-icon" style="font-family: var(--font-mono);">/</span>
-            <span>What I Use</span>
-          </a>
-        </div>
+        </g>
+
+        <!-- Crisp Drafting Circle Outlines -->
+        <g class="venn-rings" pointer-events="none" aria-hidden="true">
+          <circle cx="300" cy="192" r="148" class="venn-ring venn-ring--articles" />
+          <circle cx="215.13" cy="339" r="148" class="venn-ring venn-ring--tools" />
+          <circle cx="384.87" cy="339" r="148" class="venn-ring venn-ring--resume" />
+        </g>
+
+        <!-- Clean Region Labels (non-blocking so full paths stay clickable) -->
+        <g class="venn-labels" pointer-events="none" aria-hidden="true">
+          <!-- Main 3 Pillars -->
+          <text x="300" y="122" text-anchor="middle" class="venn-label-main venn-label--articles">Articles</text>
+          <text x="300" y="141" text-anchor="middle" class="venn-label-sub">/articles/</text>
+
+          <text x="148" y="370" text-anchor="middle" class="venn-label-main venn-label--tools">Tools</text>
+          <text x="148" y="389" text-anchor="middle" class="venn-label-sub">/tools/</text>
+
+          <text x="452" y="370" text-anchor="middle" class="venn-label-main venn-label--resume">Resume</text>
+          <text x="452" y="389" text-anchor="middle" class="venn-label-sub">/resume/</text>
+
+          <!-- 3 Pairwise Intersections -->
+          <text x="223" y="246" text-anchor="middle" class="venn-label-ix">Build</text>
+          <text x="223" y="262" text-anchor="middle" class="venn-label-ix">Logs</text>
+
+          <text x="377" y="246" text-anchor="middle" class="venn-label-ix">Field</text>
+          <text x="377" y="262" text-anchor="middle" class="venn-label-ix">Notes</text>
+
+          <text x="300" y="376" text-anchor="middle" class="venn-label-ix">Proof of</text>
+          <text x="300" y="392" text-anchor="middle" class="venn-label-ix">Work</text>
+
+          <!-- Center All-Three -->
+          <text x="300" y="286" text-anchor="middle" class="venn-label-center">The</text>
+          <text x="300" y="303" text-anchor="middle" class="venn-label-center">Workbench</text>
+        </g>
+      </svg>
+      <p class="venn-caption">Hover or tab through any region to preview. Click any circle or overlap to open it.</p>
+    </div>
+
+    <!-- Live Inspector Panel -->
+    <aside class="venn-inspector" id="venn-inspector" aria-live="polite">
+      <div class="venn-inspector-badge" id="venn-inspector-badge">Articles ∩ Tools ∩ Resume</div>
+      <h2 class="venn-inspector-title" id="venn-inspector-title">The Workbench</h2>
+      <p class="venn-inspector-desc" id="venn-inspector-desc">Where writing, live software, and engineering craft all converge—the core hub of Thoms Foolery.</p>
+      <ul class="venn-inspector-items" id="venn-inspector-items">
+        {{default_preview_items}}
+      </ul>
+      <a href="/start/workbench/" class="venn-inspector-cta" id="venn-inspector-cta">Open The Workbench &rarr;</a>
+    </aside>
+  </section>
+
+  <!-- Mobile Fallback & Complete 7-Path Directory -->
+  <section class="start-mobile-directory" aria-label="Site directory by circle and overlap">
+    <div class="start-dir-group">
+      <h2 class="start-dir-heading">The Three Main Circles</h2>
+      <div class="start-dir-grid start-dir-grid--pillars">
+        <a href="/articles/" class="start-dir-card start-dir-card--articles">
+          <span class="start-dir-formula">Circle 1</span>
+          <strong class="start-dir-title">Articles</strong>
+          <span class="start-dir-desc">Personal essays, crisis post-mortems, culture notes, and technical architecture write-ups.</span>
+          <span class="start-dir-cta">Read Articles &rarr;</span>
+        </a>
+        <a href="/tools/" class="start-dir-card start-dir-card--tools">
+          <span class="start-dir-formula">Circle 2</span>
+          <strong class="start-dir-title">Interactive Tools</strong>
+          <span class="start-dir-desc">3D MLB Umpire Simulator, sports trend analyzers, F1 clinch math, Ocarina DSP tuner, and game trackers.</span>
+          <span class="start-dir-cta">Try the Tools &rarr;</span>
+        </a>
+        <a href="/resume/" class="start-dir-card start-dir-card--resume">
+          <span class="start-dir-formula">Circle 3</span>
+          <strong class="start-dir-title">Professional Resume</strong>
+          <span class="start-dir-desc">Engineering background, IT coordination, EtchCentric, consulting, and the interactive resume builder.</span>
+          <span class="start-dir-cta">View Resume &rarr;</span>
+        </a>
       </div>
     </div>
 
+    <div class="start-dir-group">
+      <h2 class="start-dir-heading">Where They Overlap</h2>
+      <div class="start-dir-grid start-dir-grid--overlaps">
+        {{mobile_overlap_cards}}
+      </div>
+    </div>
+  </section>
+
+  <!-- Separate Socials & Quick Links Block -->
+  <div class="start-card start-card--socials" id="start-path-socials">
+    <div class="start-card-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg></div>
+    <div class="start-card-body">
+      <h2 class="start-card-title">Find me elsewhere</h2>
+      <p class="start-card-desc">Links to everywhere I exist online—plus what's on the desk and on the wishlist.</p>
+      <div class="start-socials-grid">
+        <a href="https://x.com/ThomsFoolery" target="_blank" rel="noopener noreferrer" class="start-social-btn" id="start-social-twitter">
+          <span class="start-social-icon">𝕏</span>
+          <span>X / Twitter</span>
+        </a>
+        <a href="https://discord.gg/84c7ut6cg6" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--discord" id="start-social-discord">
+          <span class="start-social-icon">#</span>
+          <span>Discord Server</span>
+        </a>
+        <a href="https://www.twitch.tv/thomsfoolery" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--twitch" id="start-social-twitch">
+          <span class="start-social-icon">TV</span>
+          <span>Twitch</span>
+        </a>
+        <a href="https://kick.com/thomsfoolery" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--kick" id="start-social-kick">
+          <span class="start-social-icon" style="font-weight: 800; font-family: var(--font-mono); font-size: 0.8rem;">K</span>
+          <span>Kick</span>
+        </a>
+        <a href="https://www.youtube.com/@Thoms.Foolery" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--youtube" id="start-social-youtube">
+          <span class="start-social-icon">▶</span>
+          <span>YouTube</span>
+        </a>
+        <a href="https://www.instagram.com/thoms.foolery/" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--instagram" id="start-social-instagram">
+          <span class="start-social-icon">IG</span>
+          <span>Instagram</span>
+        </a>
+        <a href="https://www.threads.net/@thoms.foolery" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--threads" id="start-social-threads">
+          <span class="start-social-icon" style="font-weight: 800; font-family: var(--font-mono);">@</span>
+          <span>Threads</span>
+        </a>
+        <a href="https://www.linkedin.com/in/jonathan-thoms-a43b65a4/" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--linkedin" id="start-social-linkedin">
+          <span class="start-social-icon" style="font-family: var(--font-mono);">in</span>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://buttondown.com/thomsfoolery" target="_blank" rel="noopener noreferrer" class="start-social-btn start-social-btn--newsletter" id="start-social-newsletter">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>Newsletter</span>
+        </a>
+        <a href="/uses/" class="start-social-btn" id="start-social-uses">
+          <span class="start-social-icon" style="font-family: var(--font-mono);">/</span>
+          <span>What I Use</span>
+        </a>
+        <a href="/wishlist/" class="start-social-btn" id="start-social-wishlist">
+          <span class="start-social-icon" style="font-family: var(--font-mono);">+</span>
+          <span>The Wishlist</span>
+        </a>
+      </div>
+    </div>
   </div>
 
 </div>
 
+<script>
+(function() {
+  const REGIONS = {{venn_data_json}};
+  const regionEls = document.querySelectorAll(".venn-region[data-region]");
+  const badgeEl = document.getElementById("venn-inspector-badge");
+  const titleEl = document.getElementById("venn-inspector-title");
+  const descEl = document.getElementById("venn-inspector-desc");
+  const itemsEl = document.getElementById("venn-inspector-items");
+  const ctaEl = document.getElementById("venn-inspector-cta");
+  const inspectorEl = document.getElementById("venn-inspector");
+
+  if (!regionEls.length || !badgeEl || !titleEl || !descEl || !itemsEl || !ctaEl) return;
+
+  function renderRegion(key) {
+    const info = REGIONS[key];
+    if (!info) return;
+
+    regionEls.forEach(el => {
+      el.classList.toggle("is-active", el.getAttribute("data-region") === key);
+    });
+
+    if (inspectorEl) {
+      inspectorEl.setAttribute("data-active-region", key);
+    }
+
+    badgeEl.textContent = info.formula;
+    titleEl.textContent = info.title;
+    descEl.textContent = info.description;
+
+    itemsEl.textContent = "";
+    (info.items || []).forEach(item => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = item.url;
+      a.className = "venn-inspector-link";
+
+      const kind = document.createElement("span");
+      kind.className = "venn-inspector-kind";
+      kind.textContent = item.kind;
+
+      const label = document.createElement("span");
+      label.className = "venn-inspector-label";
+      label.textContent = item.title;
+
+      a.appendChild(kind);
+      a.appendChild(label);
+      li.appendChild(a);
+      itemsEl.appendChild(li);
+    });
+
+    ctaEl.href = info.url;
+    ctaEl.textContent = info.cta + " →";
+  }
+
+  regionEls.forEach(el => {
+    const key = el.getAttribute("data-region");
+    el.addEventListener("mouseenter", () => renderRegion(key));
+    el.addEventListener("focus", () => renderRegion(key));
+  });
+})();
+</script>
+
 <style>
   /* ============================================
-     Start Page Styles — Scorebook & Riven Slate
+     Start Page — Interactive Venn Diagram (Scorebook & Riven Slate)
      ============================================ */
 
   .start-page {
-    max-width: 1100px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 1.5rem 1.5rem 4rem;
   }
 
   .start-hero {
     text-align: left;
-    padding: 1.75rem 0 1.5rem;
+    padding: 1.75rem 0 1.4rem;
     margin-bottom: 2rem;
     border-bottom: 1px solid var(--border-color);
   }
 
   .start-title {
     font-family: var(--font-serif);
-    font-size: clamp(2rem, 4vw, 2.85rem);
+    font-size: clamp(2rem, 4vw, 2.8rem);
     font-weight: 600;
     color: var(--text-bright);
-    margin: 0 0 0.5rem 0;
+    margin: 0 0 0.45rem 0;
     letter-spacing: -0.02em;
   }
 
   .start-tagline {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     color: var(--text-muted);
     margin: 0;
   }
 
-  /* ---- Path Cards Grid ---- */
-  .start-paths {
+  /* ---- Venn Workspace (Desktop/Tablet) ---- */
+  .venn-workspace {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: 1.75rem;
+    align-items: stretch;
     margin-bottom: 2.5rem;
   }
 
+  .venn-stage {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem 1rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+  }
+
+  .venn-svg {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    display: block;
+  }
+
+  .venn-caption {
+    margin: 0.45rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-dim);
+    text-align: center;
+  }
+
+  /* SVG Regions */
+  .venn-region {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .venn-region path {
+    stroke: transparent;
+    stroke-width: 1.5;
+    transition: fill-opacity 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+  }
+
+  .venn-region--articles path       { fill: var(--accent-blue); fill-opacity: 0.11; }
+  .venn-region--tools path          { fill: var(--accent-cyan); fill-opacity: 0.11; }
+  .venn-region--resume path         { fill: var(--accent-amber); fill-opacity: 0.11; }
+  .venn-region--build-logs path     { fill: var(--accent-emerald); fill-opacity: 0.15; }
+  .venn-region--field-notes path    { fill: var(--accent-blue); fill-opacity: 0.18; }
+  .venn-region--proof-of-work path  { fill: var(--accent-amber); fill-opacity: 0.18; }
+  .venn-region--workbench path      { fill: var(--accent-cyan); fill-opacity: 0.22; }
+
+  .venn-region:hover path,
+  .venn-region.is-active path {
+    fill-opacity: 0.34;
+    stroke: var(--text-bright);
+    stroke-width: 1.8;
+  }
+
+  .venn-region--articles:hover path,
+  .venn-region--articles.is-active path      { stroke: var(--accent-blue); }
+  .venn-region--tools:hover path,
+  .venn-region--tools.is-active path         { stroke: var(--accent-cyan); }
+  .venn-region--resume:hover path,
+  .venn-region--resume.is-active path        { stroke: var(--accent-amber); }
+  .venn-region--build-logs:hover path,
+  .venn-region--build-logs.is-active path    { stroke: var(--accent-emerald); }
+  .venn-region--field-notes:hover path,
+  .venn-region--field-notes.is-active path   { stroke: var(--accent-blue); }
+  .venn-region--proof-of-work:hover path,
+  .venn-region--proof-of-work.is-active path { stroke: var(--accent-amber); }
+  .venn-region--workbench:hover path,
+  .venn-region--workbench.is-active path     { stroke: var(--accent-cyan); fill-opacity: 0.38; }
+
+  .venn-region:focus-visible path {
+    fill-opacity: 0.38;
+    stroke: var(--text-bright);
+    stroke-width: 2.6;
+  }
+
+  /* Drafting Circle Outlines */
+  .venn-ring {
+    fill: none;
+    stroke-width: 1.8;
+    opacity: 0.78;
+  }
+  .venn-ring--articles { stroke: var(--accent-blue); }
+  .venn-ring--tools    { stroke: var(--accent-cyan); }
+  .venn-ring--resume   { stroke: var(--accent-amber); }
+
+  /* SVG Typography */
+  .venn-label-main {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 600;
+    fill: var(--text-bright);
+  }
+  .venn-label-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--text-dim);
+  }
+  .venn-label-ix {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--text-bright);
+  }
+  .venn-label-center {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 700;
+    fill: var(--text-bright);
+  }
+
+  /* ---- Inspector Panel ---- */
+  .venn-inspector {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-cyan);
+    border-radius: var(--radius-md);
+    padding: 1.65rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    transition: border-top-color 0.18s ease;
+  }
+
+  .venn-inspector[data-active-region="articles"],
+  .venn-inspector[data-active-region="field-notes"]   { border-top-color: var(--accent-blue); }
+  .venn-inspector[data-active-region="tools"],
+  .venn-inspector[data-active-region="workbench"]     { border-top-color: var(--accent-cyan); }
+  .venn-inspector[data-active-region="resume"],
+  .venn-inspector[data-active-region="proof-of-work"] { border-top-color: var(--accent-amber); }
+  .venn-inspector[data-active-region="build-logs"]    { border-top-color: var(--accent-emerald); }
+
+  .venn-inspector-badge {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-cyan);
+    margin-bottom: 0.45rem;
+  }
+
+  .venn-inspector-title {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--text-bright);
+    margin: 0 0 0.55rem 0;
+    line-height: 1.2;
+  }
+
+  .venn-inspector-desc {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0 0 1.25rem 0;
+  }
+
+  .venn-inspector-items {
+    list-style: none;
+    margin: 0 0 1.4rem 0;
+    padding: 0;
+    border-top: 1px solid var(--border-color);
+    flex-grow: 1;
+  }
+
+  .venn-inspector-items li {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .venn-inspector-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.65rem 0.25rem;
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.14s ease, padding-left 0.14s ease;
+  }
+
+  .venn-inspector-link:hover {
+    padding-left: 0.4rem;
+  }
+
+  .venn-inspector-kind {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
+  }
+
+  .venn-inspector-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-bright);
+    line-height: 1.35;
+  }
+
+  .venn-inspector-link:hover .venn-inspector-label {
+    color: var(--accent-cyan);
+  }
+
+  .venn-inspector-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.15rem;
+    background: var(--accent-cyan);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    margin-top: auto;
+    transition: opacity 0.16s ease;
+  }
+
+  .venn-inspector-cta:hover {
+    opacity: 0.9;
+    color: #ffffff;
+  }
+
+  /* ---- Mobile Fallback Directory (visible on narrow screens; compact index below on desktop too) ---- */
+  .start-mobile-directory {
+    display: none;
+    margin-bottom: 2.5rem;
+  }
+
+  .start-dir-group {
+    margin-bottom: 1.75rem;
+  }
+
+  .start-dir-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .start-dir-heading {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    margin: 0 0 0.75rem 0;
+  }
+
+  .start-dir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 0.9rem;
+  }
+
+  .start-dir-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.15rem 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-cyan);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .start-dir-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-cyan);
+  }
+
+  .start-dir-card--articles,
+  .start-dir-card--field-notes   { border-left-color: var(--accent-blue); }
+  .start-dir-card--tools,
+  .start-dir-card--workbench     { border-left-color: var(--accent-cyan); }
+  .start-dir-card--resume,
+  .start-dir-card--proof-of-work { border-left-color: var(--accent-amber); }
+  .start-dir-card--build-logs    { border-left-color: var(--accent-emerald); }
+
+  .start-dir-formula {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+  }
+
+  .start-dir-title {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--text-bright);
+  }
+
+  .start-dir-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    flex-grow: 1;
+  }
+
+  .start-dir-cta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    margin-top: 0.25rem;
+  }
+
+  /* ---- Socials Block (kept separate) ---- */
   .start-card {
     display: flex;
     flex-direction: column;
@@ -139,41 +626,15 @@
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    text-decoration: none;
     color: var(--text-main);
-    transition: border-color 0.18s ease, background-color 0.18s ease;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
   }
-
-  .start-card:hover {
-    background: var(--bg-card-hover);
-  }
-
-  .start-card--articles { border-top: 3px solid var(--accent-blue); }
-  .start-card--articles:hover { border-color: var(--accent-blue); }
-  .start-card--articles .start-card-cta,
-  .start-card--articles .start-card-icon { color: var(--accent-blue); }
-
-  .start-card--tools { border-top: 3px solid var(--accent-cyan); }
-  .start-card--tools:hover { border-color: var(--accent-cyan); }
-  .start-card--tools .start-card-cta,
-  .start-card--tools .start-card-icon { color: var(--accent-cyan); }
-
-  .start-card--resume { border-top: 3px solid var(--accent-amber); }
-  .start-card--resume:hover { border-color: var(--accent-amber); }
-  .start-card--resume .start-card-cta,
-  .start-card--resume .start-card-icon { color: var(--accent-amber); }
 
   .start-card--socials {
     border-top: 3px solid var(--accent-emerald);
-    grid-column: 1 / -1;
   }
-  .start-card--socials:hover { border-color: var(--accent-emerald); background: var(--bg-card); }
-  .start-card--socials .start-card-icon { color: var(--accent-emerald); }
 
-  .start-card-icon {
+  .start-card--socials .start-card-icon {
+    color: var(--accent-emerald);
     line-height: 1;
     display: inline-flex;
   }
@@ -183,7 +644,7 @@
     font-size: 1.28rem;
     font-weight: 600;
     color: var(--text-bright);
-    margin: 0 0 0.4rem;
+    margin: 0 0 0.35rem;
   }
 
   .start-card-desc {
@@ -191,18 +652,8 @@
     color: var(--text-muted);
     line-height: 1.6;
     margin: 0 0 0.75rem;
-    flex-grow: 1;
   }
 
-  .start-card-cta {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--accent-cyan);
-    margin-top: auto;
-  }
-
-  /* ---- Socials Grid ---- */
   .start-socials-grid {
     display: flex;
     flex-wrap: wrap;
@@ -243,54 +694,35 @@
     color: currentColor;
   }
 
-  /* ---- Quick Links Bar ---- */
-  .start-quicklinks {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding: 1.25rem 1.5rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
+  @media (max-width: 860px) {
+    .venn-workspace {
+      grid-template-columns: 1fr;
+      margin-bottom: 1.75rem;
+    }
+    .venn-stage {
+      padding: 0.65rem 0.5rem 0.6rem;
+    }
+    .venn-svg {
+      max-width: 390px;
+    }
+    .venn-caption {
+      display: none;
+    }
+    .venn-inspector {
+      display: none;
+    }
+    .start-mobile-directory {
+      display: block;
+    }
   }
 
-  .start-quicklinks-label {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--text-muted);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    white-space: nowrap;
-    margin: 0;
-  }
-
-  .start-quicklinks-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .start-quicklinks-list a {
-    font-size: 0.84rem;
-    color: var(--text-muted);
-    text-decoration: none;
-    padding: 0.25rem 0.65rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-color);
-    transition: color 0.15s, border-color 0.15s, background 0.15s;
-  }
-
-  .start-quicklinks-list a:hover {
-    color: var(--accent-cyan);
-    border-color: var(--accent-cyan);
-    background: var(--bg-card-hover);
-  }
-
-  @media (max-width: 640px) {
-    .start-paths { grid-template-columns: 1fr; }
-    .start-card--socials { grid-column: auto; }
-    .start-quicklinks { flex-direction: column; align-items: flex-start; }
+  @media (prefers-reduced-motion: reduce) {
+    .venn-region path,
+    .venn-inspector,
+    .venn-inspector-link,
+    .start-dir-card,
+    .start-social-btn {
+      transition: none;
+    }
   }
 </style>
