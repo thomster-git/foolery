@@ -3,11 +3,11 @@ stage: "teaser"
 id: "practicing-mixxx-with-a-keyboard-a-mouse-and-a-pile-of-python"
 title: "Practicing Mixxx With a Keyboard, a Mouse, and a Pile of Python"
 type: "article"
-status: "draft"
+status: "published"
 access: "public"
 author: "Jonathan Thoms"
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-04
 date: "2026-12-02"
 summary: "I have wanted to DJ since I was a teenager, with no controller, no scene and no one to learn from. So I built a practice rig for Mixxx out of a keyboard layout, a mouse and a pile of Python."
 topics:

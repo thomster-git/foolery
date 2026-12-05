@@ -9,18 +9,22 @@ export default class RSSBuilder {
         const siteUrl = config.site.url.replace(/\/$/, "");
 
         const items = content
-            .filter(x => x.metadata.type === "article" && x.metadata.status !== "draft")
+            .filter(x => (x.metadata.type === "article" || x.metadata.type === "field-note") && x.metadata.status !== "draft")
             .sort((a,b) => new Date(b.metadata.created || 0) - new Date(a.metadata.created || 0))
             .slice(0, 20);
 
-        const xmlItems = items.map(item => `
+        const xmlItems = items.map(item => {
+            const folder = item.metadata.type === "field-note" ? "field-notes" : "articles";
+            const itemUrl = `${siteUrl}/${folder}/${item.metadata.id}.html`;
+            return `
     <item>
       <title>${escapeXml(item.metadata.title)}</title>
-      <link>${siteUrl}/articles/${item.metadata.id}.html</link>
-      <guid>${siteUrl}/articles/${item.metadata.id}.html</guid>
+      <link>${itemUrl}</link>
+      <guid>${itemUrl}</guid>
       <description>${escapeXml(item.metadata.summary || "")}</description>
       <pubDate>${item.metadata.created ? new Date(item.metadata.created).toUTCString() : new Date().toUTCString()}</pubDate>
-    </item>`).join("");
+    </item>`;
+        }).join("");
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">

@@ -1,77 +1,691 @@
-<div class="live-stream-layout">
-    
-    <div class="live-stream-header" style="padding: 2rem 5%; background: var(--bg-card); border-bottom: 1px solid var(--border-color);">
-        <h1 style="margin: 0; font-size: 2.5rem; color: var(--cyan);">Live Stream</h1>
-        <p style="margin: 0.5rem 0 0; color: var(--text-muted);">Hanging out, writing code, and building the digital garden.</p>
+<div class="page-container">
+  <div class="content-wrapper live-hub">
+
+    <div class="breadcrumbs" style="margin-bottom: 1.5rem;">
+      <a href="/">Home</a> &gt;
+      <span>Live Stream</span>
     </div>
 
-    <div class="live-stream-container" style="display: flex; flex-direction: column; gap: 2rem; padding: 2rem 5%; max-width: 1600px; margin: 0 auto;">
-        
-        <!-- Top Section: Video & Chat -->
-        <div class="live-stream-top" style="display: grid; grid-template-columns: 1fr 350px; gap: 2rem; align-items: start;">
-            
-            <!-- Video Player Placeholder -->
-            <div class="video-container" style="background: #000; border-radius: 12px; overflow: hidden; aspect-ratio: 16/9; box-shadow: 0 4px 20px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; position: relative;">
-                <iframe
-                    src="https://player.twitch.tv/?channel=thomsfoolery&parent=localhost&parent=thomsfoolery.com"
-                    height="100%"
-                    width="100%"
-                    frameborder="0"
-                    scrolling="no"
-                    allowfullscreen="true"
-                    style="position: absolute; top: 0; left: 0; right: 0; bottom: 0;">
-                </iframe>
-            </div>
-
-            <!-- Chat Placeholder -->
-            <div class="chat-container" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; height: 100%; display: flex; flex-direction: column; overflow: hidden; min-height: 500px;">
-                <iframe 
-                    src="https://www.twitch.tv/embed/thomsfoolery/chat?parent=localhost&parent=thomsfoolery.com&darkpopout"
-                    height="100%"
-                    width="100%"
-                    frameborder="0"
-                    scrolling="no"
-                    style="flex: 1;">
-                </iframe>
-            </div>
-
+    <!-- Broadcast Header + Live Status Bar -->
+    <header class="hero live-hero">
+      <div class="live-hero-top">
+        <div>
+          <h1>Live Broadcast Hub</h1>
+          <p>
+            Weekday <strong>Morning Review</strong> streams from Newfoundland—building browser-native tools, working through the digital garden, tinkering with audio/homelab gear, and talking shop with chat.
+          </p>
         </div>
-
-        <!-- Bottom Section: Info & Donations -->
-        <div class="live-stream-bottom" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
-            
-            <div class="stream-info" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                <h2>About the Stream</h2>
-                <p>Welcome to the stream! If you're enjoying the content, the best way to support me is by hanging out in chat and participating in the community.</p>
-                <p>During these streams I typically work on code, build out the digital garden, or play a few games.</p>
-            </div>
-
-            <div class="stream-support" style="background: var(--bg-card); border: 1px solid var(--cyan); border-radius: 12px; padding: 2rem; text-align: center; box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);">
-                <h3 style="margin-top: 0; color: var(--cyan);">Support the Stream</h3>
-                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">If you'd like to go above and beyond, you can support me directly below.</p>
-                <div style="display: flex; flex-direction: column; gap: 1rem;">
-                    <a href="https://www.twitch.tv/subs/thomsfoolery" target="_blank" style="width: 100%; padding: 1rem; font-size: 1.1rem; background: #9146FF; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; text-decoration: none; transition: transform 0.2s, background 0.2s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.background='#a970ff';" onmouseout="this.style.transform='translateY(0)'; this.style.background='#9146FF';">
-                        Subscribe on Twitch
-                    </a>
-                </div>
-            </div>
-
+        <div class="live-status-card" id="live-status-card" aria-live="polite">
+          <div class="live-status-head">
+            <span class="live-status-dot" id="live-status-dot" aria-hidden="true"></span>
+            <span class="live-status-label" id="live-status-label">SCHEDULED</span>
+          </div>
+          <div class="live-status-title" id="live-status-title">Morning Review</div>
+          <div class="live-status-countdown" id="live-status-countdown">Mon–Fri · 9:30–11:30 AM NL</div>
+          <div class="live-status-local" id="live-status-local">Converting to your local timezone…</div>
         </div>
+      </div>
+
+      <!-- Platform & Schedule Strip -->
+      <nav class="live-platform-bar" aria-label="Broadcast platforms and schedule">
+        <a href="https://www.twitch.tv/thomsfoolery" target="_blank" rel="noopener noreferrer" class="live-platform-btn live-platform-btn--primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Watch on Twitch</span>
+        </a>
+        <a href="https://kick.com/thomsfoolery" target="_blank" rel="noopener noreferrer" class="live-platform-btn">
+          <span class="live-mono-icon" aria-hidden="true">K</span>
+          <span>Kick</span>
+        </a>
+        <a href="https://www.youtube.com/@Thoms.Foolery" target="_blank" rel="noopener noreferrer" class="live-platform-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>YouTube VODs</span>
+        </a>
+        <a href="https://discord.gg/84c7ut6cg6" target="_blank" rel="noopener noreferrer" class="live-platform-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Join Discord</span>
+        </a>
+        <a href="/tools/stream-schedule/" class="live-platform-btn live-platform-btn--schedule">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Full Schedule &amp; iCal &rarr;</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Broadcast Stage: Player + Chat -->
+    <section class="live-stage" aria-label="Live stream video and chat">
+      <div class="live-video-frame">
+        <iframe
+          id="twitch-player-embed"
+          title="Thoms Foolery Twitch Live Stream"
+          src="https://player.twitch.tv/?channel=thomsfoolery&parent=thomsfoolery.com&parent=localhost"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+      <div class="live-chat-frame">
+        <iframe
+          id="twitch-chat-embed"
+          title="Thoms Foolery Twitch Chat"
+          src="https://www.twitch.tv/embed/thomsfoolery/chat?parent=thomsfoolery.com&parent=localhost"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Lower Grid: Workbench Show Notes + Support -->
+    <div class="live-lower-grid">
+
+      <section class="live-panel" aria-label="Current stream topics and workbench links">
+        <div class="live-panel-kicker">ON THE WORKBENCH</div>
+        <h2>What We're Building &amp; Playing Live</h2>
+        <p class="live-panel-intro">
+          Streams feed directly back into the digital garden—essays get drafted, tools get debugged, and checklists get stress-tested live on air. Jump straight into what's active this week:
+        </p>
+        <ul class="live-workbench-list">
+          <li>
+            <span class="live-tag">Essay</span>
+            <div>
+              <a href="/articles/practicing-mixxx-with-a-keyboard-a-mouse-and-a-pile-of-python.html" class="inline-tool-link"><strong>Practicing Mixxx With a Keyboard, a Mouse, and a Pile of Python</strong></a>
+              <p>Building a zero-controller DJ practice rig while eyeing the Hercules Inpulse 500 on <a href="/wishlist/#dj-control-inpulse-500" class="inline-tool-link">/wishlist</a>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="live-tag">Tools</span>
+            <div>
+              <a href="/tools/gta-v-tracker/" class="inline-tool-link"><strong>GTA V 100% Checklist</strong></a> &amp; <a href="/tools/dragonwilds-tracker/" class="inline-tool-link"><strong>Dragonwilds Guide</strong></a>
+              <p>Live playthrough routing, dedicated server vault timers, and browser-native local-first checklists.</p>
+            </div>
+          </li>
+          <li>
+            <span class="live-tag">Music</span>
+            <div>
+              <a href="/tools/ocarina/" class="inline-tool-link"><strong>Ocarina Practice Suite</strong></a>
+              <p>12-hole Alto C fingering chart, live microphone pitch tuner, and Zelda &amp; Ghibli songbook.</p>
+            </div>
+          </li>
+          <li>
+            <span class="live-tag">Status</span>
+            <div>
+              <a href="/now/" class="inline-tool-link"><strong>What I'm Doing Now (/now)</strong></a> &amp; <a href="/start/" class="inline-tool-link"><strong>Start Here Map</strong></a>
+              <p>New from Twitch or Kick? Start with the 3-circle site map or check the current desk whiteboard.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <aside class="live-panel live-panel--support" aria-label="Support the stream and digital garden">
+        <div class="live-panel-kicker">SUPPORT THE GARDEN</div>
+        <h2>Keep Everything Independent</h2>
+        <p class="live-panel-intro">
+          Hanging out in chat and sharing essays is always the best support. If you'd like to back the writing, tools, and server costs directly:
+        </p>
+        <div class="live-support-actions">
+          <a href="https://thomsfoolery.lemonsqueezy.com/checkout/buy/00a8892a-289a-40dc-acab-1f6cb4a4428b?embed=1" class="live-cta live-cta--primary lemonsqueezy-button">
+            <span>Unlock Supporter Pass ($5 / 4 Weeks)</span>
+          </a>
+          <a href="https://www.twitch.tv/subs/thomsfoolery" target="_blank" rel="noopener noreferrer" class="live-cta live-cta--secondary">
+            <span>Subscribe on Twitch</span>
+          </a>
+          <a href="/hire/" class="live-cta live-cta--outline">
+            <span>Need a Custom Tool or Bot? Work With Me &rarr;</span>
+          </a>
+        </div>
+        <p class="live-support-footnote">
+          A Supporter Pass unlocks all paywalled deep-dive essays, the full autobiography vault on <a href="/resume/" class="inline-tool-link">/resume</a>, and future PDF drops. Already a Twitch sub or Discord patron? <a href="/contact/" class="inline-tool-link">Request a free supporter token</a>.
+        </p>
+      </aside>
 
     </div>
 
+    <!-- Weekly Newsletter Bridge -->
+    <div class="live-newsletter-wrap">
+      {{newsletter}}
+    </div>
+
+  </div>
 </div>
 
 <style>
-@media (max-width: 1024px) {
-    .live-stream-top {
-        grid-template-columns: 1fr !important;
+  .live-hub {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 0.5rem 2rem;
+  }
+
+  .live-hero {
+    padding: 1.75rem 0 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .live-hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.65fr);
+    gap: 1.75rem;
+    align-items: start;
+    margin-bottom: 1.35rem;
+  }
+
+  .live-status-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-cyan);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.2rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .live-status-card.is-live {
+    border-top-color: #C42B1C;
+    border-color: color-mix(in oklab, #C42B1C 45%, var(--border-color));
+  }
+
+  .live-status-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .live-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--text-dim);
+    flex-shrink: 0;
+  }
+
+  .live-status-card.is-live .live-status-dot {
+    background: #C42B1C;
+    box-shadow: 0 0 0 3px rgba(196, 43, 28, 0.22);
+    animation: liveStatusPulse 1.8s infinite ease-in-out;
+  }
+
+  @keyframes liveStatusPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.18); opacity: 0.72; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .live-status-card.is-live .live-status-dot { animation: none; }
+  }
+
+  .live-status-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+  }
+
+  .live-status-card.is-live .live-status-label {
+    color: #C42B1C;
+  }
+
+  [data-theme="dark"] .live-status-card.is-live .live-status-label {
+    color: #F87171;
+  }
+
+  .live-status-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-bright);
+    line-height: 1.25;
+  }
+
+  .live-status-countdown {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-top: 0.35rem;
+  }
+
+  .live-status-local {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-top: 0.2rem;
+  }
+
+  .live-platform-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .live-platform-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-bright);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: var(--transition-fast);
+  }
+
+  .live-platform-btn:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    background: var(--bg-card-hover);
+  }
+
+  .live-platform-btn--primary {
+    background: var(--accent-indigo);
+    border-color: var(--accent-indigo);
+    color: #ffffff;
+  }
+
+  .live-platform-btn--primary:hover {
+    background: var(--accent-indigo);
+    border-color: var(--accent-indigo);
+    color: #ffffff;
+    opacity: 0.92;
+  }
+
+  .live-platform-btn--schedule {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .live-mono-icon {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.82rem;
+    line-height: 1;
+  }
+
+  /* Broadcast Stage */
+  .live-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 1.25rem;
+    align-items: stretch;
+    margin-bottom: 2.25rem;
+  }
+
+  .live-video-frame {
+    background: #141311;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    box-shadow: var(--shadow-card);
+  }
+
+  .live-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .live-chat-frame {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    min-height: 460px;
+    display: flex;
+    box-shadow: var(--shadow-card);
+  }
+
+  .live-chat-frame iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    border: 0;
+    flex: 1;
+  }
+
+  /* Lower Two-Column Grid */
+  .live-lower-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .live-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.65rem 1.75rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .live-panel--support {
+    border-top: 3px solid var(--accent-indigo);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .live-panel-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--accent-cyan);
+    margin-bottom: 0.35rem;
+  }
+
+  .live-panel h2 {
+    margin: 0 0 0.65rem 0;
+    font-size: 1.45rem;
+  }
+
+  .live-panel-intro {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+    margin: 0 0 1.25rem 0;
+  }
+
+  .live-workbench-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .live-workbench-list li {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .live-workbench-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .live-workbench-list p {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .live-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.16rem 0.45rem;
+    text-align: center;
+  }
+
+  .live-support-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .live-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    padding: 0.75rem 1.1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    text-align: center;
+    transition: var(--transition-fast);
+  }
+
+  .live-cta--primary {
+    background: var(--accent-indigo);
+    color: #ffffff;
+    border: 1px solid var(--accent-indigo);
+  }
+
+  .live-cta--primary:hover {
+    opacity: 0.92;
+    color: #ffffff;
+  }
+
+  .live-cta--secondary {
+    background: var(--bg-dark);
+    color: var(--text-bright);
+    border: 1px solid var(--border-color);
+  }
+
+  .live-cta--secondary:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    background: var(--bg-card-hover);
+  }
+
+  .live-cta--outline {
+    background: transparent;
+    color: var(--accent-cyan);
+    border: 1px dashed var(--border-color);
+    font-size: 0.86rem;
+  }
+
+  .live-cta--outline:hover {
+    border-color: var(--accent-cyan);
+    background: var(--bg-card-hover);
+  }
+
+  .live-support-footnote {
+    margin: auto 0 0 0;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+
+  .live-newsletter-wrap .newsletter-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .live-newsletter-wrap .newsletter-text {
+    flex: 1;
+    min-width: 260px;
+    text-align: left;
+  }
+
+  .live-newsletter-wrap .newsletter-form {
+    flex: 1 1 300px;
+    max-width: 440px;
+    margin-left: 0 !important;
+    width: 100%;
+  }
+
+  .live-newsletter-wrap .newsletter-icon {
+    display: none;
+  }
+
+  @media (max-width: 1024px) {
+    .live-hero-top,
+    .live-stage,
+    .live-lower-grid {
+      grid-template-columns: 1fr;
     }
-    .chat-container {
-        min-height: 400px;
+    .live-chat-frame,
+    .live-chat-frame iframe {
+      min-height: 420px;
     }
-    .live-stream-bottom {
-        grid-template-columns: 1fr !important;
+    .live-platform-btn--schedule {
+      margin-left: 0;
     }
-}
+  }
 </style>
+
+<script>
+(function() {
+  // Sync Twitch embed parent hostname & theme-aware chat
+  const host = window.location.hostname || 'thomsfoolery.com';
+  const parents = Array.from(new Set(['thomsfoolery.com', 'localhost', host]));
+  const parentQuery = parents.map(p => 'parent=' + encodeURIComponent(p)).join('&');
+
+  const playerFrame = document.getElementById('twitch-player-embed');
+  const chatFrame = document.getElementById('twitch-chat-embed');
+
+  if (playerFrame) {
+    playerFrame.src = 'https://player.twitch.tv/?channel=thomsfoolery&' + parentQuery;
+  }
+
+  function syncChatTheme() {
+    if (!chatFrame) return;
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    chatFrame.src = 'https://www.twitch.tv/embed/thomsfoolery/chat?' + parentQuery + (isDark ? '&darkpopout' : '');
+  }
+  syncChatTheme();
+
+  const themeBtn = document.getElementById('theme-toggle-btn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function() {
+      setTimeout(syncChatTheme, 50);
+    });
+  }
+
+  // Schedule-aware live status & local timezone countdown
+  const FALLBACK_STREAMS = [
+    {
+      id: 'stream-morning-review',
+      title: 'Morning Review',
+      recurrence: 'WEEKDAY',
+      startTimeNL: '09:30',
+      durationMin: 120,
+      cancelledDates: []
+    }
+  ];
+
+  let scheduleStreams = FALLBACK_STREAMS;
+
+  function parseNLTimeToUTC(year, month, day, hour, minute) {
+    const candidate = new Date(Date.UTC(year, month - 1, day, hour, minute, 0));
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/St_Johns',
+      year: 'numeric', month: 'numeric', day: 'numeric',
+      hour: 'numeric', minute: 'numeric', second: 'numeric',
+      hour12: false
+    });
+    let current = candidate;
+    for (let i = 0; i < 3; i++) {
+      const parts = formatter.formatToParts(current);
+      const p = {};
+      for (const item of parts) p[item.type] = parseInt(item.value, 10);
+      const localAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second || 0);
+      const targetAsUtc = Date.UTC(year, month - 1, day, hour, minute, 0);
+      const diff = targetAsUtc - localAsUtc;
+      if (diff === 0) break;
+      current = new Date(current.getTime() + diff);
+    }
+    return current;
+  }
+
+  function getUpcomingOccurrences(list) {
+    const now = new Date();
+    const start = new Date(now.getTime() - 86400000);
+    const end = new Date(now.getTime() + 14 * 86400000);
+    const out = [];
+
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      const y = d.getFullYear();
+      const m = d.getMonth() + 1;
+      const day = d.getDate();
+      const dow = d.getDay();
+      const dateStr = y + '-' + String(m).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+
+      for (const s of list) {
+        const cancelled = Array.isArray(s.cancelledDates) && s.cancelledDates.includes(dateStr);
+        if (cancelled) continue;
+        const matches = (s.recurrence === 'WEEKDAY' && dow >= 1 && dow <= 5) || (s.recurrence === 'ONCE' && s.dateNL === dateStr);
+        if (!matches || !s.startTimeNL) continue;
+        const [hh, mm] = s.startTimeNL.split(':').map(Number);
+        const startUtc = parseNLTimeToUTC(y, m, day, hh, mm);
+        const endUtc = new Date(startUtc.getTime() + (s.durationMin || 120) * 60000);
+        out.push({ title: s.title || 'Morning Review', startUtc, endUtc });
+      }
+    }
+    return out.sort((a, b) => a.startUtc - b.startUtc);
+  }
+
+  function formatLocal(date, opts) {
+    return new Intl.DateTimeFormat(undefined, opts).format(date);
+  }
+
+  function renderStatus() {
+    const card = document.getElementById('live-status-card');
+    const label = document.getElementById('live-status-label');
+    const titleEl = document.getElementById('live-status-title');
+    const countdownEl = document.getElementById('live-status-countdown');
+    const localEl = document.getElementById('live-status-local');
+    if (!card || !label || !titleEl || !countdownEl || !localEl) return;
+
+    const now = new Date();
+    const events = getUpcomingOccurrences(scheduleStreams);
+    const active = events.find(ev => now >= ev.startUtc && now <= ev.endUtc);
+    const next = events.find(ev => ev.startUtc > now);
+
+    if (active) {
+      card.classList.add('is-live');
+      label.textContent = 'ON AIR NOW';
+      titleEl.textContent = active.title;
+      const rem = active.endUtc - now;
+      const h = Math.floor(rem / 3600000);
+      const m = Math.floor((rem % 3600000) / 60000);
+      const s = Math.floor((rem % 60000) / 1000);
+      countdownEl.textContent = 'Scheduled window ends in ' + (h ? h + 'h ' : '') + m + 'm ' + s + 's';
+      localEl.textContent = formatLocal(active.startUtc, { hour: 'numeric', minute: '2-digit' }) + ' – ' + formatLocal(active.endUtc, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    } else if (next) {
+      card.classList.remove('is-live');
+      label.textContent = 'NEXT SCHEDULED STREAM';
+      titleEl.textContent = next.title;
+      const diff = next.startUtc - now;
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      countdownEl.textContent = h < 24
+        ? 'Starts in ' + h + 'h ' + m + 'm ' + s + 's'
+        : 'Starts in ' + Math.floor(h / 24) + 'd ' + (h % 24) + 'h';
+      localEl.textContent = formatLocal(next.startUtc, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    } else {
+      card.classList.remove('is-live');
+      label.textContent = 'OFF AIR';
+      titleEl.textContent = 'No Upcoming Streams Listed';
+      countdownEl.textContent = 'Check the schedule or Discord for updates';
+      localEl.textContent = '';
+    }
+  }
+
+  fetch('/data/stream-schedule.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      const list = Array.isArray(data) ? data : (data && Array.isArray(data.streams) ? data.streams : null);
+      if (list && list.length) scheduleStreams = list;
+      renderStatus();
+    })
+    .catch(() => renderStatus());
+
+  renderStatus();
+  setInterval(renderStatus, 1000);
+})();
+</script>

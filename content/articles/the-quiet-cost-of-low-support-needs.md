@@ -28,6 +28,7 @@ tags:
   - workplace-culture
   - systems-thinking
 related:
+  - built-for-one-brain-at-a-time
   - my-story-with-medical-stigma-and-advocacy
   - my-story-with-the-grade-9-french-test
   - the-case-for-permanent-standard-time

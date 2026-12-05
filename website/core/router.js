@@ -53,6 +53,9 @@ export default class Router {
     }
 
     getUrl(type, id) {
+        if (type === "field-note") {
+            return `/field-notes/${id}.html`;
+        }
         if (type === "shit-list") {
             return `/shit-list/${id}.html`;
         }
@@ -75,6 +78,7 @@ export default class Router {
             "wishlist":  { title: "Wishlist",       url: "/wishlist/" },
             "tv-show":   { title: "TV Shows",       url: "/tv-shows/" },
             "article":   { title: "Articles",       url: "/articles/" },
+            "field-note":{ title: "Field Notes",    url: "/field-notes/" },
             "project":   { title: "Projects",       url: "/projects/" },
             "topic":     { title: "Topics",         url: "/topics/" },
             "theme":     { title: "Themes",         url: "/themes/" },

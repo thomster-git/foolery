@@ -97,6 +97,14 @@ export default class PageBuilder {
             article => this.buildArticle(article)
         );
 
+        const fieldNotes = content.filter(x => x.metadata.type === "field-note" && x.metadata.status !== "draft");
+        fieldNotes.sort((a, b) => new Date(b.metadata.created || 0) - new Date(a.metadata.created || 0));
+
+        await this.buildCollection(
+            fieldNotes,
+            note => this.buildFieldNote(note)
+        );
+
         await this.buildCollection(
             content.filter(x => x.metadata.type === "topic"),
             topic => this.buildTopic(topic, content)
@@ -1294,44 +1302,46 @@ export default class PageBuilder {
               ${this.markdown(teaser)}
             </div>
             
-            <div class="paywall-wrapper" style="position: relative; margin-top: 2rem;">
+            <div class="paywall-wrapper">
               <!-- Blurred Content Preview -->
-              <div class="gated-full-content premium-blur" id="gated-full-content" style="max-height: 480px; overflow: hidden; position: relative; pointer-events: none; user-select: none; filter: blur(6px); opacity: 0.35;">
+              <div class="gated-full-content premium-blur" id="gated-full-content" style="max-height: 460px; overflow: hidden; position: relative; pointer-events: none; user-select: none; filter: blur(6px); opacity: 0.35;">
                 ${fullBody}
                 <div id="gated-fade-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; height: 260px; background: linear-gradient(to bottom, transparent, var(--bg-main)); pointer-events: none;"></div>
               </div>
 
-              <!-- High-Conversion Glassmorphism Paywall Card -->
-              <div class="lock-screen paywall-card-modern" id="paywall-card" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 92%; max-width: 500px; padding: 2.25rem; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(124, 58, 237, 0.4); box-shadow: 0 10px 40px rgba(0,0,0,0.7), 0 0 30px rgba(124, 58, 237, 0.2); border-radius: var(--radius-lg, 14px); text-align: center; backdrop-filter: blur(12px); z-index: 50;">
-                <div class="paywall-badge" style="background: linear-gradient(135deg, #7c3aed, #06b6d4); color: white; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 20px; font-size: 0.82rem; margin-bottom: 0.75rem;">
-                  ✨ Supporter Exclusive
-                </div>
-                <h3 style="margin: 0.25rem 0 0.5rem; font-size: 1.45rem; color: var(--text-main); font-weight: 800;">Want to Read the Full Story?</h3>
-                <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.5rem;">
+              <!-- Unified Scorebook & Riven Slate Paywall Card -->
+              <div class="lock-screen paywall-card-modern" id="paywall-card">
+                <div class="paywall-badge">Supporter Exclusive</div>
+                <h3>Continue Reading With a Supporter Pass</h3>
+                <p class="paywall-lead">
                   ${teaserDesc}
                 </p>
 
+                <ul class="paywall-perks" aria-label="Included with a Supporter Pass">
+                  <li>All supporter-exclusive deep dives (<em>Akira Ransomware</em>, <em>White-Box Server Blueprint</em>, <em>Grade 9 French Test</em>, and future essays)</li>
+                  <li>Full Autobiography &amp; personal timeline chapters on <a href="/resume/" class="inline-tool-link">/resume</a></li>
+                  <li>Printable PDF companions &amp; upcoming Vault drops</li>
+                </ul>
+
                 <!-- Lemon Squeezy Supporter Button -->
-                <a href="https://thomsfoolery.lemonsqueezy.com/checkout/buy/00a8892a-289a-40dc-acab-1f6cb4a4428b?embed=1" class="btn btn-primary lemonsqueezy-button" id="lemon-supporter-btn" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: white; border: none; padding: 0.85rem 1.25rem; font-weight: 700; font-size: 1rem; border-radius: 8px; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; box-shadow: 0 4px 15px rgba(124, 58, 237, 0.25); transition: opacity 0.2s;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-                  <span>${btnText}</span>
+                <a href="https://thomsfoolery.lemonsqueezy.com/checkout/buy/00a8892a-289a-40dc-acab-1f6cb4a4428b?embed=1" class="paywall-cta-btn lemonsqueezy-button" id="lemon-supporter-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                  <span>${btnText} ($5 / 4 Weeks)</span>
                 </a>
 
                 <!-- Supporter Token / License Key Unlock -->
-                <div style="display: flex; align-items: center; margin: 1.25rem 0 1rem; gap: 0.75rem;">
-                  <div style="flex: 1; height: 1px; background: var(--border-color);"></div>
-                  <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); font-weight: 600;">Already a member or have a pass?</span>
-                  <div style="flex: 1; height: 1px; background: var(--border-color);"></div>
+                <div class="paywall-divider-row">
+                  <span>Already have a license key or token?</span>
                 </div>
 
-                <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
-                  <input type="text" id="passcode-input" placeholder="Paste License Key or Supporter Token" aria-label="Paste License Key or Supporter Token" autocomplete="off" spellcheck="false" style="flex: 1; margin: 0; padding: 0.65rem 0.85rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-main); font-size: 0.9rem;" />
-                  <button class="btn" id="passcode-submit-btn" onclick="checkArticlePasscode()" style="padding: 0.65rem 1.1rem; font-weight: 600; white-space: nowrap; cursor: pointer;">Unlock</button>
+                <div class="paywall-unlock-row">
+                  <input type="text" id="passcode-input" class="paywall-input" placeholder="Paste License Key or Atlas-... token" aria-label="Paste License Key or Supporter Token" autocomplete="off" spellcheck="false" />
+                  <button type="button" class="paywall-unlock-btn" id="passcode-submit-btn" onclick="checkArticlePasscode()">Unlock</button>
                 </div>
-                <p id="auth-error" style="color: #ef4444; display: none; font-size: 0.82rem; margin: 0.4rem 0 0; text-align: left; line-height: 1.4;"></p>
+                <p id="auth-error" class="paywall-error"></p>
 
-                <p style="font-size: 0.8rem; margin-top: 1.25rem; color: var(--text-dim); text-align: center; line-height: 1.5;">
-                  Subscribers receive a key via email. Peer, patron, or student? <a href="/contact/" style="color: var(--accent-cyan); text-decoration: underline;">Request a supporter token</a>.
+                <p class="paywall-footnote">
+                  Subscribers receive a license key immediately by email. Twitch sub, Discord patron, peer, or student? <a href="/contact/">Request a free supporter token</a>.
                 </p>
               </div>
             </div>
@@ -1672,6 +1682,23 @@ export default class PageBuilder {
         </div>
         `;
 
+        const articleTopics = (article.metadata.topics || []).map(t => String(t).toLowerCase());
+        const isTechArticle = articleTopics.includes("technology") &&
+            !articleTopics.includes("health-and-fitness") &&
+            !articleTopics.includes("audhd");
+        const hireCtaHtml = isTechArticle ? `
+        <aside class="hire-callout-card" aria-label="Build something like this">
+            <div>
+                <div class="hire-callout-kicker">Build Something Like This</div>
+                <h2 class="hire-callout-title">Need a pragmatic system, bot, or browser-native tool?</h2>
+                <p class="hire-callout-desc">
+                    I take on fixed-scope 5-day micro-builds, Discord automations, and 45-minute architecture reviews—zero agency bloat.
+                </p>
+            </div>
+            <a href="/hire/" class="hire-callout-btn">Work With Me &rarr;</a>
+        </aside>
+        ` : "";
+
         const html = await this.wrapPage(
 
             this.renderer.render(template, {
@@ -1692,6 +1719,7 @@ export default class PageBuilder {
                 body: bodyHtml,
                 access: article.metadata.access,
                 audio_player: audioPlayerHtml,
+                hire_cta: hireCtaHtml,
                 newsletter_signup: newsletterSignup,
                 topics: this.linksArray(article.links.topics),
                 themes: this.linksArray(article.links.themes),
@@ -1725,6 +1753,130 @@ export default class PageBuilder {
         await fs.writeFile(
             path.join(subFolder, "index.html"),
             buildRedirectStub(articlePath, article.metadata.title, config.site.url)
+        );
+
+    }
+
+    //--------------------------------------------------
+    // Field Notes
+    //--------------------------------------------------
+
+    async buildFieldNote(note) {
+
+        const folder = path.join(this.output, "field-notes");
+
+        await fs.mkdir(folder, { recursive: true });
+
+        const template = await this.loadLayout("field-note.html");
+        const bodyHtml = this.markdown(note.body);
+
+        const cleanText = note.body.replace(/---[\s\S]*?---/, "").replace(/<[^>]+>/g, "");
+        const wordsCount = cleanText.trim().split(/\s+/).filter(w => w.length > 0).length;
+        const readMinutes = Math.max(1, Math.ceil(wordsCount / 200));
+        const readingTimeStr = `${readMinutes} min read`;
+
+        const rawDate = note.metadata.created || "2026-12-04";
+        let dateStringForIso = rawDate;
+        if (rawDate instanceof Date) {
+            dateStringForIso = rawDate.toISOString().split("T")[0];
+        }
+        const createdIso = `${dateStringForIso}T08:00:00-02:30`;
+        const createdFormatted = this.formatDate(rawDate);
+
+        const rawUpdated = note.metadata.updated || rawDate;
+        let updatedStringForIso = rawUpdated;
+        if (rawUpdated instanceof Date) {
+            updatedStringForIso = rawUpdated.toISOString().split("T")[0];
+        }
+        const updatedIso = `${updatedStringForIso}T08:00:00-02:30`;
+
+        const noteTags = note.metadata.tags || [];
+        const siteUrl = config.site.url.replace(/\/$/, "");
+        const notePath = `/field-notes/${note.metadata.id}.html`;
+        const canonicalUrl = `${siteUrl}${notePath}`;
+        const ogImage = note.metadata.image
+            ? (note.metadata.image.startsWith("http") ? note.metadata.image : `${siteUrl}${note.metadata.image.startsWith("/") ? "" : "/"}${note.metadata.image}`)
+            : `${siteUrl}/images/og-card.jpg`;
+
+        const articleSchema = this.buildArticleJsonLd({
+            title: note.metadata.title,
+            summary: note.metadata.summary,
+            ogImage,
+            canonicalUrl,
+            createdIso,
+            updatedIso,
+            wordsCount,
+            isGated: false,
+            authorName: note.metadata.author || "Jonathan Thoms",
+            tags: noteTags
+        });
+
+        const resumeMilestoneLabels = {
+            "resume-consulting": "Systems & IT Consulting",
+            "resume-it-coordinator": "Mine IT Coordinator",
+            "resume-mining-engineering": "Mining & Project Engineering",
+            "resume-etchcentric": "EtchCentric Laser Studio",
+            "resume-beng": "B.Eng. Mechanical Engineering",
+            "resume-aviation": "Glider & Private Pilot"
+        };
+
+        const resumeLinksHtml = Array.isArray(note.metadata.resume_links) && note.metadata.resume_links.length > 0
+            ? note.metadata.resume_links
+                .map(id => `<a href="/resume/" class="link-pill">${resumeMilestoneLabels[id] || id}</a>`)
+                .join("")
+            : "";
+
+        const graphHtml = `
+        <div class="article-graph-section">
+            <div class="article-graph-header">
+                <div class="graph-title-group">
+                    <svg class="graph-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></svg>
+                    <span class="graph-title-text">Interactive Bridge Map</span>
+                </div>
+                <span class="graph-hint-pill">Click &amp; drag nodes • Scroll to zoom</span>
+            </div>
+            <div id="graph-canvas" class="graph-canvas" data-focus-id="${note.metadata.id}"></div>
+        </div>
+        `;
+
+        const html = await this.wrapPage(
+            this.renderer.render(template, {
+                id: note.metadata.id,
+                title: note.metadata.title,
+                summary: note.metadata.summary,
+                event_year: note.metadata.event_year || "",
+                context: note.metadata.context || "",
+                created_formatted: createdFormatted,
+                author: note.metadata.author || "Jonathan Thoms",
+                reading_time: readingTimeStr,
+                body: bodyHtml,
+                resume_links: resumeLinksHtml,
+                topics: this.linksArray(note.links.topics),
+                themes: this.linksArray(note.links.themes),
+                related: this.linksArray(note.links.related),
+                tags: this.tagsPills(noteTags),
+                graph_html: graphHtml,
+                article_schema: articleSchema
+            }),
+            note.metadata.title,
+            {
+                description: note.metadata.summary,
+                path: notePath,
+                ogType: "article",
+                image: note.metadata.image
+            }
+        );
+
+        await fs.writeFile(
+            path.join(folder, `${note.metadata.id}.html`),
+            html
+        );
+
+        const subFolder = path.join(folder, note.metadata.id);
+        await fs.mkdir(subFolder, { recursive: true });
+        await fs.writeFile(
+            path.join(subFolder, "index.html"),
+            buildRedirectStub(notePath, note.metadata.title, config.site.url)
         );
 
     }
@@ -1806,7 +1958,9 @@ export default class PageBuilder {
             )
 
             .map(article =>
-                this.components.articleCard(article)
+                article.metadata.type === "field-note"
+                    ? this.components.fieldNoteCard(article)
+                    : this.components.articleCard(article)
             )
 
             .join("\n");
@@ -2311,6 +2465,7 @@ export default class PageBuilder {
             const sectionNames = {
                 tools: "Tools",
                 articles: "Articles",
+                "field-notes": "Field Notes",
                 projects: "Projects",
                 topics: "Topics",
                 themes: "Themes",

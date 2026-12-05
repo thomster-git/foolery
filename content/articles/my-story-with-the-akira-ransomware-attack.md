@@ -58,9 +58,9 @@ When I unlocked the administrative building, the offices were quiet, but down th
 
 When a network is actively encrypting, you don't sit down at a console and try to write firewall rules while packets are moving. I walked straight up to the core racks and unplugged every physical uplink, fiber patch, and switch trunk by hand. Within forty-five minutes of that first 4:43 AM alert, the facility was physically air-gapped from the internet and broken into isolated islands.
 
-<div class="photo-slot">
-[Photo slot: /images/articles/severed-switch-uplinks.jpg — Bundle of unplugged patch cables and SFP+ fiber leads hanging loose from the switch rack during physical containment]
-</div>
+![Two-post core switch rack and wall-mounted Corning fiber uplink box in the CFI mine server room with dense blue and white patch cords cascading onto the floor](/images/articles/cfi-core-patch-rack-tangle.jpg)
+
+*The core two-post switch rack and Corning fiber uplink enclosure in the CFI server room—the exact tangle of copper trunks and yellow fiber leads I walked into in the dark to physically air-gap the mine.*
 
 Next, I sent an emergency message to every department head and supervisor:
 

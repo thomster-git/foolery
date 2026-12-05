@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-11T02:18:24.935Z",
+  "updatedAt": "2026-12-04T12:50:00.000Z",
   "streams": [
     {
       "id": "stream-morning-review",
@@ -8,25 +8,8 @@
       "recurrence": "WEEKDAY",
       "startTimeNL": "09:30",
       "durationMin": 120,
-      "platformUrl": "https://twitch.tv/thomsfoolery",
-      "description": "Weekday morning review: digital garden architecture, web development experiments, tech news, and community coffee.",
-      "cancelledDates": [
-        "2026-11-11"
-      ],
-      "cancelledReasons": {
-        "2026-11-11": "Holiday / No Stream"
-      }
-    },
-    {
-      "id": "stream-oot-release-20261104",
-      "title": "The Legend of Zelda: Ocarina of Time Release Stream",
-      "category": "special-events",
-      "recurrence": "ONCE",
-      "dateNL": "2026-11-04",
-      "startTimeNL": "22:30",
-      "durationMin": 300,
-      "platformUrl": "https://twitch.tv/thomsfoolery",
-      "description": "Special launch stream celebrating the Ocarina of Time Remake / Guide progression. At least 5 hours of gameplay, dungeon routing, and live music tabs!",
+      "platformUrl": "https://thomsfoolery.com/live/",
+      "description": "Weekday morning review: digital garden architecture, browser-native tools, tech news, and community coffee.",
       "cancelledDates": [],
       "cancelledReasons": {}
     }

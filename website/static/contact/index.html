@@ -76,19 +76,95 @@
 
   <!-- Core Styles -->
   <link rel="stylesheet" href="/css/normalize.css">
-  <link rel="stylesheet" href="/css/atlas.css?v=1.9.0">
+  <link rel="stylesheet" href="/css/atlas.css?v=1.9.2">
+  <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
 
   <style>
     .contact-shell {
-      max-width: 780px;
+      max-width: 820px;
       margin: 2rem auto 4rem;
       padding: 0 1.25rem;
+    }
+    .contact-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .contact-option-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-indigo);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+    .contact-option-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin-bottom: 0.35rem;
+    }
+    .contact-option-card h2 {
+      font-size: 1.32rem;
+      margin: 0 0 0.5rem 0;
+      color: var(--text-bright);
+    }
+    .contact-option-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.58;
+      margin: 0 0 1rem 0;
+    }
+    .contact-option-list {
+      margin: 0 0 1.25rem 1.1rem;
+      padding: 0;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    .contact-option-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.7rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: var(--transition-fast);
+    }
+    .contact-option-btn--primary {
+      background: var(--accent-indigo);
+      color: #ffffff;
+      border: 1px solid var(--accent-indigo);
+    }
+    .contact-option-btn--primary:hover {
+      opacity: 0.92;
+      color: #ffffff;
+    }
+    .contact-option-btn--secondary {
+      background: var(--bg-dark);
+      color: var(--text-bright);
+      border: 1px solid var(--border-color);
+    }
+    .contact-option-btn--secondary:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: var(--bg-card-hover);
     }
     .contact-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-left: 3px solid var(--accent-cyan);
-      border-radius: 8px;
+      border-left: 3px solid var(--accent-indigo);
+      border-radius: var(--radius-md);
       padding: 2rem 2.25rem;
       margin-top: 1.5rem;
     }
@@ -117,7 +193,7 @@
       box-sizing: border-box;
       background: var(--bg-main);
       border: 1px solid var(--border-color);
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       padding: 0.75rem 0.95rem;
       color: var(--text-bright);
       font-family: inherit;
@@ -133,11 +209,11 @@
       resize: vertical;
     }
     .contact-submit {
-      background: var(--accent-cyan);
+      background: var(--accent-indigo);
       color: #ffffff;
       border: none;
       padding: 0.78rem 1.4rem;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       font-weight: 600;
       font-size: 0.96rem;
       cursor: pointer;
@@ -179,6 +255,7 @@
     <a href="/">Home</a>
     <a href="/articles/">Articles</a>
     <a href="/tools/">Tools</a>
+    <a href="/live/" class="nav-live-link" id="nav-live-link"><span class="nav-live-dot" aria-hidden="true"></span>Live</a>
     <a href="/store/">Store</a>
     <a href="/resume/">Resume</a>
     <a href="/interests/">Interests</a>
@@ -194,16 +271,50 @@
   </div>
 
   <header class="hero">
-    <h1>Contact &amp; Supporter Token</h1>
+    <h1>Contact &amp; Supporter Pass</h1>
     <p>
-      Request a supporter token for locked content, discuss infrastructure or workflow consulting, or reach out about a custom build.
+      Unlock the full digital garden with a Supporter Pass, request a complimentary peer/patron token, or reach out about a custom web tool or systems build.
     </p>
   </header>
 
+  <section class="contact-options-grid" aria-label="Supporter Pass and Consulting Options">
+    <div class="contact-option-card">
+      <div>
+        <div class="contact-option-kicker">All-Access Reader Pass · $5 / 4 Weeks</div>
+        <h2>Supporter Pass</h2>
+        <p>One license key unlocks every gated piece across Thoms Foolery—validated locally with zero account bloat.</p>
+        <ul class="contact-option-list">
+          <li>All paywalled deep dives (<em>Akira Ransomware</em>, <em>White-Box Server Blueprint</em>, <em>Grade 9 French Test</em>)</li>
+          <li>Full Autobiography chapters on <a href="/resume/" class="inline-tool-link">/resume</a></li>
+          <li>Printable PDF companions &amp; upcoming Vault releases</li>
+        </ul>
+      </div>
+      <a href="https://thomsfoolery.lemonsqueezy.com/checkout/buy/00a8892a-289a-40dc-acab-1f6cb4a4428b?embed=1" class="contact-option-btn contact-option-btn--primary lemonsqueezy-button">
+        Get Supporter Pass ($5 / 4 Weeks)
+      </a>
+    </div>
+
+    <div class="contact-option-card">
+      <div>
+        <div class="contact-option-kicker">Fixed-Scope Engineering &amp; Advisory</div>
+        <h2>Work With Me</h2>
+        <p>Need a browser-native calculator, live dashboard, Discord bot subsystem, or a 45-minute systems architecture review?</p>
+        <ul class="contact-option-list">
+          <li>45-min Systems Architecture Review ($125)</li>
+          <li>5-day Interactive Web Tool Micro-Build ($750)</li>
+          <li>Connected Automation &amp; Bot Engine ($1,250)</li>
+        </ul>
+      </div>
+      <a href="/hire/" class="contact-option-btn contact-option-btn--secondary">
+        View Packages &amp; Intake Form &rarr;
+      </a>
+    </div>
+  </section>
+
   <section class="contact-card" aria-label="Contact form">
-    <h2>Get In Touch</h2>
+    <h2>Direct Message or Free Token Request</h2>
     <p>
-      If you're a Discord patron, sponsor, or collaborator looking for a Supporter Token—or want to talk through an IT audit, white-box server plan, or custom micro-build—send a note below and I'll reply directly.
+      If you're a Twitch subscriber, Discord patron, student, or long-time peer looking for a complimentary Supporter Token—or just want to say hello—send a note below and I'll reply directly.
     </p>
 
     <form action="mailto:social@thomsfoolery.com" method="GET" enctype="text/plain">
@@ -219,7 +330,7 @@
     </form>
 
     <div class="contact-direct">
-      Prefer to email directly? Write to <a href="mailto:social@thomsfoolery.com" class="inline-tool-link">social@thomsfoolery.com</a>, or check <a href="/hire/" class="inline-tool-link">Work With Me</a> for consulting scope and availability.
+      Prefer to email directly? Write to <a href="mailto:social@thomsfoolery.com" class="inline-tool-link">social@thomsfoolery.com</a>, or catch me live weekdays on <a href="/live/" class="inline-tool-link">/live</a>.
     </div>
   </section>
 </main>
@@ -272,6 +383,7 @@
       <a href="/articles/">Articles</a>
       <a href="/projects/">Projects</a>
       <a href="/tools/">Tools</a>
+      <a href="/live/">Live Stream</a>
       <a href="/topics/">Topics</a>
       <a href="/themes/">Themes</a>
       <a href="/library/">Library</a>
@@ -312,7 +424,6 @@
   const y = document.getElementById("footer-year");
   if (y) y.textContent = new Date().getFullYear();
 </script>
-<script defer src="/js/atlas.js?v=1.9.0"></script>
-
+<script defer src="/js/atlas.js?v=1.9.2"></script>
 </body>
 </html>

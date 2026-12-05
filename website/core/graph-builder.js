@@ -356,6 +356,14 @@ export default class GraphBuilder {
                 parentPillar: "pillar-workbench",
                 url: "/wishlist/",
                 summary: "Active server rebuild parts (i9-13900K + MSI Z690), Hercules Inpulse 500 DJ controller, and longer-term hardware ideas."
+            },
+            {
+                id: "workbench-live",
+                label: "Live Stream Hub",
+                type: "workbench-item",
+                parentPillar: "pillar-workbench",
+                url: "/live/",
+                summary: "Weekday Morning Review broadcasts from Newfoundland — building tools, writing essays, and hanging out with chat."
             }
         ];
 
@@ -372,9 +380,9 @@ export default class GraphBuilder {
         const excludedTypes = new Set(["book", "company", "course", "creator", "game", "hardware", "service", "software", "tool", "website", "documentation", "tv-show", "topic", "theme", "wishlist"]);
         const publishedContent = content.filter(obj => obj.metadata?.status !== "draft" && !excludedTypes.has(obj.metadata?.type));
         const publishedIds = new Set(publishedContent.map(obj => obj.metadata.id));
-        const publishedArticlesList = publishedContent.filter(obj => obj.metadata.type === "article");
+        const publishedArticlesList = publishedContent.filter(obj => obj.metadata.type === "article" || obj.metadata.type === "field-note");
 
-        // Tier 2E: Active Article Topics under pillar-articles (only topics with >= 1 published article)
+        // Tier 2E: Active Article Topics under pillar-articles (only topics with >= 1 published article or field note)
         const activeTopics = content
             .filter(obj => obj.metadata?.type === "topic" && obj.metadata?.status !== "draft")
             .filter(topic => publishedArticlesList.some(a => Array.isArray(a.metadata.topics) && a.metadata.topics.includes(topic.metadata.id)))
@@ -399,9 +407,13 @@ export default class GraphBuilder {
             });
         });
 
+        const resumeNodeIds = new Set(resumeItems.map(r => r.id));
+
         publishedContent.forEach(object => {
             const isArticle = object.metadata.type === "article";
-            const matchedTopicIds = isArticle && Array.isArray(object.metadata.topics)
+            const isFieldNote = object.metadata.type === "field-note";
+            const isWriting = isArticle || isFieldNote;
+            const matchedTopicIds = isWriting && Array.isArray(object.metadata.topics)
                 ? object.metadata.topics.filter(tid => activeArticleTopicIds.has(tid))
                 : [];
 
@@ -409,15 +421,15 @@ export default class GraphBuilder {
                 id: object.metadata.id,
                 label: object.metadata.title,
                 type: object.metadata.type,
-                parentPillar: isArticle ? (matchedTopicIds[0] || "pillar-articles") : undefined,
-                parentTopics: isArticle && matchedTopicIds.length > 0 ? matchedTopicIds : undefined,
+                parentPillar: isWriting ? (matchedTopicIds[0] || "pillar-articles") : undefined,
+                parentTopics: isWriting && matchedTopicIds.length > 0 ? matchedTopicIds : undefined,
                 url: object.url,
                 summary: object.metadata.summary,
                 tags: object.metadata.tags || []
             });
 
-            // Connect every published article to its active topic(s), falling back to pillar-articles if untagged
-            if (isArticle) {
+            // Connect every published article or field note to its active topic(s), falling back to pillar-articles if untagged
+            if (isWriting) {
                 if (matchedTopicIds.length > 0) {
                     matchedTopicIds.forEach(topicId => {
                         graph.edges.push({
@@ -433,6 +445,19 @@ export default class GraphBuilder {
                         relation: "pillar-member"
                     });
                 }
+            }
+
+            // Connect field notes (or any writing) directly to declared resume_links bridge milestones
+            if (Array.isArray(object.metadata.resume_links)) {
+                object.metadata.resume_links.forEach(resumeId => {
+                    if (resumeNodeIds.has(resumeId)) {
+                        graph.edges.push({
+                            source: resumeId,
+                            target: object.metadata.id,
+                            relation: "cross-connection"
+                        });
+                    }
+                });
             }
 
             Object.entries(object.links || {})
@@ -567,7 +592,15 @@ export default class GraphBuilder {
             ["workbench-uses", "sensible-infrastructure-and-white-box-servers"],
             ["workbench-wishlist", "interest-electronics"],
             ["workbench-wishlist", "interest-music"],
-            ["workbench-wishlist", "sensible-infrastructure-and-white-box-servers"]
+            ["workbench-wishlist", "sensible-infrastructure-and-white-box-servers"],
+            ["workbench-wishlist", "practicing-mixxx-with-a-keyboard-a-mouse-and-a-pile-of-python"],
+            ["workbench-now", "workbench-live"],
+            ["workbench-now", "practicing-mixxx-with-a-keyboard-a-mouse-and-a-pile-of-python"],
+            ["workbench-live", "tool-stream-schedule"],
+            ["workbench-live", "tool-gta-v-tracker"],
+            ["workbench-live", "tool-dragonwilds"],
+            ["workbench-live", "tool-ocarina"],
+            ["interest-music", "practicing-mixxx-with-a-keyboard-a-mouse-and-a-pile-of-python"]
         ];
 
         const allNodeIds = new Set(graph.nodes.map(n => n.id));

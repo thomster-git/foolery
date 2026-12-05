@@ -37,6 +37,7 @@ export default class IndexBuilder {
     async build(content) {
 
         await this.buildArticles(content);
+        await this.buildFieldNotes(content);
         await this.buildProjects(content);
         await this.buildTopics(content);
         await this.buildThemes(content);
@@ -53,6 +54,9 @@ export default class IndexBuilder {
     async buildArticles(content) {
 
         const articles = content.filter(x => x.metadata.type === "article" && x.metadata.status !== "draft");
+        const fieldNotes = content
+            .filter(x => x.metadata.type === "field-note" && x.metadata.status !== "draft")
+            .sort((a, b) => new Date(b.metadata.created || 0) - new Date(a.metadata.created || 0));
         const topics = content.filter(x => x.metadata.type === "topic");
 
         let cardsHtml = "";
@@ -72,6 +76,22 @@ export default class IndexBuilder {
             cardsHtml += `<h3>Other Articles</h3><div class="card-grid" style="margin-bottom: 2rem;">${uncategorized.map(a => this.components.articleCard(a)).join("\n")}</div>`;
         }
 
+        if (fieldNotes.length > 0) {
+            cardsHtml += `
+            <div class="field-notes-shelf">
+                <div class="field-notes-shelf-header">
+                    <div>
+                        <h3>Field Notes</h3>
+                        <p class="field-notes-shelf-desc">Shorter lived-experience vignettes that bridge resume milestones, topics, and long-form essays.</p>
+                    </div>
+                    <a href="/field-notes/" class="field-notes-shelf-link">All Field Notes (${fieldNotes.length}) →</a>
+                </div>
+                <div class="card-grid">
+                    ${fieldNotes.slice(0, 6).map(n => this.components.fieldNoteCard(n)).join("\n")}
+                </div>
+            </div>`;
+        }
+
         await this.writeIndex(
             "articles",
             "Articles",
@@ -86,15 +106,44 @@ export default class IndexBuilder {
 
     //--------------------------------------------------
 
+    async buildFieldNotes(content) {
+
+        const fieldNotes = content
+            .filter(x => x.metadata.type === "field-note" && x.metadata.status !== "draft")
+            .sort((a, b) => new Date(b.metadata.created || 0) - new Date(a.metadata.created || 0));
+
+        const cardsHtml = fieldNotes
+            .map(note => this.components.fieldNoteCard(note))
+            .join("\n");
+
+        await this.writeIndex(
+            "field-notes",
+            "Field Notes",
+            "field-note",
+            "Short, grounded lived experiences that bridge resume milestones, systems thinking, and longer essays.",
+            fieldNotes.length,
+            cardsHtml,
+            { noindex: fieldNotes.length === 0 }
+        );
+
+    }
+
+    //--------------------------------------------------
+
     async buildLive(content) {
-        const liveHtml = await fs.readFile(path.join(this.layouts, "live.html"), "utf8");
+        const liveTemplate = await fs.readFile(path.join(this.layouts, "live.html"), "utf8");
         const headerPartial = await fs.readFile(path.join(this.partials, "header.html"), "utf8");
         const footerPartial = await fs.readFile(path.join(this.partials, "footer.html"), "utf8");
+        const newsletterPartial = await fs.readFile(path.join(this.partials, "newsletter.html"), "utf8");
         const baseTemplate = await fs.readFile(path.join(this.layouts, "base.html"), "utf8");
+
+        const liveHtml = this.renderer.render(liveTemplate, {
+            newsletter: newsletterPartial
+        });
 
         const siteUrl = config.site.url.replace(/\/$/, "");
         const title = "Live Stream";
-        const description = "Watch Jonathan Thoms live on Twitch: systems engineering, open-source web tools, digital garden builds, ocarina practice, and community Q&A.";
+        const description = "Watch Jonathan Thoms live — weekday Morning Review streams from Newfoundland covering browser-native tools, systems engineering, music practice, and the digital garden.";
         const canonicalUrl = `${siteUrl}/live/`;
         const ogImage = `${siteUrl}/images/og-card.jpg`;
         const imageDims = getLocalImageDimensions(ogImage, siteUrl);

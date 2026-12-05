@@ -25,6 +25,7 @@ export default class ComponentBuilder {
         if (object.url) return object.url;
         const type = object.metadata?.type || "article";
         const id = object.metadata?.id || object.slug || "unknown";
+        if (type === "field-note") return `/field-notes/${id}.html`;
         if (type === "shit-list") return `/shit-list/${id}.html`;
         if (type === "wishlist")  return `/wishlist/#${id}`;
         if (type === "tv-show")   return `/tv-shows/${id}.html`;
@@ -70,6 +71,28 @@ export default class ComponentBuilder {
 
         return this.card(article, "article-card");
 
+    }
+
+    fieldNoteCard(note) {
+        const meta = note.metadata || {};
+        const stampParts = ["Field Note"];
+        if (meta.event_year) stampParts.push(String(meta.event_year));
+        if (meta.context) stampParts.push(String(meta.context));
+        const stamp = stampParts.join(" · ");
+
+        return `
+<article class="card field-note-card">
+    <div class="field-note-card-stamp">${stamp}</div>
+    <h2>
+        <a href="${this.getUrl(note)}">
+            ${meta.title || note.title || "Untitled"}
+        </a>
+    </h2>
+    <p>
+        ${meta.summary ?? ""}
+    </p>
+</article>
+`;
     }
 
     projectCard(project) {

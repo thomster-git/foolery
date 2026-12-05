@@ -39,6 +39,18 @@ When I returned in 2024 on the IT side and stepped into the IT Coordinator role,
 
 ## Sixty Endpoints at the End of the Highway
 
-Running IT for sixty endpoints and eight servers four hours down the peninsula from St. John's meant wearing every hat at once: building Python and PowerShell scripts to turn raw gate-swipe CSVs into daily reports, deploying Motive AI dashcams across the fleet, wiring SharePoint and Power Automate purchasing flows, replacing perimeter firewalls, and ultimately rebuilding the entire fleet from bare metal during the Akira ransomware recovery.
+Running IT for sixty endpoints and eight servers four hours down the peninsula from St. John's meant wearing every hat at once: building Python and PowerShell scripts to turn raw gate-swipe CSVs into daily reports, deploying Motive AI dashcams across the fleet, wiring SharePoint and Power Automate purchasing flows, replacing perimeter firewalls, troubleshooting and programming the outdoor Computrol FLEET-2XX automated fueling bay system alongside remote vendor support in British Columbia, and ultimately rebuilding the entire fleet from bare metal during the Akira ransomware recovery.
+
+![Open outdoor fuel bay pedestal door at CFI showing the Computrol Fuel Systems CAT Main Ver 4 controller PCB and Dewhurst MA10 keypad beside the blue diesel tank](/images/articles/cfi-computrol-fuel-controller-pcb.jpg)
+
+*Inside the outdoor Computrol fuel bay pedestal beside the mine tank farm: exposed controller PCB, RS-232/Ethernet interfaces, and industrial keypad maintained right in coastal Newfoundland fog.*
+
+![Weathered Computrol FLEET-2XX CSA ENCL 3R metal nameplate mounted on the outdoor fueling bay pedestal with the blue tank in the misty background](/images/articles/cfi-computrol-fleet-2xx-nameplate.jpg)
+
+*The weathered Computrol FLEET-2XX nameplate on the fueling pedestal—field operational technology you can't manage from a desk.*
+
+![Close-up of the CFI mine telecom handoff rack showing a Corning LANscape fiber tray, Adtran NetVanta 6250, Cisco ME1200 demarcation switch, Emerson NetSure 211 DC power plant, and four NorthStar red telecom backup batteries](/images/articles/cfi-isp-handoff-dc-batteries.jpg)
+
+*The remote telecom and ISP demarcation stack at CFI: Corning LANscape fiber tray, Adtran and Cisco handoff gear, Emerson DC rectifier, and four NorthStar backup batteries keeping coastal links alive four hours down the Burin Peninsula.*
 
 It was exhausting, high-friction work in a tough industrial environment—and it taught me more about real-world systems resilience than any textbook ever could.

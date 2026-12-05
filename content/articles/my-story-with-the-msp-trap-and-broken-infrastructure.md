@@ -29,9 +29,9 @@ The first thing I did when I started as an IT technician at a remote industrial 
 
 There was no current network diagram. The incumbent Managed Service Provider (MSP) had been billing a monthly retainer for years, yet nobody on site could tell you which switch port fed which building, why dozens of old administrator accounts were still active in Active Directory, or why laptops were being billed at a $500 markup per unit with five-thousand-dollar setup fees tacked onto the invoice.
 
-<div class="photo-slot">
-[Photo slot: /images/articles/msp-unlabelled-closet-before-after.jpg — Unlabelled patch cables and legacy hardware in the closet before tracing and re-terminating]
-</div>
+![Wall-mounted telecom corner at CFI showing two Corning fiber enclosures on plywood, an open network cabinet, and a heavy bundle of unlabelled blue ethernet runs pooling on the floor with uncut zip ties](/images/articles/cfi-wall-idf-cable-bundle.jpg)
+
+*One of the wall-mount telecom corners I inherited on site: dual Corning fiber enclosures, uncut zip ties sticking out of a floor-pooled Cat6 waterfall, and a dangling power strip.*
 
 ## How the Retainer Trap Works
 
@@ -42,5 +42,9 @@ The problem starts when the provider realizes that clean, simple, well-documente
 ## Taking the Keys Back
 
 Untangling that environment meant doing the unglamorous work first: physically tracing every copper and fiber run to draw the first accurate network map the site had seen in years, bringing laptop procurement and imaging in-house, exiting the old provider, and working with a local partner who actually respected documentation.
+
+![Open dual wall-mount fiber optic splice enclosures showing neatly coiled multi-strand fiber trays terminated into rows of blue duplex adapters](/images/articles/cfi-fiber-splice-enclosure.jpg)
+
+*Opening up the Corning fiber splice enclosures to trace and document every inter-building strand across the mine site.*
 
 If you don't hold your own admin credentials, an up-to-date topology map, and an offline backup appliance you can test yourself, you aren't outsourcing your IT—you're renting your own company back by the month.

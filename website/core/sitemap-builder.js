@@ -88,6 +88,7 @@ export default class SitemapBuilder {
 
         const hubTypePairs = [
             ["/articles/", "article"],
+            ["/field-notes/", "field-note"],
             ["/projects/", "project"],
             ["/topics/", "topic"],
             ["/themes/", "theme"],

@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initNodeDrawer();
   initImageLightbox();
   initLemonSqueezyOverlay();
+  initLiveNavIndicator();
 });
 
 /* ============================================================
@@ -201,7 +202,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     //   3. Interests (/interests/)
     //   4. Professional Resume (/resume/)
     //   5. Workbench (/now/, /uses/, /wishlist/)
-    const validGlobalTypes = new Set(['hub', 'pillar', 'article-topic', 'article', 'site-tool', 'interest', 'resume-item', 'workbench-item']);
+    const validGlobalTypes = new Set(['hub', 'pillar', 'article-topic', 'article', 'field-note', 'site-tool', 'interest', 'resume-item', 'workbench-item']);
     filteredNodes = data.nodes.filter(n => validGlobalTypes.has(n.type));
 
     // Ensure central hub exists even if loading an older cached graph.json
@@ -226,16 +227,16 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
 
   } else if (focusType === 'article') {
     // Interactive Articles Knowledge Graph (/articles/):
-    // Center: Articles -> Ring 1: Active Article Topics -> Expand on click into individual Articles
+    // Center: Articles -> Ring 1: Active Article Topics -> Expand on click into individual Articles & Field Notes
     const articleTopics = (data.nodes || []).filter(n => n.type === 'article-topic');
-    const articleNodes = (data.nodes || []).filter(n => n.type === 'article');
+    const articleNodes = (data.nodes || []).filter(n => n.type === 'article' || n.type === 'field-note');
     const hubNodeId = 'hub-article';
     const hubNode = {
       id: hubNodeId,
       label: 'Articles',
       type: 'hub',
       url: '/articles/',
-      summary: 'Long-form essays grouped by topic — click any topic to expand its articles.'
+      summary: 'Long-form essays and Field Notes grouped by topic — click any topic to expand.'
     };
 
     filteredNodes = [hubNode, ...articleTopics, ...articleNodes];
@@ -273,6 +274,46 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
 
     focusId = hubNodeId;
 
+  } else if (focusType === 'field-note') {
+    // Interactive Field Notes Bridge Map (/field-notes/):
+    // Shows every Field Note plus the Essays & Resume Milestones they connect
+    const noteNodes = (data.nodes || []).filter(n => n.type === 'field-note');
+    const noteIds = new Set(noteNodes.map(n => n.id));
+    const bridgeIds = new Set(noteIds);
+    (data.edges || []).forEach(e => {
+      const from = e.source || e.from;
+      const to = e.target || e.to;
+      if (e.relation === 'tags' || e.relation === 'topic-article' || e.relation === 'pillar-member') return;
+      if (noteIds.has(from)) bridgeIds.add(to);
+      if (noteIds.has(to)) bridgeIds.add(from);
+    });
+
+    const connectedNodes = (data.nodes || []).filter(n => bridgeIds.has(n.id) && n.type !== 'tag' && n.type !== 'pillar' && n.type !== 'article-topic' && n.id !== 'hub-global');
+    const hubNodeId = 'hub-field-note';
+    const hubNode = {
+      id: hubNodeId,
+      label: 'Field Notes',
+      type: 'hub',
+      url: '/field-notes/',
+      summary: 'Short lived-experience vignettes bridging resume milestones, essays, and topics.'
+    };
+
+    filteredNodes = [hubNode, ...connectedNodes];
+    const allowedIds = new Set(filteredNodes.map(n => n.id));
+    filteredEdges = noteNodes.map(n => ({
+      source: hubNodeId,
+      target: n.id,
+      relation: 'hub-connection'
+    }));
+    (data.edges || []).forEach(e => {
+      const from = e.source || e.from;
+      const to = e.target || e.to;
+      if (allowedIds.has(from) && allowedIds.has(to) && e.relation !== 'tags' && e.relation !== 'topic-article' && e.relation !== 'pillar-member') {
+        filteredEdges.push(e);
+      }
+    });
+    focusId = hubNodeId;
+
   } else if (focusType) {
     // Category index pages (e.g. /topics/, /projects/, /library/)
     let baseNodes;
@@ -302,7 +343,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     }));
     focusId = hubNodeId;
   } else {
-    const validGlobalTypes = new Set(['hub', 'pillar', 'article-topic', 'article', 'site-tool', 'interest', 'resume-item', 'workbench-item']);
+    const validGlobalTypes = new Set(['hub', 'pillar', 'article-topic', 'article', 'field-note', 'site-tool', 'interest', 'resume-item', 'workbench-item']);
     filteredNodes = data.nodes.filter(n => validGlobalTypes.has(n.type));
     const cIds = new Set(filteredNodes.map(n => n.id));
     filteredEdges = (data.edges || []).filter(e => {
@@ -633,6 +674,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     pillar: "Main Site Section",
     "article-topic": "Article Topic",
     article: "Published Article",
+    "field-note": "Field Note",
     "site-tool": "Interactive Tool",
     interest: "Curiosity & Interest",
     "resume-item": "Professional Resume",
@@ -696,6 +738,8 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
           : `Click to expand ${children.length} ${unitLabel} ▼`;
       } else if (hoveredNode.type === 'article') {
         actionText = 'Click to read article →';
+      } else if (hoveredNode.type === 'field-note') {
+        actionText = 'Click to read field note →';
       } else if (hoveredNode.type === 'site-tool') {
         actionText = 'Click to launch tool →';
       } else if (hoveredNode.type === 'interest') {
@@ -750,7 +794,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
         } else {
           openNodeDrawer(hoveredNode);
         }
-      } else if (hoveredNode.url && ['article', 'site-tool', 'interest', 'resume-item', 'workbench-item'].includes(hoveredNode.type)) {
+      } else if (hoveredNode.url && ['article', 'field-note', 'site-tool', 'interest', 'resume-item', 'workbench-item'].includes(hoveredNode.type)) {
         window.location.href = hoveredNode.url;
       } else if (drawerTypes.has(hoveredNode.type)) {
         openNodeDrawer(hoveredNode);
@@ -874,7 +918,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       if (n.id === 'pillar-articles' || n.type === 'article-topic' || n.type === 'article') return isDark ? "#6BA6B5" : "#265968"; // Atlantic Teal
       if (n.id === 'pillar-tools' || n.type === 'site-tool' || n.type === 'project') return isDark ? "#DF8653" : "#BD4B19"; // Workshop Terracotta
       if (n.id === 'pillar-interests' || n.type === 'interest' || n.type === 'topic') return isDark ? "#62B088" : "#286448"; // Spruce Moss
-      if (n.id === 'pillar-resume' || n.type === 'resume-item' || n.type === 'theme') return isDark ? "#DFA03A" : "#94600A"; // Aged Brass
+      if (n.id === 'pillar-resume' || n.type === 'resume-item' || n.type === 'field-note' || n.type === 'theme') return isDark ? "#DFA03A" : "#94600A"; // Aged Brass
       if (n.id === 'pillar-workbench' || n.type === 'workbench-item') return isDark ? "#D98A7C" : "#7A3842"; // Garnet Hardwood
       return isDark ? "#9C9486" : "#635D52";
     }
@@ -1627,4 +1671,97 @@ function initLemonSqueezyOverlay() {
     }
   }
 }
+
+/* ============================================================
+   9. Schedule-Aware Live Navigation Indicator
+   ============================================================ */
+
+function initLiveNavIndicator() {
+  const link = document.getElementById("nav-live-link");
+  if (!link) return;
+
+  const FALLBACK_SCHEDULE = [
+    {
+      title: "Morning Review",
+      recurrence: "WEEKDAY",
+      startTimeNL: "09:30",
+      durationMin: 120,
+      cancelledDates: []
+    }
+  ];
+
+  function getNLNowParts(now) {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/St_Johns",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).formatToParts(now);
+    const map = {};
+    for (const p of parts) map[p.type] = p.value;
+    const hour = parseInt(map.hour, 10) % 24;
+    const minute = parseInt(map.minute, 10);
+    const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    return {
+      dateStr: `${map.year}-${map.month}-${map.day}`,
+      dow: weekdayMap[map.weekday] ?? -1,
+      mins: hour * 60 + minute
+    };
+  }
+
+  function applyStatus(streams) {
+    const nl = getNLNowParts(new Date());
+    const active = (streams || FALLBACK_SCHEDULE).find((s) => {
+      if (!s || !s.startTimeNL) return false;
+      if (Array.isArray(s.cancelledDates) && s.cancelledDates.includes(nl.dateStr)) return false;
+      const matchesDay =
+        (s.recurrence === "WEEKDAY" && nl.dow >= 1 && nl.dow <= 5) ||
+        (s.recurrence === "ONCE" && s.dateNL === nl.dateStr);
+      if (!matchesDay) return false;
+      const [hh, mm] = s.startTimeNL.split(":").map(Number);
+      const startMins = hh * 60 + mm;
+      const endMins = startMins + (s.durationMin || 120);
+      return nl.mins >= startMins && nl.mins <= endMins;
+    });
+
+    if (active) {
+      link.classList.add("is-live");
+      link.setAttribute("title", `On Air Now: ${active.title || "Morning Review"}`);
+      link.setAttribute("aria-label", `Live — On Air Now: ${active.title || "Morning Review"}`);
+    } else {
+      link.classList.remove("is-live");
+      link.setAttribute("title", "Live Broadcast Hub — Weekdays 9:30–11:30 AM NL");
+    }
+  }
+
+  applyStatus(FALLBACK_SCHEDULE);
+
+  try {
+    const cached = sessionStorage.getItem("atlas_live_schedule_v1");
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (parsed && Date.now() - parsed.ts < 15 * 60 * 1000 && Array.isArray(parsed.streams)) {
+        applyStatus(parsed.streams);
+        return;
+      }
+    }
+  } catch (_) {}
+
+  fetch("/data/stream-schedule.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      const list = Array.isArray(data) ? data : (data && Array.isArray(data.streams) ? data.streams : null);
+      if (!list) return;
+      applyStatus(list);
+      try {
+        sessionStorage.setItem("atlas_live_schedule_v1", JSON.stringify({ ts: Date.now(), streams: list }));
+      } catch (_) {}
+    })
+    .catch(() => {});
+}
+
 

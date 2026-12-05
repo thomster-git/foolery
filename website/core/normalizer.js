@@ -70,6 +70,7 @@ export default class Normalizer {
             metadata.tags = this.toArray(metadata.tags);
             metadata.related = this.toReferenceArray(metadata.related);
             metadata.series = this.toReferenceArray(metadata.series);
+            metadata.resume_links = this.toArray(metadata.resume_links);
 
             //--------------------------------------------------
             // Dates
@@ -93,6 +94,7 @@ export default class Normalizer {
         if (lower.includes("/content/themes/")) return "theme";
         if (lower.includes("/content/collections/")) return "collection";
         if (lower.includes("/content/articles/")) return "article";
+        if (lower.includes("/content/field-notes/")) return "field-note";
         if (lower.includes("/content/projects/")) return "project";
         if (lower.includes("/content/library/books/")) return "book";
         if (lower.includes("/content/library/companies/")) return "company";

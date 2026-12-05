@@ -2730,15 +2730,20 @@ footer {
 
 /* Article Image Lightbox */
 .article-image {
+    display: block;
     max-width: 100%;
+    max-height: 70vh;
+    width: auto;
     height: auto;
     border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
     transition: opacity 0.2s;
-    margin: 1.5rem 0;
+    margin: 1.5rem auto 0.65rem;
+    cursor: zoom-in;
 }
 
 .article-image:hover {
-    opacity: 0.9;
+    opacity: 0.92;
 }
 
 .article-lightbox {
@@ -4158,3 +4163,456 @@ details.code-rollup .rollup-body {
   font-weight: 600;
   color: var(--accent-cyan);
 }
+
+/* ============================================================
+   Field Notes — Short Experience Vignettes & Bridge Nodes
+   ============================================================ */
+.field-note-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.field-note-stamp {
+  display: inline-block;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--accent-amber);
+  color: var(--accent-amber);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+}
+
+.field-note-sep {
+  opacity: 0.55;
+}
+
+.field-note-card {
+  border-left: 3px solid var(--accent-amber);
+}
+
+.field-note-card-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-amber);
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.field-notes-shelf {
+  margin-top: 2.75rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.field-notes-shelf-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.field-notes-shelf-header h3 {
+  margin: 0;
+}
+
+.field-notes-shelf-desc {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.field-notes-shelf-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.field-notes-shelf-link:hover {
+  text-decoration: underline;
+}
+
+.field-note-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.field-note-back-link {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+.field-note-back-link:hover {
+  text-decoration: underline;
+}
+
+.resume-field-note-wrap {
+  margin-top: 0.85rem;
+}
+
+.resume-field-note-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-amber);
+  color: var(--text-bright);
+  text-decoration: none;
+  font-size: 0.84rem;
+  transition: var(--transition-fast);
+}
+
+.resume-field-note-link:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--accent-amber);
+}
+
+.resume-field-note-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-amber);
+  font-weight: 700;
+}
+
+/* ============================================================
+   Live Nav Indicator (Schedule-Aware)
+   ============================================================ */
+header nav a.nav-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.nav-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  opacity: 0.55;
+  flex-shrink: 0;
+  transition: var(--transition-fast);
+}
+
+header nav a.nav-live-link.is-live {
+  color: #B42318;
+  font-weight: 600;
+}
+
+[data-theme="dark"] header nav a.nav-live-link.is-live {
+  color: #FCA5A5;
+}
+
+header nav a.nav-live-link.is-live .nav-live-dot {
+  background: #C42B1C;
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(196, 43, 28, 0.22);
+  animation: navLivePulse 1.8s infinite ease-in-out;
+}
+
+@keyframes navLivePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.22); opacity: 0.72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header nav a.nav-live-link.is-live .nav-live-dot {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Unified Supporter Paywall Card (Scorebook & Riven Slate)
+   ============================================================ */
+.paywall-wrapper {
+  position: relative;
+  margin-top: 2rem;
+}
+
+.paywall-card-modern {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  margin: -18rem auto 1.5rem auto;
+  padding: 2rem 2rem 1.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--accent-indigo);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px rgba(24, 22, 19, 0.14);
+  text-align: left;
+  z-index: 50;
+}
+
+[data-theme="dark"] .paywall-card-modern {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.paywall-card-modern--modal {
+  margin: auto;
+  width: 92%;
+  max-width: 490px;
+}
+
+.paywall-card-modern .paywall-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.85rem;
+}
+
+.paywall-card-modern h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
+}
+
+.paywall-card-modern .paywall-lead {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  line-height: 1.6;
+  margin: 0 0 1.15rem 0;
+}
+
+.paywall-perks {
+  list-style: none;
+  margin: 0 0 1.35rem 0;
+  padding: 0.85rem 1rem;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.paywall-perks li {
+  font-size: 0.86rem;
+  color: var(--text-main);
+  line-height: 1.45;
+  padding-left: 1.15rem;
+  position: relative;
+}
+
+.paywall-perks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent-emerald);
+  font-weight: 700;
+}
+
+.paywall-cta-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--accent-indigo);
+  color: #ffffff;
+  border: 1px solid var(--accent-indigo);
+  border-radius: var(--radius-sm);
+  padding: 0.82rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.96rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  margin-bottom: 1.2rem;
+}
+
+.paywall-cta-btn:hover {
+  opacity: 0.92;
+  color: #ffffff;
+}
+
+.paywall-divider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.95rem 0;
+}
+
+.paywall-divider-row span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.paywall-divider-row::before,
+.paywall-divider-row::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+
+.paywall-unlock-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.paywall-input {
+  flex: 1;
+  margin: 0;
+  padding: 0.62rem 0.82rem;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-bright);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+}
+
+.paywall-unlock-btn {
+  padding: 0.62rem 1.05rem;
+  background: var(--bg-card-hover);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-bright);
+  font-weight: 600;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.paywall-unlock-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.paywall-error {
+  color: #B42318;
+  display: none;
+  font-size: 0.82rem;
+  margin: 0.35rem 0 0;
+  line-height: 1.4;
+}
+
+[data-theme="dark"] .paywall-error {
+  color: #FCA5A5;
+}
+
+.paywall-footnote {
+  font-size: 0.8rem;
+  margin: 1rem 0 0;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.paywall-footnote a {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+}
+
+/* ============================================================
+   Build Something Like This CTA (Technical Essays & Tools)
+   ============================================================ */
+.hire-callout-card {
+  margin: 2rem 0;
+  padding: 1.35rem 1.55rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-indigo);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.hire-callout-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+  margin-bottom: 0.25rem;
+}
+
+.hire-callout-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  margin: 0 0 0.3rem 0;
+}
+
+.hire-callout-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  max-width: 56ch;
+}
+
+.hire-callout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.62rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-indigo);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--transition-fast);
+}
+
+.hire-callout-btn:hover {
+  opacity: 0.92;
+  color: #ffffff;
+}
+
+

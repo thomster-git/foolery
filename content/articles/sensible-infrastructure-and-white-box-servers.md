@@ -41,6 +41,10 @@ related:
 
 When I was running IT operations at Canada Fluorspar Inc. (CFI) on the Burin Peninsula in Newfoundland, our aging server rack was living on borrowed time. Drives were throwing intermittent SMART warnings, morning shift logins were choking hypervisor storage queues, and the eight virtual machines that ran the site—Active Directory, ERP and RDSH hosts, SQL databases, management tools, and dispatch—needed a clean hardware refresh.
 
+![Open Tripp-Lite server cabinet at CFI housing legacy 2U OEM rack servers, QNAP storage units, an HP switch, and the legacy red WatchGuard firewall](/images/articles/cfi-legacy-server-cabinet.jpg)
+
+*The legacy Tripp-Lite server cabinet at CFI before the hardware refresh: aging OEM 2U hosts, QNAP storage units, draped fiber and copper leads, and the old red WatchGuard firewall sitting on the top shelf.*
+
 When you tell management that core servers are reaching end-of-life, the default move is to ask the incumbent Managed Service Provider (MSP) for a quote. A few days later, a thirty-page PDF landed in my inbox. The bottom line was **over $80,000**.
 
 I sat at my desk reading through the line items line by line:

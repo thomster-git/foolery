@@ -32,9 +32,9 @@ If you spend enough time crawling into small-business network closets, you notic
 
 Living with AuDHD (Autism and ADHD) means my brain doesn't filter out that background friction. I wouldn't call it a "superpower"—because the exact same wiring that lets me trace a network fault for fourteen hours straight also makes performative meetings exhausting and leaves me unable to ignore an unlabelled cable run until it is fixed. It is a specific set of trade-offs.
 
-<div class="photo-slot">
-[Photo slot: /images/articles/labelled-patch-panel-before-after.jpg — Close-up of a re-terminated, labelled patch panel next to an old 10/100 Mbps bottleneck switch pulled from a client closet]
-</div>
+![Two-post core switch rack in a mine server room showing a tangled waterfall of unlabelled blue and white patch cords spilling to the floor](/images/articles/cfi-core-patch-rack-tangle.jpg)
+
+*An inherited industrial server closet—the exact kind of undocumented cable waterfall my brain refuses to tune out until every run is traced.*
 
 ## The 100 Mbps Switch on a Gigabit Line
 

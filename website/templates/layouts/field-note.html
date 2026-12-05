@@ -1,0 +1,102 @@
+<div class="article-layout field-note-layout">
+    <article class="article-content field-note-content">
+
+        <div class="field-note-eyebrow">
+            <span class="field-note-stamp">Field Note</span>
+            {{#if event_year}}<span class="field-note-sep" aria-hidden="true">·</span><span>{{event_year}}</span>{{/if}}
+            {{#if context}}<span class="field-note-sep" aria-hidden="true">·</span><span>{{context}}</span>{{/if}}
+            <span class="field-note-sep" aria-hidden="true">·</span>
+            <span>{{reading_time}}</span>
+        </div>
+
+        <h1>{{title}}</h1>
+
+        <div class="article-meta-author-date" style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+            <span class="meta-author" style="font-weight: 600; color: var(--accent-cyan);">By {{author}}</span> •
+            <span class="meta-date">Logged {{created_formatted}}</span>
+        </div>
+
+        <p class="summary">{{summary}}</p>
+
+        <div class="article-body field-note-body">
+        {{body}}
+        </div>
+
+        <!-- Compact Share Bar -->
+        <div class="article-share-bar">
+            <div class="share-prompt">
+                <svg class="share-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+                <span class="share-text">Share this field note:</span>
+            </div>
+            <div class="share-action-group">
+                <button class="btn-share-pill share-x" onclick="window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent('Reading: ' + document.title) + '&url=' + encodeURIComponent(window.location.href), '_blank')" aria-label="Share on X / Twitter">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    <span>X</span>
+                </button>
+                <button class="btn-share-pill share-linkedin" onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href), '_blank')" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 0 0 1.45-1.45 1.45 1.45 0 0 0-1.45-1.45 1.45 1.45 0 0 0-1.45 1.45c0 .8.65 1.45 1.45 1.45m1.39 9.74v-8.37H5.07v8.37h2.78z"/></svg>
+                    <span>LinkedIn</span>
+                </button>
+                <button class="btn-share-pill share-copy" id="btn-share-copy" onclick="navigator.clipboard.writeText(window.location.href).then(()=>{const b=document.getElementById('share-copy-label');if(b){b.textContent='Copied!';setTimeout(()=>b.textContent='Copy Link',2000);}}).catch(()=>{if(navigator.share)navigator.share({title:document.title,url:window.location.href});})" aria-label="Copy Link">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span id="share-copy-label">Copy Link</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bridge Context Card -->
+        <section class="article-context-card" aria-label="Connected Topics and Milestones">
+            <div class="context-card-header">
+                <h2 class="context-card-badge" style="margin: 0; font-size: 0.78rem; line-height: 1.25;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M8.7 7.4 15.3 10.6M8.7 16.6l6.6-3.2"/></svg> Bridge Connections</h2>
+                <p class="context-card-desc">Where this short experience connects across essays, resume milestones, and topics</p>
+            </div>
+
+            <div class="context-metadata-grid">
+                {{#if resume_links}}
+                <div class="context-meta-block">
+                    <span class="context-meta-label">Resume Milestones</span>
+                    <div class="context-pill-list">{{resume_links}}</div>
+                </div>
+                {{/if}}
+
+                {{#if topics}}
+                <div class="context-meta-block">
+                    <span class="context-meta-label">Topics</span>
+                    <div class="context-pill-list">{{topics}}</div>
+                </div>
+                {{/if}}
+
+                {{#if themes}}
+                <div class="context-meta-block">
+                    <span class="context-meta-label">Themes</span>
+                    <div class="context-pill-list">{{themes}}</div>
+                </div>
+                {{/if}}
+
+                {{#if related}}
+                <div class="context-meta-block">
+                    <span class="context-meta-label">Related Essays</span>
+                    <div class="context-pill-list">{{related}}</div>
+                </div>
+                {{/if}}
+
+                {{#if tags}}
+                <div class="context-meta-block full-span">
+                    <span class="context-meta-label">Tags</span>
+                    <div class="tags-container">{{tags}}</div>
+                </div>
+                {{/if}}
+            </div>
+
+            {{graph_html}}
+        </section>
+
+        <nav class="field-note-footer-nav" aria-label="Field Notes navigation">
+            <a href="/field-notes/" class="field-note-back-link">← All Field Notes</a>
+            <a href="/articles/" class="field-note-back-link">Browse Long-Form Articles →</a>
+        </nav>
+
+        {{article_schema}}
+
+    </article>
+</div>
