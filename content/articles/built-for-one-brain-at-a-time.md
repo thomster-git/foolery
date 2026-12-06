@@ -90,24 +90,6 @@ To everyone watching from the outside, the collapse looks sudden. In reality, th
 
 ---
 
-## Doing Everything "Right" and Hitting the Same Wall
-
-If the silo problem only existed on social media and in self-help books, you could chalk it up to pop psychology. The part that genuinely breaks your brain is discovering that the exact same disconnect is built into the professional systems meant to catch you.
-
-After picking up an autistic burnout workbook, I decided to do everything by the book. The workbook's advice was straightforward: connect with local autism organizations, and find a neurodivergent-affirming counsellor who can help you stabilize.
-
-Reaching out to the Autism Society didn't give me a usable path forward. So I went to the leading private clinic in my area that specializes in neurodivergence. I wrote out a clear, direct intake message explaining my situation: I strongly suspected I was AuDHD, I was dealing with what felt like autistic burnout, my executive function was shot, and sensory-heavy daily responsibilities were overwhelming me. I explicitly stated that I was looking for a neurodivergent-affirming counsellor to help me stabilize and build practical accommodations, and that I wanted to stabilize first before deciding whether a formal assessment or ADHD coaching even made sense down the road.
-
-After a brief mix-up where they automatically tried to put me on a multi-thousand-dollar assessment waitlist, I clarified again: I am looking for counselling for burnout.
-
-Their response? They offered me an ADHD coach.
-
-Coming from a clinic whose entire reputation is built around neurodivergence, the miss was staggering. Standard ADHD coaching is built for activation, time management, and optimization. It assumes you have fuel left in the system and just need better accountability to steer it. Autistic burnout is a nervous system depletion crisis (a 2023 study led by Samuel Arnold in *Autism* highlights how often clinicians misread autistic burnout as ordinary depression, risking standard activation-oriented treatments when recovery actually requires reducing demands and stepping back). Throwing an ADHD coach at someone in autistic burnout is the clinical version of the journaling trap: someone spots a flash of orange on one tier of the stack, tries to spin that single ring faster, and slaps an executive function tax onto a brain already running on zero.
-
-It also exposes the clinical side of the paradox that keeps high-masking adults silent in the first place: what you might call the articulation penalty. Because I can write a coherent, self-aware intake message describing my own collapse, specialist intake desks mistake clear vocabulary for capacity. If you sound composed enough to explain your burnout in full sentences, systems built around single-track checklists treat your struggle like an optional productivity problem instead of a stabilization crisis.
-
----
-
 ## Designing for a Moving Stack
 
 Plenty of people are talking about neurodivergence now, yet almost every checklist, coping strategy, and support pipeline is still engineered for one static silo at a time.

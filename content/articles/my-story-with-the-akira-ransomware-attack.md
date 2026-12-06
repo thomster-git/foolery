@@ -36,7 +36,7 @@ Before the new MSP would take over the environment, they had run an intake audit
 
 I never made the coffee.
 
-At **4:43 AM Newfoundland Standard Time**, my phone started vibrating across the nightstand and didn't stop.
+At **4:43 AM**, my phone started vibrating across the nightstand and didn't stop.
 
 ---
 
@@ -56,11 +56,11 @@ I pulled on my work boots and drove to the mine in the dark.
 
 When I unlocked the administrative building, the offices were quiet, but down the hall the server room cooling fans were running flat out.
 
-When a network is actively encrypting, you don't sit down at a console and try to write firewall rules while packets are moving. I walked straight up to the core racks and unplugged every physical uplink, fiber patch, and switch trunk by hand. Within forty-five minutes of that first 4:43 AM alert, the facility was physically air-gapped from the internet and broken into isolated islands.
+When a network is actively encrypting, you don't sit down at a console and try to write firewall rules while packets are moving. I walked straight up to the core racks and unplugged every power cable. Within forty-five minutes of that first 4:43 AM alert, the facility was physically air-gapped from the internet and broken into isolated islands.
 
 ![Two-post core switch rack and wall-mounted Corning fiber uplink box in the CFI mine server room with dense blue and white patch cords cascading onto the floor](/images/articles/cfi-core-patch-rack-tangle.jpg)
 
-*The core two-post switch rack and Corning fiber uplink enclosure in the CFI server room—the exact tangle of copper trunks and yellow fiber leads I walked into in the dark to physically air-gap the mine.*
+*The network rack and Corning fiber uplink enclosure in the CFI server room—the exact tangle of copper trunks and yellow fiber leads I walked into to physically air-gap the mine.*
 
 Next, I sent an emergency message to every department head and supervisor:
 
@@ -68,7 +68,7 @@ Next, I sent an emergency message to every department head and supervisor:
 
 That morning taught me a lesson no policy binder prepares you for: you cannot build an incident response plan that relies on everyone following instructions when they walk into work. Several people came into their offices, saw strange text files or locked screens, and power-cycled their laptops three or four times trying to check their email. Every reboot on an affected machine risks wiping volatile memory artifacts and rotating event logs before you can image the disk.
 
-And because the site had zero spare laptops sitting in reserve, the moment we pulled the network cables and collected the fleet, the administrative side of the mine went dark.
+And because the site had zero spare laptops sitting in reserve, the moment we pulled the network and collected the fleet, the administrative side of the mine went dark.
 
 <!-- more -->
 
