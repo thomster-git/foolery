@@ -21,11 +21,7 @@ const KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
 const SITEMAP_PATH = path.join(ROOT, "website", "dist", "sitemap.xml");
 const KEY_FILE_PATH = path.join(ROOT, "website", "static", `${INDEXNOW_KEY}.txt`);
 
-function getUrlsFromSitemap(sitemapPath) {
-    if (!fs.existsSync(sitemapPath)) {
-        throw new Error(`Sitemap not found at ${sitemapPath}. Run "npm run build" first.`);
-    }
-    const xml = fs.readFileSync(sitemapPath, "utf8");
+function extractSitemapUrls(xml) {
     const urls = [];
     for (const match of xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)) {
         const url = match[1].trim();
@@ -36,14 +32,27 @@ function getUrlsFromSitemap(sitemapPath) {
     return [...new Set(urls)];
 }
 
+async function getUrlsFromSitemap(sitemapPath, useLive = false) {
+    if (!useLive && fs.existsSync(sitemapPath)) {
+        return extractSitemapUrls(fs.readFileSync(sitemapPath, "utf8"));
+    }
+    const res = await fetch(`${SITE_URL}/sitemap.xml`);
+    if (!res.ok) {
+        throw new Error(`Failed to fetch live sitemap (${res.status}) and local sitemap not found at ${sitemapPath}.`);
+    }
+    return extractSitemapUrls(await res.text());
+}
+
 async function main() {
     if (!fs.existsSync(KEY_FILE_PATH)) {
         console.error(`IndexNow key file missing: ${KEY_FILE_PATH}`);
         process.exit(1);
     }
 
-    const cliUrls = process.argv.slice(2).filter((arg) => arg.startsWith("https://"));
-    const urlList = cliUrls.length > 0 ? cliUrls : getUrlsFromSitemap(SITEMAP_PATH);
+    const args = process.argv.slice(2);
+    const useLive = args.includes("--live");
+    const cliUrls = args.filter((arg) => arg.startsWith("https://"));
+    const urlList = cliUrls.length > 0 ? cliUrls : await getUrlsFromSitemap(SITEMAP_PATH, useLive);
 
     if (urlList.length === 0) {
         console.log("IndexNow: no URLs to submit.");
