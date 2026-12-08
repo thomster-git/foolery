@@ -30,16 +30,33 @@ export default class SitemapBuilder {
         console.log("  Building Sitemap...");
 
         const siteUrl = config.site.url.replace(/\/$/, "");
-        const now = new Date().toISOString();
         const urlMap = new Map();
 
-        const addEntry = (urlPath, updated = now) => {
+        const toIsoDate = (val) => {
+            if (!val) return null;
+            const parsed = new Date(val);
+            return isNaN(parsed.getTime()) ? null : parsed.toISOString().split("T")[0];
+        };
+
+        const latestDateOf = (items) => {
+            let best = null;
+            for (const item of items) {
+                const d = toIsoDate(item.metadata?.updated || item.metadata?.created);
+                if (d && (!best || d > best)) best = d;
+            }
+            return best;
+        };
+
+        const addEntry = (urlPath, updated = null) => {
             if (!urlPath || urlPath.includes("#")) return;
             const absoluteUrl = urlPath.startsWith("http") ? urlPath : `${siteUrl}${urlPath}`;
             if (!urlMap.has(absoluteUrl)) {
-                urlMap.set(absoluteUrl, { url: urlPath, absoluteUrl, updated });
+                urlMap.set(absoluteUrl, { url: urlPath, absoluteUrl, updated: toIsoDate(updated) });
             }
         };
+
+        const published = content.filter(page => page.metadata?.status !== "draft");
+        const latestPublishedDate = latestDateOf(published);
 
         // 1. Structural static pages & public interactive tools
         const staticRoutes = [
@@ -79,12 +96,11 @@ export default class SitemapBuilder {
             "/tools/osrs-bank-skilling/"
         ];
         for (const route of staticRoutes) {
-            addEntry(route, now);
+            addEntry(route, route === "/" ? latestPublishedDate : null);
         }
 
         // 2. Dynamic hub indexes (included iff non-draft item count > 0, matching IndexBuilder noindex rules)
-        const published = content.filter(page => page.metadata?.status !== "draft");
-        const countByType = (type) => published.filter(p => p.metadata?.type === type).length;
+        const byType = (type) => published.filter(p => p.metadata?.type === type);
 
         const hubTypePairs = [
             ["/articles/", "article"],
@@ -97,18 +113,20 @@ export default class SitemapBuilder {
             ["/shit-list/", "shit-list"]
         ];
         for (const [hubRoute, type] of hubTypePairs) {
-            if (countByType(type) > 0) {
-                addEntry(hubRoute, now);
+            const items = byType(type);
+            if (items.length > 0) {
+                addEntry(hubRoute, latestDateOf(items) || latestPublishedDate);
             }
         }
 
         const publishedLibraryItems = published.filter(p => LIBRARY_TYPES.includes(p.metadata?.type));
         if (publishedLibraryItems.length > 0) {
-            addEntry("/library/", now);
+            addEntry("/library/", latestDateOf(publishedLibraryItems) || latestPublishedDate);
         }
         for (const type of LIBRARY_TYPES) {
-            if (countByType(type) > 0) {
-                addEntry(`/library/${getPlural(type)}/`, now);
+            const items = byType(type);
+            if (items.length > 0) {
+                addEntry(`/library/${getPlural(type)}/`, latestDateOf(items) || latestPublishedDate);
             }
         }
 
@@ -116,46 +134,43 @@ export default class SitemapBuilder {
         for (const page of published) {
             if (page.metadata?.type === "wishlist") continue;
             const pageUrl = page.url || `/${getPlural(page.metadata.type)}/${page.metadata.id}.html`;
-            const updated = page.metadata.updated || page.metadata.created || now;
+            const updated = page.metadata.updated || page.metadata.created || null;
             addEntry(pageUrl, updated);
         }
 
-        // 4. Tag directory & individual tag pages for published content
-        const tagLatestDate = new Map();
+        // 4. Tag directory & non-thin individual tag pages (>= 3 published items, matching IndexBuilder noindex rules)
+        const tagStats = new Map();
         for (const item of published) {
-            const itemDate = item.metadata?.updated || item.metadata?.created || now;
+            const itemDate = toIsoDate(item.metadata?.updated || item.metadata?.created);
+            const seenSlugs = new Set();
             for (const tag of (item.metadata?.tags || [])) {
                 const slug = slugifyTag(tag);
-                if (!slug) continue;
-                const prev = tagLatestDate.get(slug);
-                if (!prev || String(itemDate) > String(prev)) {
-                    tagLatestDate.set(slug, itemDate);
+                if (!slug || seenSlugs.has(slug)) continue;
+                seenSlugs.add(slug);
+                const prev = tagStats.get(slug) || { count: 0, latestDate: null };
+                prev.count += 1;
+                if (itemDate && (!prev.latestDate || itemDate > prev.latestDate)) {
+                    prev.latestDate = itemDate;
                 }
+                tagStats.set(slug, prev);
             }
         }
-        if (tagLatestDate.size > 0) {
-            addEntry("/tags/", now);
-            for (const [slug, latestDate] of [...tagLatestDate.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
-                addEntry(`/tags/${slug}.html`, latestDate);
+        if (tagStats.size > 0) {
+            addEntry("/tags/", latestPublishedDate);
+            for (const [slug, stat] of [...tagStats.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+                if (stat.count >= 3) {
+                    addEntry(`/tags/${slug}.html`, stat.latestDate);
+                }
             }
         }
 
         const pages = Array.from(urlMap.values()).map(({ url, updated }) => ({ url, updated }));
 
         const xmlUrls = Array.from(urlMap.values()).map(p => {
-            let dateStr;
-            try {
-                const parsed = new Date(p.updated);
-                dateStr = isNaN(parsed.getTime())
-                    ? new Date().toISOString().split("T")[0]
-                    : parsed.toISOString().split("T")[0];
-            } catch {
-                dateStr = new Date().toISOString().split("T")[0];
-            }
+            const lastmodTag = p.updated ? `\n    <lastmod>${p.updated}</lastmod>` : "";
             return `
   <url>
-    <loc>${escapeXml(p.absoluteUrl)}</loc>
-    <lastmod>${dateStr}</lastmod>
+    <loc>${escapeXml(p.absoluteUrl)}</loc>${lastmodTag}
   </url>`;
         }).join("");
 

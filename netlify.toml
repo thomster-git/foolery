@@ -3,6 +3,13 @@
   publish = "website/dist"
   functions = "netlify/functions"
 
+# Canonical apex domain redirect (consolidates www.thomsfoolery.com -> thomsfoolery.com)
+[[redirects]]
+  from = "https://www.thomsfoolery.com/*"
+  to = "https://thomsfoolery.com/:splat"
+  status = 301
+  force = true
+
 # 301 Redirects for legacy indexed URLs (clears Google Search Console errors)
 [[redirects]]
   from = "/watch-parties.html"
@@ -28,26 +35,42 @@
   to = "/.netlify/functions/submit-inquiry"
   status = 200
 
-# Canonical redirects for article and project slugs (prevents GSC 404s on trailing slashes)
+# Canonical redirects for article, field-note, and project slugs (force = true sends true HTTP 301 instead of 200 meta-refresh stub)
 [[redirects]]
   from = "/articles/:slug/"
   to = "/articles/:slug.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/articles/:slug"
   to = "/articles/:slug.html"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/field-notes/:slug/"
+  to = "/field-notes/:slug.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/field-notes/:slug"
+  to = "/field-notes/:slug.html"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/projects/:slug/"
   to = "/projects/:slug.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/projects/:slug"
   to = "/projects/:slug.html"
   status = 301
+  force = true
 
 # Custom 404 page for missing pages
 [[redirects]]

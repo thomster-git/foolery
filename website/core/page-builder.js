@@ -174,12 +174,19 @@ export default class PageBuilder {
 
         const template = await this.loadLayout("homepage.html");
 
+        const toYmd = (val) => {
+            if (!val) return "";
+            if (val instanceof Date) return isNaN(val.getTime()) ? "" : val.toISOString().slice(0, 10);
+            const parsed = new Date(val);
+            return isNaN(parsed.getTime()) ? String(val).slice(0, 10) : parsed.toISOString().slice(0, 10);
+        };
+
         const sortedArticles = content
             .filter(x => x.metadata.type === "article" && x.metadata.status !== "draft")
             .sort((a, b) => {
-                const dateA = a.metadata.created || a.metadata.updated || "2000-01-01";
-                const dateB = b.metadata.created || b.metadata.updated || "2000-01-01";
-                return String(dateB).localeCompare(String(dateA));
+                const timeA = new Date(a.metadata.created || a.metadata.updated || "2000-01-01").getTime() || 0;
+                const timeB = new Date(b.metadata.created || b.metadata.updated || "2000-01-01").getTime() || 0;
+                return timeB - timeA;
             })
             .slice(0, 9);
 
@@ -187,11 +194,11 @@ export default class PageBuilder {
         if (sortedArticles.length > 0) {
             const latest = sortedArticles[0];
             const latestUrl = this.components.getUrl(latest);
-            const latestDate = String(latest.metadata.created || latest.metadata.updated || "").slice(0, 10);
+            const latestDate = toYmd(latest.metadata.created || latest.metadata.updated);
             const rest = sortedArticles.slice(1);
             const listItems = rest.map(a => {
                 const url = this.components.getUrl(a);
-                const d = String(a.metadata.created || a.metadata.updated || "").slice(0, 10);
+                const d = toYmd(a.metadata.created || a.metadata.updated);
                 const sum = a.metadata.summary ? a.metadata.summary.replace(/<[^>]*>/g, "") : "";
                 const shortSum = sum.length > 135 ? sum.slice(0, 132) + "..." : sum;
                 return `<li class="essay-archive-item">
@@ -1594,19 +1601,11 @@ export default class PageBuilder {
         const readingTimeStr = `${readMinutes} min read`;
 
         const rawDate = article.metadata.created || "2026-09-14";
-        let dateStringForIso = rawDate;
-        if (rawDate instanceof Date) {
-            dateStringForIso = rawDate.toISOString().split('T')[0];
-        }
-        const createdIso = `${dateStringForIso}T08:00:00-02:30`;
+        const createdIso = this.toNewfoundlandIso(rawDate);
         const createdFormatted = this.formatDate(rawDate);
 
         const rawUpdated = article.metadata.updated || rawDate;
-        let updatedStringForIso = rawUpdated;
-        if (rawUpdated instanceof Date) {
-            updatedStringForIso = rawUpdated.toISOString().split('T')[0];
-        }
-        const updatedIso = `${updatedStringForIso}T08:00:00-02:30`;
+        const updatedIso = this.toNewfoundlandIso(rawUpdated);
 
         const articleTags = article.metadata.tags || [];
         const siteUrl = config.site.url.replace(/\/$/, "");
@@ -1619,7 +1618,7 @@ export default class PageBuilder {
         const isGated = (article.metadata.access === "paid" || article.metadata.access === "members");
         const articleSchema = this.buildArticleJsonLd({
             title: article.metadata.title,
-            summary: article.metadata.summary,
+            summary: article.metadata.seo_description || article.metadata.summary,
             ogImage,
             canonicalUrl,
             createdIso,
@@ -1732,12 +1731,15 @@ export default class PageBuilder {
 
             }),
 
-            article.metadata.title,
+            article.metadata.seo_title || article.metadata.title,
             {
-                description: article.metadata.summary,
+                description: article.metadata.seo_description || article.metadata.summary,
                 path: articlePath,
                 ogType: "article",
-                image: article.metadata.image
+                image: article.metadata.image,
+                publishedTime: createdIso,
+                modifiedTime: updatedIso,
+                articleAuthor: `${siteUrl}/resume/`
             }
 
         );
@@ -1776,19 +1778,11 @@ export default class PageBuilder {
         const readingTimeStr = `${readMinutes} min read`;
 
         const rawDate = note.metadata.created || "2026-12-04";
-        let dateStringForIso = rawDate;
-        if (rawDate instanceof Date) {
-            dateStringForIso = rawDate.toISOString().split("T")[0];
-        }
-        const createdIso = `${dateStringForIso}T08:00:00-02:30`;
+        const createdIso = this.toNewfoundlandIso(rawDate);
         const createdFormatted = this.formatDate(rawDate);
 
         const rawUpdated = note.metadata.updated || rawDate;
-        let updatedStringForIso = rawUpdated;
-        if (rawUpdated instanceof Date) {
-            updatedStringForIso = rawUpdated.toISOString().split("T")[0];
-        }
-        const updatedIso = `${updatedStringForIso}T08:00:00-02:30`;
+        const updatedIso = this.toNewfoundlandIso(rawUpdated);
 
         const noteTags = note.metadata.tags || [];
         const siteUrl = config.site.url.replace(/\/$/, "");
@@ -1800,7 +1794,7 @@ export default class PageBuilder {
 
         const articleSchema = this.buildArticleJsonLd({
             title: note.metadata.title,
-            summary: note.metadata.summary,
+            summary: note.metadata.seo_description || note.metadata.summary,
             ogImage,
             canonicalUrl,
             createdIso,
@@ -1858,12 +1852,15 @@ export default class PageBuilder {
                 graph_html: graphHtml,
                 article_schema: articleSchema
             }),
-            note.metadata.title,
+            note.metadata.seo_title || note.metadata.title,
             {
-                description: note.metadata.summary,
+                description: note.metadata.seo_description || note.metadata.summary,
                 path: notePath,
                 ogType: "article",
-                image: note.metadata.image
+                image: note.metadata.image,
+                publishedTime: createdIso,
+                modifiedTime: updatedIso,
+                articleAuthor: `${siteUrl}/resume/`
             }
         );
 
@@ -1879,6 +1876,18 @@ export default class PageBuilder {
             buildRedirectStub(notePath, note.metadata.title, config.site.url)
         );
 
+    }
+
+    toNewfoundlandIso(rawDate) {
+        let ymd = rawDate;
+        if (rawDate instanceof Date) {
+            ymd = rawDate.toISOString().split("T")[0];
+        } else {
+            ymd = String(rawDate || "2026-09-14").slice(0, 10);
+        }
+        const month = parseInt(ymd.slice(5, 7), 10);
+        const offset = (month >= 3 && month <= 10) ? "-02:30" : "-03:30";
+        return `${ymd}T08:00:00${offset}`;
     }
 
     buildArticleJsonLd({
@@ -1916,6 +1925,7 @@ export default class PageBuilder {
                 : {}),
             "author": {
                 "@type": "Person",
+                "@id": `${siteUrl}/#author`,
                 "name": authorName,
                 "url": siteUrl,
                 "sameAs": [
@@ -1925,6 +1935,7 @@ export default class PageBuilder {
             },
             "publisher": {
                 "@type": "Person",
+                "@id": `${siteUrl}/#author`,
                 "name": "Jonathan Thoms",
                 "url": siteUrl
             },
@@ -2446,9 +2457,9 @@ export default class PageBuilder {
         const imageDims = getLocalImageDimensions(ogImage, siteUrl);
         const robotsMeta = meta.noindex
             ? (typeof meta.noindex === "string" ? meta.noindex : "noindex, nofollow")
-            : "";
+            : "index, follow, max-image-preview:large";
 
-        const websiteSchema = buildWebSiteSchema(siteUrl, metaDescription);
+        const websiteSchema = buildWebSiteSchema(siteUrl, siteDesc);
 
         // Build BreadcrumbList JSON-LD for non-root indexable pages
         let breadcrumbSchema = "";
@@ -2515,6 +2526,9 @@ export default class PageBuilder {
             meta_description:  escapeHtmlAttr(metaDescription),
             og_title:          escapeHtmlAttr(ogTitle),
             og_type:           escapeHtmlAttr(ogType),
+            og_published_time: escapeHtmlAttr(meta.publishedTime || ""),
+            og_modified_time:  escapeHtmlAttr(meta.modifiedTime || ""),
+            og_article_author: escapeHtmlAttr(meta.articleAuthor || ""),
             og_image:          escapeHtmlAttr(ogImage),
             og_image_width:    imageDims ? String(imageDims.width) : "",
             og_image_height:   imageDims ? String(imageDims.height) : "",

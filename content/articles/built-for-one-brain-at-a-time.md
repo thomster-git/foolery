@@ -2,14 +2,17 @@
 stage: "teaser"
 id: "built-for-one-brain-at-a-time"
 title: "Built for One Brain at a Time: Living in the Gap Between Autism and ADHD"
+seo_title: "What Living With AuDHD Actually Feels Like — Thoms Foolery"
 type: "article"
 status: "published"
 access: "public"
 author: "Jonathan Thoms"
 created: 2026-12-04
-updated: 2026-12-05
+updated: 2026-12-08
 date: "2026-12-04"
+image: "/images/og/built-for-one-brain-at-a-time.jpg"
 summary: "Social media checklists, self-help routines, and even specialist clinics still treat autism and ADHD as two static, separate silos. What it actually looks like when both share one rotating, ever-shifting stack, and why single-track advice breaks down under the push and pull of AuDHD."
+seo_description: "Why autism and ADHD don't sit side by side in AuDHD, and how a rotating stack of traits breaks single-track advice and routines. Includes interactive model."
 topics:
   - health-and-fitness
   - personal-growth
@@ -44,6 +47,8 @@ Except there is a catch baked into how that awareness works: almost everyone sti
 Short-form content runs on punchy hooks. *"If you do this, it's autism."* *"If your brain works like that, it's ADHD."* (Clinical audits of popular `#adhd` and `#Autism` TikTok videos by Anthony Yeung's team in 2022 and Diego Aragon-Guevara's team in 2023 found that the majority were misleading, inaccurate, or overgeneralized, often turning one person's quirk into a universal diagnostic rule.) Even psychiatry enforced that divide for decades: until the *DSM-5* was published in 2013, clinicians were formally barred from diagnosing autism and ADHD in the same person, despite later meta-analyses (such as Ying Rong and colleagues in 2021) finding that roughly 40 percent of autistic people also meet criteria for ADHD.
 
 Because those diagnoses grew up in two separate silos, people tend to assume that being AuDHD (both autistic and ADHD) means having one silo of each sitting neatly side by side.
+
+## The Rotating Silo Model of AuDHD
 
 Picture the textbook autism playbook as a solid gold silo and the textbook ADHD playbook as a solid orange one. Living with AuDHD is not having both silos standing side by side. It is having a single silo divided into stacked rotating tiers, like a cylindrical puzzle where every ring turns on the same central spindle. Twist any tier around and it doesn't just flip between solid gold and solid orange: some faces blend gold and orange together into a third state that looks like neither pure version, and others lock into alternating gold-and-orange stripes where both drives share the same space and pull against each other. On some people's stack, most of the tiers sit turned toward orange. On mine, far more of the stack defaults toward gold, which is why I relate much more closely to autistic creators than to purely ADHD ones. Still, none of those rings are welded in place. Depending on the environment, your stress load, or the season of life you are in, individual tiers keep shifting over time.
 

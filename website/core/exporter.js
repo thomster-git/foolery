@@ -40,6 +40,10 @@ export default class Exporter {
             if (value && typeof value === "object" && value.text) {
                 const txtFile = path.join(this.outputDirectory, `${name}.txt`);
                 await fs.writeFile(txtFile, value.text);
+                if (value.index) {
+                    const indexFile = path.join(this.outputDirectory, `${name}s.txt`);
+                    await fs.writeFile(indexFile, value.index);
+                }
                 continue;
             }
 

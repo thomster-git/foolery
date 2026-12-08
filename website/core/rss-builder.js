@@ -29,10 +29,10 @@ export default class RSSBuilder {
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Project Atlas — Thoms Foolery</title>
+    <title>${escapeXml(config.site.title)} — Jonathan Thoms</title>
     <link>${siteUrl}/</link>
     <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>An open, data-driven platform for building interconnected digital gardens.</description>
+    <description>${escapeXml(config.site.description || "Essays, Field Notes, systems architecture, and browser-native tools by Jonathan Thoms.")}</description>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     ${xmlItems}
   </channel>

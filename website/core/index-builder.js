@@ -147,7 +147,7 @@ export default class IndexBuilder {
         const canonicalUrl = `${siteUrl}/live/`;
         const ogImage = `${siteUrl}/images/og-card.jpg`;
         const imageDims = getLocalImageDimensions(ogImage, siteUrl);
-        const websiteSchema = buildWebSiteSchema(siteUrl, description);
+        const websiteSchema = buildWebSiteSchema(siteUrl, config.site.description);
         const breadcrumbSchema = safeJsonLd({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
@@ -163,12 +163,15 @@ export default class IndexBuilder {
             site_url:          siteUrl,
             site_author:       escapeHtmlAttr(config.site.author),
             lang:              escapeHtmlAttr(config.site.language || "en"),
-            robots_meta:       "",
+            robots_meta:       "index, follow, max-image-preview:large",
             meta_description:  escapeHtmlAttr(description),
             website_schema:    websiteSchema,
             breadcrumb_schema: breadcrumbSchema,
             og_title:          escapeHtmlAttr(title),
             og_type:           "website",
+            og_published_time: "",
+            og_modified_time:  "",
+            og_article_author: "",
             canonical_url:     escapeHtmlAttr(canonicalUrl),
             og_image:          escapeHtmlAttr(ogImage),
             og_image_width:    imageDims ? String(imageDims.width) : "",
@@ -764,16 +767,20 @@ export default class IndexBuilder {
         const canonicalUrl = `${siteUrl}/tags/${tagSlug}.html`;
         const ogImage = `${siteUrl}/images/og-card.jpg`;
         const imageDims = getLocalImageDimensions(ogImage, siteUrl);
-        const websiteSchema = buildWebSiteSchema(siteUrl, desc);
-        const breadcrumbSchema = safeJsonLd({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` },
-                { "@type": "ListItem", "position": 2, "name": "Tags", "item": `${siteUrl}/tags/` },
-                { "@type": "ListItem", "position": 3, "name": headingTitle, "item": canonicalUrl }
-            ]
-        });
+        const isThinTag = count < 3;
+        const robotsMeta = isThinTag ? "noindex, follow" : "index, follow, max-image-preview:large";
+        const websiteSchema = buildWebSiteSchema(siteUrl, config.site.description);
+        const breadcrumbSchema = isThinTag
+            ? ""
+            : safeJsonLd({
+                  "@context": "https://schema.org",
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` },
+                      { "@type": "ListItem", "position": 2, "name": "Tags", "item": `${siteUrl}/tags/` },
+                      { "@type": "ListItem", "position": 3, "name": headingTitle, "item": canonicalUrl }
+                  ]
+              });
 
         const fullHtml = this.renderer.render(baseTemplate, {
             page_title:        escapeHtmlAttr(`${seoTitle} — ${config.site.title}`),
@@ -781,12 +788,15 @@ export default class IndexBuilder {
             site_url:          siteUrl,
             site_author:       escapeHtmlAttr(config.site.author),
             lang:              escapeHtmlAttr(config.site.language || "en"),
-            robots_meta:       "",
+            robots_meta:       robotsMeta,
             meta_description:  escapeHtmlAttr(desc),
             website_schema:    websiteSchema,
             breadcrumb_schema: breadcrumbSchema,
             og_title:          escapeHtmlAttr(seoTitle),
             og_type:           "website",
+            og_published_time: "",
+            og_modified_time:  "",
+            og_article_author: "",
             canonical_url:     escapeHtmlAttr(canonicalUrl),
             og_image:          escapeHtmlAttr(ogImage),
             og_image_width:    imageDims ? String(imageDims.width) : "",
@@ -844,8 +854,8 @@ export default class IndexBuilder {
         const canonicalUrl = `${siteUrl}/${folder}/`;
         const ogImage = `${siteUrl}/images/og-card.jpg`;
         const imageDims = getLocalImageDimensions(ogImage, siteUrl);
-        const robotsMeta = options.noindex ? "noindex, nofollow" : "";
-        const websiteSchema = buildWebSiteSchema(siteUrl, desc);
+        const robotsMeta = options.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large";
+        const websiteSchema = buildWebSiteSchema(siteUrl, config.site.description);
 
         const breadcrumbItems = [
             { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` }
@@ -877,6 +887,9 @@ export default class IndexBuilder {
             breadcrumb_schema: breadcrumbSchema,
             og_title:          escapeHtmlAttr(title),
             og_type:           "website",
+            og_published_time: "",
+            og_modified_time:  "",
+            og_article_author: "",
             canonical_url:     escapeHtmlAttr(canonicalUrl),
             og_image:          escapeHtmlAttr(ogImage),
             og_image_width:    imageDims ? String(imageDims.width) : "",

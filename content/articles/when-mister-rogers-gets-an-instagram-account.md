@@ -2,14 +2,17 @@
 stage: "teaser"
 id: "when-mister-rogers-gets-an-instagram-account"
 title: "When Mister Rogers Gets an Instagram Account: Why Ms. Rachel's Activism Lands So Poorly"
+seo_title: "Ms. Rachel's Activism vs. Mister Rogers — Thoms Foolery"
 type: "article"
 status: "published"
 access: "public"
 author: "Jonathan Thoms"
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-08
 date: "2026-11-30"
+image: "/images/og/when-mister-rogers-gets-an-instagram-account.jpg"
 summary: "Ms. Rachel thinks her critics are arguing against saving children. What is actually happening is a collision between the gentle trust of children's television, post-ceasefire public exhaustion, and the callout mechanics of Instagram."
+seo_description: "Why Ms. Rachel's Gaza activism and unfollow campaign triggered fatigue even among sympathetic parents, and how Fred Rogers handled conflict differently."
 topics:
   - culture-and-media
 themes:

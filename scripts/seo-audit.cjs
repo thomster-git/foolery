@@ -9,7 +9,9 @@ const distArg = process.argv.slice(2).find((a) => !a.startsWith('--'));
 const DIST = path.resolve(distArg || process.env.SEO_AUDIT_DIST || path.join(__dirname, '..', 'website', 'dist'));
 const SITE = 'https://thomsfoolery.com';
 const issues = [];
+const warnings = [];
 const bad = (m) => issues.push(m);
+const warn = (m) => warnings.push(m);
 
 if (!fs.existsSync(DIST)) {
   console.error(`dist directory not found: ${DIST}`);
@@ -288,6 +290,14 @@ for (const f of html) {
 
   if (!twCard) bad(`no twitter:card: ${u}`);
   verifyImageUrl('twitter:image', twImg, u, null, null);
+
+  if (/<div[^>]*class=["'][^"']*\bphoto-slot\b/i.test(t)) {
+    warn(`unfilled photo-slot in published page: ${u}`);
+  }
+  if (u.startsWith('/articles/') && u.endsWith('.html')) {
+    if (title.length > 65) warn(`long article <title> (${title.length} chars): ${u}`);
+    if (desc.length > 165) warn(`long article <meta description> (${desc.length} chars): ${u}`);
+  }
 }
 
 // 5. Reverse sitemap check: every sitemap URL must resolve to an indexable file whose canonical == loc
@@ -319,6 +329,14 @@ for (const [k, v] of descs) {
   if (v.length > 1) bad(`dup desc "${k.slice(0, 60)}": ${v.join(', ')}`);
 }
 
-console.log(`html=${html.length} indexable=${indexableCount} sitemapUrls=${smUrls.size} ldBlocks=${ld}`);
+// 7. AI discovery directory check (/llms.txt)
+if (!fs.existsSync(path.join(DIST, 'llms.txt'))) {
+  warn('llms.txt missing in dist root');
+}
+
+console.log(`html=${html.length} indexable=${indexableCount} sitemapUrls=${smUrls.size} ldBlocks=${ld} warnings=${warnings.length}`);
+if (warnings.length) {
+  console.log('WARNINGS:\n' + warnings.map((w) => '  - ' + w).join('\n'));
+}
 console.log(issues.length ? issues.join('\n') : 'OK: no issues');
 process.exit(issues.length ? 1 : 0);

@@ -2,14 +2,17 @@
 stage: "teaser"
 id: "the-case-for-permanent-standard-time"
 title: "The Great Clock Mistake: Why We Should Wait Until Spring for Permanent Standard Time"
+seo_title: "Permanent Standard Time vs. Permanent DST — Thoms Foolery"
 type: "article"
 status: "published"
 access: "public"
 author: "Jonathan Thoms"
 created: 2026-11-16
-updated: 2026-11-20
+updated: 2026-12-08
 date: "2026-11-16"
+image: "/images/og/the-case-for-permanent-standard-time.jpg"
 summary: "Why locking clocks onto permanent Daylight Saving Time in the fall is the wrong way to end clock changes. How loaded survey questions and 'Spring Forward' sleep loss created a false mandate for 9:30 AM winter sunrises—and why waiting until March to stay on Permanent Standard Time is the smarter move."
+seo_description: "Why locking clocks on permanent Daylight Saving Time creates 9:30 AM Canadian winter sunrises, and why waiting until March for Permanent Standard Time works."
 topics:
   - health-and-fitness
   - technology
@@ -42,10 +45,6 @@ In the fall of 2026, the debate came to a head across western and central Canada
 Ending the twice-yearly clock switch is the right goal. Locking onto Daylight Saving Time in the fall is the wrong clock.
 
 By refusing to fall back in November instead of waiting until March to simply stop "springing forward," governments confused *hating the clock change* with *wanting permanent summer hours in the middle of a Canadian winter*.
-
-<div class="photo-slot">
-[Photo slot: /images/articles/winter-morning-830am-window.jpg — Four-frame December morning window comparison from 7:30 AM to 9:00 AM in Newfoundland]
-</div>
 
 ---
 
@@ -154,6 +153,15 @@ Below is a visual comparison of the **24-hour winter solstice daylight window (D
     <text x="316" y="284" font-size="10" fill="#fff">DST 9:48a–5:15p</text>
   </svg>
 </div>
+
+| Canadian City | Dec 21 Sunrise (Standard Time) | Dec 21 Sunrise (Permanent DST) | June 21 Sunset (Standard Time) | June 21 Sunset (Permanent DST) |
+|---|---|---|---|---|
+| **St. John's, NL** | `7:46 AM` | `8:46 AM` | `8:02 PM` | `9:02 PM` |
+| **Toronto, ON** | `7:48 AM` | `8:48 AM` | `8:03 PM` | `9:03 PM` |
+| **Vancouver, BC** | `8:05 AM` | `9:05 AM` | `8:22 PM` | `9:22 PM` |
+| **Winnipeg, MB** | `8:24 AM` | `9:24 AM` | `8:41 PM` | `9:41 PM` |
+| **Calgary, AB** | `8:36 AM` | `9:36 AM` | `8:54 PM` | `9:54 PM` |
+| **Edmonton, AB** | `8:48 AM` | `9:48 AM` | `9:07 PM` | `10:07 PM` |
 
 Look at what that one-hour rightward shift does to winter mornings and summer evenings:
 

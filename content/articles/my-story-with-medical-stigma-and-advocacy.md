@@ -2,13 +2,16 @@
 stage: "teaser"
 id: my-story-with-medical-stigma-and-advocacy
 title: "The Breath I Didn't Know I Was Missing: Sleep Apnea, Medical Stigma & CPAP"
+seo_title: "Severe Sleep Apnea (AHI 60), Stigma & CPAP — Thoms Foolery"
 type: article
 status: published
 author: "Jonathan Thoms"
 created: 2026-10-20
-updated: 2026-11-20
+updated: 2026-12-08
 access: public
+image: "/images/og/my-story-with-medical-stigma-and-advocacy.jpg"
 summary: From thirty years of lifetime undiagnosed sleep apnea and fifteen years of adult exhaustion to an AHI of 60 and nocturnal oxygen in the mid-60s. What a weekend take-home sleep study revealed, how CPAP stabilized a 15-year struggle with macular edema, and why telling airway patients to 'just lose weight' delays care that saves lives.
+seo_description: "Thirty years of undiagnosed sleep apnea, an AHI of 60, and oxygen in the 60s: what a home sleep study revealed and how CPAP stabilized my macular edema."
 topics:
   - health-and-fitness
 themes:
@@ -39,10 +42,6 @@ For as long as I can remember, I snored. At ten years old, it was a joke at chil
 
 When you grow up in a body that has never had an uninterrupted night of oxygen, you have no baseline for what rested actually feels like. Your brain simply treats chronic exhaustion as normal life.
 
-<div class="photo-slot">
-[Photo slot: /images/articles/cpap-nightstand-morning.jpg — CPAP unit on the nightstand in morning light, sends nightly cellular compliance logs]
-</div>
-
 ---
 
 ## What You Think Is Normal When You Never Sleep
@@ -67,7 +66,7 @@ On top of that, I had an outdated picture of how sleep testing worked. I picture
 
 ---
 
-## Three Sensors in My Own Bed
+## What a Level 3 Home Sleep Apnea Test Is Actually Like
 
 When I finally brought it up with my family doctor, none of what I feared actually happened.
 
@@ -100,7 +99,7 @@ To keep my driver's license in good standing, my CPAP machine reports usage data
 
 ---
 
-## The First Morning & My Eyesight
+## How CPAP Helped Stabilize My Macular Edema
 
 The first night I slept with the CPAP mask on—letting gentle positive air pressure act as a pneumatic splint to hold my throat open—changed my life within forty-eight hours.
 
