@@ -10,14 +10,16 @@
   "scripts": {
     "admin": "node website/server/admin-server.js",
     "build": "node website/main.js",
-    "check": "node scripts/ci/check-js-syntax.js && node scripts/ci/check-content.js && node scripts/ci/check-dist.js && node scripts/api-health/test-analyzers.js && node scripts/ci/test-tool-math.js",
+    "check": "node scripts/ci/check-js-syntax.js && node scripts/ci/check-content.js && node scripts/ci/check-dist.js && node scripts/seo-audit.cjs && node scripts/api-health/test-analyzers.js && node scripts/ci/test-tool-math.js",
     "cli": "node website/cli/atlas.js",
     "deploy": "node website/cli/commands/deploy.js",
     "dev": "node website/main.js",
     "fetch-tweets": "node scripts/fetch-tweets.js",
     "enrich-tweets": "node scripts/enrich-tweets.js",
     "import-tweets": "node scripts/import-archive.js",
+    "indexnow": "node scripts/ping-indexnow.js",
     "preview": "npx --yes serve website/dist",
+    "seo": "node scripts/seo-audit.cjs",
     "smoke": "node scripts/ci/smoke-tools.js",
     "test": "npm run build && npm run check"
   },

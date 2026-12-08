@@ -54,3 +54,9 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify IndexNow (Bing, DuckDuckGo, AI Search)
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: npm run indexnow
+
