@@ -28,7 +28,7 @@
 
       <!-- Platform & Schedule Strip -->
       <nav class="live-platform-bar" aria-label="Broadcast platforms and schedule">
-        <a href="https://www.twitch.tv/thomsfoolery" target="_blank" rel="noopener noreferrer" class="live-platform-btn live-platform-btn--primary">
+        <a href="https://www.twitch.tv/thomsfooiery" target="_blank" rel="noopener noreferrer" class="live-platform-btn live-platform-btn--primary">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
           <span>Watch on Twitch</span>
         </a>
@@ -57,7 +57,7 @@
         <iframe
           id="twitch-player-embed"
           title="Thoms Foolery Twitch Live Stream"
-          src="https://player.twitch.tv/?channel=thomsfoolery&parent=thomsfoolery.com&parent=localhost"
+          src="https://player.twitch.tv/?channel=thomsfooiery&parent=thomsfoolery.com&parent=localhost"
           allowfullscreen
           loading="lazy">
         </iframe>
@@ -66,7 +66,7 @@
         <iframe
           id="twitch-chat-embed"
           title="Thoms Foolery Twitch Chat"
-          src="https://www.twitch.tv/embed/thomsfoolery/chat?parent=thomsfoolery.com&parent=localhost"
+          src="https://www.twitch.tv/embed/thomsfooiery/chat?parent=thomsfoolery.com&parent=localhost"
           loading="lazy">
         </iframe>
       </div>
@@ -123,7 +123,7 @@
           <a href="https://thomsfoolery.lemonsqueezy.com/checkout/buy/00a8892a-289a-40dc-acab-1f6cb4a4428b?embed=1" class="live-cta live-cta--primary lemonsqueezy-button">
             <span>Unlock Supporter Pass ($5 / 4 Weeks)</span>
           </a>
-          <a href="https://www.twitch.tv/subs/thomsfoolery" target="_blank" rel="noopener noreferrer" class="live-cta live-cta--secondary">
+          <a href="https://www.twitch.tv/subs/thomsfooiery" target="_blank" rel="noopener noreferrer" class="live-cta live-cta--secondary">
             <span>Subscribe on Twitch</span>
           </a>
           <a href="/hire/" class="live-cta live-cta--outline">
@@ -548,13 +548,13 @@
   const chatFrame = document.getElementById('twitch-chat-embed');
 
   if (playerFrame) {
-    playerFrame.src = 'https://player.twitch.tv/?channel=thomsfoolery&' + parentQuery;
+    playerFrame.src = 'https://player.twitch.tv/?channel=thomsfooiery&' + parentQuery;
   }
 
   function syncChatTheme() {
     if (!chatFrame) return;
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    chatFrame.src = 'https://www.twitch.tv/embed/thomsfoolery/chat?' + parentQuery + (isDark ? '&darkpopout' : '');
+    chatFrame.src = 'https://www.twitch.tv/embed/thomsfooiery/chat?' + parentQuery + (isDark ? '&darkpopout' : '');
   }
   syncChatTheme();
 
