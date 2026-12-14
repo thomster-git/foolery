@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:50:00.000Z",
+  "updatedAt": "2026-12-14T12:08:08.654Z",
   "streams": [
     {
       "id": "stream-morning-review",
@@ -10,8 +10,12 @@
       "durationMin": 120,
       "platformUrl": "https://thomsfoolery.com/live/",
       "description": "Weekday morning review: digital garden architecture, browser-native tools, tech news, and community coffee.",
-      "cancelledDates": [],
-      "cancelledReasons": {}
+      "cancelledDates": [
+        "2026-12-14"
+      ],
+      "cancelledReasons": {
+        "2026-12-14": "Holiday / No Stream"
+      }
     }
   ]
 }
