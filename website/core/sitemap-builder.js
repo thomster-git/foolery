@@ -58,7 +58,7 @@ export default class SitemapBuilder {
         const published = content.filter(page => page.metadata?.status !== "draft");
         const latestPublishedDate = latestDateOf(published);
 
-        // 1. Structural static pages & public interactive tools
+        // 1. Structural static pages & public interactive tools (excluding noindex canvas/unlisted views)
         const staticRoutes = [
             "/",
             "/start/",
@@ -75,9 +75,6 @@ export default class SitemapBuilder {
             "/now/",
             "/sponsors/",
             "/live/",
-            "/labyrinth/",
-            "/labyrinth3d/",
-            "/graph/",
             "/wishlist/",
             "/tools/",
             "/tools/f1-championship-calculator/",
@@ -89,7 +86,6 @@ export default class SitemapBuilder {
             "/tools/tier-list/",
             "/tools/postseason-baseball-analyzer/",
             "/tools/baseball-trend-analyzer/",
-            "/tools/sports-betting/",
             "/tools/nhl-trend-analyzer/",
             "/tools/nfl-trend-analyzer/",
             "/tools/stream-schedule/",
@@ -133,36 +129,13 @@ export default class SitemapBuilder {
         // 3. Individual published content items (excluding wishlist fragment entries)
         for (const page of published) {
             if (page.metadata?.type === "wishlist") continue;
-            const pageUrl = page.url || `/${getPlural(page.metadata.type)}/${page.metadata.id}.html`;
+            const pageUrl = page.url || `/${getPlural(page.metadata.type)}/${page.metadata.id}`;
             const updated = page.metadata.updated || page.metadata.created || null;
             addEntry(pageUrl, updated);
         }
 
-        // 4. Tag directory & non-thin individual tag pages (>= 3 published items, matching IndexBuilder noindex rules)
-        const tagStats = new Map();
-        for (const item of published) {
-            const itemDate = toIsoDate(item.metadata?.updated || item.metadata?.created);
-            const seenSlugs = new Set();
-            for (const tag of (item.metadata?.tags || [])) {
-                const slug = slugifyTag(tag);
-                if (!slug || seenSlugs.has(slug)) continue;
-                seenSlugs.add(slug);
-                const prev = tagStats.get(slug) || { count: 0, latestDate: null };
-                prev.count += 1;
-                if (itemDate && (!prev.latestDate || itemDate > prev.latestDate)) {
-                    prev.latestDate = itemDate;
-                }
-                tagStats.set(slug, prev);
-            }
-        }
-        if (tagStats.size > 0) {
-            addEntry("/tags/", latestPublishedDate);
-            for (const [slug, stat] of [...tagStats.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
-                if (stat.count >= 3) {
-                    addEntry(`/tags/${slug}.html`, stat.latestDate);
-                }
-            }
-        }
+        // 4. Tag archive pages (/tags/ and /tags/<slug>) are marked noindex,follow in IndexBuilder
+        // so search engines focus crawl budget on substantive essays, field notes, topics, and tools.
 
         const pages = Array.from(urlMap.values()).map(({ url, updated }) => ({ url, updated }));
 

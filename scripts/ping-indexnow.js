@@ -5,7 +5,7 @@
  *
  * Usage:
  *   npm run indexnow
- *   npm run indexnow -- https://thomsfoolery.com/articles/built-for-one-brain-at-a-time.html
+ *   npm run indexnow -- https://thomsfoolery.com/articles/built-for-one-brain-at-a-time
  */
 
 import fs from "fs";

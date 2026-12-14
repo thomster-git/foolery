@@ -294,9 +294,29 @@ for (const f of html) {
   if (/<div[^>]*class=["'][^"']*\bphoto-slot\b/i.test(t)) {
     warn(`unfilled photo-slot in published page: ${u}`);
   }
-  if (u.startsWith('/articles/') && u.endsWith('.html')) {
+  if (canon && canon.endsWith('.html')) {
+    bad(`canonical ends with .html (triggers Cloudflare Pages 308 loop): ${u} -> ${canon}`);
+  }
+  if (u.startsWith('/articles/') && u !== '/articles/') {
     if (title.length > 65) warn(`long article <title> (${title.length} chars): ${u}`);
     if (desc.length > 165) warn(`long article <meta description> (${desc.length} chars): ${u}`);
+  }
+
+  // Guard against internal <a href> links to .html URLs (which trigger Cloudflare Pages 308 redirects)
+  const bodyNoScripts = t
+    .replace(/<script\b[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, '');
+  for (const lm of bodyNoScripts.matchAll(/<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+    const href = (lm[1] ?? lm[2] ?? '').trim();
+    if (!href || /^(?:mailto:|tel:|javascript:|#)/i.test(href)) continue;
+    let internalPath = null;
+    if (href.startsWith('/')) internalPath = href;
+    else if (href.startsWith(SITE + '/')) internalPath = href.slice(SITE.length);
+    if (!internalPath) continue;
+    const cleanPath = internalPath.split('?')[0].split('#')[0];
+    if (cleanPath.endsWith('.html') && cleanPath !== '/404.html') {
+      bad(`internal .html link (triggers Cloudflare Pages 308): ${u} -> ${href}`);
+    }
   }
 }
 
@@ -309,6 +329,9 @@ for (const loc of smUrls) {
     bad(`invalid sitemap URL: ${loc}`);
     continue;
   }
+  if (parsed.pathname.endsWith('.html')) {
+    bad(`sitemap URL ends with .html (triggers Cloudflare Pages 308): ${loc}`);
+  }
   const resolved = resolveDistHtml(parsed.pathname);
   if (!resolved) {
     bad(`sitemap URL missing file: ${loc}`);
@@ -319,6 +342,17 @@ for (const loc of smUrls) {
   if (st.isRedirect) bad(`sitemap URL points to redirect stub: ${loc}`);
   else if (st.isNoindex || st.is404) bad(`sitemap URL points to noindex/404 page: ${loc}`);
   else if (st.canon !== loc) bad(`sitemap URL != page canonical: ${loc} (page canonical: ${st.canon})`);
+}
+
+// 5b. Dual-path collision guard: foo.html + foo/index.html breaks Cloudflare Pages routing
+const relHtmlSet = new Set(html.map((f) => '/' + path.relative(DIST, f).replace(/\\/g, '/')));
+for (const relPath of relHtmlSet) {
+  if (relPath.endsWith('.html') && !relPath.endsWith('/index.html')) {
+    const collidingDirIndex = relPath.slice(0, -5) + '/index.html';
+    if (relHtmlSet.has(collidingDirIndex)) {
+      bad(`dual-path collision on Cloudflare Pages: ${relPath} <-> ${collidingDirIndex}`);
+    }
+  }
 }
 
 // 6. Global duplicate title & description checks across all indexable pages

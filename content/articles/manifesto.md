@@ -67,7 +67,7 @@ graph TD
     D -->|Tested During| E[Akira Ransomware Recovery]
 ```
 
-Every essay, interactive tool, hardware build, and interest on this site is a node, and every shared dependency or idea is an edge. You might arrive here looking for a [GTA V 100% completion checklist](/tools/gta-v-tracker/) or an [OSRS bank skilling calculator](/tools/osrs-bank-skilling/), follow a link into how the zero-dependency static compiler works, and end up reading about [how we rebuilt sixty endpoints from bare metal after a 4:43 AM ransomware alert storm](/articles/my-story-with-the-akira-ransomware-attack.html).
+Every essay, interactive tool, hardware build, and interest on this site is a node, and every shared dependency or idea is an edge. You might arrive here looking for a [GTA V 100% completion checklist](/tools/gta-v-tracker/) or an [OSRS bank skilling calculator](/tools/osrs-bank-skilling/), follow a link into how the zero-dependency static compiler works, and end up reading about [how we rebuilt sixty endpoints from bare metal after a 4:43 AM ransomware alert storm](/articles/my-story-with-the-akira-ransomware-attack).
 
 <section class="graph-container" style="position: relative; margin: 2.25rem 0; padding: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
   <div style="background: var(--bg-card); padding: 0.95rem 1.25rem; border-bottom: 1px solid var(--border-color); display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">

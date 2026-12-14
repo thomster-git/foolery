@@ -363,9 +363,9 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     if (n.id === 'hub-global') return '/graph/';
     if (libraryTypes.includes(n.type)) {
       const libPlural = ["hardware", "software", "music", "documentation"].includes(n.type) ? n.type : `${n.type}s`;
-      return `/library/${libPlural}/${n.id}.html`;
+      return `/library/${libPlural}/${n.id}`;
     }
-    return `/${n.type}s/${n.id}.html`;
+    return `/${n.type}s/${n.id}`;
   };
 
   // Find all child nodes belonging to a main pillar, article topic, or legacy category
@@ -1136,7 +1136,7 @@ function performSearch(query, container) {
 
   container.innerHTML = results.map(item => {
     const libraryTypes = ["book", "company", "course", "creator", "game", "hardware", "service", "software", "tool", "website", "documentation", "music", "tv-show"];
-    const targetUrl = item.url || (libraryTypes.includes(item.type) ? `/library/${item.type}s/${item.id}.html` : `/${item.type}s/${item.id}.html`);
+    const targetUrl = item.url || (libraryTypes.includes(item.type) ? `/library/${item.type}s/${item.id}` : `/${item.type}s/${item.id}`);
     return `
     <a href="${targetUrl}" class="search-result-item">
       <div class="title">

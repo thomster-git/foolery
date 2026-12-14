@@ -106,7 +106,7 @@ In everyday life, though, the informal label often reflects how little disruptio
 
 That is the quiet trap of the third perspective. To a teacher, a manager, a friend, or a family member, the person who masks and white-knuckles through the day looks like a success story. They are not pushing further for accommodations. They are not slowing the group down. They are not visibly melting down in public.
 
-From the outside, it looks effortless. On the inside, they are spending every ounce of their reserve just to make sure nobody else has to feel a fraction of what they are carrying (a tension that compounds even further when [autism and ADHD share the same nervous system](/articles/built-for-one-brain-at-a-time.html)). Autism researchers call the inevitable crash "autistic burnout" (a 2020 study led by Dora Raymaker defined it as chronic life stress colliding with mismatched expectations and missing supports). Because no one sees the daily work it takes to look "fine," everyone is blindsided when the collapse finally arrives once the front door closes.
+From the outside, it looks effortless. On the inside, they are spending every ounce of their reserve just to make sure nobody else has to feel a fraction of what they are carrying (a tension that compounds even further when [autism and ADHD share the same nervous system](/articles/built-for-one-brain-at-a-time)). Autism researchers call the inevitable crash "autistic burnout" (a 2020 study led by Dora Raymaker defined it as chronic life stress colliding with mismatched expectations and missing supports). Because no one sees the daily work it takes to look "fine," everyone is blindsided when the collapse finally arrives once the front door closes.
 
 ---
 

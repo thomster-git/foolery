@@ -48,4 +48,4 @@ So I stopped relying on the cards to steer my attention. I memorized the procedu
 
 Before I mapped the sequence out and organized my own thoughts like that, emergency landings felt uphill and chaotic. The moment the whole loop lived inside my head with built-in reality checks, the glide path settled right into place.
 
-Looking back, that afternoon in 2011 was an early blueprint for how my brain handles high-stakes pressure everywhere else, from [working with an AuDHD nervous system](/articles/built-for-one-brain-at-a-time.html) to debugging broken infrastructure. When a standard procedure leaves out the step that actually keeps you oriented, I have to step back, trace the missing feedback loop, and build the map myself.
+Looking back, that afternoon in 2011 was an early blueprint for how my brain handles high-stakes pressure everywhere else, from [working with an AuDHD nervous system](/articles/built-for-one-brain-at-a-time) to debugging broken infrastructure. When a standard procedure leaves out the step that actually keeps you oriented, I have to step back, trace the missing feedback loop, and build the map myself.

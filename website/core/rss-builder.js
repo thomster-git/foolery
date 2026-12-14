@@ -15,7 +15,7 @@ export default class RSSBuilder {
 
         const xmlItems = items.map(item => {
             const folder = item.metadata.type === "field-note" ? "field-notes" : "articles";
-            const itemUrl = `${siteUrl}/${folder}/${item.metadata.id}.html`;
+            const itemUrl = `${siteUrl}/${folder}/${item.metadata.id}`;
             return `
     <item>
       <title>${escapeXml(item.metadata.title)}</title>

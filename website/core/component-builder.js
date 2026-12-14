@@ -25,16 +25,16 @@ export default class ComponentBuilder {
         if (object.url) return object.url;
         const type = object.metadata?.type || "article";
         const id = object.metadata?.id || object.slug || "unknown";
-        if (type === "field-note") return `/field-notes/${id}.html`;
-        if (type === "shit-list") return `/shit-list/${id}.html`;
+        if (type === "field-note") return `/field-notes/${id}`;
+        if (type === "shit-list") return `/shit-list/${id}`;
         if (type === "wishlist")  return `/wishlist/#${id}`;
-        if (type === "tv-show")   return `/tv-shows/${id}.html`;
+        if (type === "tv-show")   return `/tv-shows/${id}`;
         const libraryTypes = ["book", "company", "course", "creator", "game", "hardware", "service", "software", "tool", "website", "documentation", "music"];
         if (libraryTypes.includes(type)) {
             const plural = this.getPlural(type);
-            return `/library/${plural}/${id}.html`;
+            return `/library/${plural}/${id}`;
         }
-        return `/${this.getPlural(type)}/${id}.html`;
+        return `/${this.getPlural(type)}/${id}`;
     }
 
     card(object, cssClass = "") {
@@ -300,8 +300,8 @@ ${object.metadata.type}
     twitterFeed(tweets = []) {
         const cards = tweets.map(tweet => {
             const m = tweet.metadata || {};
-            const topics = (m.topics || []).map(t => `<a href="/topics/${t}.html" class="tweet-topic-pill">#${t}</a>`).join(" ");
-            const themes = (m.themes || []).map(th => `<a href="/themes/${th}.html" class="tweet-theme-pill">${th}</a>`).join(" ");
+            const topics = (m.topics || []).map(t => `<a href="/topics/${t}" class="tweet-topic-pill">#${t}</a>`).join(" ");
+            const themes = (m.themes || []).map(th => `<a href="/themes/${th}" class="tweet-theme-pill">${th}</a>`).join(" ");
             
             const statusUrl = m.status_url || `https://x.com/ThomsFoolery`;
             return `
@@ -318,7 +318,7 @@ ${object.metadata.type}
                 </div>
                 <div style="flex-grow: 1;"></div>
                 <a href="${statusUrl}" target="_blank" rel="noopener noreferrer" class="tweet-link">View Thread on 𝕏 &rarr;</a>
-                <a href="/tweets/${m.id}.html" class="tweet-atlas-link">Explore Connected Node &rarr;</a>
+                <a href="/tweets/${m.id}" class="tweet-atlas-link">Explore Connected Node &rarr;</a>
             </div>
         </article>
             `;
@@ -331,7 +331,7 @@ ${object.metadata.type}
             <span class="x-icon">𝕏</span>
             <div>
                 <h3>Jonathan Thoms (@ThomsFoolery)</h3>
-                <p>Extracted 𝕏 threads & posts connected directly to Project Atlas topics and themes. <a href="/tweets/index.html">View all tweets &rarr;</a></p>
+                <p>Extracted 𝕏 threads & posts connected directly to Project Atlas topics and themes. <a href="/tweets/">View all tweets &rarr;</a></p>
             </div>
         </div>
         <a href="https://x.com/ThomsFoolery" target="_blank" rel="noopener noreferrer" class="btn-x-follow">Follow @ThomsFoolery</a>

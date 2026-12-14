@@ -459,10 +459,12 @@ export default class IndexBuilder {
                 </div>
             `;
             
+            const pluralSlug = this.getPlural(type);
+
             shelfContents += `
                 <div id="shelf-content-${type}" class="shelf-content-panel" style="display: none;">
                     <h2 style="color: ${bookColor}; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                        ${plural} Library
+                        <a href="/library/${pluralSlug}/" style="color: inherit; text-decoration: none;">${plural} Library &rarr;</a>
                     </h2>
                     ${contentHtml}
                 </div>
@@ -702,11 +704,11 @@ export default class IndexBuilder {
             });
         });
 
-        // Build main /tags/ index directory page
+        // Build main /tags/ index directory page (noindex, follow so crawl budget focuses on core essays & tools)
         const tagEntries = Array.from(tagMap.entries()).sort((a, b) => b[1].items.length - a[1].items.length);
         const tagCards = tagEntries.map(([slug, { items }]) => `
             <article class="card tag-directory-card">
-              <h2><a href="/tags/${slug}.html">#${slug}</a></h2>
+              <h2><a href="/tags/${slug}">#${slug}</a></h2>
               <p>Contains <strong>${items.length}</strong> connected articles, projects, topics, and library items.</p>
             </article>
         `).join("\n");
@@ -718,10 +720,10 @@ export default class IndexBuilder {
             "Browse knowledge connections grouped by specific tags across essays, engineering projects, topics, and library entries.",
             tagEntries.length,
             tagCards,
-            { noindex: tagEntries.length === 0 }
+            { noindex: "noindex, follow" }
         );
 
-        // Build individual /tags/<tag>.html pages
+        // Build individual /tags/<tag> pages (stored as /tags/<tag>.html, served extensionless on Cloudflare Pages)
         for (const [slug, { items }] of tagMap.entries()) {
             const cards = items.map(item => this.components.card(item)).join("\n");
             const entryWord = items.length === 1 ? "published entry" : "published entries";
@@ -764,23 +766,12 @@ export default class IndexBuilder {
         const siteUrl = config.site.url.replace(/\/$/, "");
         const seoTitle = `${headingTitle} — Tagged Essays & Projects`;
         const desc = description || config.site.description;
-        const canonicalUrl = `${siteUrl}/tags/${tagSlug}.html`;
+        const canonicalUrl = `${siteUrl}/tags/${tagSlug}`;
         const ogImage = `${siteUrl}/images/og-card.jpg`;
         const imageDims = getLocalImageDimensions(ogImage, siteUrl);
-        const isThinTag = count < 3;
-        const robotsMeta = isThinTag ? "noindex, follow" : "index, follow, max-image-preview:large";
+        const robotsMeta = "noindex, follow";
         const websiteSchema = buildWebSiteSchema(siteUrl, config.site.description);
-        const breadcrumbSchema = isThinTag
-            ? ""
-            : safeJsonLd({
-                  "@context": "https://schema.org",
-                  "@type": "BreadcrumbList",
-                  "itemListElement": [
-                      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` },
-                      { "@type": "ListItem", "position": 2, "name": "Tags", "item": `${siteUrl}/tags/` },
-                      { "@type": "ListItem", "position": 3, "name": headingTitle, "item": canonicalUrl }
-                  ]
-              });
+        const breadcrumbSchema = "";
 
         const fullHtml = this.renderer.render(baseTemplate, {
             page_title:        escapeHtmlAttr(`${seoTitle} — ${config.site.title}`),
@@ -854,7 +845,9 @@ export default class IndexBuilder {
         const canonicalUrl = `${siteUrl}/${folder}/`;
         const ogImage = `${siteUrl}/images/og-card.jpg`;
         const imageDims = getLocalImageDimensions(ogImage, siteUrl);
-        const robotsMeta = options.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large";
+        const robotsMeta = options.noindex
+            ? (typeof options.noindex === "string" ? options.noindex : "noindex, nofollow")
+            : "index, follow, max-image-preview:large";
         const websiteSchema = buildWebSiteSchema(siteUrl, config.site.description);
 
         const breadcrumbItems = [

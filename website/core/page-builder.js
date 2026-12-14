@@ -12,8 +12,7 @@ import {
     safeJsonLd,
     buildWebSiteSchema,
     slugifyTag,
-    getLocalImageDimensions,
-    buildRedirectStub
+    getLocalImageDimensions
 } from "./seo-helpers.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -81,7 +80,6 @@ export default class PageBuilder {
         await this.buildOsrsBankSkilling();
         await this.buildGtaVTracker();
         await this.buildSponsorsPage();
-        await this.buildArticleRedirects();
         
         await this.buildWishlistPage(content.filter(x => x.metadata.type === "wishlist"));
 
@@ -287,10 +285,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "now.html"),
-            buildRedirectStub("/now/", title, config.site.url)
-        );
     }
 
     //--------------------------------------------------
@@ -326,10 +320,6 @@ export default class PageBuilder {
             path.join(folder, "index.html"),
             html
         );
-        await fs.writeFile(
-            path.join(this.output, "tools", "twitter-db.html"),
-            buildRedirectStub("/tools/twitter-db/", title, config.site.url)
-        );
     }
 
     // Ocarina Practice Tool
@@ -353,37 +343,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "ocarina.html"),
-            buildRedirectStub("/tools/ocarina/", title, config.site.url)
-        );
-
-        // Dedicated direct URL aliases for each Ocarina tab (matching /tools/dragonwilds-profile/)
-        const ocarinaTabs = [
-            { slug: "chart", target: "/tools/ocarina/#chart", title: "Ocarina Fingering Chart" },
-            { slug: "tuner", target: "/tools/ocarina/#tuner", title: "Ocarina Live Pitch Tuner" },
-            { slug: "songs", target: "/tools/ocarina/#songs", title: "Ocarina Songbook" },
-            { slug: "songbook", target: "/tools/ocarina/#songs", title: "Ocarina Songbook" },
-            { slug: "oot", target: "/tools/ocarina/#oot", title: "Ocarina of Time Melodies" },
-            { slug: "overlay", target: "/tools/ocarina/?popout=oot&bg=transparent", title: "OoT Melodies Stream Overlay" },
-            { slug: "stream", target: "/tools/ocarina/?popout=oot&bg=transparent", title: "OoT Melodies Stream Overlay" }
-        ];
-
-        for (const tab of ocarinaTabs) {
-            const targetPath = tab.target || `/tools/ocarina/${tab.hash}`;
-            const redirectHtml = buildRedirectStub(targetPath, tab.title, config.site.url);
-
-            const aliasName = `ocarina-${tab.slug}`;
-            const aliasFolder = path.join(this.output, "tools", aliasName);
-            await fs.mkdir(aliasFolder, { recursive: true });
-            await fs.writeFile(path.join(aliasFolder, "index.html"), redirectHtml);
-            await fs.writeFile(path.join(this.output, "tools", `${aliasName}.html`), redirectHtml);
-
-            const subFolder = path.join(folder, tab.slug);
-            await fs.mkdir(subFolder, { recursive: true });
-            await fs.writeFile(path.join(subFolder, "index.html"), redirectHtml);
-            await fs.writeFile(path.join(folder, `${tab.slug}.html`), redirectHtml);
-        }
     }
 
     //--------------------------------------------------
@@ -429,10 +388,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools.html"),
-            buildRedirectStub("/tools/", title, config.site.url)
-        );
     }
 
     // Sports Betting Tracker
@@ -449,17 +404,14 @@ export default class PageBuilder {
             {
                 description: "Interactive sports betting slip tracker, ROI analyzer, and bankroll performance log across NHL, NFL, and MLB markets.",
                 path: "/tools/sports-betting/",
-                ogType: "website"
+                ogType: "website",
+                noindex: "noindex, follow"
             }
         );
 
         const cleanFolder = path.join(folder, "sports-betting");
         await fs.mkdir(cleanFolder, { recursive: true });
         await fs.writeFile(path.join(cleanFolder, "index.html"), html);
-        await fs.writeFile(
-            path.join(folder, "sports-betting.html"),
-            buildRedirectStub("/tools/sports-betting/", title, config.site.url)
-        );
     }
 
     // Jays Tracker
@@ -484,10 +436,6 @@ export default class PageBuilder {
         const cleanFolder = path.join(folder, "blue-jays");
         await fs.mkdir(cleanFolder, { recursive: true });
         await fs.writeFile(path.join(cleanFolder, "index.html"), html);
-        await fs.writeFile(
-            path.join(folder, "blue-jays.html"),
-            buildRedirectStub("/tools/blue-jays/", title, config.site.url)
-        );
     }
 
     // FFX Tracker
@@ -511,10 +459,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "ffx-tracker.html"),
-            buildRedirectStub("/tools/ffx-tracker/", title, config.site.url)
-        );
     }
 
     // GTA V 100% & Achievements Tracker
@@ -536,10 +480,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "gta-v-tracker.html"),
-            buildRedirectStub("/tools/gta-v-tracker/", title, config.site.url)
-        );
     }
 
     // Dragonwilds Tracker
@@ -563,17 +503,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "dragonwilds-tracker.html"),
-            buildRedirectStub("/tools/dragonwilds-tracker/", title, config.site.url)
-        );
-
-        // Dedicated direct URL alias for the profile tool (/tools/dragonwilds-profile/)
-        const profileFolder = path.join(this.output, "tools", "dragonwilds-profile");
-        await fs.mkdir(profileFolder, { recursive: true });
-        const redirectHtml = buildRedirectStub("/tools/dragonwilds-tracker/#stats", "Dragonwilds Profile Generator", config.site.url);
-        await fs.writeFile(path.join(profileFolder, "index.html"), redirectHtml);
-        await fs.writeFile(path.join(this.output, "tools", "dragonwilds-profile.html"), redirectHtml);
     }
 
     // Tier List Creator
@@ -597,10 +526,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "tier-list.html"),
-            buildRedirectStub("/tools/tier-list/", title, config.site.url)
-        );
     }
 
     // Umpire Simulator
@@ -624,10 +549,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "umpire-simulator.html"),
-            buildRedirectStub("/tools/umpire-simulator/", title, config.site.url)
-        );
     }
 
     // F1 Championship Calculator
@@ -651,10 +572,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "f1-championship-calculator.html"),
-            buildRedirectStub("/tools/f1-championship-calculator/", title, config.site.url)
-        );
     }
 
     // Stream Schedule Calendar
@@ -678,10 +595,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "stream-schedule.html"),
-            buildRedirectStub("/tools/stream-schedule/", title, config.site.url)
-        );
     }
 
     // OSRS Bank Skilling Profit Calculator
@@ -703,36 +616,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "osrs-bank-skilling.html"),
-            buildRedirectStub("/tools/osrs-bank-skilling/", title, config.site.url)
-        );
-    }
-
-    // Consolidated Article Redirects
-    async buildArticleRedirects() {
-        const redirects = [
-            {
-                slug: "my-story-with-everything-is-connected",
-                target: "/articles/manifesto.html",
-                title: "Everything Is Connected: The Project Atlas Manifesto"
-            }
-        ];
-
-        const articlesDir = path.join(this.output, "articles");
-        await fs.mkdir(articlesDir, { recursive: true });
-
-        for (const item of redirects) {
-            const redirectHtml = buildRedirectStub(item.target, item.title, config.site.url);
-            
-            // Output to /articles/[slug].html
-            await fs.writeFile(path.join(articlesDir, `${item.slug}.html`), redirectHtml);
-            
-            // Output to /articles/[slug]/index.html
-            const subFolder = path.join(articlesDir, item.slug);
-            await fs.mkdir(subFolder, { recursive: true });
-            await fs.writeFile(path.join(subFolder, "index.html"), redirectHtml);
-        }
     }
 
     // NHL Trend Analyzer
@@ -756,10 +639,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "nhl-trend-analyzer.html"),
-            buildRedirectStub("/tools/nhl-trend-analyzer/", title, config.site.url)
-        );
     }
 
     // NFL Trend Analyzer
@@ -783,10 +662,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "nfl-trend-analyzer.html"),
-            buildRedirectStub("/tools/nfl-trend-analyzer/", title, config.site.url)
-        );
     }
 
     // Baseball Trend Analyzer
@@ -810,10 +685,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "baseball-trend-analyzer.html"),
-            buildRedirectStub("/tools/baseball-trend-analyzer/", title, config.site.url)
-        );
     }
 
     // MLB Postseason Analyzer
@@ -837,10 +708,6 @@ export default class PageBuilder {
         );
 
         await fs.writeFile(path.join(folder, "index.html"), html);
-        await fs.writeFile(
-            path.join(this.output, "tools", "postseason-baseball-analyzer.html"),
-            buildRedirectStub("/tools/postseason-baseball-analyzer/", title, config.site.url)
-        );
     }
 
     //--------------------------------------------------
@@ -947,7 +814,12 @@ export default class PageBuilder {
         const html = await this.wrapPage(
             this.renderer.render(template, {}),
             "Interactive Digital Garden Knowledge Map",
-            { description: "Explore the interactive node-link knowledge graph connecting essays, engineering projects, gaming guides, and themes across Thom's Foolery.", path: "/graph/", ogType: "website" }
+            {
+                description: "Explore the interactive node-link knowledge graph connecting essays, engineering projects, gaming guides, and themes across Thom's Foolery.",
+                path: "/graph/",
+                ogType: "website",
+                noindex: "noindex, follow"
+            }
         );
 
         await fs.writeFile(
@@ -992,6 +864,7 @@ export default class PageBuilder {
     <title>Mind Labyrinth — Interactive 2D Knowledge Explorer — Thoms Foolery</title>
     <meta name="description" content="${escapeHtmlAttr(desc)}">
     <meta name="author" content="Jonathan Thoms">
+    <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="${siteUrl}/labyrinth/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Thoms Foolery">
@@ -1060,6 +933,7 @@ export default class PageBuilder {
     <title>Mind Labyrinth 3D — WebGL Knowledge Explorer — Thoms Foolery</title>
     <meta name="description" content="${escapeHtmlAttr(desc)}">
     <meta name="author" content="Jonathan Thoms">
+    <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="${siteUrl}/labyrinth3d/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Thoms Foolery">
@@ -1139,10 +1013,6 @@ export default class PageBuilder {
             path.join(folder, "index.html"),
             html
         );
-        await fs.writeFile(
-            path.join(this.output, "interests.html"),
-            buildRedirectStub("/interests/", title, config.site.url)
-        );
     }
 
     //--------------------------------------------------
@@ -1165,10 +1035,6 @@ export default class PageBuilder {
         await fs.writeFile(
             path.join(folder, "index.html"),
             html
-        );
-        await fs.writeFile(
-            path.join(this.output, "hire.html"),
-            buildRedirectStub("/hire/", title, config.site.url)
         );
     }
 
@@ -1609,7 +1475,7 @@ export default class PageBuilder {
 
         const articleTags = article.metadata.tags || [];
         const siteUrl = config.site.url.replace(/\/$/, "");
-        const articlePath = `/articles/${article.metadata.id}.html`;
+        const articlePath = `/articles/${article.metadata.id}`;
         const canonicalUrl = `${siteUrl}${articlePath}`;
         const ogImage = article.metadata.image
             ? (article.metadata.image.startsWith('http') ? article.metadata.image : `${siteUrl}${article.metadata.image.startsWith('/') ? '' : '/'}${article.metadata.image}`)
@@ -1633,7 +1499,7 @@ export default class PageBuilder {
         const newsletterSignup = await this.loadPartial("newsletter.html");
 
         const prevArticleHtml = article.metadata.prevArticle
-            ? `<a href="/articles/${article.metadata.prevArticle.metadata.id}.html" class="article-nav-card prev-card">
+            ? `<a href="/articles/${article.metadata.prevArticle.metadata.id}" class="article-nav-card prev-card">
                  <div class="nav-card-label">
                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                    <span>Previous Essay</span>
@@ -1650,7 +1516,7 @@ export default class PageBuilder {
                </div>`;
 
         const nextArticleHtml = article.metadata.nextArticle
-            ? `<a href="/articles/${article.metadata.nextArticle.metadata.id}.html" class="article-nav-card next-card">
+            ? `<a href="/articles/${article.metadata.nextArticle.metadata.id}" class="article-nav-card next-card">
                  <div class="nav-card-label">
                    <span>Next Essay</span>
                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1749,14 +1615,6 @@ export default class PageBuilder {
             html
         );
 
-        // Redirect trailing-slash directory URL (/articles/<slug>/) cleanly to canonical .html URL
-        const subFolder = path.join(folder, article.metadata.id);
-        await fs.mkdir(subFolder, { recursive: true });
-        await fs.writeFile(
-            path.join(subFolder, "index.html"),
-            buildRedirectStub(articlePath, article.metadata.title, config.site.url)
-        );
-
     }
 
     //--------------------------------------------------
@@ -1786,7 +1644,7 @@ export default class PageBuilder {
 
         const noteTags = note.metadata.tags || [];
         const siteUrl = config.site.url.replace(/\/$/, "");
-        const notePath = `/field-notes/${note.metadata.id}.html`;
+        const notePath = `/field-notes/${note.metadata.id}`;
         const canonicalUrl = `${siteUrl}${notePath}`;
         const ogImage = note.metadata.image
             ? (note.metadata.image.startsWith("http") ? note.metadata.image : `${siteUrl}${note.metadata.image.startsWith("/") ? "" : "/"}${note.metadata.image}`)
@@ -1867,13 +1725,6 @@ export default class PageBuilder {
         await fs.writeFile(
             path.join(folder, `${note.metadata.id}.html`),
             html
-        );
-
-        const subFolder = path.join(folder, note.metadata.id);
-        await fs.mkdir(subFolder, { recursive: true });
-        await fs.writeFile(
-            path.join(subFolder, "index.html"),
-            buildRedirectStub(notePath, note.metadata.title, config.site.url)
         );
 
     }
@@ -1993,7 +1844,7 @@ export default class PageBuilder {
             topic.metadata.title,
             {
                 description: topic.metadata.summary || `Explore essays and projects related to ${topic.metadata.title} on Thoms Foolery.`,
-                path: `/topics/${topic.metadata.id}.html`,
+                path: `/topics/${topic.metadata.id}`,
                 ogType: "website",
                 noindex: topic.metadata.status === "draft"
             }
@@ -2064,7 +1915,7 @@ export default class PageBuilder {
             project.metadata.title,
             {
                 description: project.metadata.summary || `Case study and technical overview of ${project.metadata.title}.`,
-                path: `/projects/${project.metadata.id}.html`,
+                path: `/projects/${project.metadata.id}`,
                 ogType: "website",
                 image: project.metadata.image,
                 noindex: project.metadata.status === "draft"
@@ -2111,7 +1962,7 @@ export default class PageBuilder {
             theme.metadata.title,
             {
                 description: theme.metadata.summary || `Essays and reflections exploring the theme of ${theme.metadata.title}.`,
-                path: `/themes/${theme.metadata.id}.html`,
+                path: `/themes/${theme.metadata.id}`,
                 ogType: "website",
                 noindex: theme.metadata.status === "draft"
             }
@@ -2146,7 +1997,7 @@ export default class PageBuilder {
             col.metadata.title,
             {
                 description: col.metadata.summary || `Curated collection: ${col.metadata.title}.`,
-                path: `/collections/${col.metadata.id}.html`,
+                path: `/collections/${col.metadata.id}`,
                 ogType: "website",
                 noindex: col.metadata.status === "draft"
             }
@@ -2169,7 +2020,7 @@ export default class PageBuilder {
         const rawDate = tweet.metadata.created || "2026-09-14";
         const dateStr = rawDate instanceof Date ? rawDate.toISOString().split('T')[0] : String(rawDate);
         const createdIso = `${dateStr}T08:00:00-02:30`;
-        const canonicalUrl = `${siteUrl}/tweets/${tweet.metadata.id}.html`;
+        const canonicalUrl = `${siteUrl}/tweets/${tweet.metadata.id}`;
         const ogImage = `${siteUrl}/images/og-card.jpg`;
         const wordsCount = String(tweet.body || "").trim().split(/\s+/).filter(Boolean).length;
         const articleSchema = this.buildArticleJsonLd({
@@ -2221,7 +2072,7 @@ export default class PageBuilder {
             tweet.metadata.title,
             {
                 description: tweet.metadata.summary || `Archived tweet and notes: ${tweet.metadata.title}.`,
-                path: `/tweets/${tweet.metadata.id}.html`,
+                path: `/tweets/${tweet.metadata.id}`,
                 ogType: "article",
                 noindex: tweet.metadata.status === "draft"
             }
@@ -2254,7 +2105,7 @@ export default class PageBuilder {
             item.metadata.title,
             {
                 description: item.metadata.summary || `${item.metadata.title} — recommended ${item.metadata.type} in the Thoms Foolery library.`,
-                path: `/library/${this.getPlural(item.metadata.type)}/${item.metadata.id}.html`,
+                path: `/library/${this.getPlural(item.metadata.type)}/${item.metadata.id}`,
                 ogType: "website",
                 noindex: item.metadata.status === "draft"
             }
@@ -2331,7 +2182,7 @@ export default class PageBuilder {
         const rawDate = item.metadata.created || new Date().toISOString().split('T')[0];
         const dateStr = rawDate instanceof Date ? rawDate.toISOString().split('T')[0] : String(rawDate);
         const createdIso = `${dateStr}T08:00:00-02:30`;
-        const canonicalUrl = `${siteUrl}/shit-list/${item.metadata.id}.html`;
+        const canonicalUrl = `${siteUrl}/shit-list/${item.metadata.id}`;
         const ogImage = `${siteUrl}/images/og-card.jpg`;
         const wordsCount = String(item.body || "").trim().split(/\s+/).filter(Boolean).length;
         const articleSchema = this.buildArticleJsonLd({
@@ -2378,7 +2229,7 @@ export default class PageBuilder {
             item.metadata.title,
             {
                 description: item.metadata.summary || `Critical review of ${item.metadata.title} on The Shit List.`,
-                path: `/shit-list/${item.metadata.id}.html`,
+                path: `/shit-list/${item.metadata.id}`,
                 ogType: "article",
                 noindex: item.metadata.status === "draft"
             }
@@ -2415,7 +2266,7 @@ export default class PageBuilder {
             item.metadata.title,
             {
                 description: item.metadata.summary || `${item.metadata.title} — TV Show notes in the Thoms Foolery library.`,
-                path: `/tv-shows/${item.metadata.id}.html`,
+                path: `/tv-shows/${item.metadata.id}`,
                 ogType: "website",
                 noindex: item.metadata.status === "draft"
             }
@@ -2561,22 +2412,22 @@ export default class PageBuilder {
                     {
                         kind: "Essay",
                         title: "The Quiet Cost of \"Low Support Needs\"",
-                        url: "/articles/the-quiet-cost-of-low-support-needs.html"
+                        url: "/articles/the-quiet-cost-of-low-support-needs"
                     },
                     {
                         kind: "Essay",
                         title: "When Mister Rogers Gets an Instagram Account",
-                        url: "/articles/when-mister-rogers-gets-an-instagram-account.html"
+                        url: "/articles/when-mister-rogers-gets-an-instagram-account"
                     },
                     {
                         kind: "Essay",
                         title: "The Grade 9 French Test: Zero Marks and My Dad's College Certificate",
-                        url: "/articles/my-story-with-the-grade-9-french-test.html"
+                        url: "/articles/my-story-with-the-grade-9-french-test"
                     },
                     {
                         kind: "Essay",
                         title: "The Breath I Didn't Know I Was Missing: Sleep Apnea, Medical Stigma & CPAP",
-                        url: "/articles/my-story-with-medical-stigma-and-advocacy.html"
+                        url: "/articles/my-story-with-medical-stigma-and-advocacy"
                     }
                 ]
             },
@@ -2660,35 +2511,35 @@ export default class PageBuilder {
                     {
                         kind: "Case Study",
                         title: "Surviving the Akira Ransomware Attack: 14 Days of Bare-Metal Triage",
-                        url: "/articles/my-story-with-the-akira-ransomware-attack.html",
+                        url: "/articles/my-story-with-the-akira-ransomware-attack",
                         desc: "Zero-ransom bare-metal recovery from an active ransomware attack at a remote mine site, from physical switch containment to clean reimaging.",
                         why: "Mine IT Coordinator · Disaster Recovery"
                     },
                     {
                         kind: "Architecture",
                         title: "The White-Box Server Blueprint: Replacing an $80,000 MSP Quote",
-                        url: "/articles/sensible-infrastructure-and-white-box-servers.html",
+                        url: "/articles/sensible-infrastructure-and-white-box-servers",
                         desc: "Why commodity Proxmox nodes, ZFS replication, and shelf-ready warm spares beat bloated enterprise vendor lock-in.",
                         why: "Infrastructure Architecture · Cost Engineering"
                     },
                     {
                         kind: "Consulting",
                         title: "Rethinking Team Chat: Why Discord Often Beats Slack and Teams",
-                        url: "/articles/discord-vs-corporate-comms.html",
+                        url: "/articles/discord-vs-corporate-comms",
                         desc: "A practical comparison of persistent channels, voice rooms, and webhook workflows for small technical teams.",
                         why: "Systems & IT Consulting · Comms Design"
                     },
                     {
                         kind: "Workshop",
                         title: "DIY Product Photography: Shooting Laser-Engraved Slate with a Sony a6400 and Darktable",
-                        url: "/articles/diy-product-photography-sony-a6400-darktable.html",
+                        url: "/articles/diy-product-photography-sony-a6400-darktable",
                         desc: "Building a repeatable, glare-free tabletop product photography pipeline for EtchCentric on open-source Linux tools.",
                         why: "EtchCentric Studio · Production Workflow"
                     },
                     {
                         kind: "Workplace",
                         title: "The Quiet Cost of \"Low Support Needs\"",
-                        url: "/articles/the-quiet-cost-of-low-support-needs.html",
+                        url: "/articles/the-quiet-cost-of-low-support-needs",
                         desc: "How workplace rigidity turns reasonable accommodation requests into quiet burnout when someone is articulate enough to mask the strain.",
                         why: "Workplace Culture · Self-Advocacy"
                     }
@@ -2713,21 +2564,21 @@ export default class PageBuilder {
                     {
                         kind: "Data Pipeline",
                         title: "Building a Self-Sustaining Discord Community with Python, SQLite & Live Sports Feeds",
-                        url: "/articles/building-a-comprehensive-discord-ecosystem.html",
+                        url: "/articles/building-a-comprehensive-discord-ecosystem",
                         desc: "The automated Python + SQLite architecture powering live MLB/NHL/NFL telemetry embeds—the same sports-data thinking behind the browser analyzers.",
                         why: "Write-Up ↔ Sports Trend Analyzers"
                     },
                     {
                         kind: "Engine",
                         title: "Why Everything on This Site Connects: The Project Atlas Manifesto",
-                        url: "/articles/manifesto.html",
+                        url: "/articles/manifesto",
                         desc: "How a zero-dependency Node.js compiler turns Markdown frontmatter into a static digital garden, client search index, and live knowledge graph.",
                         why: "Architecture Essay ↔ Knowledge Graph"
                     },
                     {
                         kind: "Modeling",
                         title: "The Great Clock Mistake: Why We Should Wait Until Spring for Permanent Standard Time",
-                        url: "/articles/the-case-for-permanent-standard-time.html",
+                        url: "/articles/the-case-for-permanent-standard-time",
                         desc: "Sunrise-hour analysis and solar-noon geometry for Newfoundland's half-hour timezone, translating seasonal daylight curves into plain policy math.",
                         why: "Essay ↔ Quantitative Modeling"
                     },
@@ -2835,7 +2686,7 @@ export default class PageBuilder {
                     {
                         kind: "Core System",
                         title: "Project Atlas Manifesto",
-                        url: "/articles/manifesto.html",
+                        url: "/articles/manifesto",
                         desc: "The site you're reading: written about as an essay, architected from scratch in zero-dependency Node.js, and used daily as an interactive tool.",
                         why: "Article + Software + Engineering Craft"
                     },
@@ -3114,7 +2965,7 @@ export default class PageBuilder {
         }
         return tags.map(tag => {
             const slug = slugifyTag(tag);
-            return `<a href="/tags/${slug}.html" class="tag-pill">#${tag}</a>`;
+            return `<a href="/tags/${slug}" class="tag-pill">#${tag}</a>`;
         }).join(" ");
     }
 

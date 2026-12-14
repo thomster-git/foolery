@@ -36,7 +36,7 @@ related:
   - manifesto
 ---
 
-If you've spent any time on YouTube or TikTok in the autism advocacy space, you've probably seen Kaelynn Partlow's videos. To be clear, this isn't a hit piece. I actually like a lot of her work; I recently [cited one of her Shorts](/articles/the-quiet-cost-of-low-support-needs.html) because she is genuinely good at putting plain language to everyday social friction. She is articulate, composed, and skilled at breaking complicated dynamics down into bite-sized clips. Most of her content carries a familiar cadence: *Here is something I struggle with, and here is how I learned to navigate it.*
+If you've spent any time on YouTube or TikTok in the autism advocacy space, you've probably seen Kaelynn Partlow's videos. To be clear, this isn't a hit piece. I actually like a lot of her work; I recently [cited one of her Shorts](/articles/the-quiet-cost-of-low-support-needs) because she is genuinely good at putting plain language to everyday social friction. She is articulate, composed, and skilled at breaking complicated dynamics down into bite-sized clips. Most of her content carries a familiar cadence: *Here is something I struggle with, and here is how I learned to navigate it.*
 
 When you mostly encounter someone through sixty-second clips like that, your brain quietly fills in the backstory. Because the broader context rarely comes up in those standalone videos, it is easy to assume she reverse-engineered adulthood the hard way, fumbling through her teens and twenties without a map, getting bruised by systems that weren't built for her, and piecing together a survival guide through sheer trial and error.
 

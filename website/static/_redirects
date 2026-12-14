@@ -1,0 +1,90 @@
+# Cloudflare Pages HTTP 301 Redirects
+# Resolves legacy indexed URLs, retired slugs, and .html aliases in a single clean 301 hop
+# without colliding static stub files shadowing Cloudflare Pages' pretty URL router.
+
+# Legacy retired URLs (fixes GSC 404 errors)
+/watch-parties.html /tools/ 301
+/watch-parties /tools/ 301
+/watch-parties/ /tools/ 301
+/vods.html /live/ 301
+/vods /live/ 301
+/vods/ /live/ 301
+/projects/discord-ai-bot /articles/building-a-comprehensive-discord-ecosystem 301
+/projects/discord-ai-bot.html /articles/building-a-comprehensive-discord-ecosystem 301
+/projects/discord-ai-bot/ /articles/building-a-comprehensive-discord-ecosystem 301
+/tools/blue-jays /tools/baseball-trend-analyzer/ 301
+/tools/blue-jays/ /tools/baseball-trend-analyzer/ 301
+/tools/blue-jays.html /tools/baseball-trend-analyzer/ 301
+
+# Consolidated legacy article slug
+/articles/my-story-with-everything-is-connected /articles/manifesto 301
+/articles/my-story-with-everything-is-connected.html /articles/manifesto 301
+/articles/my-story-with-everything-is-connected/ /articles/manifesto 301
+
+# Legacy .html aliases for directory-backed pages
+/now.html /now/ 301
+/tools.html /tools/ 301
+/interests.html /interests/ 301
+/hire.html /hire/ 301
+/tools/twitter-db.html /tools/twitter-db/ 301
+/tools/ocarina.html /tools/ocarina/ 301
+/tools/sports-betting.html /tools/sports-betting/ 301
+/tools/ffx-tracker.html /tools/ffx-tracker/ 301
+/tools/gta-v-tracker.html /tools/gta-v-tracker/ 301
+/tools/dragonwilds-tracker.html /tools/dragonwilds-tracker/ 301
+/tools/tier-list.html /tools/tier-list/ 301
+/tools/umpire-simulator.html /tools/umpire-simulator/ 301
+/tools/f1-championship-calculator.html /tools/f1-championship-calculator/ 301
+/tools/stream-schedule.html /tools/stream-schedule/ 301
+/tools/osrs-bank-skilling.html /tools/osrs-bank-skilling/ 301
+/tools/nhl-trend-analyzer.html /tools/nhl-trend-analyzer/ 301
+/tools/nfl-trend-analyzer.html /tools/nfl-trend-analyzer/ 301
+/tools/baseball-trend-analyzer.html /tools/baseball-trend-analyzer/ 301
+/tools/postseason-baseball-analyzer.html /tools/postseason-baseball-analyzer/ 301
+
+# Tool deep-link convenience aliases
+/tools/dragonwilds-profile /tools/dragonwilds-tracker/#stats 301
+/tools/dragonwilds-profile/ /tools/dragonwilds-tracker/#stats 301
+/tools/dragonwilds-profile.html /tools/dragonwilds-tracker/#stats 301
+/tools/ocarina-chart /tools/ocarina/#chart 301
+/tools/ocarina-chart/ /tools/ocarina/#chart 301
+/tools/ocarina-chart.html /tools/ocarina/#chart 301
+/tools/ocarina/chart /tools/ocarina/#chart 301
+/tools/ocarina/chart/ /tools/ocarina/#chart 301
+/tools/ocarina/chart.html /tools/ocarina/#chart 301
+/tools/ocarina-tuner /tools/ocarina/#tuner 301
+/tools/ocarina-tuner/ /tools/ocarina/#tuner 301
+/tools/ocarina-tuner.html /tools/ocarina/#tuner 301
+/tools/ocarina/tuner /tools/ocarina/#tuner 301
+/tools/ocarina/tuner/ /tools/ocarina/#tuner 301
+/tools/ocarina/tuner.html /tools/ocarina/#tuner 301
+/tools/ocarina-songs /tools/ocarina/#songs 301
+/tools/ocarina-songs/ /tools/ocarina/#songs 301
+/tools/ocarina-songs.html /tools/ocarina/#songs 301
+/tools/ocarina/songs /tools/ocarina/#songs 301
+/tools/ocarina/songs/ /tools/ocarina/#songs 301
+/tools/ocarina/songs.html /tools/ocarina/#songs 301
+/tools/ocarina-songbook /tools/ocarina/#songs 301
+/tools/ocarina-songbook/ /tools/ocarina/#songs 301
+/tools/ocarina-songbook.html /tools/ocarina/#songs 301
+/tools/ocarina/songbook /tools/ocarina/#songs 301
+/tools/ocarina/songbook/ /tools/ocarina/#songs 301
+/tools/ocarina/songbook.html /tools/ocarina/#songs 301
+/tools/ocarina-oot /tools/ocarina/#oot 301
+/tools/ocarina-oot/ /tools/ocarina/#oot 301
+/tools/ocarina-oot.html /tools/ocarina/#oot 301
+/tools/ocarina/oot /tools/ocarina/#oot 301
+/tools/ocarina/oot/ /tools/ocarina/#oot 301
+/tools/ocarina/oot.html /tools/ocarina/#oot 301
+/tools/ocarina-overlay /tools/ocarina/?popout=oot&bg=transparent 301
+/tools/ocarina-overlay/ /tools/ocarina/?popout=oot&bg=transparent 301
+/tools/ocarina-overlay.html /tools/ocarina/?popout=oot&bg=transparent 301
+/tools/ocarina/overlay /tools/ocarina/?popout=oot&bg=transparent 301
+/tools/ocarina/overlay/ /tools/ocarina/?popout=oot&bg=transparent 301
+/tools/ocarina/overlay.html /tools/ocarina/?popout=oot&bg=transparent 301
+/tools/ocarina-stream /tools/ocarina/?popout=oot&bg=transparent 301
+/tools/ocarina-stream/ /tools/ocarina/?popout=oot&bg=transparent 301
+/tools/ocarina-stream.html /tools/ocarina/?popout=oot&bg=transparent 301
+/tools/ocarina/stream /tools/ocarina/?popout=oot&bg=transparent 301
+/tools/ocarina/stream/ /tools/ocarina/?popout=oot&bg=transparent 301
+/tools/ocarina/stream.html /tools/ocarina/?popout=oot&bg=transparent 301

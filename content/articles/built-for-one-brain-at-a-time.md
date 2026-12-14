@@ -85,7 +85,7 @@ Even strategies that work for a while rarely stay locked in forever, because the
 
 For a long time, the outside world never sees that internal strain, and if you grow up undiagnosed, you barely recognize it yourself.
 
-In [The Quiet Cost of "Low Support Needs"](/articles/the-quiet-cost-of-low-support-needs.html), I wrote about how misleading that label really is: having "low support needs" doesn't dial down the intensity of your symptoms; it only minimizes how much those symptoms inconvenience the people around you. Once you learn that asking for small adjustments gets treated like being difficult, you stop asking and absorb the cost in private.
+In [The Quiet Cost of "Low Support Needs"](/articles/the-quiet-cost-of-low-support-needs), I wrote about how misleading that label really is: having "low support needs" doesn't dial down the intensity of your symptoms; it only minimizes how much those symptoms inconvenience the people around you. Once you learn that asking for small adjustments gets treated like being difficult, you stop asking and absorb the cost in private.
 
 Being AuDHD adds an extra layer of camouflage to that trap, because each set of traits helps hide the other until the bill comes due (when ADHD is spotted first, studies like Amir Miodovnik's 2015 analysis in *Pediatrics* show autism recognition is delayed by an average of three years because one presentation obscures the other). Many late-identified AuDHD adults spend decades getting by on intelligence and cross-compensation: covering for executive dysfunction with urgency and rigid structure, pushing through sensory overload on bursts of novelty or willpower, and paying for all of it behind closed doors.
 

@@ -54,22 +54,22 @@ export default class Router {
 
     getUrl(type, id) {
         if (type === "field-note") {
-            return `/field-notes/${id}.html`;
+            return `/field-notes/${id}`;
         }
         if (type === "shit-list") {
-            return `/shit-list/${id}.html`;
+            return `/shit-list/${id}`;
         }
         if (type === "wishlist") {
             return `/wishlist/#${id}`;
         }
         if (type === "tv-show") {
-            return `/tv-shows/${id}.html`;
+            return `/tv-shows/${id}`;
         }
         const libraryTypes = ["book", "company", "course", "creator", "game", "hardware", "service", "software", "tool", "website", "documentation", "music", "tv-show"];
         if (libraryTypes.includes(type)) {
-            return `/library/${this.getPlural(type)}/${id}.html`;
+            return `/library/${this.getPlural(type)}/${id}`;
         }
-        return `/${this.getPlural(type)}/${id}.html`;
+        return `/${this.getPlural(type)}/${id}`;
     }
 
     getBreadcrumbParent(type) {

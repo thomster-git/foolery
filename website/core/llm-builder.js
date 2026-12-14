@@ -21,7 +21,7 @@ export default class LLMBuilder {
         if (articles.length > 0) {
             indexMd += `## Essays & Articles\n\n`;
             for (const a of articles) {
-                const absUrl = `${siteUrl}${a.url || `/articles/${a.metadata.id}.html`}`;
+                const absUrl = `${siteUrl}${a.url || `/articles/${a.metadata.id}`}`;
                 const desc = a.metadata.seo_description || a.metadata.summary || "";
                 indexMd += `- [${a.metadata.title}](${absUrl}): ${desc}\n`;
             }
@@ -31,7 +31,7 @@ export default class LLMBuilder {
         if (fieldNotes.length > 0) {
             indexMd += `## Field Notes\n\n`;
             for (const n of fieldNotes) {
-                const absUrl = `${siteUrl}${n.url || `/field-notes/${n.metadata.id}.html`}`;
+                const absUrl = `${siteUrl}${n.url || `/field-notes/${n.metadata.id}`}`;
                 const desc = n.metadata.seo_description || n.metadata.summary || "";
                 indexMd += `- [${n.metadata.title}](${absUrl}): ${desc}\n`;
             }
@@ -41,7 +41,7 @@ export default class LLMBuilder {
         if (projects.length > 0) {
             indexMd += `## Projects\n\n`;
             for (const p of projects) {
-                const absUrl = `${siteUrl}${p.url || `/projects/${p.metadata.id}.html`}`;
+                const absUrl = `${siteUrl}${p.url || `/projects/${p.metadata.id}`}`;
                 indexMd += `- [${p.metadata.title}](${absUrl}): ${p.metadata.summary || ""}\n`;
             }
             indexMd += `\n`;

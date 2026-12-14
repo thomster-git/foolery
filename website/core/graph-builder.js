@@ -396,7 +396,7 @@ export default class GraphBuilder {
                 label: topic.metadata.title,
                 type: "article-topic",
                 parentPillar: "pillar-articles",
-                url: topic.url || `/topics/${topic.metadata.id}.html`,
+                url: topic.url || `/topics/${topic.metadata.id}`,
                 summary: topic.metadata.summary
             });
 
@@ -620,7 +620,7 @@ export default class GraphBuilder {
                 id: `tag-${slug}`,
                 label: `#${slug}`,
                 type: "tag",
-                url: `/tags/${slug}.html`,
+                url: `/tags/${slug}`,
                 summary: `Content tagged with ${slug}`
             });
         });

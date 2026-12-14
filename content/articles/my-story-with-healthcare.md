@@ -26,7 +26,7 @@ related:
 
 If you live in Newfoundland and Labrador, you know that the people working on the front lines of our hospitals and clinics are stretched thin, and you also know that if you don't actively track your own referrals, test results, and symptoms, things can slip into a drawer for months.
 
-Between fifteen years of dealing with recurring macular edema, finally getting tested for [severe sleep apnea](/articles/my-story-with-medical-stigma-and-advocacy.html), and sitting beside family members in hospital rooms, I learned early on that you cannot treat a seven-minute medical appointment passively.
+Between fifteen years of dealing with recurring macular edema, finally getting tested for [severe sleep apnea](/articles/my-story-with-medical-stigma-and-advocacy), and sitting beside family members in hospital rooms, I learned early on that you cannot treat a seven-minute medical appointment passively.
 
 <div class="photo-slot">
 [Photo slot: /images/articles/medical-notes-folder.jpg — Folder of organized appointment questions and printed test logs on a kitchen table]

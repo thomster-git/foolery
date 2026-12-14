@@ -95,4 +95,4 @@ The main reason companies overlook Discord is the default branding: an executive
 
 That is easy to solve if you treat Discord for what it is: your high-velocity digital workshop, not your legal archive. Confidential contracts, medical records, and payroll files belong in encrypted document vaults and backups, not sitting in chat scrollback on *any* platform. Once you lock down the role hierarchy, strip out the consumer clutter, and organize channels around real workflows, teams stop fighting their chat client and actually talk to each other.
 
-For a deeper look at how I wired up a full Python and SQLite bot architecture on top of Discord—with collapsible code deep-dives for every module—see [Building a Comprehensive Discord Ecosystem](/articles/building-a-comprehensive-discord-ecosystem.html).
+For a deeper look at how I wired up a full Python and SQLite bot architecture on top of Discord—with collapsible code deep-dives for every module—see [Building a Comprehensive Discord Ecosystem](/articles/building-a-comprehensive-discord-ecosystem).

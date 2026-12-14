@@ -193,7 +193,7 @@ Because Canada sits at a high northern latitude, summer days are naturally 15.5 
 
 ## Solar Noon & Why Morning Light Matters
 
-Having lived for thirty years with [undiagnosed sleep apnea](/articles/my-story-with-medical-stigma-and-advocacy.html) before getting on CPAP, I learned the hard way that sleep isn't a luxury you can shortchange without paying for it elsewhere. Walking out the front door here in Newfoundland on a dark winter morning to scrape frost off a windshield while your brain hasn't seen a ray of sunlight makes it obvious how heavily the human body depends on dawn cues.
+Having lived for thirty years with [undiagnosed sleep apnea](/articles/my-story-with-medical-stigma-and-advocacy) before getting on CPAP, I learned the hard way that sleep isn't a luxury you can shortchange without paying for it elsewhere. Walking out the front door here in Newfoundland on a dark winter morning to scrape frost off a windshield while your brain hasn't seen a ray of sunlight makes it obvious how heavily the human body depends on dawn cues.
 
 That is why the major sleep and chronobiology societies—the **American Academy of Sleep Medicine** (Rishi et al., *Journal of Clinical Sleep Medicine*, 2020/2024), the **Canadian Sleep Society (CSS)**, the **Canadian Society for Chronobiology (CSC)**, and the **Society for Research on Biological Rhythms** (Roenneberg et al., 2019)—all formally oppose Permanent Daylight Saving Time and endorse **Permanent Standard Time**.
 
