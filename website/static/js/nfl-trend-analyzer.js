@@ -16,9 +16,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     const matchupScoreboard = document.getElementById('matchup-scoreboard');
     const matchupBreakdownGrid = document.getElementById('matchup-breakdown-grid');
     const matchupMathLedger = document.getElementById('matchup-math-ledger');
+    const playoffConfFilter = document.getElementById('playoff-conf-filter');
+    const copyPlayoffBtn = document.getElementById('copy-playoff-btn');
+    const playoffPictureSummary = document.getElementById('playoff-picture-summary');
+    const playoffPictureGrid = document.getElementById('playoff-picture-grid');
     
     let chartInstance = null;
     let allTeamsData = [];
+    let latestPlayoffPicture = null;
     const rawScheduleByTeam = new Map();
     const summaryBoxscoreCache = new Map();
     const enrichedTeams = new Set();
@@ -48,6 +53,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     const STORAGE_KEY_MATCHUP_T2 = 'atlas_nfl_matchup_t2';
     const STORAGE_KEY_MATCHUP_VENUE = 'atlas_nfl_matchup_venue';
     const STORAGE_KEY_MATCHUP_WEIGHT = 'atlas_nfl_matchup_weight';
+    const STORAGE_KEY_PLAYOFF_CONF = 'atlas_nfl_playoff_conf';
+
+    if (playoffConfFilter && localStorage.getItem(STORAGE_KEY_PLAYOFF_CONF)) {
+        const savedPlayoffConf = localStorage.getItem(STORAGE_KEY_PLAYOFF_CONF);
+        if (Array.from(playoffConfFilter.options).some(o => o.value === savedPlayoffConf)) {
+            playoffConfFilter.value = savedPlayoffConf;
+        }
+    }
 
     const urlParams = new URLSearchParams(window.location.search);
     const paramMetric = urlParams.get('metric');
@@ -794,6 +807,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return computeTeamSeries(entry.meta, entry.events);
         });
         renderChart();
+        renderPlayoffPicture();
         renderMatchupPredictor();
     }
 
@@ -975,6 +989,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             if (loading) loading.style.display = 'none';
             renderChart();
+            renderPlayoffPicture();
             renderMatchupPredictor();
             syncUrlParams();
 
@@ -2229,6 +2244,1569 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </div>
             </div>
         `;
+    }
+
+    // =========================================================================
+    // NFL PLAYOFF PICTURE — OFFICIAL TIEBREAKERS & MATHEMATICAL CLINCH ENGINE
+    // =========================================================================
+
+    const PLAYOFF_CATEGORIES = {
+        CLINCHED: 'CLINCHED A PLAYOFF SPOT',
+        IN_THE_HUNT: 'IN THE HUNT',
+        ON_THE_BUBBLE: 'ON THE BUBBLE',
+        ELIMINATED: 'ELIMINATED'
+    };
+
+    const PLAYOFF_TIER_ORDER = [
+        { key: 'CLINCHED', label: PLAYOFF_CATEGORIES.CLINCHED, emptyText: 'No teams in this conference have mathematically clinched a playoff berth yet.' },
+        { key: 'IN_THE_HUNT', label: PLAYOFF_CATEGORIES.IN_THE_HUNT, emptyText: 'No unclinched teams currently occupy seeds #1–#7.' },
+        { key: 'ON_THE_BUBBLE', label: PLAYOFF_CATEGORIES.ON_THE_BUBBLE, emptyText: 'No mathematically alive chasers remain outside the top 7.' },
+        { key: 'ELIMINATED', label: PLAYOFF_CATEGORIES.ELIMINATED, emptyText: 'No teams in this conference have been mathematically eliminated yet.' }
+    ];
+
+    function formatWlt(w, l, t) {
+        return t > 0 ? `${w}-${l}-${t}` : `${w}-${l}`;
+    }
+
+    function getCombinations(arr, k) {
+        if (k === 0) return [[]];
+        if (!Array.isArray(arr) || k < 0 || k > arr.length) return [];
+        if (k === arr.length) return [arr.slice()];
+        const results = [];
+        const chosen = new Array(k);
+        function backtrack(start, depth) {
+            if (depth === k) {
+                results.push(chosen.slice());
+                return;
+            }
+            const limit = arr.length - (k - depth);
+            for (let i = start; i <= limit; i++) {
+                chosen[depth] = arr[i];
+                backtrack(i + 1, depth + 1);
+            }
+        }
+        backtrack(0, 0);
+        return results;
+    }
+
+    function solveDinicMaxFlow(numNodes, source, sink, edgeList) {
+        if (source === sink || numNodes <= 0) return 0;
+        const head = new Array(numNodes).fill(-1);
+        const to = [];
+        const cap = [];
+        const next = [];
+        let edgePtr = 0;
+
+        for (let i = 0; i < edgeList.length; i++) {
+            const [u, v, c] = edgeList[i];
+            if (c <= 0) continue;
+            to.push(v);
+            cap.push(c);
+            next.push(head[u]);
+            head[u] = edgePtr++;
+
+            to.push(u);
+            cap.push(0);
+            next.push(head[v]);
+            head[v] = edgePtr++;
+        }
+
+        const level = new Array(numNodes).fill(-1);
+        const queue = new Array(numNodes).fill(0);
+        const work = new Array(numNodes).fill(-1);
+
+        function bfs() {
+            for (let i = 0; i < numNodes; i++) level[i] = -1;
+            level[source] = 0;
+            let qHead = 0, qTail = 0;
+            queue[qTail++] = source;
+            while (qHead < qTail) {
+                const u = queue[qHead++];
+                for (let e = head[u]; e !== -1; e = next[e]) {
+                    if (cap[e] > 0) {
+                        const v = to[e];
+                        if (level[v] === -1) {
+                            level[v] = level[u] + 1;
+                            queue[qTail++] = v;
+                        }
+                    }
+                }
+            }
+            return level[sink] !== -1;
+        }
+
+        function dfs(u, pushed) {
+            if (pushed === 0 || u === sink) return pushed;
+            for (let e = work[u]; e !== -1; e = next[e], work[u] = e) {
+                const v = to[e];
+                if (cap[e] > 0 && level[v] === level[u] + 1) {
+                    const tr = dfs(v, pushed < cap[e] ? pushed : cap[e]);
+                    if (tr > 0) {
+                        cap[e] -= tr;
+                        cap[e ^ 1] += tr;
+                        return tr;
+                    }
+                }
+            }
+            return 0;
+        }
+
+        let totalFlow = 0;
+        while (bfs()) {
+            for (let i = 0; i < numNodes; i++) work[i] = head[i];
+            while (true) {
+                const pushed = dfs(source, 1000000000);
+                if (pushed === 0) break;
+                totalFlow += pushed;
+            }
+        }
+        return totalFlow;
+    }
+
+    function canNodesAbsorbGames(nodeIds, capMap, games) {
+        for (let i = 0; i < nodeIds.length; i++) {
+            if ((capMap.get(nodeIds[i]) ?? 0) < 0) return false;
+        }
+        const nodeIdx = new Map();
+        for (let i = 0; i < nodeIds.length; i++) nodeIdx.set(nodeIds[i], i);
+
+        const internalGames = [];
+        for (let i = 0; i < games.length; i++) {
+            const g = games[i];
+            if (nodeIdx.has(g.a) && nodeIdx.has(g.b)) {
+                internalGames.push(g);
+            }
+        }
+        const m = internalGames.length;
+        if (m === 0) return true;
+
+        let totalCap = 0;
+        for (let i = 0; i < nodeIds.length; i++) {
+            totalCap += Math.min(2 * m, capMap.get(nodeIds[i]) ?? 0);
+        }
+        if (totalCap < 2 * m) return false;
+
+        const source = 0;
+        const sink = 1;
+        const gameBase = 2;
+        const teamBase = 2 + m;
+        const numNodes = teamBase + nodeIds.length;
+        const edges = [];
+
+        for (let i = 0; i < m; i++) {
+            const g = internalGames[i];
+            const gNode = gameBase + i;
+            edges.push([source, gNode, 2]);
+            edges.push([gNode, teamBase + nodeIdx.get(g.a), 2]);
+            edges.push([gNode, teamBase + nodeIdx.get(g.b), 2]);
+        }
+        for (let i = 0; i < nodeIds.length; i++) {
+            const c = Math.min(2 * m, capMap.get(nodeIds[i]) ?? 0);
+            if (c > 0) edges.push([teamBase + i, sink, c]);
+        }
+
+        return solveDinicMaxFlow(numNodes, source, sink, edges) === 2 * m;
+    }
+
+    function canWitnessNodesReachNeeds(witnessIds, baseWinsMap, reqWinsMap, allConfGames) {
+        const witnessIdx = new Map();
+        for (let i = 0; i < witnessIds.length; i++) witnessIdx.set(witnessIds[i], i);
+
+        const outsideGamesCount = new Array(witnessIds.length).fill(0);
+        const internalDeg = new Array(witnessIds.length).fill(0);
+        const internalGames = [];
+
+        for (let i = 0; i < allConfGames.length; i++) {
+            const g = allConfGames[i];
+            const idxA = witnessIdx.has(g.a) ? witnessIdx.get(g.a) : -1;
+            const idxB = witnessIdx.has(g.b) ? witnessIdx.get(g.b) : -1;
+            if (idxA !== -1 && idxB !== -1) {
+                internalGames.push([idxA, idxB]);
+                internalDeg[idxA]++;
+                internalDeg[idxB]++;
+            } else if (idxA !== -1) {
+                outsideGamesCount[idxA]++;
+            } else if (idxB !== -1) {
+                outsideGamesCount[idxB]++;
+            }
+        }
+
+        const needs = new Array(witnessIds.length).fill(0);
+        let totalNeed = 0;
+        for (let i = 0; i < witnessIds.length; i++) {
+            const tid = witnessIds[i];
+            const guaranteed = (baseWinsMap.get(tid) || 0) + 2 * outsideGamesCount[i];
+            const req = reqWinsMap.get(tid) || 0;
+            const remNeed = Math.max(0, req - guaranteed);
+            if (remNeed > 2 * internalDeg[i]) return false;
+            needs[i] = remNeed;
+            totalNeed += remNeed;
+        }
+
+        if (totalNeed === 0) return true;
+        const m = internalGames.length;
+        if (totalNeed > 2 * m) return false;
+
+        const source = 0;
+        const sink = 1;
+        const gameBase = 2;
+        const teamBase = 2 + m;
+        const numNodes = teamBase + witnessIds.length;
+        const edges = [];
+
+        for (let i = 0; i < m; i++) {
+            const [ia, ib] = internalGames[i];
+            const gNode = gameBase + i;
+            edges.push([source, gNode, 2]);
+            edges.push([gNode, teamBase + ia, 2]);
+            edges.push([gNode, teamBase + ib, 2]);
+        }
+        for (let i = 0; i < witnessIds.length; i++) {
+            if (needs[i] > 0) edges.push([teamBase + i, sink, needs[i]]);
+        }
+
+        return solveDinicMaxFlow(numNodes, source, sink, edges) === totalNeed;
+    }
+
+    function computeNflPlayoffPicture(teams, options = {}) {
+        const inputTeams = Array.isArray(teams) ? teams : [];
+        const baseSeasonGames = Number.isFinite(options.seasonGames) && options.seasonGames > 0
+            ? Math.floor(options.seasonGames)
+            : 17;
+
+        const teamById = new Map();
+        let maxObservedGP = 0;
+        inputTeams.forEach(t => {
+            if (!t || t.id === undefined || t.id === null) return;
+            const idStr = String(t.id);
+            const fallbackMeta = nflTeams.find(nt => String(nt.id) === idStr);
+            const divisionId = t.divisionId || t.division || (fallbackMeta && fallbackMeta.division) || '';
+            const leagueId = t.leagueId || t.conf || (fallbackMeta && fallbackMeta.conf) || (divisionId.startsWith('NFC') ? 'NFC' : 'AFC');
+            const rawGames = Array.isArray(t.rawGames) ? t.rawGames : [];
+            if (rawGames.length > maxObservedGP) maxObservedGP = rawGames.length;
+
+            teamById.set(idStr, {
+                id: t.id,
+                idStr,
+                name: t.name || (fallbackMeta && fallbackMeta.name) || `Team #${idStr}`,
+                color: t.color || (fallbackMeta && fallbackMeta.color) || '#64748b',
+                divisionId,
+                leagueId,
+                rawGames,
+                inlineRemainingGames: Array.isArray(t.remainingGames) ? t.remainingGames : null
+            });
+        });
+
+        const seasonGames = Math.max(baseSeasonGames, maxObservedGP);
+
+        // 1. Extract & deduplicate remaining regular-season head-to-head matchups
+        const maxRemByTeam = new Map();
+        teamById.forEach((t, idStr) => {
+            maxRemByTeam.set(idStr, Math.max(0, seasonGames - t.rawGames.length));
+        });
+
+        const candidateGamesMap = new Map();
+        const addCandidateGame = (rawA, rawB, eventId = '', dateStr = '') => {
+            const a = String(rawA || '');
+            const b = String(rawB || '');
+            if (!a || !b || a === b || !teamById.has(a) || !teamById.has(b)) return;
+            const minId = a < b ? a : b;
+            const maxId = a < b ? b : a;
+            const pairKey = `${minId}_${maxId}`;
+            const dedupeKey = eventId && !/^future-/i.test(String(eventId))
+                ? `ev:${eventId}`
+                : (dateStr ? `dt:${pairKey}:${dateStr}` : `seq:${pairKey}:${candidateGamesMap.size}`);
+
+            if (candidateGamesMap.has(dedupeKey)) {
+                candidateGamesMap.get(dedupeKey).reports++;
+            } else {
+                candidateGamesMap.set(dedupeKey, {
+                    a: minId,
+                    b: maxId,
+                    date: dateStr || '',
+                    reports: 1
+                });
+            }
+        };
+
+        if (Array.isArray(options.remainingGames)) {
+            options.remainingGames.forEach((rg, idx) => {
+                if (!rg) return;
+                if (Array.isArray(rg)) {
+                    addCandidateGame(rg[0], rg[1], `opt-${idx}`, '');
+                } else {
+                    addCandidateGame(rg.team1Id ?? rg.a, rg.team2Id ?? rg.b, rg.id || `opt-${idx}`, rg.date || '');
+                }
+            });
+        } else if (options.scheduleMap && typeof options.scheduleMap.forEach === 'function') {
+            options.scheduleMap.forEach((entry, tid) => {
+                const evs = entry && Array.isArray(entry.events) ? entry.events : [];
+                evs.forEach(e => {
+                    if (!e || !e.seasonType) return;
+                    const isReg = String(e.seasonType.id) === '2' || Number(e.seasonType.type) === 2;
+                    if (!isReg) return;
+                    const comp = Array.isArray(e.competitions) ? e.competitions[0] : null;
+                    if (!comp) return;
+                    const isCompleted = Boolean(comp.status && comp.status.type && comp.status.type.completed);
+                    if (isCompleted) return;
+                    const comps = Array.isArray(comp.competitors) ? comp.competitors : [];
+                    if (comps.length < 2) return;
+                    const id1 = comps[0] && (comps[0].id ?? (comps[0].team && comps[0].team.id));
+                    const id2 = comps[1] && (comps[1].id ?? (comps[1].team && comps[1].team.id));
+                    if (id1 !== undefined && id2 !== undefined) {
+                        addCandidateGame(id1, id2, e.id ? String(e.id) : '', e.date || '');
+                    } else if (tid) {
+                        const opp = comps.find(c => String(c.id ?? (c.team && c.team.id)) !== String(tid));
+                        if (opp) addCandidateGame(tid, opp.id ?? (opp.team && opp.team.id), e.id ? String(e.id) : '', e.date || '');
+                    }
+                });
+            });
+        } else {
+            teamById.forEach((t, idStr) => {
+                if (!t.inlineRemainingGames) return;
+                t.inlineRemainingGames.forEach((rg, idx) => {
+                    const oppId = typeof rg === 'object' ? (rg.oppId ?? rg.team2Id ?? rg.id) : rg;
+                    const evId = (typeof rg === 'object' && rg.gameId) ? rg.gameId : '';
+                    const dt = (typeof rg === 'object' && rg.date) ? rg.date : `inline-${idx}`;
+                    addCandidateGame(idStr, oppId, evId, dt);
+                });
+            });
+        }
+
+        const sortedCandidates = Array.from(candidateGamesMap.values()).sort((x, y) => {
+            if (y.reports !== x.reports) return y.reports - x.reports;
+            if (x.date && y.date && x.date !== y.date) return x.date < y.date ? -1 : 1;
+            return `${x.a}-${x.b}`.localeCompare(`${y.a}-${y.b}`);
+        });
+
+        const scheduledRemCount = new Map();
+        teamById.forEach((_t, idStr) => scheduledRemCount.set(idStr, 0));
+
+        const remainingSchedule = [];
+        for (let i = 0; i < sortedCandidates.length; i++) {
+            const cg = sortedCandidates[i];
+            const remA = scheduledRemCount.get(cg.a) || 0;
+            const remB = scheduledRemCount.get(cg.b) || 0;
+            if (remA < (maxRemByTeam.get(cg.a) || 0) && remB < (maxRemByTeam.get(cg.b) || 0)) {
+                remainingSchedule.push({ a: cg.a, b: cg.b, date: cg.date });
+                scheduledRemCount.set(cg.a, remA + 1);
+                scheduledRemCount.set(cg.b, remB + 1);
+            }
+        }
+
+        // 2. Build complete Standings Profiles for all teams
+        const profiles = new Map();
+        teamById.forEach((t, idStr) => {
+            let wins = 0, losses = 0, ties = 0;
+            let divWins = 0, divLosses = 0, divTies = 0;
+            let confWins = 0, confLosses = 0, confTies = 0;
+            let totalPF = 0, totalPA = 0, confNetPoints = 0;
+            const h2h = new Map();
+            const opponentsPlayed = [];
+
+            for (let i = 0; i < t.rawGames.length; i++) {
+                const g = t.rawGames[i];
+                const pf = Number(g.pf) || 0;
+                const pa = Number(g.pa) || 0;
+                const oppId = String(g.oppId || '');
+                const oppMeta = teamById.get(oppId);
+
+                totalPF += pf;
+                totalPA += pa;
+
+                let resHW = 0;
+                if (pf > pa) { wins++; resHW = 2; }
+                else if (pf < pa) { losses++; resHW = 0; }
+                else { ties++; resHW = 1; }
+
+                if (oppId) {
+                    if (!h2h.has(oppId)) h2h.set(oppId, { wins: 0, losses: 0, ties: 0, halfWins: 0, gp: 0 });
+                    const rec = h2h.get(oppId);
+                    rec.gp++;
+                    rec.halfWins += resHW;
+                    if (resHW === 2) rec.wins++;
+                    else if (resHW === 0) rec.losses++;
+                    else rec.ties++;
+
+                    opponentsPlayed.push({ oppId, resHW });
+                }
+
+                if (oppMeta && oppMeta.divisionId === t.divisionId) {
+                    if (resHW === 2) divWins++;
+                    else if (resHW === 0) divLosses++;
+                    else divTies++;
+                }
+                if (oppMeta && oppMeta.leagueId === t.leagueId) {
+                    if (resHW === 2) confWins++;
+                    else if (resHW === 0) confLosses++;
+                    else confTies++;
+                    confNetPoints += (pf - pa);
+                }
+            }
+
+            const gp = wins + losses + ties;
+            const halfWins = 2 * wins + ties;
+            const divGP = divWins + divLosses + divTies;
+            const divHalfWins = 2 * divWins + divTies;
+            const confGP = confWins + confLosses + confTies;
+            const confHalfWins = 2 * confWins + confTies;
+
+            const remTotal = maxRemByTeam.get(idStr) || 0;
+            const remScheduled = scheduledRemCount.get(idStr) || 0;
+            const remUnscheduled = Math.max(0, remTotal - remScheduled);
+
+            profiles.set(idStr, {
+                id: t.id,
+                idStr,
+                name: t.name,
+                color: t.color,
+                divisionId: t.divisionId,
+                leagueId: t.leagueId,
+                gp,
+                wins,
+                losses,
+                ties,
+                halfWins,
+                effectiveWins: halfWins / 2,
+                winPct: gp > 0 ? halfWins / (2 * gp) : 0,
+                recordStr: formatWlt(wins, losses, ties),
+                divWins,
+                divLosses,
+                divTies,
+                divGP,
+                divHalfWins,
+                divWinPct: divGP > 0 ? divHalfWins / (2 * divGP) : 0,
+                divRecordStr: formatWlt(divWins, divLosses, divTies),
+                confWins,
+                confLosses,
+                confTies,
+                confGP,
+                confHalfWins,
+                confWinPct: confGP > 0 ? confHalfWins / (2 * confGP) : 0,
+                confRecordStr: formatWlt(confWins, confLosses, confTies),
+                totalPF,
+                totalPA,
+                netPoints: totalPF - totalPA,
+                confNetPoints,
+                h2h,
+                opponentsPlayed,
+                sov: 0,
+                sos: 0,
+                remTotal,
+                remScheduled,
+                remUnscheduled,
+                remDiv: 0,
+                remConf: 0,
+                remOutConf: 0,
+                remVsOpponent: new Map(),
+                maxPossibleWins: wins + remTotal,
+                maxRecordStr: formatWlt(wins + remTotal, losses, ties),
+                minRecordStr: formatWlt(wins, losses + remTotal, ties)
+            });
+        });
+
+        // Populate remaining schedule breakdowns & SOV / SOS
+        for (let i = 0; i < remainingSchedule.length; i++) {
+            const g = remainingSchedule[i];
+            const pA = profiles.get(g.a);
+            const pB = profiles.get(g.b);
+            if (!pA || !pB) continue;
+
+            pA.remVsOpponent.set(g.b, (pA.remVsOpponent.get(g.b) || 0) + 1);
+            pB.remVsOpponent.set(g.a, (pB.remVsOpponent.get(g.a) || 0) + 1);
+
+            if (pA.divisionId === pB.divisionId) {
+                pA.remDiv++;
+                pB.remDiv++;
+            }
+            if (pA.leagueId === pB.leagueId) {
+                pA.remConf++;
+                pB.remConf++;
+            } else {
+                pA.remOutConf++;
+                pB.remOutConf++;
+            }
+        }
+
+        profiles.forEach(p => {
+            let sovNum = 0, sovDen = 0;
+            let sosNum = 0, sosDen = 0;
+            for (let i = 0; i < p.opponentsPlayed.length; i++) {
+                const { oppId, resHW } = p.opponentsPlayed[i];
+                const opp = profiles.get(oppId);
+                if (!opp || opp.gp === 0) continue;
+                sosNum += opp.halfWins;
+                sosDen += 2 * opp.gp;
+                if (resHW === 2) {
+                    sovNum += opp.halfWins;
+                    sovDen += 2 * opp.gp;
+                }
+            }
+            p.sov = sovDen > 0 ? sovNum / sovDen : 0;
+            p.sos = sosDen > 0 ? sosNum / sosDen : 0;
+        });
+
+        // 3. Official NFL Tiebreaker Helpers
+        const EPS = 1e-9;
+
+        function narrowByMetric(group, metricFn) {
+            const vals = new Array(group.length);
+            let maxVal = -Infinity;
+            for (let i = 0; i < group.length; i++) {
+                const v = metricFn(group[i]);
+                if (v === null || v === undefined || Number.isNaN(v)) return null;
+                vals[i] = v;
+                if (v > maxVal) maxVal = v;
+            }
+            const top = [];
+            for (let i = 0; i < group.length; i++) {
+                if (maxVal - vals[i] <= EPS) top.push(group[i]);
+            }
+            if (top.length === group.length) return null;
+            return top;
+        }
+
+        function computeCommonGamesPct(club, groupSet, commonOpps) {
+            let hw = 0, gp = 0;
+            for (let i = 0; i < club.opponentsPlayed.length; i++) {
+                const item = club.opponentsPlayed[i];
+                if (!groupSet.has(item.oppId) && commonOpps.has(item.oppId)) {
+                    hw += item.resHW;
+                    gp++;
+                }
+            }
+            return gp >= 4 ? (hw / (2 * gp)) : null;
+        }
+
+        function getSharedCommonOpponents(group) {
+            const groupSet = new Set(group.map(c => c.idStr));
+            let shared = null;
+            for (let i = 0; i < group.length; i++) {
+                const opps = new Set();
+                const played = group[i].opponentsPlayed;
+                for (let j = 0; j < played.length; j++) {
+                    const oid = played[j].oppId;
+                    if (!groupSet.has(oid)) opps.add(oid);
+                }
+                if (shared === null) {
+                    shared = opps;
+                } else {
+                    for (const oid of Array.from(shared)) {
+                        if (!opps.has(oid)) shared.delete(oid);
+                    }
+                }
+            }
+            return { groupSet, commonOpps: shared || new Set() };
+        }
+
+        // Official NFL Division Tiebreaker (selects #1 team from a group of same-division clubs)
+        function selectTopDivisionClub(candidates) {
+            let pool = candidates.slice();
+            while (pool.length > 1) {
+                let narrowed = null;
+
+                // Step 0: Overall Win %
+                narrowed = narrowByMetric(pool, c => c.winPct);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 1: Head-to-Head win % in games among the tied clubs
+                const poolIds = pool.map(c => c.idStr);
+                narrowed = narrowByMetric(pool, c => {
+                    let hw = 0, gp = 0;
+                    for (let i = 0; i < poolIds.length; i++) {
+                        if (poolIds[i] === c.idStr) continue;
+                        const rec = c.h2h.get(poolIds[i]);
+                        if (rec) { hw += rec.halfWins; gp += rec.gp; }
+                    }
+                    return gp > 0 ? (hw / (2 * gp)) : null;
+                });
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 2: Division win %
+                narrowed = narrowByMetric(pool, c => c.divGP > 0 ? c.divWinPct : null);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 3: Common games win % (minimum of 4 common games)
+                const { groupSet, commonOpps } = getSharedCommonOpponents(pool);
+                if (commonOpps.size > 0) {
+                    narrowed = narrowByMetric(pool, c => computeCommonGamesPct(c, groupSet, commonOpps));
+                    if (narrowed) { pool = narrowed; continue; }
+                }
+
+                // Step 4: Conference win %
+                narrowed = narrowByMetric(pool, c => c.confGP > 0 ? c.confWinPct : null);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 5: Strength of Victory (SOV)
+                narrowed = narrowByMetric(pool, c => c.sov);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 6: Strength of Schedule (SOS)
+                narrowed = narrowByMetric(pool, c => c.sos);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 7: Net points in conference games
+                narrowed = narrowByMetric(pool, c => c.confNetPoints);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 8: Net points in all games
+                narrowed = narrowByMetric(pool, c => c.netPoints);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 9: Total points scored
+                narrowed = narrowByMetric(pool, c => c.totalPF);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Deterministic fallback
+                pool.sort((a, b) => a.name.localeCompare(b.name));
+                return pool[0];
+            }
+            return pool[0];
+        }
+
+        // Official NFL Conference / Wild Card Tiebreaker (input has at most 1 club per division)
+        function selectTopWildCardClub(candidates) {
+            let pool = candidates.slice();
+            while (pool.length > 1) {
+                let narrowed = null;
+
+                // Step 0: Overall Win %
+                narrowed = narrowByMetric(pool, c => c.winPct);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 1: Head-to-Head (2-club direct H2H; 3+-club H2H Sweep only!)
+                if (pool.length === 2) {
+                    const [c1, c2] = pool;
+                    const rec = c1.h2h.get(c2.idStr);
+                    if (rec && rec.gp > 0 && rec.wins !== rec.losses) {
+                        return rec.wins > rec.losses ? c1 : c2;
+                    }
+                } else {
+                    // 3+ clubs: Check if one club defeated ALL others in pool
+                    let sweeper = null;
+                    for (let i = 0; i < pool.length; i++) {
+                        const c = pool[i];
+                        let beatAll = true;
+                        for (let j = 0; j < pool.length; j++) {
+                            if (i === j) continue;
+                            const rec = c.h2h.get(pool[j].idStr);
+                            if (!rec || rec.gp === 0 || rec.losses > 0 || rec.ties > 0) {
+                                beatAll = false;
+                                break;
+                            }
+                        }
+                        if (beatAll) { sweeper = c; break; }
+                    }
+                    if (sweeper) return sweeper;
+
+                    // Or if any club lost to ALL others in pool (swept out -> eliminate & restart)
+                    const unswept = [];
+                    let sweptAny = false;
+                    for (let i = 0; i < pool.length; i++) {
+                        const c = pool[i];
+                        let lostToAll = true;
+                        for (let j = 0; j < pool.length; j++) {
+                            if (i === j) continue;
+                            const rec = c.h2h.get(pool[j].idStr);
+                            if (!rec || rec.gp === 0 || rec.losses < rec.gp) {
+                                lostToAll = false;
+                                break;
+                            }
+                        }
+                        if (lostToAll) sweptAny = true;
+                        else unswept.push(c);
+                    }
+                    if (sweptAny && unswept.length > 0 && unswept.length < pool.length) {
+                        pool = unswept;
+                        continue;
+                    }
+                }
+
+                // Step 2: Conference win %
+                narrowed = narrowByMetric(pool, c => c.confGP > 0 ? c.confWinPct : null);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 3: Common games win % (minimum of 4 common games)
+                const { groupSet, commonOpps } = getSharedCommonOpponents(pool);
+                if (commonOpps.size > 0) {
+                    narrowed = narrowByMetric(pool, c => computeCommonGamesPct(c, groupSet, commonOpps));
+                    if (narrowed) { pool = narrowed; continue; }
+                }
+
+                // Step 4: Strength of Victory (SOV)
+                narrowed = narrowByMetric(pool, c => c.sov);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 5: Strength of Schedule (SOS)
+                narrowed = narrowByMetric(pool, c => c.sos);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 6: Net points in conference games
+                narrowed = narrowByMetric(pool, c => c.confNetPoints);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 7: Net points in all games
+                narrowed = narrowByMetric(pool, c => c.netPoints);
+                if (narrowed) { pool = narrowed; continue; }
+
+                // Step 8: Total points scored
+                narrowed = narrowByMetric(pool, c => c.totalPF);
+                if (narrowed) { pool = narrowed; continue; }
+
+                pool.sort((a, b) => a.name.localeCompare(b.name));
+                return pool[0];
+            }
+            return pool[0];
+        }
+
+        // 4. Conference Seeding & Schedule-Aware Mathematical Clinch / Elimination Evaluation
+        function evaluateConference(confName) {
+            const confTeams = [];
+            profiles.forEach(p => {
+                if (p.leagueId === confName) confTeams.push(p);
+            });
+
+            if (confTeams.length === 0) {
+                return {
+                    conference: confName,
+                    playoffSpots: 0,
+                    seeds: [],
+                    categories: {
+                        CLINCHED: [],
+                        IN_THE_HUNT: [],
+                        ON_THE_BUBBLE: [],
+                        ELIMINATED: []
+                    }
+                };
+            }
+
+            const byDiv = new Map();
+            confTeams.forEach(t => {
+                if (!byDiv.has(t.divisionId)) byDiv.set(t.divisionId, []);
+                byDiv.get(t.divisionId).push(t);
+            });
+            const confDivIds = Array.from(byDiv.keys()).sort();
+
+            // Rank each division 1..4 using official NFL Division Tiebreakers
+            const rankedDivQueues = new Map();
+            const divLeaders = [];
+            confDivIds.forEach(divId => {
+                const rem = byDiv.get(divId).slice();
+                const ordered = [];
+                let rank = 1;
+                while (rem.length > 0) {
+                    const top = selectTopDivisionClub(rem);
+                    top.divisionRank = rank++;
+                    ordered.push(top);
+                    rem.splice(rem.indexOf(top), 1);
+                }
+                if (ordered.length > 0) divLeaders.push(ordered[0]);
+                rankedDivQueues.set(divId, ordered.slice(1));
+            });
+
+            // Rank Division Champions #1..#4
+            const seededTeams = [];
+            const remLeaders = divLeaders.slice();
+            while (remLeaders.length > 0) {
+                const topLeader = selectTopWildCardClub(remLeaders);
+                topLeader.isDivisionLeader = true;
+                seededTeams.push(topLeader);
+                remLeaders.splice(remLeaders.indexOf(topLeader), 1);
+            }
+
+            // Rank Non-Division-Champions #5..#16 (filtering to highest remaining club per division first)
+            while (true) {
+                const topPerDiv = [];
+                confDivIds.forEach(divId => {
+                    const q = rankedDivQueues.get(divId);
+                    if (q && q.length > 0) topPerDiv.push(q[0]);
+                });
+                if (topPerDiv.length === 0) break;
+                const nextWildCard = selectTopWildCardClub(topPerDiv);
+                nextWildCard.isDivisionLeader = false;
+                seededTeams.push(nextWildCard);
+                rankedDivQueues.get(nextWildCard.divisionId).shift();
+            }
+
+            const playoffSpots = Math.min(7, seededTeams.length);
+            const wildCardSpots = Math.max(0, playoffSpots - confDivIds.length);
+            const allLeagueFinished = Array.from(profiles.values()).every(p => p.remTotal === 0);
+            const allConfFinished = confTeams.every(p => p.remTotal === 0);
+
+            seededTeams.forEach((t, idx) => {
+                t.seed = idx + 1;
+                t.isPlayoffSeed = t.seed <= playoffSpots;
+                t.isWildCardSeed = !t.isDivisionLeader && t.isPlayoffSeed;
+            });
+
+            const confIdSet = new Set(confTeams.map(t => t.idStr));
+            const intraConfRemainingGames = remainingSchedule.filter(g => confIdSet.has(g.a) && confIdSet.has(g.b));
+
+            // Dual Knockout Check: used for BOTH Clinched (tWinsOut=false) and Controls Destiny (tWinsOut=true)
+            function evaluateKnockoutScenario(T, tWinsOut) {
+                if (allConfFinished && allLeagueFinished) {
+                    const knockedOut = T.seed > playoffSpots;
+                    return {
+                        knockedOut,
+                        clinchedDiv: T.isDivisionLeader,
+                        clinchedSeed1: T.seed === 1
+                    };
+                }
+
+                const tHalfWins = T.halfWins + (tWinsOut ? 2 * T.remTotal : 0);
+                const confOthers = confTeams.filter(u => u.idStr !== T.idStr);
+                const confGamesNoT = intraConfRemainingGames.filter(g => g.a !== T.idStr && g.b !== T.idStr);
+
+                const degNoT = new Map();
+                confOthers.forEach(u => degNoT.set(u.idStr, 0));
+                for (let i = 0; i < confGamesNoT.length; i++) {
+                    const g = confGamesNoT[i];
+                    degNoT.set(g.a, (degNoT.get(g.a) || 0) + 1);
+                    degNoT.set(g.b, (degNoT.get(g.b) || 0) + 1);
+                }
+
+                // Guaranteed half-wins for rival u before distributing confGamesNoT
+                const baseWinsMap = new Map();
+                const maxWinsMap = new Map();
+                confOthers.forEach(u => {
+                    const vsT = u.remVsOpponent.get(T.idStr) || 0;
+                    const winsFromT = tWinsOut ? 0 : 2 * vsT;
+                    const outsideConfWins = 2 * (u.remOutConf + u.remUnscheduled);
+                    const baseHW = u.halfWins + winsFromT + outsideConfWins;
+                    baseWinsMap.set(u.idStr, baseHW);
+                    maxWinsMap.set(u.idStr, baseHW + 2 * (degNoT.get(u.idStr) || 0));
+                });
+
+                const capableDivAtTie = confOthers.filter(u => u.divisionId === T.divisionId && (maxWinsMap.get(u.idStr) || 0) >= tHalfWins);
+                const capableConfAtTie = confOthers.filter(u => (maxWinsMap.get(u.idStr) || 0) >= tHalfWins);
+
+                const reqWinsMap = new Map();
+                confOthers.forEach(u => {
+                    let req = tHalfWins;
+                    const bothFullSeason = (T.gp + T.remTotal) === (u.gp + u.remTotal);
+                    if (bothFullSeason) {
+                        const vsT = u.remVsOpponent.get(T.idStr) || 0;
+                        const h2hT = (T.h2h.get(u.idStr)?.halfWins || 0) + (tWinsOut ? 2 * vsT : 0);
+                        const h2hU = (u.h2h.get(T.idStr)?.halfWins || 0) + (tWinsOut ? 0 : 2 * vsT);
+
+                        if (u.divisionId === T.divisionId) {
+                            if (capableDivAtTie.length === 1 && capableDivAtTie[0].idStr === u.idStr) {
+                                if (h2hT > h2hU) {
+                                    req = tHalfWins + 1;
+                                } else if (h2hT === h2hU && (T.divGP + T.remDiv) === (u.divGP + u.remDiv)) {
+                                    const tWorstDiv = T.divHalfWins + (tWinsOut ? 2 * T.remDiv : 0);
+                                    const uRemDivNoT = Math.max(0, u.remDiv - vsT);
+                                    const uWinsFromT = tWinsOut ? 0 : 2 * vsT;
+                                    const uAllowedNonTGain = Math.max(0, tHalfWins - u.halfWins - uWinsFromT);
+                                    const uBestDiv = u.divHalfWins + uWinsFromT + Math.min(2 * uRemDivNoT, uAllowedNonTGain);
+                                    if (tWorstDiv > uBestDiv) req = tHalfWins + 1;
+                                }
+                            }
+                        } else {
+                            const tWorstConf = T.confHalfWins + (tWinsOut ? 2 * T.remConf : 0);
+                            const uRemConfNoT = Math.max(0, u.remConf - vsT);
+                            const uWinsFromT = tWinsOut ? 0 : 2 * vsT;
+                            const uAllowedNonTGain = Math.max(0, tHalfWins - u.halfWins - uWinsFromT);
+                            const uBestConf = u.confHalfWins + uWinsFromT + Math.min(2 * uRemConfNoT, uAllowedNonTGain);
+
+                            if (capableConfAtTie.length === 1 && capableConfAtTie[0].idStr === u.idStr && (h2hT + h2hU) > 0 && h2hT > h2hU) {
+                                req = tHalfWins + 1;
+                            } else if (h2hU === 0 && (T.confGP + T.remConf) === (u.confGP + u.remConf) && tWorstConf > uBestConf) {
+                                req = tHalfWins + 1;
+                            }
+                        }
+                    }
+                    reqWinsMap.set(u.idStr, req);
+                });
+
+                const eligible = confOthers
+                    .filter(u => (maxWinsMap.get(u.idStr) || 0) >= (reqWinsMap.get(u.idStr) || 0))
+                    .sort((a, b) => {
+                        const slackA = (maxWinsMap.get(a.idStr) || 0) - (reqWinsMap.get(a.idStr) || 0);
+                        const slackB = (maxWinsMap.get(b.idStr) || 0) - (reqWinsMap.get(b.idStr) || 0);
+                        return slackB - slackA;
+                    });
+
+                const eligByDiv = new Map();
+                confDivIds.forEach(d => eligByDiv.set(d, []));
+                eligible.forEach(u => eligByDiv.get(u.divisionId).push(u.idStr));
+
+                const myDivElig = eligByDiv.get(T.divisionId) || [];
+                if (myDivElig.length === 0) {
+                    return {
+                        knockedOut: false,
+                        clinchedDiv: true,
+                        clinchedSeed1: eligible.length === 0
+                    };
+                }
+
+                if (wildCardSpots === 0) {
+                    return {
+                        knockedOut: true,
+                        clinchedDiv: false,
+                        clinchedSeed1: false
+                    };
+                }
+
+                const otherDivPools = confDivIds
+                    .filter(d => d !== T.divisionId)
+                    .map(d => eligByDiv.get(d) || [])
+                    .filter(pool => pool.length >= 2);
+
+                const pools = [myDivElig, ...otherDivPools];
+                const suffixMaxExtras = new Array(pools.length + 1).fill(0);
+                for (let i = pools.length - 1; i >= 0; i--) {
+                    suffixMaxExtras[i] = suffixMaxExtras[i + 1] + Math.max(0, pools[i].length - 1);
+                }
+
+                if (suffixMaxExtras[0] < wildCardSpots) {
+                    return {
+                        knockedOut: false,
+                        clinchedDiv: false,
+                        clinchedSeed1: false
+                    };
+                }
+
+                const chosenSizes = new Array(pools.length).fill(0);
+
+                function testActiveCombos(poolIdx, accIds) {
+                    if (poolIdx === pools.length) {
+                        return canWitnessNodesReachNeeds(accIds, baseWinsMap, reqWinsMap, confGamesNoT);
+                    }
+                    const sz = chosenSizes[poolIdx];
+                    if (sz === 0) return testActiveCombos(poolIdx + 1, accIds);
+                    const combos = getCombinations(pools[poolIdx], sz);
+                    for (let i = 0; i < combos.length; i++) {
+                        if (testActiveCombos(poolIdx + 1, accIds.concat(combos[i]))) {
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+
+                function searchPartitions(idx, remExtras) {
+                    if (remExtras > suffixMaxExtras[idx]) return false;
+                    if (idx === pools.length) {
+                        return remExtras === 0 ? testActiveCombos(0, []) : false;
+                    }
+                    const maxE = Math.min(remExtras, pools[idx].length - 1);
+                    if (idx === 0) {
+                        // Prefer smaller witness sets first (fastest to satisfy)
+                        for (let e = 0; e <= maxE; e++) {
+                            chosenSizes[0] = 1 + e;
+                            if (searchPartitions(1, remExtras - e)) return true;
+                        }
+                        chosenSizes[0] = 0;
+                        return false;
+                    } else {
+                        // Option A: 0 teams from this division (0 wild-card blockers)
+                        chosenSizes[idx] = 0;
+                        if (searchPartitions(idx + 1, remExtras)) return true;
+                        // Option B: 1 + e teams from this division (e >= 1 wild-card blockers)
+                        for (let e = 1; e <= maxE; e++) {
+                            chosenSizes[idx] = 1 + e;
+                            if (searchPartitions(idx + 1, remExtras - e)) return true;
+                        }
+                        chosenSizes[idx] = 0;
+                        return false;
+                    }
+                }
+
+                const knockedOut = searchPartitions(0, wildCardSpots);
+                return {
+                    knockedOut,
+                    clinchedDiv: false,
+                    clinchedSeed1: false
+                };
+            }
+
+            // Mathematical Elimination Check (best case for T: T wins all remaining games)
+            function evaluateEliminationScenario(T) {
+                if (allConfFinished && allLeagueFinished) {
+                    return T.seed > playoffSpots;
+                }
+
+                const tMaxHalfWins = T.halfWins + 2 * T.remTotal;
+                const confOthers = confTeams.filter(u => u.idStr !== T.idStr);
+                const confGamesNoT = intraConfRemainingGames.filter(g => g.a !== T.idStr && g.b !== T.idStr);
+
+                const degNoT = new Map();
+                confOthers.forEach(u => degNoT.set(u.idStr, 0));
+                for (let i = 0; i < confGamesNoT.length; i++) {
+                    const g = confGamesNoT[i];
+                    degNoT.set(g.a, (degNoT.get(g.a) || 0) + 1);
+                    degNoT.set(g.b, (degNoT.get(g.b) || 0) + 1);
+                }
+
+                const divRivals = confOthers.filter(u => u.divisionId === T.divisionId);
+                const capableDivRivals = divRivals.filter(r => {
+                    const remNoT = Math.max(0, r.remTotal - (r.remVsOpponent.get(T.idStr) || 0));
+                    return r.halfWins + 2 * remNoT >= tMaxHalfWins;
+                });
+                const capableConfRivals = confOthers.filter(u => {
+                    const remNoT = Math.max(0, u.remTotal - (u.remVsOpponent.get(T.idStr) || 0));
+                    return u.halfWins + 2 * remNoT >= tMaxHalfWins;
+                });
+
+                const capDivMap = new Map();
+                const capWCMap = new Map();
+
+                confOthers.forEach(u => {
+                    let maxAllowedTotal = tMaxHalfWins;
+                    const bothFullSeason = (T.gp + T.remTotal) === (u.gp + u.remTotal);
+                    if (bothFullSeason) {
+                        const vsT = u.remVsOpponent.get(T.idStr) || 0;
+                        const h2hTBest = (T.h2h.get(u.idStr)?.halfWins || 0) + 2 * vsT;
+                        const h2hUFinal = u.h2h.get(T.idStr)?.halfWins || 0;
+
+                        if (u.divisionId === T.divisionId) {
+                            if (capableDivRivals.length === 1 && capableDivRivals[0].idStr === u.idStr) {
+                                if (h2hUFinal > h2hTBest) {
+                                    maxAllowedTotal = tMaxHalfWins - 1;
+                                } else if (h2hUFinal === h2hTBest && (T.divGP + T.remDiv) === (u.divGP + u.remDiv)) {
+                                    const tBestDiv = T.divHalfWins + 2 * T.remDiv;
+                                    const uRemNoT = Math.max(0, u.remTotal - vsT);
+                                    const uRemDivNoT = Math.max(0, u.remDiv - vsT);
+                                    const uNeededGain = Math.max(0, tMaxHalfWins - u.halfWins);
+                                    const uDroppedHalfLosses = Math.max(0, 2 * uRemNoT - uNeededGain);
+                                    const uMinDiv = u.divHalfWins + Math.max(0, 2 * uRemDivNoT - uDroppedHalfLosses);
+                                    if (uMinDiv > tBestDiv) maxAllowedTotal = tMaxHalfWins - 1;
+                                }
+                            }
+                        } else {
+                            const tBestConf = T.confHalfWins + 2 * T.remConf;
+                            const uRemNoT = Math.max(0, u.remTotal - vsT);
+                            const uRemConfNoT = Math.max(0, u.remConf - vsT);
+                            const uNeededGain = Math.max(0, tMaxHalfWins - u.halfWins);
+                            const uDroppedHalfLosses = Math.max(0, 2 * uRemNoT - uNeededGain);
+                            const uMinConf = u.confHalfWins + Math.max(0, 2 * uRemConfNoT - uDroppedHalfLosses);
+
+                            if (capableConfRivals.length === 1 && capableConfRivals[0].idStr === u.idStr && h2hUFinal > h2hTBest) {
+                                maxAllowedTotal = tMaxHalfWins - 1;
+                            } else if (h2hTBest === 0 && (T.confGP + T.remConf) === (u.confGP + u.remConf) && uMinConf > tBestConf) {
+                                maxAllowedTotal = tMaxHalfWins - 1;
+                            }
+                        }
+                    }
+
+                    const capGain = maxAllowedTotal - u.halfWins;
+                    capWCMap.set(u.idStr, capGain);
+                    if (u.divisionId === T.divisionId) {
+                        capDivMap.set(u.idStr, capGain);
+                    }
+                });
+
+                // Path 1: Can T still win its own division?
+                const divRivalIds = divRivals.map(r => r.idStr);
+                if (canNodesAbsorbGames(divRivalIds, capDivMap, confGamesNoT)) {
+                    return false;
+                }
+
+                // Path 2: Can T still claim one of the Wild Card spots?
+                if (wildCardSpots <= 0) return true;
+                const maxAllowedExtras = wildCardSpots - 1;
+
+                const forcedIds = [];
+                const forcedCountByDiv = new Map();
+                confDivIds.forEach(d => forcedCountByDiv.set(d, 0));
+
+                confOthers.forEach(u => {
+                    if ((capWCMap.get(u.idStr) ?? 0) < 0) {
+                        forcedIds.push(u.idStr);
+                        forcedCountByDiv.set(u.divisionId, (forcedCountByDiv.get(u.divisionId) || 0) + 1);
+                    }
+                });
+
+                let usedExtras = 0;
+                confDivIds.forEach(d => {
+                    usedExtras += Math.max(0, (forcedCountByDiv.get(d) || 0) - 1);
+                });
+                if (usedExtras > maxAllowedExtras) return true;
+
+                const remExtraBudget = maxAllowedExtras - usedExtras;
+                const optionalThreats = confOthers
+                    .filter(u => {
+                        const c = capWCMap.get(u.idStr) ?? 0;
+                        return c >= 0 && 2 * (degNoT.get(u.idStr) || 0) > c;
+                    })
+                    .sort((a, b) => {
+                        const sA = (capWCMap.get(a.idStr) ?? 0) - 2 * (degNoT.get(a.idStr) || 0);
+                        const sB = (capWCMap.get(b.idStr) ?? 0) - 2 * (degNoT.get(b.idStr) || 0);
+                        return sA - sB;
+                    });
+
+                const freeDivPools = confDivIds
+                    .filter(d => (forcedCountByDiv.get(d) || 0) === 0)
+                    .map(d => optionalThreats.filter(u => u.divisionId === d).map(u => u.idStr))
+                    .filter(pool => pool.length > 0);
+
+                const allConfOtherIds = confOthers.map(u => u.idStr);
+                const optionalThreatIds = optionalThreats.map(u => u.idStr);
+
+                function searchFreeDivPicks(poolIdx, pickedFreeSet) {
+                    if (poolIdx === freeDivPools.length) {
+                        const remThreats = optionalThreatIds.filter(id => !pickedFreeSet.has(id));
+                        const k = Math.min(remExtraBudget, remThreats.length);
+                        const extraCombos = getCombinations(remThreats, k);
+                        for (let i = 0; i < extraCombos.length; i++) {
+                            const sSet = new Set(forcedIds);
+                            pickedFreeSet.forEach(id => sSet.add(id));
+                            const ec = extraCombos[i];
+                            for (let j = 0; j < ec.length; j++) sSet.add(ec[j]);
+                            const bIds = allConfOtherIds.filter(id => !sSet.has(id));
+                            if (canNodesAbsorbGames(bIds, capWCMap, confGamesNoT)) {
+                                return true; // Feasible Wild Card outcome found -> NOT eliminated!
+                            }
+                        }
+                        return false;
+                    }
+
+                    const pool = freeDivPools[poolIdx];
+                    for (let i = 0; i < pool.length; i++) {
+                        pickedFreeSet.add(pool[i]);
+                        if (searchFreeDivPicks(poolIdx + 1, pickedFreeSet)) return true;
+                        pickedFreeSet.delete(pool[i]);
+                    }
+                    return false;
+                }
+
+                const aliveForWildCard = searchFreeDivPicks(0, new Set());
+                return !aliveForWildCard;
+            }
+
+            const seed7Team = seededTeams[Math.min(playoffSpots - 1, seededTeams.length - 1)];
+            const seed8Team = seededTeams.length > playoffSpots ? seededTeams[playoffSpots] : null;
+
+            const categories = {
+                CLINCHED: [],
+                IN_THE_HUNT: [],
+                ON_THE_BUBBLE: [],
+                ELIMINATED: []
+            };
+
+            const enrichedSeeds = seededTeams.map(t => {
+                const clinchEval = evaluateKnockoutScenario(t, false);
+                const clinchedPlayoffs = !clinchEval.knockedOut;
+                const clinchedDivision = clinchedPlayoffs && clinchEval.clinchedDiv;
+                const clinchedTopSeed = clinchedPlayoffs && clinchEval.clinchedSeed1;
+
+                const eliminated = clinchedPlayoffs ? false : evaluateEliminationScenario(t);
+                const controlsDestiny = clinchedPlayoffs
+                    ? true
+                    : (eliminated ? false : !evaluateKnockoutScenario(t, true).knockedOut);
+
+                let categoryKey = 'IN_THE_HUNT';
+                if (clinchedPlayoffs) {
+                    categoryKey = 'CLINCHED';
+                } else if (eliminated) {
+                    categoryKey = 'ELIMINATED';
+                } else if (t.seed <= playoffSpots) {
+                    categoryKey = 'IN_THE_HUNT';
+                } else {
+                    categoryKey = 'ON_THE_BUBBLE';
+                }
+
+                let clinchLevel = null;
+                if (clinchedTopSeed) clinchLevel = 'TOP_SEED';
+                else if (clinchedDivision) clinchLevel = 'DIVISION';
+                else if (clinchedPlayoffs) clinchLevel = 'PLAYOFFS';
+
+                // Cutline comparison (games ahead of #8 for top-7 seeds, games behind #7 for #8+ seeds)
+                let cutlineGames = 0;
+                if (t.seed <= playoffSpots && seed8Team) {
+                    cutlineGames = ((t.halfWins - seed8Team.halfWins) - (t.gp - seed8Team.gp)) / 2;
+                } else if (t.seed > playoffSpots && seed7Team) {
+                    cutlineGames = ((seed7Team.halfWins - t.halfWins) - (seed7Team.gp - t.gp)) / 2;
+                }
+
+                const entry = {
+                    id: t.id,
+                    name: t.name,
+                    color: t.color,
+                    divisionId: t.divisionId,
+                    leagueId: t.leagueId,
+                    seed: t.seed,
+                    divisionRank: t.divisionRank,
+                    isDivisionLeader: t.isDivisionLeader,
+                    isWildCardSeed: t.isWildCardSeed,
+                    gp: t.gp,
+                    wins: t.wins,
+                    losses: t.losses,
+                    ties: t.ties,
+                    winPct: t.winPct,
+                    recordStr: t.recordStr,
+                    divRecordStr: t.divRecordStr,
+                    confRecordStr: t.confRecordStr,
+                    netPoints: t.netPoints,
+                    sov: t.sov,
+                    sos: t.sos,
+                    gamesRemaining: t.remTotal,
+                    maxRecordStr: t.maxRecordStr,
+                    minRecordStr: t.minRecordStr,
+                    clinchedPlayoffs,
+                    clinchedDivision,
+                    clinchedTopSeed,
+                    clinchLevel,
+                    controlsDestiny,
+                    eliminated,
+                    cutlineGames,
+                    categoryKey,
+                    category: PLAYOFF_CATEGORIES[categoryKey]
+                };
+
+                categories[categoryKey].push(entry);
+                return entry;
+            });
+
+            return {
+                conference: confName,
+                playoffSpots,
+                wildCardSpots,
+                seeds: enrichedSeeds,
+                categories
+            };
+        }
+
+        const afc = evaluateConference('AFC');
+        const nfc = evaluateConference('NFC');
+
+        let totalTeamGameEntries = 0;
+        profiles.forEach(p => { totalTeamGameEntries += p.gp; });
+        const approxCompletedGames = Math.round(totalTeamGameEntries / 2);
+
+        return {
+            seasonGames,
+            approxCompletedGames,
+            remainingScheduledMatchups: remainingSchedule.length,
+            categoriesMeta: PLAYOFF_CATEGORIES,
+            conferences: {
+                AFC: afc,
+                NFC: nfc
+            },
+            totals: {
+                clinched: afc.categories.CLINCHED.length + nfc.categories.CLINCHED.length,
+                inTheHunt: afc.categories.IN_THE_HUNT.length + nfc.categories.IN_THE_HUNT.length,
+                onTheBubble: afc.categories.ON_THE_BUBBLE.length + nfc.categories.ON_THE_BUBBLE.length,
+                eliminated: afc.categories.ELIMINATED.length + nfc.categories.ELIMINATED.length
+            }
+        };
+    }
+
+    window.computeNflPlayoffPicture = computeNflPlayoffPicture;
+
+    function formatOrdinal(n) {
+        if (n === 1) return '1st';
+        if (n === 2) return '2nd';
+        if (n === 3) return '3rd';
+        return `${n}th`;
+    }
+
+    function escapeHtmlText(str) {
+        return String(str ?? '').replace(/[&<>"']/g, ch => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[ch]));
+    }
+
+    function renderStatusTagsHtml(teamEntry) {
+        const tags = [];
+        const divShort = escapeHtmlText(teamEntry.divisionId.replace(/^(AFC|NFC)/, '$1 '));
+        tags.push(`<span class="nfl-playoff-tag">${formatOrdinal(teamEntry.divisionRank)} ${divShort}</span>`);
+
+        if (teamEntry.clinchedTopSeed) {
+            tags.push(`<span class="nfl-playoff-tag tag-clinch">★ #1 SEED &amp; BYE</span>`);
+        } else if (teamEntry.clinchedDivision) {
+            tags.push(`<span class="nfl-playoff-tag tag-clinch">👑 CLINCHED DIV</span>`);
+        } else if (teamEntry.clinchedPlayoffs) {
+            tags.push(`<span class="nfl-playoff-tag tag-clinch">✓ CLINCHED BERTH</span>`);
+        } else if (teamEntry.eliminated) {
+            tags.push(`<span class="nfl-playoff-tag tag-elim">MAX ${escapeHtmlText(teamEntry.maxRecordStr)}</span>`);
+        } else {
+            if (teamEntry.isDivisionLeader) {
+                tags.push(`<span class="nfl-playoff-tag tag-destiny">DIV LEADER</span>`);
+            } else if (teamEntry.isWildCardSeed) {
+                tags.push(`<span class="nfl-playoff-tag tag-destiny">WILD CARD</span>`);
+            }
+            if (teamEntry.controlsDestiny) {
+                tags.push(`<span class="nfl-playoff-tag tag-destiny">CONTROLS DESTINY</span>`);
+            } else {
+                const gbText = teamEntry.cutlineGames > 0
+                    ? `${teamEntry.cutlineGames.toFixed(1).replace(/\.0$/, '')}G BACK`
+                    : `NEEDS TIEBREAKER`;
+                tags.push(`<span class="nfl-playoff-tag tag-bubble">${gbText}</span>`);
+            }
+        }
+        return tags.join('');
+    }
+
+    function renderPlayoffPicture() {
+        if (!playoffPictureGrid || !playoffPictureSummary) return;
+        if (!allTeamsData || allTeamsData.length === 0) return;
+
+        const picture = computeNflPlayoffPicture(allTeamsData, {
+            seasonGames: 17,
+            scheduleMap: rawScheduleByTeam
+        });
+        latestPlayoffPicture = picture;
+
+        const confFilter = playoffConfFilter ? playoffConfFilter.value : 'all';
+        const activeConfs = confFilter === 'AFC' ? ['AFC'] : (confFilter === 'NFC' ? ['NFC'] : ['AFC', 'NFC']);
+
+        let sumClinched = 0, sumHunt = 0, sumBubble = 0, sumElim = 0;
+        let maxTeamGP = 0;
+        activeConfs.forEach(cName => {
+            const cObj = picture.conferences[cName];
+            if (!cObj) return;
+            sumClinched += cObj.categories.CLINCHED.length;
+            sumHunt += cObj.categories.IN_THE_HUNT.length;
+            sumBubble += cObj.categories.ON_THE_BUBBLE.length;
+            sumElim += cObj.categories.ELIMINATED.length;
+            cObj.seeds.forEach(s => { if (s.gp > maxTeamGP) maxTeamGP = s.gp; });
+        });
+
+        const scopeLabel = confFilter === 'all' ? 'NFL (AFC + NFC)' : `${confFilter} Conference`;
+        const progressNote = picture.approxCompletedGames === 0
+            ? 'Offseason / Week 1 Baseline (0 completed games)'
+            : `Through ${maxTeamGP} of ${picture.seasonGames} Team Games`;
+
+        playoffPictureSummary.innerHTML = `
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.7rem; font-size: 0.81rem; color: var(--text-muted);">
+                <span><strong>Scope:</strong> ${escapeHtmlText(scopeLabel)} &bull; ${escapeHtmlText(progressNote)}</span>
+                <span>Click any franchise to highlight its season trajectory on the chart above</span>
+            </div>
+            <div class="nfl-playoff-summary-strip">
+                <div class="nfl-playoff-stat-pill" data-tier="CLINCHED">
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--tier-clinched-fg);">${PLAYOFF_CATEGORIES.CLINCHED}</span>
+                    <span style="font-size: 1.45rem; font-weight: 800; color: var(--text-bright); line-height: 1.15;">${sumClinched} <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-muted);">${sumClinched === 1 ? 'team' : 'teams'}</span></span>
+                </div>
+                <div class="nfl-playoff-stat-pill" data-tier="IN_THE_HUNT">
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--tier-hunt-fg);">${PLAYOFF_CATEGORIES.IN_THE_HUNT}</span>
+                    <span style="font-size: 1.45rem; font-weight: 800; color: var(--text-bright); line-height: 1.15;">${sumHunt} <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-muted);">${sumHunt === 1 ? 'team' : 'teams'} (Seeds #1–#7)</span></span>
+                </div>
+                <div class="nfl-playoff-stat-pill" data-tier="ON_THE_BUBBLE">
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--tier-bubble-fg);">${PLAYOFF_CATEGORIES.ON_THE_BUBBLE}</span>
+                    <span style="font-size: 1.45rem; font-weight: 800; color: var(--text-bright); line-height: 1.15;">${sumBubble} <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-muted);">${sumBubble === 1 ? 'team' : 'teams'} (Seeds #8+ Alive)</span></span>
+                </div>
+                <div class="nfl-playoff-stat-pill" data-tier="ELIMINATED">
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--tier-eliminated-fg);">${PLAYOFF_CATEGORIES.ELIMINATED}</span>
+                    <span style="font-size: 1.45rem; font-weight: 800; color: var(--text-bright); line-height: 1.15;">${sumElim} <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-muted);">${sumElim === 1 ? 'team' : 'teams'}</span></span>
+                </div>
+            </div>
+        `;
+
+        const confPanelsHtml = activeConfs.map(confName => {
+            const confData = picture.conferences[confName];
+            if (!confData) return '';
+
+            const tiersHtml = PLAYOFF_TIER_ORDER.map(tierMeta => {
+                const list = confData.categories[tierMeta.key] || [];
+                const captionId = `caption-${confName.toLowerCase()}-${tierMeta.key.toLowerCase()}`;
+
+                let bodyContentHtml = '';
+                if (list.length === 0) {
+                    bodyContentHtml = `<p class="nfl-playoff-empty">${escapeHtmlText(tierMeta.emptyText)}</p>`;
+                } else {
+                    const rowsHtml = list.map(teamEntry => {
+                        const pctDisplay = teamEntry.gp > 0
+                            ? teamEntry.winPct.toFixed(3).replace(/^0/, '')
+                            : '.000';
+                        const diffSign = teamEntry.netPoints > 0 ? '+' : '';
+                        const diffColor = teamEntry.netPoints > 0
+                            ? 'var(--tier-clinched-fg)'
+                            : (teamEntry.netPoints < 0 ? 'var(--tier-eliminated-fg)' : 'var(--text-muted)');
+                        const remDisplay = teamEntry.gamesRemaining === 0 ? 'Final' : `${teamEntry.gamesRemaining}g`;
+
+                        return `
+                            <tr>
+                                <td>
+                                    <span class="nfl-playoff-seed-badge${teamEntry.seed <= 7 ? ' is-top7' : ''}">#${teamEntry.seed}</span>
+                                </td>
+                                <th scope="row">
+                                    <button type="button" class="nfl-playoff-team-btn" data-playoff-team-id="${escapeHtmlText(teamEntry.id)}" title="Highlight ${escapeHtmlText(teamEntry.name)} on the trend chart">
+                                        <span class="nfl-playoff-color-swatch" style="background: ${escapeHtmlText(teamEntry.color)};"></span>
+                                        <span>${escapeHtmlText(teamEntry.name)}</span>
+                                    </button>
+                                    <div class="nfl-playoff-submeta">
+                                        ${renderStatusTagsHtml(teamEntry)}
+                                    </div>
+                                </th>
+                                <td class="num-col">
+                                    <strong style="color: var(--text-bright);">${escapeHtmlText(teamEntry.recordStr)}</strong>
+                                    <div style="font-size: 0.72rem; color: var(--text-dim); font-family: var(--font-mono);">${pctDisplay}</div>
+                                </td>
+                                <td class="num-col hide-narrow" style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);">
+                                    ${escapeHtmlText(teamEntry.confRecordStr)}
+                                    <div style="font-size: 0.69rem; color: var(--text-dim);">Div ${escapeHtmlText(teamEntry.divRecordStr)}</div>
+                                </td>
+                                <td class="num-col hide-narrow" style="font-family: var(--font-mono); font-weight: 700; color: ${diffColor};">
+                                    ${diffSign}${Math.round(teamEntry.netPoints)}
+                                </td>
+                                <td class="num-col" style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);">
+                                    ${remDisplay}
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+
+                    bodyContentHtml = `
+                        <div class="nfl-playoff-table-wrap" role="region" tabindex="0" aria-labelledby="${captionId}">
+                            <table class="nfl-playoff-table">
+                                <caption id="${captionId}" class="visually-hidden">${escapeHtmlText(confName)} — ${escapeHtmlText(tierMeta.label)}</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Seed</th>
+                                        <th scope="col">Team &amp; Scenario</th>
+                                        <th scope="col" class="num-col">W-L</th>
+                                        <th scope="col" class="num-col hide-narrow">Conf / Div</th>
+                                        <th scope="col" class="num-col hide-narrow">Diff</th>
+                                        <th scope="col" class="num-col">Left</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${rowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="nfl-playoff-tier" data-tier="${tierMeta.key}">
+                        <div class="nfl-playoff-tier-header">
+                            <h4 class="nfl-playoff-tier-title">${escapeHtmlText(tierMeta.label)}</h4>
+                            <span class="nfl-playoff-tier-count">${list.length}</span>
+                        </div>
+                        ${bodyContentHtml}
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="nfl-playoff-conf-panel" data-conference="${confName}">
+                    <div class="nfl-playoff-conf-heading">
+                        <h3 style="margin: 0; font-size: 1.2rem; color: var(--text-bright); letter-spacing: -0.01em;">
+                            ${confName} Playoff Picture
+                        </h3>
+                        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+                            Top ${confData.playoffSpots} Make Postseason (4 Div + ${confData.wildCardSpots} WC)
+                        </span>
+                    </div>
+                    ${tiersHtml}
+                </div>
+            `;
+        }).join('');
+
+        playoffPictureGrid.innerHTML = confPanelsHtml;
+    }
+
+    function buildPlayoffPlainTextSummary(picture, confFilter = 'all') {
+        if (!picture) return '';
+        const activeConfs = confFilter === 'AFC' ? ['AFC'] : (confFilter === 'NFC' ? ['NFC'] : ['AFC', 'NFC']);
+        const lines = ['🏈 NFL PLAYOFF PICTURE — PROJECT ATLAS'];
+        activeConfs.forEach(confName => {
+            const conf = picture.conferences[confName];
+            if (!conf) return;
+            lines.push('');
+            lines.push(`=== ${confName} CONFERENCE ===`);
+            PLAYOFF_TIER_ORDER.forEach(tier => {
+                const list = conf.categories[tier.key] || [];
+                lines.push(`${tier.label} (${list.length}):`);
+                if (list.length === 0) {
+                    lines.push('  • None');
+                } else {
+                    list.forEach(t => {
+                        const note = t.clinchedTopSeed ? ' [Clinched #1 Seed]'
+                            : t.clinchedDivision ? ' [Clinched Div]'
+                            : t.clinchedPlayoffs ? ' [Clinched Berth]'
+                            : t.eliminated ? ` [Eliminated • Max ${t.maxRecordStr}]`
+                            : t.controlsDestiny ? ' [Controls Destiny]'
+                            : ` [${t.cutlineGames.toFixed(1).replace(/\.0$/, '')}g back]`;
+                        lines.push(`  #${t.seed} ${t.name} (${t.recordStr}, ${t.divisionId})${note}`);
+                    });
+                }
+            });
+        });
+        lines.push('');
+        lines.push('https://thomsfoolery.com/tools/nfl-trend-analyzer/');
+        return lines.join('\n');
+    }
+
+    if (playoffConfFilter) {
+        playoffConfFilter.addEventListener('change', () => {
+            localStorage.setItem(STORAGE_KEY_PLAYOFF_CONF, playoffConfFilter.value);
+            renderPlayoffPicture();
+        });
+    }
+
+    if (playoffPictureGrid) {
+        playoffPictureGrid.addEventListener('click', (evt) => {
+            let node = evt && evt.target ? evt.target : null;
+            let chosenTeamId = null;
+            while (node && node !== playoffPictureGrid) {
+                if (typeof node.getAttribute === 'function') {
+                    const attr = node.getAttribute('data-playoff-team-id');
+                    if (attr) {
+                        chosenTeamId = attr;
+                        break;
+                    }
+                }
+                node = node.parentNode;
+            }
+            if (!chosenTeamId || !teamSelect) return;
+
+            teamSelect.value = String(chosenTeamId);
+            localStorage.setItem(STORAGE_KEY_TEAM, String(chosenTeamId));
+            syncUrlParams();
+            renderChart();
+            enrichTeamWithBoxscores(chosenTeamId);
+            const chartEl = document.getElementById('trendChart');
+            if (chartEl && typeof chartEl.scrollIntoView === 'function') {
+                chartEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+    }
+
+    if (copyPlayoffBtn) {
+        copyPlayoffBtn.addEventListener('click', async () => {
+            if (!latestPlayoffPicture && allTeamsData.length > 0) {
+                renderPlayoffPicture();
+            }
+            const confFilter = playoffConfFilter ? playoffConfFilter.value : 'all';
+            const text = buildPlayoffPlainTextSummary(latestPlayoffPicture, confFilter);
+            if (!text) return;
+
+            let copied = false;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    copied = true;
+                } catch (e) {}
+            }
+            if (!copied) {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    copied = true;
+                } catch (e) {}
+                document.body.removeChild(temp);
+            }
+
+            const origHtml = copyPlayoffBtn.innerHTML;
+            copyPlayoffBtn.innerHTML = `<span>✓ Playoff Picture Copied!</span>`;
+            copyPlayoffBtn.style.borderColor = '#10b981';
+            copyPlayoffBtn.style.color = '#10b981';
+            setTimeout(() => {
+                copyPlayoffBtn.innerHTML = origHtml;
+                copyPlayoffBtn.style.borderColor = '';
+                copyPlayoffBtn.style.color = '';
+            }, 2200);
+        });
     }
 
     if (matchupTeam1Select) {

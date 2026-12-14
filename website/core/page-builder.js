@@ -2600,13 +2600,13 @@ export default class PageBuilder {
                     },
                     {
                         kind: "Beta",
-                        title: "F1 2026 Championship Clinch Calculator",
-                        url: "/tools/f1-championship-calculator/"
+                        title: "NFL & NHL Live Trend Analyzers",
+                        url: "/tools/nfl-trend-analyzer/"
                     },
                     {
-                        kind: "Beta",
-                        title: "MLB / NHL / NFL Trend Analyzers",
-                        url: "/tools/baseball-trend-analyzer/"
+                        kind: "Out of Season",
+                        title: "F1 Championship Calculator",
+                        url: "/tools/f1-championship-calculator/"
                     }
                 ]
             },

@@ -392,12 +392,17 @@ function createAnalyzerEnvironment({ htmlSource, pathname, search = '', fetchHan
         { value: 'recent', text: 'Momentum Heavy (30% Season / 70% Last 4)' },
         { value: 'season', text: 'Full-Season Baseline (80% Season / 20% Last 4)' }
     ]);
+    buildSelect('playoff-conf-filter', [
+        { value: 'all', text: 'AFC & NFC (Side-by-Side)', selected: true },
+        { value: 'AFC', text: 'AFC Playoff Picture Only' },
+        { value: 'NFC', text: 'NFC Playoff Picture Only' }
+    ]);
 
-    for (const btnId of ['clear-filters', 'reset-zoom', 'copy-chart-btn', 'copy-image-btn', 'export-chart-btn', 'copy-awards-btn', 'matchup-swap-btn', 'matchup-sync-chart-btn']) {
+    for (const btnId of ['clear-filters', 'reset-zoom', 'copy-chart-btn', 'copy-image-btn', 'export-chart-btn', 'copy-awards-btn', 'matchup-swap-btn', 'matchup-sync-chart-btn', 'copy-playoff-btn']) {
         card.appendChild(new MockElement('BUTTON', doc, btnId));
     }
 
-    for (const divId of ['matchup-predictor-card', 'matchup-scoreboard', 'matchup-breakdown-grid', 'matchup-math-ledger']) {
+    for (const divId of ['playoff-picture-card', 'playoff-picture-summary', 'playoff-picture-grid', 'matchup-predictor-card', 'matchup-scoreboard', 'matchup-breakdown-grid', 'matchup-math-ledger']) {
         card.appendChild(new MockElement('DIV', doc, divId));
     }
 
@@ -1147,6 +1152,25 @@ await test('NFL normal season: loads 32 teams, enriches boxscores, supports roll
 
     const predRecent = predictFn(mockTeamA, mockTeamB, [mockTeamA, mockTeamB], { venue: 'away', weighting: 'recent' });
     assert.ok(predRecent.team1.rawScore > predNeutral.team1.rawScore, 'Expected Home Field Advantage + Recent Hot Form to boost Team A projected score');
+
+    // Verify AFC & NFC Playoff Picture rendered all 4 mathematical categories
+    const playoffSummary = env.doc.getElementById('playoff-picture-summary');
+    const playoffGrid = env.doc.getElementById('playoff-picture-grid');
+    assert.ok(playoffSummary.innerHTML.includes('CLINCHED A PLAYOFF SPOT'), 'Expected Playoff Picture summary to render CLINCHED A PLAYOFF SPOT');
+    assert.ok(playoffSummary.innerHTML.includes('IN THE HUNT'), 'Expected Playoff Picture summary to render IN THE HUNT');
+    assert.ok(playoffSummary.innerHTML.includes('ON THE BUBBLE'), 'Expected Playoff Picture summary to render ON THE BUBBLE');
+    assert.ok(playoffSummary.innerHTML.includes('ELIMINATED'), 'Expected Playoff Picture summary to render ELIMINATED');
+    assert.ok(playoffGrid.innerHTML.includes('AFC Playoff Picture') && playoffGrid.innerHTML.includes('NFC Playoff Picture'), 'Expected both AFC and NFC Playoff Picture panels');
+    assert.equal(typeof env.context.window.computeNflPlayoffPicture, 'function', 'Expected window.computeNflPlayoffPicture to be exposed');
+
+    // Conference filter toggle + Copy Playoff Picture button
+    const playoffConfSelect = env.doc.getElementById('playoff-conf-filter');
+    playoffConfSelect.value = 'AFC';
+    await playoffConfSelect.dispatchEvent('change');
+    assert.ok(playoffGrid.innerHTML.includes('AFC Playoff Picture') && !playoffGrid.innerHTML.includes('NFC Playoff Picture'), 'Expected AFC-only filter to hide NFC panel');
+    playoffConfSelect.value = 'all';
+    await playoffConfSelect.dispatchEvent('change');
+    await env.doc.getElementById('copy-playoff-btn').click();
 
     // Export canvas & clear filters
     await env.doc.getElementById('export-chart-btn').click();

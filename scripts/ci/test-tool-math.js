@@ -272,6 +272,290 @@ test('Rolling average window calculation', () => {
   assert.deepEqual(roll3, [10, 15, 20, 30, 40]);
 });
 
+// -------------------------------------------------------------
+// 5. NFL Playoff Picture Mathematical Clinch, Elimination & Tiebreakers
+// -------------------------------------------------------------
+console.log('\n5. NFL Playoff Picture Math (Tiebreakers, Max-Flow Clinch & Elimination)');
+
+function loadNflPlayoffEngine() {
+  const nflSource = fs.readFileSync(path.join(ROOT, 'website/static/js/nfl-trend-analyzer.js'), 'utf8');
+  let domReadyFn = null;
+  const stubEl = () => ({
+    value: 'all',
+    options: [],
+    selectedIndex: 0,
+    innerHTML: '',
+    textContent: '',
+    style: {},
+    addEventListener() {},
+    appendChild() {},
+    getAttribute() { return null; }
+  });
+  const sandbox = {
+    console: { log() {}, warn() {}, error() {} },
+    setTimeout() { return 1; },
+    clearTimeout() {},
+    URLSearchParams,
+    Math, Date, JSON, Number, String, Boolean, Array, Object, Set, Map, RegExp, Error, Promise,
+    parseInt, parseFloat, isNaN, isFinite,
+    localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
+    navigator: {},
+    location: { origin: 'https://thomsfoolery.com', pathname: '/tools/nfl-trend-analyzer/', search: '' },
+    history: { replaceState() {} },
+    AtlasFetch: {
+      TTL_SCHEDULE_MS: 60000,
+      TTL_COMPLETED_SUMMARY_MS: 60000,
+      validators: {},
+      ui: { setNotice() {}, showError() {} },
+      async fetchJson() { return { data: { events: [] }, stale: false }; }
+    },
+    document: {
+      addEventListener(evt, fn) { if (evt === 'DOMContentLoaded') domReadyFn = fn; },
+      getElementById() { return stubEl(); },
+      createElement() { return stubEl(); }
+    }
+  };
+  sandbox.window = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(nflSource, sandbox, { filename: 'nfl-trend-analyzer.js' });
+  assert.equal(typeof domReadyFn, 'function', 'Expected DOMContentLoaded listener in nfl-trend-analyzer.js');
+  // Invoke DOMContentLoaded listener; synchronous body exposes window.computeNflPlayoffPicture immediately
+  domReadyFn();
+  assert.equal(typeof sandbox.window.computeNflPlayoffPicture, 'function');
+  return sandbox.window.computeNflPlayoffPicture;
+}
+
+const computeNflPlayoffPicture = loadNflPlayoffEngine();
+
+const SAMPLE_AFC_16 = [
+  { id: 2, name: 'Buffalo Bills', divisionId: 'AFCE', leagueId: 'AFC' },
+  { id: 15, name: 'Miami Dolphins', divisionId: 'AFCE', leagueId: 'AFC' },
+  { id: 17, name: 'New England Patriots', divisionId: 'AFCE', leagueId: 'AFC' },
+  { id: 20, name: 'New York Jets', divisionId: 'AFCE', leagueId: 'AFC' },
+  { id: 33, name: 'Baltimore Ravens', divisionId: 'AFCN', leagueId: 'AFC' },
+  { id: 23, name: 'Pittsburgh Steelers', divisionId: 'AFCN', leagueId: 'AFC' },
+  { id: 4, name: 'Cincinnati Bengals', divisionId: 'AFCN', leagueId: 'AFC' },
+  { id: 5, name: 'Cleveland Browns', divisionId: 'AFCN', leagueId: 'AFC' },
+  { id: 34, name: 'Houston Texans', divisionId: 'AFCS', leagueId: 'AFC' },
+  { id: 11, name: 'Indianapolis Colts', divisionId: 'AFCS', leagueId: 'AFC' },
+  { id: 30, name: 'Jacksonville Jaguars', divisionId: 'AFCS', leagueId: 'AFC' },
+  { id: 10, name: 'Tennessee Titans', divisionId: 'AFCS', leagueId: 'AFC' },
+  { id: 12, name: 'Kansas City Chiefs', divisionId: 'AFCW', leagueId: 'AFC' },
+  { id: 24, name: 'Los Angeles Chargers', divisionId: 'AFCW', leagueId: 'AFC' },
+  { id: 7, name: 'Denver Broncos', divisionId: 'AFCW', leagueId: 'AFC' },
+  { id: 13, name: 'Las Vegas Raiders', divisionId: 'AFCW', leagueId: 'AFC' }
+];
+
+const SAMPLE_NFC_16 = [
+  { id: 21, name: 'Philadelphia Eagles', divisionId: 'NFCE', leagueId: 'NFC' },
+  { id: 28, name: 'Washington Commanders', divisionId: 'NFCE', leagueId: 'NFC' },
+  { id: 6, name: 'Dallas Cowboys', divisionId: 'NFCE', leagueId: 'NFC' },
+  { id: 19, name: 'New York Giants', divisionId: 'NFCE', leagueId: 'NFC' },
+  { id: 8, name: 'Detroit Lions', divisionId: 'NFCN', leagueId: 'NFC' },
+  { id: 16, name: 'Minnesota Vikings', divisionId: 'NFCN', leagueId: 'NFC' },
+  { id: 9, name: 'Green Bay Packers', divisionId: 'NFCN', leagueId: 'NFC' },
+  { id: 3, name: 'Chicago Bears', divisionId: 'NFCN', leagueId: 'NFC' },
+  { id: 27, name: 'Tampa Bay Buccaneers', divisionId: 'NFCS', leagueId: 'NFC' },
+  { id: 1, name: 'Atlanta Falcons', divisionId: 'NFCS', leagueId: 'NFC' },
+  { id: 18, name: 'New Orleans Saints', divisionId: 'NFCS', leagueId: 'NFC' },
+  { id: 29, name: 'Carolina Panthers', divisionId: 'NFCS', leagueId: 'NFC' },
+  { id: 14, name: 'Los Angeles Rams', divisionId: 'NFCW', leagueId: 'NFC' },
+  { id: 26, name: 'Seattle Seahawks', divisionId: 'NFCW', leagueId: 'NFC' },
+  { id: 25, name: 'San Francisco 49ers', divisionId: 'NFCW', leagueId: 'NFC' },
+  { id: 22, name: 'Arizona Cardinals', divisionId: 'NFCW', leagueId: 'NFC' }
+];
+
+function buildSyntheticGames(wins, losses, ties = 0, extraGames = []) {
+  const games = extraGames.slice();
+  let gNum = games.length + 1;
+  for (let i = 0; i < wins; i++) games.push({ gameNum: gNum++, oppId: '999', pf: 24, pa: 17 });
+  for (let i = 0; i < losses; i++) games.push({ gameNum: gNum++, oppId: '999', pf: 14, pa: 24 });
+  for (let i = 0; i < ties; i++) games.push({ gameNum: gNum++, oppId: '999', pf: 20, pa: 20 });
+  return games;
+}
+
+test('Mid-season Playoff Picture places unclinched #1–#7 in IN THE HUNT and alive #8–#16 in ON THE BUBBLE', () => {
+  // Week 6 (6 games played out of 17 -> 11 games left; nobody clinched or eliminated)
+  const afcRecords = [
+    [5, 1], [4, 2], [2, 4], [1, 5],
+    [5, 1], [4, 2], [3, 3], [1, 5],
+    [4, 2], [3, 3], [2, 4], [1, 5],
+    [6, 0], [4, 2], [3, 3], [2, 4]
+  ];
+  const teams = [
+    ...SAMPLE_AFC_16.map((t, i) => ({ ...t, rawGames: buildSyntheticGames(afcRecords[i][0], afcRecords[i][1]) })),
+    ...SAMPLE_NFC_16.map((t, i) => ({ ...t, rawGames: buildSyntheticGames(afcRecords[i][0], afcRecords[i][1]) }))
+  ];
+
+  const pic = computeNflPlayoffPicture(teams, { seasonGames: 17 });
+  assert.equal(pic.conferences.AFC.categories.CLINCHED.length, 0);
+  assert.equal(pic.conferences.AFC.categories.IN_THE_HUNT.length, 7);
+  assert.equal(pic.conferences.AFC.categories.ON_THE_BUBBLE.length, 9);
+  assert.equal(pic.conferences.AFC.categories.ELIMINATED.length, 0);
+  assert.equal(pic.conferences.NFC.categories.IN_THE_HUNT.length, 7);
+  assert.equal(pic.conferences.NFC.categories.ON_THE_BUBBLE.length, 9);
+});
+
+test('Late-season clinch, elimination, and weak-division survival lifeline (Week 16: 2 games left)', () => {
+  // 15 games played, 2 games remaining (seasonGames: 17)
+  // AFCE: Bills 14-1 (clinched #1 seed & div), Dolphins 11-4 (clinched WC), Patriots 5-10 (eliminated!), Jets 3-12 (eliminated)
+  // AFCN: Ravens 12-3 (clinched div), Steelers 11-4 (clinched WC), Bengals 8-7 (bubble/hunt), Browns 4-11 (eliminated)
+  // AFCS (Weak division!): Texans 6-9, Colts 5-10, Jaguars 5-10, Titans 4-11 -> 5-10 Colts/Jags can reach 7-10 & win AFCS! NOT eliminated!
+  // AFCW: Chiefs 12-3 (clinched div), Chargers 10-5 (in hunt), Broncos 8-7 (on bubble), Raiders 2-13 (eliminated)
+  const recByTeamId = new Map([
+    [2, [14, 1]], [15, [11, 4]], [17, [5, 10]], [20, [3, 12]],
+    [33, [12, 3]], [23, [11, 4]], [4, [8, 7]], [5, [4, 11]],
+    [34, [6, 9]], [11, [5, 10]], [30, [5, 10]], [10, [4, 11]],
+    [12, [12, 3]], [24, [10, 5]], [7, [8, 7]], [13, [2, 13]]
+  ]);
+  const teams = SAMPLE_AFC_16.map(t => {
+    const [w, l] = recByTeamId.get(t.id);
+    return { ...t, rawGames: buildSyntheticGames(w, l) };
+  });
+
+  const pic = computeNflPlayoffPicture(teams, { seasonGames: 17 });
+  const byId = new Map(pic.conferences.AFC.seeds.map(s => [s.id, s]));
+
+  // Bills 14-1 (min 14-3) vs Dolphins 11-4 (max 13-4) -> Clinched AFCE division & playoff spot,
+  // while 12-3 Ravens/Chiefs can still tie 14-3 so #1 seed is NOT clinched yet!
+  assert.equal(byId.get(2).category, 'CLINCHED A PLAYOFF SPOT');
+  assert.equal(byId.get(2).clinchedDivision, true);
+  assert.equal(byId.get(2).clinchedTopSeed, false);
+
+  // If Bills are 15-0 (min 15-2 > 14-3 max of 12-3 Ravens/Chiefs), Bills also clinch #1 seed!
+  const teamsTopClinch = teams.map(t => t.id === 2 ? { ...t, rawGames: buildSyntheticGames(15, 0) } : t);
+  const picTopClinch = computeNflPlayoffPicture(teamsTopClinch, { seasonGames: 17 });
+  const billsTop = picTopClinch.conferences.AFC.seeds.find(s => s.id === 2);
+  assert.equal(billsTop.clinchedTopSeed, true);
+
+  // Dolphins 11-4 & Steelers 11-4 -> Cannot be caught by BOTH 8-7 Bengals/Broncos (max 10-7), so clinched Wild Card!
+  assert.equal(byId.get(15).category, 'CLINCHED A PLAYOFF SPOT');
+  assert.equal(byId.get(15).clinchedDivision, false);
+  assert.equal(byId.get(23).category, 'CLINCHED A PLAYOFF SPOT');
+
+  // Chargers 10-5 -> Currently #7 seed, could drop to 10-7 and be caught by 8-7 Bengals & Broncos -> IN THE HUNT
+  assert.equal(byId.get(24).category, 'IN THE HUNT');
+  assert.equal(byId.get(24).seed, 7);
+
+  // Texans 6-9 -> Currently #4 seed (leading weak AFCS), not clinched -> IN THE HUNT
+  assert.equal(byId.get(34).category, 'IN THE HUNT');
+  assert.equal(byId.get(34).seed, 4);
+
+  // Weak-division lifeline: 5-10 Colts (id=11) in AFCS (leader 6-9) can win division at 7-10 -> ON THE BUBBLE (alive!)
+  // Whereas 5-10 Patriots (id=17) in AFCE (leader 14-1, #7 WC already 10-5) -> ELIMINATED!
+  assert.equal(byId.get(11).category, 'ON THE BUBBLE', '5-10 Colts in 6-9 AFCS must remain alive via division title path');
+  assert.equal(byId.get(11).eliminated, false);
+  assert.equal(byId.get(17).category, 'ELIMINATED', '5-10 Patriots with 7-win ceiling must be eliminated');
+  assert.equal(byId.get(17).eliminated, true);
+});
+
+test('Max-Flow schedule collision: remaining H2H matchup between two chasers triggers clinch & elimination', () => {
+  // Week 18 (16 games played, 1 game left in 17-game season)
+  // Div leaders: Bills 13-3, Ravens 13-3, Texans 12-4, Chiefs 13-3 (all clinched)
+  // Wild Card race:
+  //   WC5: Steelers 11-5 (clinched)
+  //   Team T (Dolphins, id=15): 10-6 (1 game left vs Bills) -> worst-case 10-7
+  //   Chaser A (Bengals, id=4): 9-7 (1 game left)
+  //   Chaser B (Chargers, id=24): 9-7 (1 game left)
+  //   Longshot Z (Broncos, id=7): 8-8 (1 game left, ceiling 9-8)
+  //   All other AFC teams: 4-12
+  const baseRec = new Map([
+    [2, [13, 3]], [33, [13, 3]], [34, [12, 4]], [12, [13, 3]],
+    [23, [11, 5]], [15, [10, 6]], [4, [9, 7]], [24, [9, 7]], [7, [8, 8]],
+    [17, [4, 12]], [20, [4, 12]], [5, [4, 12]], [11, [4, 12]], [30, [4, 12]], [10, [4, 12]], [13, [4, 12]]
+  ]);
+  const teams = SAMPLE_AFC_16.map(t => {
+    const [w, l] = baseRec.get(t.id);
+    return { ...t, rawGames: buildSyntheticGames(w, l) };
+  });
+
+  // Scenario 1: Bengals (4) and Chargers (24) play DIFFERENT 4-12 opponents -> both can reach 10-7 (Dolphins NOT clinched),
+  // AND both could lose to 9-8 (so 8-8 Broncos CAN tie at 9-8 -> Broncos NOT eliminated!)
+  const picSeparate = computeNflPlayoffPicture(teams, {
+    seasonGames: 17,
+    remainingGames: [[15, 2], [4, 5], [24, 13], [7, 17]]
+  });
+  const sepMap = new Map(picSeparate.conferences.AFC.seeds.map(s => [s.id, s]));
+  assert.equal(sepMap.get(15).category, 'IN THE HUNT', 'Dolphins 10-6 should NOT clinch when both 9-7 chasers play separate games');
+  assert.equal(sepMap.get(7).category, 'ON THE BUBBLE', 'Broncos 8-8 should stay alive when both 9-7 teams can lose to 9-8');
+
+  // Scenario 2: Bengals (4) and Chargers (24) play EACH OTHER in Week 18!
+  // Zero-sum collision means:
+  //   (a) Bengals & Chargers CANNOT both reach 10 wins -> at most 1 passes 10-7 Dolphins -> Dolphins CLINCH!
+  //   (b) Suppose Steelers (11-5) AND Dolphins (10-6) already have >=10 wins (2 WC spots locked >=10 wins),
+  //       so Broncos (8-8, max 9-8) CANNOT pass the winner/tie of Bengals (9-7) vs Chargers (9-7) (>=9.5 wins) for WC #7 -> Broncos ELIMINATED!
+  const picCollision = computeNflPlayoffPicture(teams, {
+    seasonGames: 17,
+    remainingGames: [[15, 2], [4, 24], [7, 17]]
+  });
+  const colMap = new Map(picCollision.conferences.AFC.seeds.map(s => [s.id, s]));
+  assert.equal(colMap.get(15).category, 'CLINCHED A PLAYOFF SPOT', 'Dolphins 10-6 MUST clinch because 9-7 Bengals vs 9-7 Chargers cannot both reach 10 wins');
+  assert.equal(colMap.get(7).category, 'ELIMINATED', 'Broncos 8-8 MUST be eliminated because 9-7 Bengals vs 9-7 Chargers guarantees >=9.5 wins for #7 seed');
+});
+
+test('Official NFL 3-way Wild Card H2H Sweep vs non-sweep Conference Win % fallback', () => {
+  // Three 10-7 teams from different divisions tied for #5, #6, #7:
+  //   Dolphins (id=15, AFCE), Bengals (id=4, AFCN), Chargers (id=24, AFCW)
+  // Case A: Dolphins beat BOTH Bengals and Chargers (2-0 sweep), even though Bengals have far better AFC record (.909 vs .222)!
+  const makeOutcomeGames = (winsAgainstIds, lossesAgainstIds) => {
+    const out = [];
+    let g = 1;
+    for (const oid of winsAgainstIds) out.push({ gameNum: g++, oppId: String(oid), pf: 27, pa: 17 });
+    for (const oid of lossesAgainstIds) out.push({ gameNum: g++, oppId: String(oid), pf: 14, pa: 24 });
+    return out;
+  };
+
+  const all32Base = [
+    ...SAMPLE_AFC_16.map(t => ({ ...t, rawGames: makeOutcomeGames([21, 21, 21, 21], Array(13).fill(2)) })),
+    ...SAMPLE_NFC_16.map(t => ({ ...t, rawGames: makeOutcomeGames(Array(8).fill(21), Array(9).fill(8)) }))
+  ];
+
+  const teamsSweep = all32Base.map(t => {
+    if (t.id === 2 || t.id === 33 || t.id === 34 || t.id === 12) {
+      return { ...t, rawGames: makeOutcomeGames(Array(14).fill(5), [21, 21, 21]) };
+    }
+    if (t.id === 15) {
+      // Dolphins 10-7: beat Bengals (4) + Chargers (24) + 8 NFC games (id=21); lost 7 AFC games (id=2) -> AFC 2-7 (.222)
+      return { ...t, rawGames: makeOutcomeGames([4, 24, ...Array(8).fill(21)], Array(7).fill(2)) };
+    }
+    if (t.id === 4) {
+      // Bengals 10-7: beat 10 AFC games (id=5); lost to Dolphins (15) + 6 NFC games (id=21) -> AFC 10-1 (.909)
+      return { ...t, rawGames: makeOutcomeGames(Array(10).fill(5), [15, ...Array(6).fill(21)]) };
+    }
+    if (t.id === 24) {
+      // Chargers 10-7: beat 8 AFC games (id=13) + 2 NFC (id=21); lost to Dolphins (15) + 6 AFC (id=12) -> AFC 8-7 (.533)
+      return { ...t, rawGames: makeOutcomeGames([...Array(8).fill(13), 21, 21], [15, ...Array(6).fill(12)]) };
+    }
+    return t;
+  });
+
+  const picSweep = computeNflPlayoffPicture(teamsSweep, { seasonGames: 17 });
+  const seed5Sweep = picSweep.conferences.AFC.seeds.find(s => s.seed === 5);
+  assert.equal(seed5Sweep.id, 15, 'Dolphins must win 3-way tiebreaker via H2H Sweep over both Bengals and Chargers');
+
+  // Case B: Dolphins beat Bengals (4) but NEVER played Chargers (24) -> No 3-way sweep -> Bengals win on .909 AFC Conference Win %!
+  const teamsNoSweep = teamsSweep.map(t => {
+    if (t.id === 15) {
+      return { ...t, rawGames: makeOutcomeGames([4, ...Array(9).fill(21)], Array(7).fill(2)) };
+    }
+    if (t.id === 24) {
+      return { ...t, rawGames: makeOutcomeGames([...Array(8).fill(13), 21, 21], [21, ...Array(6).fill(12)]) };
+    }
+    return t;
+  });
+
+  const picNoSweep = computeNflPlayoffPicture(teamsNoSweep, { seasonGames: 17 });
+  const seed5NoSweep = picNoSweep.conferences.AFC.seeds.find(s => s.seed === 5);
+  assert.equal(seed5NoSweep.id, 4, 'Without a 3-way H2H sweep, Bengals must win #5 seed on superior AFC Conference Win %');
+
+  // Also verify Final Week 18 partition when all 17 games are completed: 7 CLINCHED + 9 ELIMINATED
+  assert.equal(picNoSweep.conferences.AFC.categories.CLINCHED.length, 7);
+  assert.equal(picNoSweep.conferences.AFC.categories.IN_THE_HUNT.length, 0);
+  assert.equal(picNoSweep.conferences.AFC.categories.ON_THE_BUBBLE.length, 0);
+  assert.equal(picNoSweep.conferences.AFC.categories.ELIMINATED.length, 9);
+});
+
 console.log(`\n======================================`);
 console.log(`Summary: All ${passed} tool math tests passed.`);
 console.log(`======================================\n`);
+

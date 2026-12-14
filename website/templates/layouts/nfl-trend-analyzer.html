@@ -40,7 +40,7 @@
             
             <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
                 <div>
-                    <label style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">Select Metric</label>
+                    <label for="metric-select" style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">Select Metric</label>
                     <select id="metric-select" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-md);">
                         <optgroup label="Scoring &amp; Standings">
                             <option value="pointDiff">Cumulative Point Differential</option>
@@ -81,7 +81,7 @@
                     </select>
                 </div>
                 <div id="window-select-container">
-                    <label style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">Rolling Window</label>
+                    <label for="window-select" style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">Rolling Window</label>
                     <select id="window-select" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-md);">
                         <option value="cumulative" selected>Full Season (Cumulative)</option>
                         <option value="2">Last 2 Games (Rolling)</option>
@@ -92,7 +92,7 @@
                     </select>
                 </div>
                 <div>
-                    <label style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">Select Conference/Division</label>
+                    <label for="division-select" style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">Select Conference/Division</label>
                     <select id="division-select" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-md);">
                         <option value="all">All NFL</option>
                         <option value="AFC">AFC</option>
@@ -108,14 +108,14 @@
                     </select>
                 </div>
                 <div>
-                    <label style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">Highlight Team 1</label>
+                    <label for="team-select" style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">Highlight Team 1</label>
                     <select id="team-select" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-md);">
                         <option value="none">None</option>
                         <!-- Populated by JS -->
                     </select>
                 </div>
                 <div>
-                    <label style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">Highlight Team 2</label>
+                    <label for="team-select-2" style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">Highlight Team 2</label>
                     <select id="team-select-2" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-md);">
                         <option value="none">None</option>
                         <!-- Populated by JS -->
@@ -150,6 +150,42 @@
                 <p>Failed to load data from NFL stats API.</p>
             </div>
         </div>
+
+        <!-- AFC & NFC Mathematical Playoff Picture Card -->
+        <section id="playoff-picture-card" class="nfl-playoff-card" aria-labelledby="playoff-picture-heading">
+            <div class="nfl-playoff-header">
+                <div>
+                    <h2 id="playoff-picture-heading" style="font-size: 1.55rem; margin: 0 0 0.35rem 0; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem;">
+                        <span>🏆 NFL Playoff Picture (AFC &amp; NFC)</span>
+                    </h2>
+                    <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted); max-width: 720px;">
+                        Live 14-team postseason standings (4 Division Winners + 3 Wild Cards per conference) using official NFL tiebreakers and remaining schedule constraints to mathematically place teams into <strong>Clinched a Playoff Spot</strong>, <strong>In the Hunt</strong>, <strong>On the Bubble</strong>, and <strong>Eliminated</strong>.
+                    </p>
+                </div>
+                <div class="nfl-playoff-controls">
+                    <div>
+                        <label for="playoff-conf-filter" style="display: block; font-size: 0.76rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.3rem;">Conference View</label>
+                        <select id="playoff-conf-filter" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem 0.7rem; border-radius: var(--radius-md); font-weight: 600; font-size: 0.85rem;">
+                            <option value="all" selected>AFC &amp; NFC (Side-by-Side)</option>
+                            <option value="AFC">AFC Playoff Picture Only</option>
+                            <option value="NFC">NFC Playoff Picture Only</option>
+                        </select>
+                    </div>
+                    <button id="copy-playoff-btn" type="button" style="background: rgba(6, 182, 212, 0.14); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); padding: 0.52rem 0.9rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;" title="Copy formatted AFC and NFC Playoff Picture summary to clipboard">
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Copy Playoff Picture</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="playoff-picture-summary">
+                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Calculating mathematical playoff scenarios...</p>
+            </div>
+
+            <div id="playoff-picture-grid" class="nfl-playoff-conf-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
 
         <!-- Head-to-Head Matchup & Score Predictor Card -->
         <div id="matchup-predictor-card" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 3rem; text-align: left;">
@@ -255,6 +291,11 @@
             <p style="margin-bottom: 1.5rem;">
                 The built-in <strong>Matchup &amp; Score Predictor</strong> synthesizes four layers of season data to project an expected score, point spread, total (Over/Under), and win probability: (1) <strong>Weighted Scoring Baseline</strong> blending full-season offensive/defensive averages with recent 4-game form adjusted against the NFL league-average scoring environment; (2) <strong>Season Head-to-Head History</strong> factoring in direct meetings already played between the two teams; (3) <strong>Common-Opponent Transitive Margin</strong> comparing how both teams performed against shared opponents on their schedules; and (4) <strong>Efficiency &amp; Trench Modifiers</strong> incorporating Yards Per Play, 3rd Down &amp; Red Zone conversion rates, sack differential, and regressed turnover margin.
             </p>
+
+            <h3 style="font-size: 1.4rem; margin-bottom: 1rem;">AFC &amp; NFC Mathematical Playoff Picture</h3>
+            <p style="margin-bottom: 1.5rem;">
+                The <strong>Playoff Picture</strong> seeds all 16 AFC and 16 NFC franchises across the 14-team postseason structure (four division champions seeded #1–#4 plus three wild-card qualifiers seeded #5–#7 per conference) using official NFL division and wild-card tiebreaking procedures—including head-to-head sweeps, division/conference win percentage, common games (minimum four), Strength of Victory (SOV), Strength of Schedule (SOS), and net points. A schedule-aware maximum-flow solver evaluates remaining head-to-head collisions across the 17-game calendar to place teams into four mathematical tiers: <strong>Clinched a Playoff Spot</strong> (guaranteed top-7 berth even if losing out), <strong>In the Hunt</strong> (unclinched teams currently holding seeds #1–#7), <strong>On the Bubble</strong> (mathematically alive teams chasing from seeds #8–#16), and <strong>Eliminated</strong> (no valid remaining schedule outcome yields a division title or wild-card berth).
+            </p>
         </div>
 
         <!-- Related Sports Analytics Tools Cross-Linking -->
@@ -278,7 +319,7 @@
 <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1"></script>
 <script src="/js/espn-client.js"></script>
-<script src="/js/nfl-trend-analyzer.js"></script>
+<script src="/js/nfl-trend-analyzer.js?v=1.11.0"></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
