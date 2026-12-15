@@ -5018,3 +5018,453 @@ header nav a.nav-live-link.is-live .nav-live-dot {
     padding-inline: 0.42rem;
   }
 }
+
+/* ============================================================
+   Interests — Interactive Video Games Era Timeline & Playing Now
+   ============================================================ */
+@property --vg-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --vg-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.vg-timeline-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.vg-timeline-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.vg-step-btn {
+  appearance: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.vg-step-btn:hover:not(:disabled) {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: var(--bg-card-hover);
+}
+
+.vg-step-btn:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.vg-step-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.vg-scroller {
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 2.5rem;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.9rem 0 0.75rem;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+@supports (animation-timeline: scroll(self inline)) {
+  .vg-scroller {
+    --vg-fade-size: 2.5rem;
+    --vg-fade-dir: right;
+    --vg-fade-start-pos: 0;
+    --vg-fade-end-pos: 100%;
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to var(--vg-fade-dir), black, transparent) var(--vg-fade-start-pos) 0 / var(--vg-fade-start) 100% no-repeat no-clip,
+      linear-gradient(to var(--vg-fade-dir), transparent, black) var(--vg-fade-end-pos) 0 / var(--vg-fade-end) 100% no-repeat no-clip;
+    animation: vg-reveal-fade-start linear both, vg-hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--vg-fade-size), calc(100% - var(--vg-fade-size)) 100%;
+  }
+}
+
+@keyframes vg-reveal-fade-start {
+  to {
+    --vg-fade-start: var(--vg-fade-size);
+  }
+}
+
+@keyframes vg-hide-fade-end {
+  from {
+    --vg-fade-end: var(--vg-fade-size);
+  }
+}
+
+.vg-scroller:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+.vg-track {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-inline: calc(50% - 42px);
+  min-width: max-content;
+}
+
+.vg-track::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border-color);
+  z-index: 0;
+  transform: translateY(1px);
+}
+
+.vg-tick {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  flex: none;
+  width: 84px;
+  padding: 0.35rem 0.25rem 0.55rem;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  color: var(--text-dim);
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.vg-tick:hover {
+  color: var(--text-bright);
+}
+
+.vg-tick:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+.vg-tick-label {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.vg-tick-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.vg-tick-pips {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 6px;
+}
+
+.vg-tick-pip {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--border-color);
+}
+
+.vg-tick[aria-selected="true"] {
+  color: var(--accent-cyan);
+}
+
+.vg-tick[aria-selected="true"] .vg-tick-dot {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  transform: scale(1.22);
+}
+
+.vg-tick[aria-selected="true"] .vg-tick-pip {
+  background: var(--accent-cyan);
+}
+
+.vg-tick[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 18% 0;
+  border-block-end: 3px solid var(--accent-cyan);
+}
+
+.vg-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.7rem 1rem;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.vg-status-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.vg-status-year {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.vg-status-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.vg-reset-btn {
+  appearance: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.28rem 0.65rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.vg-reset-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: var(--bg-card-hover);
+}
+
+.vg-reset-btn[hidden] {
+  display: none;
+}
+
+/* Note: zero padding/border/margin on .vg-era-card so hidden="until-found" leaves zero empty gaps */
+.vg-era-panel {
+  display: block;
+}
+
+.vg-era-card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.vg-era-card-inner {
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.45rem;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-cyan);
+  border-radius: var(--radius-md);
+}
+
+.vg-era-card:last-of-type .vg-era-card-inner {
+  margin-bottom: 0;
+}
+
+.vg-era-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.vg-era-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  margin: 0;
+}
+
+.vg-era-span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.14rem 0.5rem;
+  white-space: nowrap;
+}
+
+.vg-era-desc {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  margin: 0 0 0.8rem 0;
+}
+
+.vg-era-desc:last-child {
+  margin-bottom: 0;
+}
+
+.vg-games-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+.vg-games-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 0.2rem;
+}
+
+.vg-game-pill {
+  font-size: 0.82rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.16rem 0.52rem;
+  line-height: 1.35;
+}
+
+.vg-tools-row {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.vg-playing-now {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.vg-playing-now-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.vg-playing-now-head h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--text-bright);
+  margin: 0;
+}
+
+.vg-playing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.vg-playing-item {
+  padding: 0.85rem 1rem;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.vg-playing-item strong {
+  color: var(--text-bright);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.vg-playing-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-emerald);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.08rem 0.42rem;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+
+@media (max-width: 720px) {
+  .vg-tick {
+    width: 70px;
+  }
+  .vg-track {
+    padding-inline: calc(50% - 35px);
+  }
+  .vg-playing-grid {
+    grid-template-columns: 1fr;
+  }
+  .vg-era-card-inner {
+    padding: 1.05rem 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-tick,
+  .vg-tick-dot,
+  .vg-step-btn,
+  .vg-reset-btn {
+    transition: none;
+  }
+}
+

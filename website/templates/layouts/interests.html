@@ -12,7 +12,7 @@
         <header class="hero">
             <h1>Interests &amp; Obsessions</h1>
             <p>
-                What I spend my time building, scoring, practicing, and taking apart outside formal job titles. Most of the tools and essays on this site started in one of these six rabbit holes. Click any category below to expand it.
+                What I spend my time building, tracking, practicing, and taking apart outside formal job titles. Most of the tools and essays on this site started in one of these six rabbit holes. Click any category below to expand it.
             </p>
             <div class="interests-controls">
                 <nav class="interests-jump-nav" aria-label="Interest sections">
@@ -33,7 +33,7 @@
                 <span class="interest-num">01</span>
                 <div class="interest-head-text">
                     <h2>Sports &amp; the Teams I Back</h2>
-                    <span class="interest-preview">Toronto Blue Jays · Montreal Canadiens · Buffalo Bills · Formula 1</span>
+                    <span class="interest-preview">Toronto Blue Jays · Montreal Canadiens · Buffalo Bills · Formula 1 (OP81 / McLaren)</span>
                 </div>
                 <span class="interest-chevron" aria-hidden="true"></span>
             </summary>
@@ -41,18 +41,15 @@
             <div class="interest-body">
                 <div class="interest-split">
                     <div class="feature-editorial">
-                        <h3>Toronto Blue Jays — Scored by Hand in Pencil</h3>
+                        <h3>Toronto Blue Jays &amp; Baseball Analytics</h3>
                         <blockquote class="pull-quote">
-                            Scoring a baseball game on paper forces you to watch the spaces between the pitches—when a starter loses his release point in the sixth, and how a bullpen gets taxed across a four-game series.
+                            A 162-game season rewards paying attention to the details—when a starter loses his release point in the sixth, how a bullpen gets taxed across a four-game series, and how run differential catches up to the standings.
                         </blockquote>
                         <p>
-                            I am a baseball purist first and a Blue Jays fan right behind it. Sitting down with a physical paper scorebook and a sharp pencil turns a three-hour broadcast into a slow, deliberate ledger of leverage and decision-making. You see the whole 162-game arc differently when you have written down every walk, defensive shift, and blown save yourself.
+                            I am a baseball fan first and a Toronto Blue Jays supporter right behind it. What keeps me locked in across a full season is the pacing and structure of the sport: pitching matchups, bullpen leverage, strike-zone calls, and watching trends play out over months rather than a single highlight. Occasionally I will still keep a scorecard by hand, though most of my focus goes into following the numbers and patterns across the league.
                         </p>
-                        <div class="photo-slot">
-                            [Photo slot: /images/baseball/scoresheet-bluejays.jpg — Overhead shot of a hand-scored Blue Jays paper scorebook page with pencil in frame]
-                        </div>
                         <p>
-                            That habit directly led to building the <a href="/tools/postseason-baseball-analyzer/" class="inline-tool-link">MLB Postseason Momentum Analyzer</a>, the <a href="/tools/baseball-trend-analyzer/" class="inline-tool-link">162-Game Run Differential Analyzer</a>, and the <a href="/tools/umpire-simulator/" class="inline-tool-link">3D ABS Umpire Pitch Simulator</a>.
+                            That obsession directly led to building the <a href="/tools/postseason-baseball-analyzer/" class="inline-tool-link">MLB Postseason Momentum Analyzer</a>, the <a href="/tools/baseball-trend-analyzer/" class="inline-tool-link">162-Game Run Differential Analyzer</a>, and the <a href="/tools/umpire-simulator/" class="inline-tool-link">3D ABS Umpire Pitch Simulator</a>.
                         </p>
                     </div>
 
@@ -64,84 +61,255 @@
                             <strong>Buffalo Bills (NFL).</strong> Bills Mafia through every red-zone sweat, AFC East race, and January lake-effect snow game. &rarr; <a href="/tools/nfl-trend-analyzer/">NFL Point Differential &amp; Rolling Trend Analyzer</a>
                         </li>
                         <li>
-                            <strong>Formula 1.</strong> Drawn to aerodynamic telemetry deltas, tire degradation cliffs, and split-second pit wall calls—backing Oscar Piastri and following Lewis Hamilton in Ferrari scarlet. &rarr; <a href="/tools/f1-championship-calculator/">F1 2026 Championship Clinch Calculator</a>
+                            <strong>Formula 1.</strong> Drawn to aerodynamic telemetry deltas, tire degradation cliffs, and split-second pit wall calls—backing Oscar Piastri (OP81) and McLaren. &rarr; <a href="/tools/f1-championship-calculator/">F1 2026 Championship Clinch Calculator</a>
                         </li>
                     </ul>
                 </div>
             </div>
         </details>
 
-        <!-- 02. VIDEO GAMES (Vertical Timeline with 2 Expanded Narrative Milestones) -->
+        <!-- 02. VIDEO GAMES (Interactive Resume-Style Year Timeline with Overlapping Eras) -->
         <details id="video-games" class="interest-section">
             <summary class="interest-head">
                 <span class="interest-num">02</span>
                 <div class="interest-head-text">
                     <h2>Video Games &amp; Mechanical Systems</h2>
-                    <span class="interest-preview">N64 &amp; Ocarina of Time · Final Fantasy X · GTA V 100% Routing · RuneScape</span>
+                    <span class="interest-preview">Interactive Era Timeline (1997–2026) · SNES · Game Boy Color · N64 · PS2 · Xbox · PC &amp; RuneScape</span>
                 </div>
                 <span class="interest-chevron" aria-hidden="true"></span>
             </summary>
 
             <div class="interest-body">
-                <div class="timeline-rail">
-                    <div class="timeline-item">
-                        <span class="timeline-year">1998–2002 · Nintendo 64</span>
-                        <div class="feature-editorial">
-                            <h3>Ocarina of Time &amp; Melodic Spatial Design</h3>
-                            <p>
-                                The era where 3D spatial puzzle design and musical memory clicked for me. Memorizing every C-button melody in <em>The Legend of Zelda: Ocarina of Time</em> by ear—and later picking up a physical 12-hole vessel flute—led directly to building the browser-based <a href="/tools/ocarina/" class="inline-tool-link">N64 Ocarina &amp; Microphone Pitch Practice Suite</a>.
-                            </p>
+                <div class="vg-timeline-shell" id="vg-timeline">
+                    <div class="vg-timeline-nav">
+                        <button type="button" class="vg-step-btn" id="vg-step-prev" aria-label="Previous year on gaming timeline">&lsaquo;</button>
+                        <div class="vg-scroller" id="vg-scroller" tabindex="0" role="region" aria-label="Scrollable video game years">
+                            <div class="vg-track" id="vg-track" role="tablist" aria-label="Filter gaming eras by year">
+                                <!-- Populated dynamically from the era cards below (All Eras + 1997–2026) -->
+                                <button type="button" class="vg-tick" id="vg-tick-all" role="tab" aria-selected="true" tabindex="0" data-year="all">
+                                    <span class="vg-tick-label">All Eras</span>
+                                    <span class="vg-tick-dot" aria-hidden="true"></span>
+                                    <span class="vg-tick-pips" aria-hidden="true"><span class="vg-tick-pip"></span><span class="vg-tick-pip"></span><span class="vg-tick-pip"></span></span>
+                                </button>
+                            </div>
                         </div>
+                        <button type="button" class="vg-step-btn" id="vg-step-next" aria-label="Next year on gaming timeline">&rsaquo;</button>
                     </div>
 
-                    <div class="timeline-item">
-                        <span class="timeline-year">2000–2011 · Game Boy</span>
-                        <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem;">
-                            <strong>Handheld Tactics.</strong> Link-cable trading across early <em>Pokémon</em> generations, grid-based turn strategy in <em>Advance Wars</em>, and Djinn class permutations in <em>Golden Sun</em>.
-                        </p>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-year">2002–2008 · PlayStation 2</span>
-                        <div class="feature-editorial">
-                            <h3>Final Fantasy X &amp; 100% End-Game Routing</h3>
-                            <p>
-                                Countless hours mapping Conditional Turn-Based (CTB) battle timelines, Sphere Grid stat-maxing routes, Monster Arena captures, and Celestial Weapon sigils. I built the <a href="/tools/ffx-tracker/" class="inline-tool-link">FFX 100% Completion Tracker</a> so players can route the entire post-game without losing track of a single Al Bhed Primer or Dark Aeon requirement.
-                            </p>
+                    <div class="vg-status-bar" aria-live="polite">
+                        <div class="vg-status-main">
+                            <span class="vg-status-year" id="vg-status-year">All Eras (1997–Present)</span>
+                            <span class="vg-status-summary" id="vg-status-summary">Showing all 9 console &amp; PC eras — select any year above to see overlapping systems active in that year.</span>
                         </div>
+                        <button type="button" class="vg-reset-btn" id="vg-reset-btn" hidden>Show all eras</button>
                     </div>
 
-                    <div class="timeline-item">
-                        <span class="timeline-year">2008–2012 · Xbox 360</span>
-                        <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem;">
-                            <strong>Console Multiplayer &amp; Achievement Hunting.</strong> Custom <em>Halo 3</em> Forge lobbies, late-night Search &amp; Destroy rounds in <em>Modern Warfare</em>, and methodical completionist checklists.
-                        </p>
+                    <div class="vg-era-panel" id="vg-era-panel" role="tabpanel" aria-labelledby="vg-tick-all">
+
+                        <article class="vg-era-card" data-era-id="snes" data-era-name="SNES" data-start="1997" data-end="2000">
+                            <div class="vg-era-card-inner">
+                                <div class="vg-era-header">
+                                    <h3>Super Nintendo (SNES)</h3>
+                                    <span class="vg-era-span">1997–2000</span>
+                                </div>
+                                <p class="vg-era-desc">
+                                    Where it all started—16-bit cartridges, tight platforming loops, couch sports, and learning how great level design teaches rules without holding your hand.
+                                </p>
+                                <div class="vg-games-row">
+                                    <span class="vg-games-label">Notable games</span>
+                                    <span class="vg-game-pill">The Legend of Zelda: A Link to the Past</span>
+                                    <span class="vg-game-pill">Donkey Kong Country</span>
+                                    <span class="vg-game-pill">Paperboy 2</span>
+                                    <span class="vg-game-pill">Super Tennis</span>
+                                    <span class="vg-game-pill">NHLPA Hockey &rsquo;93</span>
+                                    <span class="vg-game-pill">Battle Clash</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vg-era-card" data-era-id="gbc" data-era-name="Game Boy Color" data-start="1999" data-end="2004">
+                            <div class="vg-era-card-inner">
+                                <div class="vg-era-header">
+                                    <h3>Game Boy Color</h3>
+                                    <span class="vg-era-span">1999–2004</span>
+                                </div>
+                                <p class="vg-era-desc">
+                                    Portable RPGs and handheld adventure design—Gen 1 and Gen 2 <em>Pokémon</em> runs alongside top-down dungeon puzzles you could carry anywhere.
+                                </p>
+                                <div class="vg-games-row">
+                                    <span class="vg-games-label">Notable games</span>
+                                    <span class="vg-game-pill">Pokémon Yellow</span>
+                                    <span class="vg-game-pill">The Legend of Zelda: Link&rsquo;s Awakening</span>
+                                    <span class="vg-game-pill">Pokémon Silver</span>
+                                    <span class="vg-game-pill">Pokémon Crystal</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vg-era-card" data-era-id="n64" data-era-name="Nintendo 64" data-start="2000" data-end="2004">
+                            <div class="vg-era-card-inner">
+                                <div class="vg-era-header">
+                                    <h3>Nintendo 64</h3>
+                                    <span class="vg-era-span">2000–2004</span>
+                                </div>
+                                <p class="vg-era-desc">
+                                    The era where 3D spatial puzzle design, four-player couch competition, and musical memory clicked for me. Memorizing every C-button melody in <em>Ocarina of Time</em> by ear—and later picking up a physical 12-hole vessel flute—led directly to building the browser-based <a href="/tools/ocarina/" class="inline-tool-link">N64 Ocarina &amp; Microphone Pitch Practice Suite</a>.
+                                </p>
+                                <div class="vg-games-row">
+                                    <span class="vg-games-label">Notable games</span>
+                                    <span class="vg-game-pill">The Legend of Zelda: Ocarina of Time</span>
+                                    <span class="vg-game-pill">Pokémon Stadium</span>
+                                    <span class="vg-game-pill">Pokémon Stadium 2</span>
+                                    <span class="vg-game-pill">Quest 64</span>
+                                    <span class="vg-game-pill">Wipeout 64</span>
+                                    <span class="vg-game-pill">Mario Kart 64</span>
+                                    <span class="vg-game-pill">Diddy Kong Racing</span>
+                                    <span class="vg-game-pill">Perfect Dark</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vg-era-card" data-era-id="ps2" data-era-name="PlayStation 2" data-start="2002" data-end="2008">
+                            <div class="vg-era-card-inner">
+                                <div class="vg-era-header">
+                                    <h3>PlayStation 2</h3>
+                                    <span class="vg-era-span">2002–2008</span>
+                                </div>
+                                <p class="vg-era-desc">
+                                    Rhythm games, open-world sandboxes, and deep RPG post-game systems. Countless hours mapping Conditional Turn-Based (CTB) battle timelines, Sphere Grid stat-maxing routes, Monster Arena captures, and Celestial Weapon sigils in <em>Final Fantasy X</em> eventually became the <a href="/tools/ffx-tracker/" class="inline-tool-link">FFX 100% Completion Tracker</a>.
+                                </p>
+                                <div class="vg-games-row">
+                                    <span class="vg-games-label">Notable games</span>
+                                    <span class="vg-game-pill">Final Fantasy X</span>
+                                    <span class="vg-game-pill">Amplitude</span>
+                                    <span class="vg-game-pill">Guitar Hero III</span>
+                                    <span class="vg-game-pill">All-Star Baseball 2004</span>
+                                    <span class="vg-game-pill">Rock Band</span>
+                                    <span class="vg-game-pill">Syphon Filter 2</span>
+                                    <span class="vg-game-pill">Ratchet &amp; Clank Series</span>
+                                    <span class="vg-game-pill">Grand Theft Auto III</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vg-era-card" data-era-id="runescape" data-era-name="RuneScape" data-start="2004" data-end="2026">
+                            <div class="vg-era-card-inner">
+                                <div class="vg-era-header">
+                                    <h3>RuneScape</h3>
+                                    <span class="vg-era-span">2004–Present</span>
+                                </div>
+                                <p class="vg-era-desc">
+                                    Over twenty years of tick manipulation, long-horizon progression systems, and player-driven economies—running straight through my school and university laptop years into Old School RuneScape bank-standing efficiency and hosting a dedicated server in <em>RuneScape: Dragonwilds</em>.
+                                </p>
+                                <div class="vg-tools-row">
+                                    Tools: <a href="/tools/osrs-bank-skilling/" class="inline-tool-link">OSRS Bank Skilling &amp; GE Flip Engine</a> &middot; <a href="/tools/dragonwilds-tracker/" class="inline-tool-link">Dragonwilds Progression Companion</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vg-era-card" data-era-id="xbox360" data-era-name="Xbox 360" data-start="2008" data-end="2012">
+                            <div class="vg-era-card-inner">
+                                <div class="vg-era-header">
+                                    <h3>Xbox 360</h3>
+                                    <span class="vg-era-span">2008–2012</span>
+                                </div>
+                                <p class="vg-era-desc">
+                                    Console online multiplayer and methodical achievement hunting—custom <em>Halo 3</em> Forge lobbies, late-night Search &amp; Destroy rounds in <em>Modern Warfare</em>, and completionist checklists.
+                                </p>
+                                <div class="vg-games-row">
+                                    <span class="vg-games-label">Notable games</span>
+                                    <span class="vg-game-pill">Halo 3</span>
+                                    <span class="vg-game-pill">Call of Duty: Modern Warfare</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vg-era-card" data-era-id="early-pc" data-era-name="Laptop & Mac PC" data-start="2011" data-end="2016">
+                            <div class="vg-era-card-inner">
+                                <div class="vg-era-header">
+                                    <h3>University Laptop &amp; Mac — Early PC Gaming</h3>
+                                    <span class="vg-era-span">2011–2016</span>
+                                </div>
+                                <p class="vg-era-desc">
+                                    My move into PC gaming started humbly on integrated graphics on the laptop I got for university, where <em>StarCraft II</em> and <em>RuneScape</em> took up most of my time. A couple of years later I picked up a Mac and started playing <em>Counter-Strike</em> on it.
+                                </p>
+                                <div class="vg-games-row">
+                                    <span class="vg-games-label">Notable games</span>
+                                    <span class="vg-game-pill">StarCraft II</span>
+                                    <span class="vg-game-pill">RuneScape</span>
+                                    <span class="vg-game-pill">Counter-Strike</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vg-era-card" data-era-id="xbox-one" data-era-name="Xbox One" data-start="2014" data-end="2017">
+                            <div class="vg-era-card-inner">
+                                <div class="vg-era-header">
+                                    <h3>Xbox One — The GTA V Detour</h3>
+                                    <span class="vg-era-span">2014–2017</span>
+                                </div>
+                                <p class="vg-era-desc">
+                                    Once I found out how much I liked <em>Grand Theft Auto V</em>, neither my university laptop nor my Mac could run it—so I ended up buying an Xbox One specifically just to play it.
+                                </p>
+                                <div class="vg-games-row">
+                                    <span class="vg-games-label">Notable games</span>
+                                    <span class="vg-game-pill">Grand Theft Auto V</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="vg-era-card" data-era-id="custom-pc" data-era-name="Custom Gaming PC" data-start="2016" data-end="2026">
+                            <div class="vg-era-card-inner">
+                                <div class="vg-era-header">
+                                    <h3>Custom Gaming PC Era</h3>
+                                    <span class="vg-era-span">2016–Present</span>
+                                </div>
+                                <p class="vg-era-desc">
+                                    Building my first dedicated gaming PC meant I was no longer limited by hardware on what games I could play—opening the door to high-refresh builds, ability economies like <em>Overwatch</em>, chronological open-world completion routing, and building companion tools directly alongside my playthroughs.
+                                </p>
+                                <div class="vg-tools-row">
+                                    Tools: <a href="/tools/gta-v-tracker/" class="inline-tool-link">GTA V 100% &amp; Achievements Checklist</a> &middot; <a href="/tools/dragonwilds-tracker/" class="inline-tool-link">Dragonwilds Progression Companion</a>
+                                </div>
+                            </div>
+                        </article>
+
                     </div>
 
-                    <div class="timeline-item">
-                        <span class="timeline-year">2011–2026 · PC &amp; Open-World Routing</span>
-                        <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem;">
-                            <strong>Custom Builds &amp; Grand Theft Auto.</strong> High-refresh PC hardware, ability economies in <em>Overwatch</em>, and chronological open-world completion routing. &rarr; <a href="/tools/gta-v-tracker/" class="inline-tool-link">GTA V 100% &amp; Achievements Checklist</a>
-                        </p>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-year">2004–Present · RuneScape</span>
-                        <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem;">
-                            <strong>Twenty Years of Tick Manipulation &amp; Player Economies.</strong> From Old School RuneScape bank-standing efficiency to hosting dedicated servers in <em>RuneScape: Dragonwilds</em>. &rarr; <a href="/tools/dragonwilds-tracker/" class="inline-tool-link">Dragonwilds Progression Companion</a>
-                        </p>
+                    <div class="vg-playing-now">
+                        <div class="vg-playing-now-head">
+                            <h3>Playing Now</h3>
+                            <a href="/now/" class="inline-tool-link" style="font-size: 0.85rem;">Live status &amp; whiteboard on /now &rarr;</a>
+                        </div>
+                        <div class="vg-playing-grid">
+                            <div class="vg-playing-item">
+                                <strong>Grand Theft Auto VI <span class="vg-playing-tag">First playthrough</span></strong>
+                                Taking my time on a first playthrough whenever I can carve out dedicated focus time.
+                            </div>
+                            <div class="vg-playing-item">
+                                <strong>Grand Theft Auto V <span class="vg-playing-tag">Updating tool</span></strong>
+                                Replaying while refining the <a href="/tools/gta-v-tracker/" class="inline-tool-link">GTA V 100% &amp; Achievements Checklist</a> in real time.
+                            </div>
+                            <div class="vg-playing-item">
+                                <strong>Final Fantasy X <span class="vg-playing-tag">Updating tool</span></strong>
+                                Replaying while refining the <a href="/tools/ffx-tracker/" class="inline-tool-link">FFX 100% Completion Tracker</a> in real time.
+                            </div>
+                            <div class="vg-playing-item">
+                                <strong>RuneScape: Dragonwilds <span class="vg-playing-tag">First playthrough</span></strong>
+                                First playthrough on our dedicated server alongside the <a href="/tools/dragonwilds-tracker/" class="inline-tool-link">Dragonwilds Progression Companion</a>.
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </details>
 
-        <!-- 03. MUSIC (Wide Single-Column Editorial + 2 Compact Notes) -->
+        <!-- 03. MUSIC (Wide Single-Column Editorial + Instruments & Background Notes) -->
         <details id="music" class="interest-section">
             <summary class="interest-head">
                 <span class="interest-num">03</span>
                 <div class="interest-head-text">
                     <h2>Music &amp; Acoustic Engineering</h2>
-                    <span class="interest-preview">12-Hole Alto C Ocarina · Piano · Ear Training · Web Audio DSP</span>
+                    <span class="interest-preview">Clarinet &amp; Snare Drum · 12-Hole Alto C Ocarina · Piano · Mixxx · Web Audio DSP</span>
                 </div>
                 <span class="interest-chevron" aria-hidden="true"></span>
             </summary>
@@ -162,6 +330,9 @@
 
                 <ul class="notes-list">
                     <li>
+                        <strong>Instruments &amp; Band Background.</strong> Started on <strong>clarinet</strong> in school band (2004) before joining the <strong>Air Cadets band</strong> on <strong>snare drum</strong> (2006–2012), alongside picking up a first starter DJ controller at 15—now continuing with <strong>12-hole Alto C ocarina</strong>, <strong>piano</strong>, and open-source DJ practice in <a href="/articles/practicing-mixxx-with-a-keyboard-a-mouse-and-a-pile-of-python">Mixxx</a>. <em>(Full instrument roster &amp; music lessons history being expanded here soon.)</em>
+                    </li>
+                    <li>
                         <strong>Melodic Ear Training.</strong> Transcribing game and film phrasing by ear, preserving natural breathing rests, accidentals, and octave shifts so melodies fit within a 21-semitone vessel chamber.
                     </li>
                     <li>
@@ -177,7 +348,7 @@
                 <span class="interest-num">04</span>
                 <div class="interest-head-text">
                     <h2>Electronics &amp; Physical Infrastructure</h2>
-                    <span class="interest-preview">White-Box Servers · Proxmox Homelab · EtchCentric Laser Fabrication</span>
+                    <span class="interest-preview">White-Box Servers · Proxmox Homelab · EtchCentric Laser &amp; 3D Printing Workshop</span>
                 </div>
                 <span class="interest-chevron" aria-hidden="true"></span>
             </summary>
@@ -191,12 +362,15 @@
                         <li>
                             <strong>Proxmox VE Homelab &amp; Self-Hosting.</strong> Clustered nodes, ZFS mirrored NVMe pools, lightweight LXC containers, and Tailscale mesh networking running quietly at home.
                         </li>
+                        <li>
+                            <strong>3D Printer Materials Research &amp; Workspace Setup.</strong> Researching filament and material properties alongside designing a repeatable project workspace—full article in progress, tracked on <a href="/now/">/now</a>.
+                        </li>
                     </ul>
 
                     <div class="feature-editorial">
                         <h3>EtchCentric Creations — Laser Engraving &amp; Fabrication</h3>
                         <p>
-                            In the workshop I run diode and fiber laser setups for custom slate coasters, hardwood signage, and small-batch anodized metal runs. Getting a clean engraving on natural riven slate means dialing in speed/power burn matrices, kerf compensation, and pre-treatment coats so the contrast holds up for years.
+                            In the workshop I run diode and fiber laser setups for custom slate coasters, hardwood signage, and small-batch anodized metal runs. Right now I am clearing and resetting the laser workspace so I can re-run material tests and calibrations under a documented SOP process and store the results as a repeatable reference library.
                         </p>
                         <div class="photo-slot">
                             [Photo slot: /images/workshop/laser-engraving-in-progress.jpg — Laser mid-engrave on a slate coaster and the tabletop photography sweep]
@@ -306,5 +480,232 @@
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
   syncToggleLabel();
+
+  /* ── Interactive Video Games Year Timeline (Overlapping Eras) ── */
+  var vgDetails = document.getElementById('video-games');
+  var vgScroller = document.getElementById('vg-scroller');
+  var vgTrack = document.getElementById('vg-track');
+  var vgPanel = document.getElementById('vg-era-panel');
+  var vgStatusYear = document.getElementById('vg-status-year');
+  var vgStatusSummary = document.getElementById('vg-status-summary');
+  var vgResetBtn = document.getElementById('vg-reset-btn');
+  var vgPrevBtn = document.getElementById('vg-step-prev');
+  var vgNextBtn = document.getElementById('vg-step-next');
+
+  if (!vgScroller || !vgTrack || !vgPanel) return;
+
+  var eraCards = Array.prototype.slice.call(vgPanel.querySelectorAll('.vg-era-card'));
+  var eras = eraCards.map(function (el) {
+    return {
+      el: el,
+      name: el.getAttribute('data-era-name') || '',
+      start: parseInt(el.getAttribute('data-start'), 10),
+      end: parseInt(el.getAttribute('data-end'), 10)
+    };
+  });
+
+  var minYear = eras.reduce(function (m, e) { return Math.min(m, e.start); }, 1997);
+  var maxYear = eras.reduce(function (m, e) { return Math.max(m, e.end); }, 2026);
+
+  var frag = document.createDocumentFragment();
+  for (var y = minYear; y <= maxYear; y++) {
+    var activeInYear = eras.filter(function (e) { return y >= e.start && y <= e.end; });
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'vg-tick';
+    btn.id = 'vg-tick-' + y;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', 'false');
+    btn.setAttribute('tabindex', '-1');
+    btn.setAttribute('data-year', String(y));
+    btn.setAttribute('title', y + ': ' + activeInYear.map(function (e) { return e.name; }).join(', '));
+
+    var label = document.createElement('span');
+    label.className = 'vg-tick-label';
+    label.textContent = String(y);
+
+    var dot = document.createElement('span');
+    dot.className = 'vg-tick-dot';
+    dot.setAttribute('aria-hidden', 'true');
+
+    var pips = document.createElement('span');
+    pips.className = 'vg-tick-pips';
+    pips.setAttribute('aria-hidden', 'true');
+    for (var p = 0; p < Math.min(activeInYear.length, 4); p++) {
+      var pip = document.createElement('span');
+      pip.className = 'vg-tick-pip';
+      pips.appendChild(pip);
+    }
+
+    btn.appendChild(label);
+    btn.appendChild(dot);
+    btn.appendChild(pips);
+    frag.appendChild(btn);
+  }
+  vgTrack.appendChild(frag);
+
+  var ticks = Array.prototype.slice.call(vgTrack.querySelectorAll('.vg-tick'));
+  var activeIdx = 0;
+  var isProgrammaticScroll = false;
+  var scrollReleaseTimer = null;
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function centerTick(tick, instant) {
+    if (!tick || (vgDetails && !vgDetails.open)) return;
+    var scrollerRect = vgScroller.getBoundingClientRect();
+    if (!scrollerRect.width) return;
+    var tickRect = tick.getBoundingClientRect();
+    var targetLeft = vgScroller.scrollLeft + (tickRect.left - scrollerRect.left) - (scrollerRect.width / 2) + (tickRect.width / 2);
+    isProgrammaticScroll = true;
+    vgScroller.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: (instant || prefersReducedMotion) ? 'auto' : 'smooth'
+    });
+    clearTimeout(scrollReleaseTimer);
+    scrollReleaseTimer = setTimeout(function () {
+      isProgrammaticScroll = false;
+    }, (instant || prefersReducedMotion) ? 80 : 450);
+  }
+
+  function applySelection(index, opts) {
+    opts = opts || {};
+    if (index < 0) index = 0;
+    if (index >= ticks.length) index = ticks.length - 1;
+    activeIdx = index;
+
+    var selectedTick = ticks[index];
+    var yearVal = selectedTick.getAttribute('data-year');
+
+    ticks.forEach(function (t, i) {
+      var isSel = i === index;
+      t.setAttribute('aria-selected', isSel ? 'true' : 'false');
+      t.setAttribute('tabindex', isSel ? '0' : '-1');
+    });
+
+    vgPanel.setAttribute('aria-labelledby', selectedTick.id);
+
+    if (vgPrevBtn) vgPrevBtn.disabled = index === 0;
+    if (vgNextBtn) vgNextBtn.disabled = index === ticks.length - 1;
+
+    if (yearVal === 'all') {
+      eras.forEach(function (e) {
+        e.el.removeAttribute('hidden');
+      });
+      if (vgStatusYear) vgStatusYear.textContent = 'All Eras (' + minYear + '\u2013Present)';
+      if (vgStatusSummary) vgStatusSummary.textContent = 'Showing all ' + eras.length + ' console & PC eras \u2014 select any year above to see overlapping systems active in that year.';
+      if (vgResetBtn) vgResetBtn.hidden = true;
+    } else {
+      var yr = parseInt(yearVal, 10);
+      var matched = [];
+      eras.forEach(function (e) {
+        if (yr >= e.start && yr <= e.end) {
+          e.el.removeAttribute('hidden');
+          matched.push(e.name);
+        } else {
+          e.el.setAttribute('hidden', 'until-found');
+        }
+      });
+      if (vgStatusYear) vgStatusYear.textContent = String(yr);
+      if (vgStatusSummary) {
+        vgStatusSummary.textContent = matched.length === 1
+          ? '1 active era: ' + matched[0]
+          : matched.length + ' overlapping eras active: ' + matched.join(' \u00b7 ');
+      }
+      if (vgResetBtn) vgResetBtn.hidden = false;
+    }
+
+    if (opts.scroll) centerTick(selectedTick, !!opts.instant);
+    if (opts.focus) selectedTick.focus({ preventScroll: true });
+  }
+
+  ticks.forEach(function (tick, idx) {
+    tick.addEventListener('click', function () {
+      applySelection(idx, { scroll: true, focus: false });
+    });
+
+    tick.addEventListener('keydown', function (ev) {
+      var next = null;
+      if (ev.key === 'ArrowRight') next = Math.min(ticks.length - 1, idx + 1);
+      else if (ev.key === 'ArrowLeft') next = Math.max(0, idx - 1);
+      else if (ev.key === 'Home') next = 0;
+      else if (ev.key === 'End') next = ticks.length - 1;
+      if (next !== null) {
+        ev.preventDefault();
+        applySelection(next, { scroll: true, focus: true });
+      }
+    });
+  });
+
+  if (vgPrevBtn) {
+    vgPrevBtn.addEventListener('click', function () {
+      applySelection(activeIdx - 1, { scroll: true, focus: false });
+    });
+  }
+  if (vgNextBtn) {
+    vgNextBtn.addEventListener('click', function () {
+      applySelection(activeIdx + 1, { scroll: true, focus: false });
+    });
+  }
+  if (vgResetBtn) {
+    vgResetBtn.addEventListener('click', function () {
+      applySelection(0, { scroll: true, focus: false });
+    });
+  }
+
+  /* Sync selection when user manually scrolls/swipes the horizontal track */
+  if ('onscrollsnapchange' in HTMLElement.prototype) {
+    vgScroller.addEventListener('scrollsnapchange', function (ev) {
+      if (isProgrammaticScroll || (vgDetails && !vgDetails.open)) return;
+      var target = ev.snapTargetInline;
+      var idx = ticks.indexOf(target);
+      if (idx !== -1 && idx !== activeIdx) {
+        applySelection(idx, { scroll: false, focus: false });
+      }
+    });
+  } else {
+    var rafPending = false;
+    vgScroller.addEventListener('scroll', function () {
+      if (isProgrammaticScroll || rafPending || (vgDetails && !vgDetails.open)) return;
+      rafPending = true;
+      requestAnimationFrame(function () {
+        rafPending = false;
+        var rect = vgScroller.getBoundingClientRect();
+        if (!rect.width) return;
+        var center = rect.left + rect.width / 2;
+        var closest = activeIdx;
+        var minDist = Infinity;
+        ticks.forEach(function (t, i) {
+          var tr = t.getBoundingClientRect();
+          var d = Math.abs(center - (tr.left + tr.width / 2));
+          if (d < minDist) {
+            minDist = d;
+            closest = i;
+          }
+        });
+        if (closest !== activeIdx) {
+          applySelection(closest, { scroll: false, focus: false });
+        }
+      });
+    }, { passive: true });
+  }
+
+  /* Reveal hidden era cards automatically on browser Find-in-Page (Ctrl+F) */
+  eraCards.forEach(function (card) {
+    card.addEventListener('beforematch', function () {
+      applySelection(0, { scroll: true, focus: false });
+    });
+  });
+
+  if (vgDetails) {
+    vgDetails.addEventListener('toggle', function () {
+      if (vgDetails.open) {
+        requestAnimationFrame(function () {
+          centerTick(ticks[activeIdx], true);
+        });
+      }
+    });
+  }
+
+  applySelection(0, { scroll: false, focus: false });
 })();
 </script>
