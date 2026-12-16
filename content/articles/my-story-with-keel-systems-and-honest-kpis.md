@@ -9,7 +9,6 @@ updated: 2026-11-20
 summary: "Why brittle corporate metrics train good employees to fudge the numbers—and how I design workflows and KPIs that tell the truth about what is happening on the floor."
 topics:
   - technology
-  - audhd
 themes:
   - systems-thinking
   - craftsmanship

@@ -20,6 +20,7 @@ topics:
   - technology
 themes:
   - community
+  - connection
   - systems-thinking
 related:
   - building-a-comprehensive-discord-ecosystem

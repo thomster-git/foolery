@@ -14,7 +14,6 @@ date: "2026-12-04"
 summary: "How nearly running out of chances on simulated engine failures in 2011 taught me to stop relying on in-flight cards and build my own mental checklist with mid-glide feedback loops."
 topics:
   - personal-growth
-  - health-and-fitness
 themes:
   - systems-thinking
   - resilience

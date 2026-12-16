@@ -9,9 +9,11 @@ updated: 2026-11-20
 summary: "Sitting beside an incubator under the steady beep of NICU monitors while work emails keep buzzing—the week that permanently reset what I am willing to trade for a job."
 topics:
   - health-and-fitness
+  - personal-growth
 themes:
   - resilience
   - worldview
+  - connection
 tags:
   - nicu
   - family

@@ -12,6 +12,7 @@ topics:
 themes:
   - resilience
   - systems-thinking
+  - growth
 tags:
   - cfi
   - mining

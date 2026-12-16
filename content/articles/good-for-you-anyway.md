@@ -17,8 +17,9 @@ topics:
   - health-and-fitness
 themes:
   - worldview
+  - community
+  - identity
   - systems-thinking
-  - resilience
 tags:
   - autism
   - neurodiversity

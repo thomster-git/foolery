@@ -14,6 +14,7 @@ topics:
 themes:
   - resilience
   - systems-thinking
+  - craftsmanship
 tags:
   - ransomware
   - cybersecurity

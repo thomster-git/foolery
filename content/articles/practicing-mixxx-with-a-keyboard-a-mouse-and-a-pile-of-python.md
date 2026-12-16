@@ -17,6 +17,7 @@ themes:
   - curiosity
   - creativity
   - craftsmanship
+  - growth
 tags:
   - djing
   - mixxx

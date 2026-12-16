@@ -27,7 +27,7 @@ async function initGraphViewer() {
   if (!containers || containers.length === 0) return;
 
   try {
-    const res = await fetch("/graph.json?v=1.9.1", { cache: "no-store" });
+    const res = await fetch("/graph.json?v=1.11.2", { cache: "no-store" });
     if (!res.ok) return;
     const graphData = await res.json();
 
@@ -141,6 +141,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     // Focused on a specific content item (e.g. article, topic, theme, project)
     const focusNodeObj = (data.nodes || []).find(n => n.id === focusId);
     const isTopicFocus = focusNodeObj && focusNodeObj.type === 'article-topic';
+    const isThemeFocus = focusNodeObj && focusNodeObj.type === 'theme';
 
     const connectedNodeIds = new Set([focusId]);
     (data.edges || []).forEach(e => {
@@ -150,18 +151,18 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       if (to === focusId) connectedNodeIds.add(from);
     });
 
-    // Exclude raw tags and structural pillar/topic wrappers from individual article/project graphs when substantive connections exist
-    const hasSubstantiveConnections = !isTopicFocus && (data.edges || []).some(e => {
+    // Exclude raw tags and structural pillar/topic/theme wrappers from individual article/project graphs when substantive connections exist
+    const hasSubstantiveConnections = !isTopicFocus && !isThemeFocus && (data.edges || []).some(e => {
       const from = e.source || e.from;
       const to = e.target || e.to;
-      return (from === focusId || to === focusId) && e.relation !== 'tags' && e.relation !== 'pillar-member' && e.relation !== 'topic-article';
+      return (from === focusId || to === focusId) && e.relation !== 'tags' && e.relation !== 'pillar-member' && e.relation !== 'topic-article' && e.relation !== 'topic-project' && e.relation !== 'theme-article' && e.relation !== 'theme-topic';
     });
 
     filteredNodes = data.nodes.filter(n => {
       if (!connectedNodeIds.has(n.id)) return false;
       if (n.id === focusId) return true;
-      if (isTopicFocus && (n.type === 'tag' || n.type === 'pillar' || n.id === 'hub-global')) return false;
-      if (hasSubstantiveConnections && (n.type === 'tag' || n.type === 'pillar' || n.type === 'article-topic' || n.id === 'hub-global')) return false;
+      if ((isTopicFocus || isThemeFocus) && (n.type === 'tag' || n.type === 'pillar' || n.id === 'hub-global')) return false;
+      if (hasSubstantiveConnections && (n.type === 'tag' || n.type === 'pillar' || n.type === 'article-topic' || n.type === 'theme' || n.id === 'hub-global')) return false;
       return true;
     });
 
@@ -170,8 +171,8 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       const from = e.source || e.from;
       const to = e.target || e.to;
       if (!activeNodeIds.has(from) || !activeNodeIds.has(to)) return false;
-      if (isTopicFocus) return e.relation !== 'tags' && e.relation !== 'pillar-member';
-      return !hasSubstantiveConnections || (e.relation !== 'tags' && e.relation !== 'pillar-member' && e.relation !== 'topic-article');
+      if (isTopicFocus || isThemeFocus) return e.relation !== 'tags' && e.relation !== 'pillar-member';
+      return !hasSubstantiveConnections || (e.relation !== 'tags' && e.relation !== 'pillar-member' && e.relation !== 'topic-article' && e.relation !== 'topic-project' && e.relation !== 'theme-article' && e.relation !== 'theme-topic');
     });
 
   } else if (focusTag) {
@@ -274,6 +275,78 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
 
     focusId = hubNodeId;
 
+  } else if (focusType === 'topic') {
+    // Interactive Topics Knowledge Graph (/topics/):
+    // Center: Topics -> Ring 1: Active Topics -> Expand on click into essays, field notes, and projects
+    const topicNodes = (data.nodes || []).filter(n => n.type === 'article-topic' || n.type === 'topic');
+    const topicIds = new Set(topicNodes.map(t => t.id));
+    const childNodes = (data.nodes || []).filter(n =>
+      (n.type === 'article' || n.type === 'field-note' || n.type === 'project') &&
+      Array.isArray(n.parentTopics) &&
+      n.parentTopics.some(tid => topicIds.has(tid))
+    );
+    const hubNodeId = 'hub-topic';
+    const hubNode = {
+      id: hubNodeId,
+      label: 'Topics',
+      type: 'hub',
+      url: '/topics/',
+      summary: 'Subjects and domains organizing essays, field notes, and projects — click any topic to expand.'
+    };
+
+    filteredNodes = [hubNode, ...topicNodes, ...childNodes];
+    const allowedIds = new Set(filteredNodes.map(n => n.id));
+    filteredEdges = topicNodes.map(t => ({
+      source: hubNodeId,
+      target: t.id,
+      relation: 'site-pillar'
+    }));
+    (data.edges || []).forEach(e => {
+      const from = e.source || e.from;
+      const to = e.target || e.to;
+      if (allowedIds.has(from) && allowedIds.has(to) && e.relation !== 'tags') {
+        filteredEdges.push(e);
+      }
+    });
+
+    focusId = hubNodeId;
+
+  } else if (focusType === 'theme') {
+    // Interactive Themes Knowledge Graph (/themes/):
+    // Center: Themes -> Ring 1: Published Themes -> Expand on click into essays, field notes, and projects
+    const themeNodes = (data.nodes || []).filter(n => n.type === 'theme');
+    const themeIds = new Set(themeNodes.map(t => t.id));
+    const childNodes = (data.nodes || []).filter(n =>
+      (n.type === 'article' || n.type === 'field-note' || n.type === 'project') &&
+      Array.isArray(n.parentThemes) &&
+      n.parentThemes.some(tid => themeIds.has(tid))
+    );
+    const hubNodeId = 'hub-theme';
+    const hubNode = {
+      id: hubNodeId,
+      label: 'Themes',
+      type: 'hub',
+      url: '/themes/',
+      summary: 'Overarching philosophical and personal themes — click any theme to expand its connected writing.'
+    };
+
+    filteredNodes = [hubNode, ...themeNodes, ...childNodes];
+    const allowedIds = new Set(filteredNodes.map(n => n.id));
+    filteredEdges = themeNodes.map(t => ({
+      source: hubNodeId,
+      target: t.id,
+      relation: 'site-pillar'
+    }));
+    (data.edges || []).forEach(e => {
+      const from = e.source || e.from;
+      const to = e.target || e.to;
+      if (allowedIds.has(from) && allowedIds.has(to) && e.relation !== 'tags') {
+        filteredEdges.push(e);
+      }
+    });
+
+    focusId = hubNodeId;
+
   } else if (focusType === 'field-note') {
     // Interactive Field Notes Bridge Map (/field-notes/):
     // Shows every Field Note plus the Essays & Resume Milestones they connect
@@ -288,7 +361,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       if (noteIds.has(to)) bridgeIds.add(from);
     });
 
-    const connectedNodes = (data.nodes || []).filter(n => bridgeIds.has(n.id) && n.type !== 'tag' && n.type !== 'pillar' && n.type !== 'article-topic' && n.id !== 'hub-global');
+    const connectedNodes = (data.nodes || []).filter(n => bridgeIds.has(n.id) && n.type !== 'tag' && n.type !== 'pillar' && n.type !== 'article-topic' && n.type !== 'theme' && n.id !== 'hub-global');
     const hubNodeId = 'hub-field-note';
     const hubNode = {
       id: hubNodeId,
@@ -315,7 +388,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     focusId = hubNodeId;
 
   } else if (focusType) {
-    // Category index pages (e.g. /topics/, /projects/, /library/)
+    // Category index pages (e.g. /projects/, /library/)
     let baseNodes;
     let hubTitle = "Hub";
     if (focusType === "library") {
@@ -368,11 +441,13 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     return `/${n.type}s/${n.id}`;
   };
 
-  // Find all child nodes belonging to a main pillar, article topic, or legacy category
+  // Find all child nodes belonging to a main pillar, article topic, theme, or legacy category
   function getCategoryChildren(catId) {
     const byParent = filteredNodes.filter(n =>
       n.id !== catId &&
-      (n.parentPillar === catId || (Array.isArray(n.parentTopics) && n.parentTopics.includes(catId)))
+      (n.parentPillar === catId ||
+       (Array.isArray(n.parentTopics) && n.parentTopics.includes(catId)) ||
+       (Array.isArray(n.parentThemes) && n.parentThemes.includes(catId)))
     );
     if (byParent.length > 0) {
       return byParent;
@@ -502,11 +577,14 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     const minDim = Math.min(width, height);
     const isGlobalOrFull = focusType === 'global' || focusType === 'full';
     const isArticlesTopicView = focusType === 'article' && filteredNodes.some(n => n.type === 'article-topic');
+    const isTopicsIndexView = focusType === 'topic' && filteredNodes.some(n => n.type === 'article-topic' || n.type === 'topic');
+    const isThemesIndexView = focusType === 'theme' && filteredNodes.some(n => n.type === 'theme');
+    const isExpandableCategoryIndex = isArticlesTopicView || isTopicsIndexView || isThemesIndexView;
 
     // Layout hierarchy rings:
-    // Center (Ring 0): Thoms Foolery (hub-global), Articles (hub-article), or focusId node
-    // Ring 1: Main Site Pillars (global/full) or Active Article Topics (/articles/)
-    // Ring 2: Individual child nodes (collapsed inside their pillar/topic by default)
+    // Center (Ring 0): Thoms Foolery (hub-global), Articles (hub-article), Topics (hub-topic), Themes (hub-theme), or focusId node
+    // Ring 1: Main Site Pillars (global/full), Active Topics (/articles/, /topics/), or Published Themes (/themes/)
+    // Ring 2: Individual child nodes (collapsed inside their pillar/topic/theme by default on index views)
     const ring1 = [];
     const ring2 = [];
     let centerNode = null;
@@ -514,7 +592,15 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
     filteredNodes.forEach(n => {
       if (n.id === focusId) {
         centerNode = n;
-      } else if (isGlobalOrFull ? n.type === 'pillar' : (isArticlesTopicView ? n.type === 'article-topic' : (n.type === 'pillar' || n.type === 'article-topic' || n.type === 'topic' || n.type === 'theme'))) {
+      } else if (
+        isGlobalOrFull
+          ? n.type === 'pillar'
+          : (isArticlesTopicView || isTopicsIndexView
+              ? (n.type === 'article-topic' || n.type === 'topic')
+              : (isThemesIndexView
+                  ? n.type === 'theme'
+                  : (n.type === 'pillar' || n.type === 'article-topic' || n.type === 'topic' || n.type === 'theme')))
+      ) {
         ring1.push(n);
       } else {
         ring2.push(n);
@@ -540,17 +626,19 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       });
     }
 
-    // Position Ring 1 pillars/topics evenly (balanced diagonal compass quadrants when 4)
+    // Position Ring 1 pillars/topics/themes evenly (balanced diagonal compass quadrants when 4)
     ring1.forEach((n, i) => {
       const angle = ring1.length === 4
         ? (-Math.PI * 0.75) + i * (Math.PI / 2)
         : (i / Math.max(1, ring1.length)) * Math.PI * 2 - Math.PI / 2;
       const children = getCategoryChildren(n.id);
+      const xScale = ring1.length >= 8 ? 1.32 : 1.18;
+      const yScale = ring1.length >= 8 ? 1.05 : 0.92;
       nodes.push({
         ...n,
         url: resolveUrl(n),
-        x: cx + Math.cos(angle) * (r1 * 1.18),
-        y: cy + Math.sin(angle) * (r1 * 0.92),
+        x: cx + Math.cos(angle) * (r1 * xScale),
+        y: cy + Math.sin(angle) * (r1 * yScale),
         vx: (Math.random() - 0.5) * 0.08,
         vy: (Math.random() - 0.5) * 0.08,
         radius: n.type === 'pillar' ? 16 : 14,
@@ -561,12 +649,15 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       });
     });
 
-    // In global/full graph and topic-grouped /articles/ view, child nodes start neatly tucked inside their parent nodes.
+    // In global/full graph and category-grouped index views (/articles/, /topics/, /themes/), child nodes start neatly tucked inside their parent nodes.
     // In specific single-item/tag views (or for untagged fallback articles), ring2 nodes are shown immediately.
     if (!isGlobalOrFull) {
-      const visibleRing2 = isArticlesTopicView
-        ? ring2.filter(n => !Array.isArray(n.parentTopics) || n.parentTopics.length === 0)
-        : ring2;
+      let visibleRing2 = ring2;
+      if (isArticlesTopicView || isTopicsIndexView) {
+        visibleRing2 = ring2.filter(n => !Array.isArray(n.parentTopics) || n.parentTopics.length === 0);
+      } else if (isThemesIndexView) {
+        visibleRing2 = ring2.filter(n => !Array.isArray(n.parentThemes) || n.parentThemes.length === 0);
+      }
 
       visibleRing2.forEach((n, i) => {
         const angle = (i / Math.max(1, visibleRing2.length)) * Math.PI * 2 + Math.PI / 4;
@@ -672,9 +763,12 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
   const typeDisplayNames = {
     hub: "Digital Garden Hub",
     pillar: "Main Site Section",
-    "article-topic": "Article Topic",
+    "article-topic": "Topic",
+    topic: "Topic",
+    theme: "Theme",
     article: "Published Article",
     "field-note": "Field Note",
+    project: "Project",
     "site-tool": "Interactive Tool",
     interest: "Curiosity & Interest",
     "resume-item": "Professional Resume",
@@ -730,9 +824,11 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
 
       let actionText = '';
       if (isExpandable && children.length > 0) {
-        const unitLabel = hoveredNode.type === 'article-topic'
-          ? (children.length === 1 ? 'article' : 'articles')
-          : (hoveredNode.id === 'pillar-articles' ? (children.length === 1 ? 'topic' : 'topics') : 'connected items');
+        const unitLabel = hoveredNode.type === 'article-topic' || hoveredNode.type === 'topic'
+          ? (children.length === 1 ? 'item' : 'items')
+          : (hoveredNode.type === 'theme'
+            ? (children.length === 1 ? 'connected item' : 'connected items')
+            : (hoveredNode.id === 'pillar-articles' ? (children.length === 1 ? 'topic' : 'topics') : 'connected items'));
         actionText = hoveredNode.expanded
           ? `Click to collapse (${children.length}) ▲`
           : `Click to expand ${children.length} ${unitLabel} ▼`;
@@ -740,6 +836,8 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
         actionText = 'Click to read article →';
       } else if (hoveredNode.type === 'field-note') {
         actionText = 'Click to read field note →';
+      } else if (hoveredNode.type === 'project') {
+        actionText = 'Click to view project →';
       } else if (hoveredNode.type === 'site-tool') {
         actionText = 'Click to launch tool →';
       } else if (hoveredNode.type === 'interest') {
@@ -755,7 +853,9 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       }
 
       const typeBadgeLabel = typeDisplayNames[hoveredNode.type] || hoveredNode.type;
-      const dblClickLabel = hoveredNode.type === 'article-topic' ? 'Double-click to open topic page' : 'Double-click to open section page';
+      const dblClickLabel = (hoveredNode.type === 'article-topic' || hoveredNode.type === 'topic')
+        ? 'Double-click to open topic page'
+        : (hoveredNode.type === 'theme' ? 'Double-click to open theme page' : 'Double-click to open section page');
 
       tooltip.innerHTML = `
         <div style="font-weight:600; color:#F4F0E8; font-size:13px;">${escapeHtml(hoveredNode.label || hoveredNode.id)}</div>
@@ -794,7 +894,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
         } else {
           openNodeDrawer(hoveredNode);
         }
-      } else if (hoveredNode.url && ['article', 'field-note', 'site-tool', 'interest', 'resume-item', 'workbench-item'].includes(hoveredNode.type)) {
+      } else if (hoveredNode.url && ['article', 'field-note', 'project', 'site-tool', 'interest', 'resume-item', 'workbench-item'].includes(hoveredNode.type)) {
         window.location.href = hoveredNode.url;
       } else if (drawerTypes.has(hoveredNode.type)) {
         openNodeDrawer(hoveredNode);
@@ -908,7 +1008,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
 
     // Sort nodes to ensure proper z-index (drawn from bottom to top)
     nodes.sort((a, b) => {
-      const getLayer = n => n.id === 'hub-global' ? 3 : (n.type === 'pillar' || n.type === 'hub' || n.type === 'article-topic' ? 2 : 1);
+      const getLayer = n => n.id === 'hub-global' ? 3 : (n.type === 'pillar' || n.type === 'hub' || n.type === 'article-topic' || n.type === 'topic' || n.type === 'theme' ? 2 : 1);
       return getLayer(a) - getLayer(b);
     });
 
@@ -978,8 +1078,8 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      // Crisp survey point center pinhole for hub, pillar, and article-topic nodes
-      if ((n.type === 'hub' || n.type === 'pillar' || n.type === 'article-topic' || n.isFocused) && r >= 6) {
+      // Crisp survey point center pinhole for hub, pillar, topic, and theme nodes
+      if ((n.type === 'hub' || n.type === 'pillar' || n.type === 'article-topic' || n.type === 'topic' || n.type === 'theme' || n.isFocused) && r >= 6) {
         ctx.beginPath();
         ctx.arc(n.x, n.y, Math.max(2, r * 0.36), 0, Math.PI * 2);
         ctx.fillStyle = innerCenterFill;
@@ -1003,9 +1103,9 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
         ctx.setLineDash([]);
       }
 
-      // Label text: truncate long leaf titles when not active to prevent canvas clutter (keep full topic/pillar names)
+      // Label text: truncate long leaf titles when not active to prevent canvas clutter (keep full topic/theme/pillar names)
       let labelText = n.label || n.title || n.id;
-      const maxLabelLen = (n.type === 'article-topic' || n.type === 'pillar') ? 34 : 28;
+      const maxLabelLen = (n.type === 'article-topic' || n.type === 'topic' || n.type === 'theme' || n.type === 'pillar') ? 34 : 28;
       if (!isActive && labelText.length > maxLabelLen) {
         labelText = labelText.slice(0, maxLabelLen - 2) + "…";
       }
@@ -1020,7 +1120,7 @@ function renderCanvasGraph(container, data, focusId = null, focusType = null, fo
       } else if (n.isFocused || n.type === 'hub') {
         ctx.fillStyle = textColorPrimary;
         ctx.font = "600 15.5px Newsreader, Georgia, serif";
-      } else if (n.type === 'pillar' || n.type === 'article-topic') {
+      } else if (n.type === 'pillar' || n.type === 'article-topic' || n.type === 'topic' || n.type === 'theme') {
         ctx.fillStyle = textColorPrimary;
         ctx.font = "600 13.5px 'IBM Plex Sans', system-ui, sans-serif";
       } else if (isNeighbor) {

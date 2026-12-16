@@ -407,14 +407,71 @@ export default class GraphBuilder {
             });
         });
 
+        // Tier 2F: Published Themes (used on /themes/, /themes/<id>, and /topics/<id> without cluttering the 5-pillar global graph)
+        const activeThemes = content
+            .filter(obj => obj.metadata?.type === "theme" && obj.metadata?.status !== "draft")
+            .sort((a, b) => String(a.metadata.title || a.metadata.id).localeCompare(String(b.metadata.title || b.metadata.id)));
+
+        const activeThemeIds = new Set(activeThemes.map(t => t.metadata.id));
+
+        activeThemes.forEach(theme => {
+            graph.nodes.push({
+                id: theme.metadata.id,
+                label: theme.metadata.title,
+                type: "theme",
+                url: theme.url || `/themes/${theme.metadata.id}`,
+                summary: theme.metadata.summary
+            });
+        });
+
+        // Connect published Themes <-> Active Topics (from either direction, deduplicated)
+        const themeTopicPairs = new Set();
+        activeThemes.forEach(theme => {
+            const declaredTopics = Array.isArray(theme.metadata.topics) ? theme.metadata.topics : [];
+            declaredTopics.forEach(topicId => {
+                if (activeArticleTopicIds.has(topicId)) {
+                    const key = `${theme.metadata.id}::${topicId}`;
+                    if (!themeTopicPairs.has(key)) {
+                        themeTopicPairs.add(key);
+                        graph.edges.push({
+                            source: theme.metadata.id,
+                            target: topicId,
+                            relation: "theme-topic"
+                        });
+                    }
+                }
+            });
+        });
+        activeTopics.forEach(topic => {
+            const declaredThemes = Array.isArray(topic.metadata.themes) ? topic.metadata.themes : [];
+            declaredThemes.forEach(themeId => {
+                if (activeThemeIds.has(themeId)) {
+                    const key = `${themeId}::${topic.metadata.id}`;
+                    if (!themeTopicPairs.has(key)) {
+                        themeTopicPairs.add(key);
+                        graph.edges.push({
+                            source: themeId,
+                            target: topic.metadata.id,
+                            relation: "theme-topic"
+                        });
+                    }
+                }
+            });
+        });
+
         const resumeNodeIds = new Set(resumeItems.map(r => r.id));
 
         publishedContent.forEach(object => {
             const isArticle = object.metadata.type === "article";
             const isFieldNote = object.metadata.type === "field-note";
+            const isProject = object.metadata.type === "project";
             const isWriting = isArticle || isFieldNote;
-            const matchedTopicIds = isWriting && Array.isArray(object.metadata.topics)
+            const isCoreTaxonomyItem = isWriting || isProject;
+            const matchedTopicIds = isCoreTaxonomyItem && Array.isArray(object.metadata.topics)
                 ? object.metadata.topics.filter(tid => activeArticleTopicIds.has(tid))
+                : [];
+            const matchedThemeIds = isCoreTaxonomyItem && Array.isArray(object.metadata.themes)
+                ? object.metadata.themes.filter(tid => activeThemeIds.has(tid))
                 : [];
 
             graph.nodes.push({
@@ -422,7 +479,8 @@ export default class GraphBuilder {
                 label: object.metadata.title,
                 type: object.metadata.type,
                 parentPillar: isWriting ? (matchedTopicIds[0] || "pillar-articles") : undefined,
-                parentTopics: isWriting && matchedTopicIds.length > 0 ? matchedTopicIds : undefined,
+                parentTopics: isCoreTaxonomyItem && matchedTopicIds.length > 0 ? matchedTopicIds : undefined,
+                parentThemes: isCoreTaxonomyItem && matchedThemeIds.length > 0 ? matchedThemeIds : undefined,
                 url: object.url,
                 summary: object.metadata.summary,
                 tags: object.metadata.tags || []
@@ -445,6 +503,25 @@ export default class GraphBuilder {
                         relation: "pillar-member"
                     });
                 }
+            } else if (isProject && matchedTopicIds.length > 0) {
+                matchedTopicIds.forEach(topicId => {
+                    graph.edges.push({
+                        source: topicId,
+                        target: object.metadata.id,
+                        relation: "topic-project"
+                    });
+                });
+            }
+
+            // Connect published articles, field notes, and projects to their active themes
+            if (isCoreTaxonomyItem && matchedThemeIds.length > 0) {
+                matchedThemeIds.forEach(themeId => {
+                    graph.edges.push({
+                        source: themeId,
+                        target: object.metadata.id,
+                        relation: "theme-article"
+                    });
+                });
             }
 
             // Connect field notes (or any writing) directly to declared resume_links bridge milestones

@@ -101,15 +101,63 @@ export default class ComponentBuilder {
 
     }
 
-    topicCard(topic) {
+    formatTaxonomyStats(stats) {
+        if (!stats || typeof stats !== "object") return "";
+        const parts = [];
+        if (stats.articles > 0) {
+            parts.push(`${stats.articles} ${stats.articles === 1 ? "essay" : "essays"}`);
+        }
+        if (stats.fieldNotes > 0) {
+            parts.push(`${stats.fieldNotes} ${stats.fieldNotes === 1 ? "field note" : "field notes"}`);
+        }
+        if (stats.projects > 0) {
+            parts.push(`${stats.projects} ${stats.projects === 1 ? "project" : "projects"}`);
+        }
+        if (stats.topics > 0) {
+            parts.push(`${stats.topics} ${stats.topics === 1 ? "topic" : "topics"}`);
+        }
+        return parts.join(" · ");
+    }
 
-        return this.card(topic, "topic-card");
+    taxonomyCard(object, cssClass, stats) {
+        const metaText = this.formatTaxonomyStats(stats);
+        if (!metaText) {
+            return this.card(object, cssClass);
+        }
+        return `
+<article class="card ${cssClass}">
+
+    <h2>
+
+        <a href="${this.getUrl(object)}">
+
+            ${object.metadata?.title || object.title || "Untitled"}
+
+        </a>
+
+    </h2>
+
+    <p>
+
+        ${object.metadata?.summary ?? ""}
+
+    </p>
+
+    <div class="taxonomy-card-meta">${metaText}</div>
+
+</article>
+`;
+    }
+
+    topicCard(topic, stats = null) {
+
+        return this.taxonomyCard(topic, "topic-card", stats);
 
     }
 
-    themeCard(theme) {
+    themeCard(theme, stats = null) {
 
-        return this.card(theme, "theme-card");
+        return this.taxonomyCard(theme, "theme-card", stats);
 
     }
 

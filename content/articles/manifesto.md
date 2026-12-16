@@ -16,6 +16,7 @@ themes:
   - connection
   - systems-thinking
   - worldview
+  - curiosity
 tags:
   - digital-garden
   - knowledge-graph

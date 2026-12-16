@@ -9,7 +9,6 @@ updated: 2026-11-20
 summary: "What it takes to advocate for yourself and your family inside an overstretched provincial healthcare system—and why showing up prepared with your own data changes the appointment."
 topics:
   - health-and-fitness
-  - audhd
 themes:
   - resilience
   - worldview

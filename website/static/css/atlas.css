@@ -237,7 +237,7 @@ h2 {
 }
 
 /* Grid Layout */
-.card-grid, section > ul:not(.notes-list):not(.now-list):not(.tool-rows):not(.essay-archive-list):not(.changelog-list) {
+.card-grid, section:not(.topic-prose):not(.theme-prose) > ul:not(.notes-list):not(.now-list):not(.tool-rows):not(.essay-archive-list):not(.changelog-list) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.25rem;
@@ -247,7 +247,7 @@ h2 {
 }
 
 /* Card Components — Split into Feature, Plain, and Note */
-.card, section > ul:not(.notes-list):not(.now-list):not(.tool-rows):not(.essay-archive-list):not(.changelog-list) > li {
+.card, section:not(.topic-prose):not(.theme-prose) > ul:not(.notes-list):not(.now-list):not(.tool-rows):not(.essay-archive-list):not(.changelog-list) > li {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
@@ -257,7 +257,7 @@ h2 {
   flex-direction: column;
 }
 
-.card:hover, section > ul:not(.notes-list):not(.now-list):not(.tool-rows):not(.essay-archive-list):not(.changelog-list) > li:hover {
+.card:hover, section:not(.topic-prose):not(.theme-prose) > ul:not(.notes-list):not(.now-list):not(.tool-rows):not(.essay-archive-list):not(.changelog-list) > li:hover {
   border-color: var(--accent-cyan);
   background: var(--bg-card-hover);
 }
@@ -5467,4 +5467,176 @@ header nav a.nav-live-link.is-live .nav-live-dot {
     transition: none;
   }
 }
+
+/* ============================================================
+   Topics & Themes Taxonomy Pages (Scorebook & Riven Slate)
+   ============================================================ */
+
+.topic-header,
+.theme-header {
+  padding: 2rem 0 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.taxonomy-breadcrumb {
+  margin-bottom: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.taxonomy-breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.taxonomy-breadcrumb a:hover {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+}
+
+.topic-header .type-badge,
+.theme-header .type-badge {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+}
+
+.theme-header .type-badge {
+  color: var(--accent-amber);
+}
+
+.topic-header h1,
+.theme-header h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 600;
+  color: var(--text-bright);
+  margin: 0 0 0.6rem 0;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.topic-body p,
+.theme-body p {
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 68ch;
+  margin: 0;
+}
+
+.topic-prose,
+.theme-prose {
+  max-width: 72ch;
+  margin: 2rem 0 2.5rem;
+  color: var(--text-main);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.topic-prose p,
+.theme-prose p {
+  margin: 0 0 1.2rem 0;
+}
+
+.topic-prose p:last-child,
+.theme-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.topic-prose blockquote,
+.theme-prose blockquote {
+  margin: 0 0 1.4rem 0;
+  padding: 0.5rem 0 0.5rem 1.1rem;
+  border-left: 3px solid var(--accent-cyan);
+  color: var(--text-bright);
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+}
+
+.topic-prose h2,
+.theme-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  margin: 1.75rem 0 0.75rem 0;
+  color: var(--text-bright);
+}
+
+.topic-prose ul,
+.theme-prose ul {
+  margin: 0.75rem 0 1.25rem 0;
+  padding-left: 1.35rem;
+  list-style: disc;
+  display: block;
+}
+
+.topic-prose li,
+.theme-prose li {
+  margin-bottom: 0.65rem;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+
+.topic-prose li strong,
+.theme-prose li strong {
+  color: var(--text-bright);
+}
+
+.taxonomy-section {
+  margin: 2.5rem 0;
+}
+
+.taxonomy-section > h2 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  margin: 0 0 1.15rem 0;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.taxonomy-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.topic-card p,
+.theme-card p {
+  margin-bottom: 0.9rem;
+}
+
+.taxonomy-card-meta {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+}
+
+.theme-card {
+  border-left: 3px solid var(--accent-amber);
+}
+
+.topic-card {
+  border-left: 3px solid var(--accent-cyan);
+}
+
+.index-category-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.index-category-link:hover {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+}
+
 

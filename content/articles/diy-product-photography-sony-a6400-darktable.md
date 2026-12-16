@@ -14,8 +14,9 @@ topics:
   - technology
 themes:
   - craftsmanship
-  - systems-thinking
   - creativity
+  - curiosity
+  - systems-thinking
 tags:
   - photography
   - sony-a6400

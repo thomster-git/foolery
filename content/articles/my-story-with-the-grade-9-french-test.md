@@ -12,9 +12,9 @@ summary: Accused of cheating during recess for looking over a textbook vocab pag
 topics:
   - personal-growth
 themes:
-  - resilience
+  - growth
   - worldview
-  - systems-thinking
+  - resilience
 tags:
   - education
   - authority

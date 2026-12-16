@@ -224,7 +224,7 @@ export default class PageBuilder {
             .join("\n");
 
         const topics = content
-            .filter(x => x.metadata.type === "topic")
+            .filter(x => x.metadata.type === "topic" && x.metadata.status !== "draft")
             .slice(0, 6)
             .map(topic => this.components.topicCard(topic))
             .join("\n");
@@ -1588,7 +1588,7 @@ export default class PageBuilder {
                 newsletter_signup: newsletterSignup,
                 topics: this.linksArray(article.links.topics),
                 themes: this.linksArray(article.links.themes),
-                related: this.linksArray(article.links.related),
+                related: this.linksArray((article.links.related || []).filter(obj => obj.metadata?.type !== "topic" && obj.metadata?.type !== "theme")),
                 tags: this.tagsPills(article.metadata.tags),
                 prev_article: prevArticleHtml,
                 next_article: nextArticleHtml,
@@ -1705,7 +1705,7 @@ export default class PageBuilder {
                 resume_links: resumeLinksHtml,
                 topics: this.linksArray(note.links.topics),
                 themes: this.linksArray(note.links.themes),
-                related: this.linksArray(note.links.related),
+                related: this.linksArray((note.links.related || []).filter(obj => obj.metadata?.type !== "topic" && obj.metadata?.type !== "theme")),
                 tags: this.tagsPills(noteTags),
                 graph_html: graphHtml,
                 article_schema: articleSchema
@@ -1812,39 +1812,90 @@ export default class PageBuilder {
 
         const template = await this.loadLayout("topic.html");
 
-        const articleCards = content
+        const topicId = topic.metadata.id;
+        const published = content.filter(item => item.metadata.status !== "draft");
 
-            .filter(article =>
-                article.metadata.status !== "draft" &&
-                article.metadata.topics?.includes(topic.metadata.id)
+        const writing = published
+            .filter(item =>
+                (item.metadata.type === "article" || item.metadata.type === "field-note") &&
+                item.metadata.topics?.includes(topicId)
             )
+            .sort((a, b) => new Date(b.metadata.created || 0) - new Date(a.metadata.created || 0));
 
-            .map(article =>
-                article.metadata.type === "field-note"
-                    ? this.components.fieldNoteCard(article)
-                    : this.components.articleCard(article)
+        const articleCards = writing
+            .map(item =>
+                item.metadata.type === "field-note"
+                    ? this.components.fieldNoteCard(item)
+                    : this.components.articleCard(item)
             )
-
             .join("\n");
+
+        const projectsList = published
+            .filter(item =>
+                item.metadata.type === "project" &&
+                item.metadata.topics?.includes(topicId)
+            )
+            .sort((a, b) => String(a.metadata.title || a.metadata.id).localeCompare(String(b.metadata.title || b.metadata.id)));
+
+        const projectCards = projectsList
+            .map(project => this.components.projectCard(project))
+            .join("\n");
+
+        // Connected published themes (declared on the topic, referencing this topic, or referenced by its writing/projects)
+        const publishedThemesById = new Map(
+            published
+                .filter(item => item.metadata.type === "theme")
+                .map(item => [item.metadata.id, item])
+        );
+        const themeScore = new Map();
+        const addThemeHit = (tid, weight = 1) => {
+            if (!publishedThemesById.has(tid)) return;
+            themeScore.set(tid, (themeScore.get(tid) || 0) + weight);
+        };
+        (topic.metadata.themes || []).forEach(tid => addThemeHit(tid, 3));
+        for (const [tid, themeObj] of publishedThemesById.entries()) {
+            if (themeObj.metadata.topics?.includes(topicId)) addThemeHit(tid, 2);
+        }
+        [...writing, ...projectsList].forEach(item => {
+            (item.metadata.themes || []).forEach(tid => addThemeHit(tid, 1));
+        });
+
+        const connectedThemes = [...themeScore.entries()]
+            .sort((a, b) => b[1] - a[1] || String(publishedThemesById.get(a[0]).metadata.title).localeCompare(String(publishedThemesById.get(b[0]).metadata.title)))
+            .map(([tid]) => publishedThemesById.get(tid));
+
+        // Sibling published topics ranked by shared writing/themes
+        const connectedThemeIdSet = new Set(connectedThemes.map(t => t.metadata.id));
+        const relatedTopics = published
+            .filter(item => item.metadata.type === "topic" && item.metadata.id !== topicId)
+            .map(other => {
+                const otherId = other.metadata.id;
+                const sharedItems = [...writing, ...projectsList].filter(w => w.metadata.topics?.includes(otherId)).length;
+                const sharedThemes = (other.metadata.themes || []).filter(tid => connectedThemeIdSet.has(tid)).length;
+                return { other, score: sharedItems * 3 + sharedThemes };
+            })
+            .sort((a, b) => b.score - a.score || String(a.other.metadata.title).localeCompare(String(b.other.metadata.title)))
+            .map(entry => entry.other);
 
         const html = await this.wrapPage(
 
             this.renderer.render(template, {
 
-                id: topic.metadata.id,
+                id: topicId,
                 title: topic.metadata.title,
                 summary: topic.metadata.summary,
                 body: this.markdown(topic.body || ""),
                 articles: articleCards,
-                projects: "",
-                related: ""
+                projects: projectCards,
+                themes: this.linksArray(connectedThemes),
+                related: this.linksArray(relatedTopics)
 
             }),
 
             topic.metadata.title,
             {
                 description: topic.metadata.summary || `Explore essays and projects related to ${topic.metadata.title} on Thoms Foolery.`,
-                path: `/topics/${topic.metadata.id}`,
+                path: `/topics/${topicId}`,
                 ogType: "website",
                 noindex: topic.metadata.status === "draft"
             }
@@ -1853,7 +1904,7 @@ export default class PageBuilder {
 
         await fs.writeFile(
 
-            path.join(folder, `${topic.metadata.id}.html`),
+            path.join(folder, `${topicId}.html`),
 
             html
 
@@ -1945,31 +1996,112 @@ export default class PageBuilder {
 
         const template = await this.loadLayout("theme.html");
 
-        const articleCards = content
-            .filter(article => article.metadata.status !== "draft" && article.metadata.themes?.includes(theme.metadata.id))
-            .map(article => this.components.articleCard(article))
+        const themeId = theme.metadata.id;
+        const published = content.filter(item => item.metadata.status !== "draft");
+
+        const writing = published
+            .filter(item =>
+                (item.metadata.type === "article" || item.metadata.type === "field-note") &&
+                item.metadata.themes?.includes(themeId)
+            )
+            .sort((a, b) => new Date(b.metadata.created || 0) - new Date(a.metadata.created || 0));
+
+        const articleCards = writing
+            .map(item =>
+                item.metadata.type === "field-note"
+                    ? this.components.fieldNoteCard(item)
+                    : this.components.articleCard(item)
+            )
             .join("\n");
+
+        const projectsList = published
+            .filter(item =>
+                item.metadata.type === "project" &&
+                item.metadata.themes?.includes(themeId)
+            )
+            .sort((a, b) => String(a.metadata.title || a.metadata.id).localeCompare(String(b.metadata.title || b.metadata.id)));
+
+        const projectCards = projectsList
+            .map(project => this.components.projectCard(project))
+            .join("\n");
+
+        // Connected published topics (from topic.metadata.themes, theme.metadata.topics, or connected writing/projects' topics)
+        const publishedTopicsById = new Map(
+            published
+                .filter(item => item.metadata.type === "topic")
+                .map(item => [item.metadata.id, item])
+        );
+        const topicScore = new Map();
+        const addTopicHit = (tid, weight = 1) => {
+            if (!publishedTopicsById.has(tid)) return;
+            topicScore.set(tid, (topicScore.get(tid) || 0) + weight);
+        };
+        (theme.metadata.topics || []).forEach(tid => addTopicHit(tid, 3));
+        for (const [tid, topicObj] of publishedTopicsById.entries()) {
+            if (topicObj.metadata.themes?.includes(themeId)) addTopicHit(tid, 2);
+        }
+        [...writing, ...projectsList].forEach(item => {
+            (item.metadata.topics || []).forEach(tid => addTopicHit(tid, 1));
+        });
+
+        const connectedTopics = [...topicScore.entries()]
+            .sort((a, b) => b[1] - a[1] || String(publishedTopicsById.get(a[0]).metadata.title).localeCompare(String(publishedTopicsById.get(b[0]).metadata.title)))
+            .map(([tid]) => publishedTopicsById.get(tid));
+
+        const topicCards = connectedTopics
+            .map(topicObj => {
+                const tid = topicObj.metadata.id;
+                const matched = published.filter(item => item.metadata.topics?.includes(tid));
+                const stats = {
+                    articles: matched.filter(item => item.metadata.type === "article").length,
+                    fieldNotes: matched.filter(item => item.metadata.type === "field-note").length,
+                    projects: matched.filter(item => item.metadata.type === "project").length
+                };
+                return this.components.topicCard(topicObj, stats);
+            })
+            .join("\n");
+
+        // Related published sibling themes (explicit related themes + shared writing/projects)
+        const explicitRelatedThemeIds = new Set(
+            (theme.links?.related || [])
+                .filter(obj => obj.metadata?.type === "theme" && obj.metadata?.status !== "draft" && obj.metadata?.id !== themeId)
+                .map(obj => obj.metadata.id)
+        );
+        const relatedThemes = published
+            .filter(item => item.metadata.type === "theme" && item.metadata.id !== themeId)
+            .map(other => {
+                const otherId = other.metadata.id;
+                const sharedItems = [...writing, ...projectsList].filter(w => w.metadata.themes?.includes(otherId)).length;
+                const explicitBonus = explicitRelatedThemeIds.has(otherId) ? 5 : 0;
+                return { other, score: explicitBonus + sharedItems };
+            })
+            .filter(entry => entry.score > 0)
+            .sort((a, b) => b.score - a.score || String(a.other.metadata.title).localeCompare(String(b.other.metadata.title)))
+            .slice(0, 5)
+            .map(entry => entry.other);
 
         const html = await this.wrapPage(
             this.renderer.render(template, {
-                id: theme.metadata.id,
+                id: themeId,
                 title: theme.metadata.title,
                 summary: theme.metadata.summary,
                 body: this.markdown(theme.body || ""),
                 articles: articleCards,
-                topics: ""
+                projects: projectCards,
+                topics: topicCards,
+                related_themes: this.linksArray(relatedThemes)
             }),
             theme.metadata.title,
             {
                 description: theme.metadata.summary || `Essays and reflections exploring the theme of ${theme.metadata.title}.`,
-                path: `/themes/${theme.metadata.id}`,
+                path: `/themes/${themeId}`,
                 ogType: "website",
                 noindex: theme.metadata.status === "draft"
             }
         );
 
         await fs.writeFile(
-            path.join(folder, `${theme.metadata.id}.html`),
+            path.join(folder, `${themeId}.html`),
             html
         );
 
@@ -2953,7 +3085,9 @@ export default class PageBuilder {
 
     linksArray(objects = []) {
         if (!objects || !objects.length) return "<em>None</em>";
-        return objects.map(obj => {
+        const published = objects.filter(obj => obj && obj.metadata?.status !== "draft");
+        if (!published.length) return "<em>None</em>";
+        return published.map(obj => {
             const url = this.router.getUrl(obj.metadata.type, obj.metadata.id);
             return `<a href="${url}" class="link-pill">${obj.metadata.title || obj.metadata.id}</a>`;
         }).join("");

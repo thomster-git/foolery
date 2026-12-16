@@ -17,6 +17,9 @@ topics:
   - music
 themes:
   - systems-thinking
+  - craftsmanship
+  - creativity
+  - curiosity
 related:
   - project-atlas
 github_url: https://github.com/JonathanThoms/ocarina-practice-tool

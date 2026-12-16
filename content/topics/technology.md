@@ -4,30 +4,37 @@ id: technology
 title: Technology
 type: topic
 status: active
-summary: Exploring computers, gaming, home labs, software craftsmanship, and personal digital evolution.
+summary: Pragmatic IT infrastructure, white-box Proxmox servers, ransomware recovery, Python automation, open-source photography pipelines, and zero-dependency web tools.
 themes:
   - systems-thinking
   - craftsmanship
   - curiosity
+  - community
+  - creativity
+  - resilience
 tags:
-  - hardware
+  - infrastructure
+  - proxmox
+  - python
   - software
-  - gaming
-  - home-lab
+  - open-source
+  - homelab
 related:
-  - building-a-comprehensive-discord-ecosystem
+  - manifesto
+  - sensible-infrastructure-and-white-box-servers
   - my-story-with-the-akira-ransomware-attack
+  - building-a-comprehensive-discord-ecosystem
+  - discord-vs-corporate-comms
+  - diy-product-photography-sony-a6400-darktable
   - project-atlas
 ---
 
-I've known my way around a computer from a young age, but it wasn't until recently that I really did any actual IT work.
+> **Practical infrastructure, resilient self-hosted systems, and small tools built without enterprise bloat.**
 
-As a kid, I knew and would use 4chan, YouTube, MSN Messenger.
+Most of the technical writing here comes out of real work where downtime, licensing bloat, or opaque tooling has an immediate cost. That spans speccing a white-box Proxmox server with warm spares for a remote Newfoundland fluorspar mine, surviving fourteen days of bare-metal recovery after an Akira ransomware detonation, and running lean Discord servers and Python/SQLite ecosystems that outperform bloated corporate chat suites.
 
-My typing was so slow when IMing people, I was bullied for it and my parents downloaded a typing trainer which I used and was super effective.
+## Key Focus Areas
 
-I was always interested in computer games. The consoles I grew up on were SNES, Game Boy Colour, N64, PS2, Xbox 360, PC Gaming.
-
-I wasn't ever any good at SNES games, but I would love to watch my parents playing through the games.
-
-I would also say I was pretty bad at games until I started playing online games with my friends in the Xbox 360 era. If I had to guess, it was my ADHD affecting my ability to understand mechanics or beat any games (especially efficiently).
+- **White-Box Infrastructure & Recovery**: Replacing inflated OEM server quotes and paper SLAs with serviceable commodity hardware, ZFS/Proxmox virtualization, untouched backups, and clear 3:00 AM runbooks.
+- **Python Automation & Community Tooling**: Building hot-reloadable Discord bots, live ESPN/OpenF1 sports telemetry feeds, SQLite WAL persistence, and practical scripts that strip friction out of everyday workflows.
+- **Open-Source Pipelines & Zero-Dependency Web Systems**: Running repeatable tabletop product photography through Darktable on Linux, and compiling this digital garden with Project Atlas in plain Node.js without framework churn.

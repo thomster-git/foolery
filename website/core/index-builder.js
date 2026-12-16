@@ -57,21 +57,34 @@ export default class IndexBuilder {
         const fieldNotes = content
             .filter(x => x.metadata.type === "field-note" && x.metadata.status !== "draft")
             .sort((a, b) => new Date(b.metadata.created || 0) - new Date(a.metadata.created || 0));
-        const topics = content.filter(x => x.metadata.type === "topic");
+        const topics = content
+            .filter(x => x.metadata.type === "topic" && x.metadata.status !== "draft")
+            .sort((a, b) => String(a.metadata.title || a.metadata.id).localeCompare(String(b.metadata.title || b.metadata.id)));
 
-        let cardsHtml = "";
-        const categorizedIds = new Set();
+        const topicMap = new Map(topics.map(t => [t.metadata.id, t]));
+        const buckets = new Map(topics.map(t => [t.metadata.id, []]));
+        const uncategorized = [];
 
-        for (const topic of topics) {
-            // Each article appears under only its first matching topic (no duplicate cards)
-            const relatedArticles = articles.filter(a => !categorizedIds.has(a.metadata.id) && a.metadata.topics && a.metadata.topics.includes(topic.metadata.id));
-            if (relatedArticles.length > 0) {
-                cardsHtml += `<h3>${topic.metadata.title}</h3><div class="card-grid" style="margin-bottom: 2rem;">${relatedArticles.map(a => this.components.articleCard(a)).join("\n")}</div>`;
-                relatedArticles.forEach(a => categorizedIds.add(a.metadata.id));
+        for (const article of articles) {
+            const articleTopics = Array.isArray(article.metadata.topics) ? article.metadata.topics : [];
+            const primaryTopicId = articleTopics.find(tid => topicMap.has(tid));
+            if (primaryTopicId) {
+                buckets.get(primaryTopicId).push(article);
+            } else {
+                uncategorized.push(article);
             }
         }
 
-        const uncategorized = articles.filter(a => !categorizedIds.has(a.metadata.id));
+        let cardsHtml = "";
+
+        for (const topic of topics) {
+            const relatedArticles = (buckets.get(topic.metadata.id) || [])
+                .sort((a, b) => new Date(b.metadata.created || 0) - new Date(a.metadata.created || 0));
+            if (relatedArticles.length > 0) {
+                cardsHtml += `<h3><a href="/topics/${topic.metadata.id}" class="index-category-link">${topic.metadata.title}</a></h3><div class="card-grid" style="margin-bottom: 2rem;">${relatedArticles.map(a => this.components.articleCard(a)).join("\n")}</div>`;
+            }
+        }
+
         if (uncategorized.length > 0) {
             cardsHtml += `<h3>Other Articles</h3><div class="card-grid" style="margin-bottom: 2rem;">${uncategorized.map(a => this.components.articleCard(a)).join("\n")}</div>`;
         }
@@ -322,9 +335,23 @@ export default class IndexBuilder {
 
     async buildTopics(content) {
 
-        const topics = content.filter(x => x.metadata.type === "topic");
-        const publishedCount = topics.filter(x => x.metadata.status !== "draft").length;
-        const cards = topics.map(topic => this.components.topicCard(topic)).join("\n");
+        const publishedContent = content.filter(x => x.metadata.status !== "draft");
+        const topics = publishedContent
+            .filter(x => x.metadata.type === "topic")
+            .map(topic => {
+                const tid = topic.metadata.id;
+                const matched = publishedContent.filter(item => item.metadata.topics?.includes(tid));
+                const stats = {
+                    articles: matched.filter(item => item.metadata.type === "article").length,
+                    fieldNotes: matched.filter(item => item.metadata.type === "field-note").length,
+                    projects: matched.filter(item => item.metadata.type === "project").length
+                };
+                const total = stats.articles + stats.fieldNotes + stats.projects;
+                return { topic, stats, total };
+            })
+            .sort((a, b) => b.total - a.total || String(a.topic.metadata.title || a.topic.metadata.id).localeCompare(String(b.topic.metadata.title || b.topic.metadata.id)));
+
+        const cards = topics.map(({ topic, stats }) => this.components.topicCard(topic, stats)).join("\n");
 
         await this.writeIndex(
             "topics",
@@ -333,7 +360,7 @@ export default class IndexBuilder {
             "Subjects and domains organizing knowledge across the Project Atlas network.",
             topics.length,
             cards,
-            { noindex: publishedCount === 0 }
+            { noindex: topics.length === 0 }
         );
 
     }
@@ -342,9 +369,23 @@ export default class IndexBuilder {
 
     async buildThemes(content) {
 
-        const themes = content.filter(x => x.metadata.type === "theme");
-        const publishedCount = themes.filter(x => x.metadata.status !== "draft").length;
-        const cards = themes.map(t => this.components.themeCard(t)).join("\n");
+        const publishedContent = content.filter(x => x.metadata.status !== "draft");
+        const themes = publishedContent
+            .filter(x => x.metadata.type === "theme")
+            .map(theme => {
+                const tid = theme.metadata.id;
+                const matched = publishedContent.filter(item => item.metadata.themes?.includes(tid));
+                const stats = {
+                    articles: matched.filter(item => item.metadata.type === "article").length,
+                    fieldNotes: matched.filter(item => item.metadata.type === "field-note").length,
+                    projects: matched.filter(item => item.metadata.type === "project").length
+                };
+                const total = stats.articles + stats.fieldNotes + stats.projects;
+                return { theme, stats, total };
+            })
+            .sort((a, b) => b.total - a.total || String(a.theme.metadata.title || a.theme.metadata.id).localeCompare(String(b.theme.metadata.title || b.theme.metadata.id)));
+
+        const cards = themes.map(({ theme, stats }) => this.components.themeCard(theme, stats)).join("\n");
 
         await this.writeIndex(
             "themes",
@@ -353,7 +394,7 @@ export default class IndexBuilder {
             "Overarching philosophical and personal themes shaping thought and writing.",
             themes.length,
             cards,
-            { noindex: publishedCount === 0 }
+            { noindex: themes.length === 0 }
         );
 
     }
@@ -821,9 +862,14 @@ export default class IndexBuilder {
         const cardsHtml = (type === "library" || folder === "shit-list" || folder === "projects" || folder === "articles") ? cards : `<div class="card-grid">${cards}</div>`;
 
         const isExcludedGraph = folder === "shit-list" || folder === "library" || folder.startsWith("library/") || type === "library";
-        const graphHint = type === "article"
-            ? `<p style="margin: -0.35rem 0 1rem 0; font-size: 0.88rem; color: var(--text-muted);">Click any topic node to expand its articles, or double-click a topic to open its hub page.</p>`
-            : "";
+        let graphHint = "";
+        if (type === "article") {
+            graphHint = `<p style="margin: -0.35rem 0 1rem 0; font-size: 0.88rem; color: var(--text-muted);">Click any topic node to expand its articles, or double-click a topic to open its hub page.</p>`;
+        } else if (type === "topic") {
+            graphHint = `<p style="margin: -0.35rem 0 1rem 0; font-size: 0.88rem; color: var(--text-muted);">Click any topic node to expand its essays, field notes, and projects, or double-click a topic to open its hub page.</p>`;
+        } else if (type === "theme") {
+            graphHint = `<p style="margin: -0.35rem 0 1rem 0; font-size: 0.88rem; color: var(--text-muted);">Click any theme node to expand its connected writing and projects, or double-click a theme to open its page.</p>`;
+        }
         const graphHtml = isExcludedGraph ? "" : `
 <section class="graph-container">
     <h2>Interactive ${title} Knowledge Graph</h2>

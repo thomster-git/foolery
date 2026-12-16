@@ -15,10 +15,10 @@ summary: "Why locking clocks onto permanent Daylight Saving Time in the fall is 
 seo_description: "Why locking clocks on permanent Daylight Saving Time creates 9:30 AM Canadian winter sunrises, and why waiting until March for Permanent Standard Time works."
 topics:
   - health-and-fitness
-  - technology
 themes:
   - worldview
   - systems-thinking
+  - curiosity
 tags:
   - daylight-saving-time
   - standard-time

@@ -12,6 +12,8 @@ topics:
 themes:
   - systems-thinking
   - resilience
+  - craftsmanship
+  - worldview
 tags:
   - msp
   - infrastructure

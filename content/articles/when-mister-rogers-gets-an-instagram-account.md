@@ -18,6 +18,7 @@ topics:
 themes:
   - worldview
   - connection
+  - community
 tags:
   - media-criticism
   - internet-culture

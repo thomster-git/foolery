@@ -1,29 +1,51 @@
-<h1>{{title}}</h1>
-
-<div class="topic-body">
-<p>{{summary}}</p>
-</div>
+<section class="topic-header">
+    <nav class="taxonomy-breadcrumb" aria-label="Breadcrumb">
+        <a href="/topics/">&larr; All Topics</a>
+    </nav>
+    <span class="type-badge">Topic</span>
+    <h1>{{title}}</h1>
+    <div class="topic-body"><p>{{summary}}</p></div>
+</section>
 
 <section class="graph-container">
     <h2>Topic Knowledge Network</h2>
     <div id="graph-canvas" class="graph-canvas" data-focus-id="{{id}}"></div>
 </section>
 
+{{#if body}}
 <section class="topic-prose">
     {{body}}
 </section>
+{{/if}}
 
-<section>
-    <h2>Articles</h2>
-    {{articles}}
+{{#if articles}}
+<section class="taxonomy-section">
+    <h2>Essays &amp; Field Notes</h2>
+    <div class="card-grid">
+        {{articles}}
+    </div>
 </section>
+{{/if}}
 
-<section>
+{{#if projects}}
+<section class="taxonomy-section">
     <h2>Projects</h2>
-    {{projects}}
+    <div class="card-grid">
+        {{projects}}
+    </div>
 </section>
+{{/if}}
 
-<section>
-    <h2>Related Topics</h2>
-    {{related}}
+{{#if themes}}
+<section class="taxonomy-section">
+    <h2>Connected Themes</h2>
+    <div class="taxonomy-pills">{{themes}}</div>
 </section>
+{{/if}}
+
+{{#if related}}
+<section class="taxonomy-section">
+    <h2>Related Topics</h2>
+    <div class="taxonomy-pills">{{related}}</div>
+</section>
+{{/if}}

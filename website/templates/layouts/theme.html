@@ -1,4 +1,7 @@
 <section class="theme-header">
+    <nav class="taxonomy-breadcrumb" aria-label="Breadcrumb">
+        <a href="/themes/">&larr; All Themes</a>
+    </nav>
     <span class="type-badge">Theme</span>
     <h1>{{title}}</h1>
     <div class="theme-body"><p>{{summary}}</p></div>
@@ -9,16 +12,42 @@
     <div id="graph-canvas" class="graph-canvas" data-focus-id="{{id}}"></div>
 </section>
 
+{{#if body}}
 <section class="theme-prose">
     {{body}}
 </section>
+{{/if}}
 
-<section>
-    <h2>Connected Articles</h2>
-    {{articles}}
+{{#if articles}}
+<section class="taxonomy-section">
+    <h2>Connected Writing</h2>
+    <div class="card-grid">
+        {{articles}}
+    </div>
 </section>
+{{/if}}
 
-<section>
+{{#if projects}}
+<section class="taxonomy-section">
+    <h2>Connected Projects</h2>
+    <div class="card-grid">
+        {{projects}}
+    </div>
+</section>
+{{/if}}
+
+{{#if topics}}
+<section class="taxonomy-section">
     <h2>Connected Topics</h2>
-    {{topics}}
+    <div class="card-grid">
+        {{topics}}
+    </div>
 </section>
+{{/if}}
+
+{{#if related_themes}}
+<section class="taxonomy-section">
+    <h2>Related Themes</h2>
+    <div class="taxonomy-pills">{{related_themes}}</div>
+</section>
+{{/if}}

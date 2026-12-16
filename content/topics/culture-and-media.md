@@ -8,6 +8,7 @@ summary: Essays on internet culture, public communication, media incentives, par
 themes:
   - worldview
   - connection
+  - community
 related:
   - when-mister-rogers-gets-an-instagram-account
   - good-for-you-anyway

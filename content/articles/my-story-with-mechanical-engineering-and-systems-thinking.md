@@ -9,7 +9,6 @@ updated: 2026-11-20
 summary: "From modifying a bakery chocolate-coating machine and designing a bottle crusher at Memorial University to debugging enterprise networks—why mechanical engineering is the best training for IT."
 topics:
   - technology
-  - audhd
 themes:
   - systems-thinking
   - craftsmanship
