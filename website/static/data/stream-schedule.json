@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T11:46:46.094Z",
+  "updatedAt": "2026-12-17T12:06:33.351Z",
   "streams": [
     {
       "id": "stream-morning-review",
@@ -12,11 +12,13 @@
       "description": "Weekday morning review: digital garden architecture, browser-native tools, tech news, and community coffee.",
       "cancelledDates": [
         "2026-12-14",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-17"
       ],
       "cancelledReasons": {
         "2026-12-14": "Holiday / No Stream",
-        "2026-12-15": "Holiday / No Stream"
+        "2026-12-15": "Holiday / No Stream",
+        "2026-12-17": "Holiday / No Stream"
       }
     }
   ]
