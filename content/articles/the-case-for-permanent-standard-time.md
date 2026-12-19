@@ -100,7 +100,6 @@ Below is a visual comparison of the **24-hour winter solstice daylight window (D
     <line x1="480" y1="25" x2="480" y2="300" stroke="#94a3b8" stroke-opacity="0.25" />
     <line x1="560" y1="25" x2="560" y2="300" stroke="#94a3b8" stroke-opacity="0.25" />
     <line x1="640" y1="25" x2="640" y2="300" stroke="#94a3b8" stroke-opacity="0.25" />
-
     <!-- Axis Labels -->
     <text x="160" y="16" font-size="11" fill="#64748b" text-anchor="middle">6 AM</text>
     <text x="240" y="16" font-size="11" fill="#ea580c" font-weight="700" text-anchor="middle">8 AM (School)</text>
@@ -109,42 +108,36 @@ Below is a visual comparison of the **24-hour winter solstice daylight window (D
     <text x="480" y="16" font-size="11" fill="#64748b" text-anchor="middle">2 PM</text>
     <text x="560" y="16" font-size="11" fill="#64748b" text-anchor="middle">4 PM</text>
     <text x="640" y="16" font-size="11" fill="#64748b" text-anchor="middle">6 PM</text>
-
     <!-- 1. St. John's (47.6N): Std 7:46-16:12 (x=231..568), DST 8:46-17:12 (x=271..608) -->
     <text x="10" y="50" font-size="12" font-weight="600" fill="currentColor">St. John's, NL</text>
     <rect x="231" y="36" width="337" height="11" rx="2" fill="#ea580c" />
     <text x="226" y="45" font-size="10" fill="#ea580c" text-anchor="end">7:46a</text>
     <rect x="271" y="50" width="337" height="11" rx="2" fill="#64748b" />
     <text x="275" y="59" font-size="10" fill="#fff">DST 8:46a–5:12p</text>
-
     <!-- 2. Toronto (43.7N): Std 7:48-16:43 (x=232..589), DST 8:48-17:43 (x=272..629) -->
     <text x="10" y="95" font-size="12" font-weight="600" fill="currentColor">Toronto, ON</text>
     <rect x="232" y="81" width="357" height="11" rx="2" fill="#ea580c" />
     <text x="227" y="90" font-size="10" fill="#ea580c" text-anchor="end">7:48a</text>
     <rect x="272" y="95" width="357" height="11" rx="2" fill="#64748b" />
     <text x="276" y="104" font-size="10" fill="#fff">DST 8:48a–5:43p</text>
-
     <!-- 3. Vancouver (49.3N): Std 8:05-16:16 (x=243..571), DST 9:05-17:16 (x=283..611) -->
     <text x="10" y="140" font-size="12" font-weight="600" fill="currentColor">Vancouver, BC</text>
     <rect x="243" y="126" width="328" height="11" rx="2" fill="#ea580c" />
     <text x="238" y="135" font-size="10" fill="#ea580c" text-anchor="end">8:05a</text>
     <rect x="283" y="140" width="328" height="11" rx="2" fill="#64748b" />
     <text x="287" y="149" font-size="10" fill="#fff">DST 9:05a–5:16p</text>
-
     <!-- 4. Winnipeg (49.9N): Std 8:24-16:29 (x=256..579), DST 9:24-17:29 (x=296..619) -->
     <text x="10" y="185" font-size="12" font-weight="600" fill="currentColor">Winnipeg, MB</text>
     <rect x="256" y="171" width="323" height="11" rx="2" fill="#ea580c" />
     <text x="251" y="180" font-size="10" fill="#ea580c" text-anchor="end">8:24a</text>
     <rect x="296" y="185" width="323" height="11" rx="2" fill="#64748b" />
     <text x="300" y="194" font-size="10" fill="#fff">DST 9:24a–5:29p</text>
-
     <!-- 5. Calgary (51.0N): Std 8:36-16:30 (x=264..580), DST 9:36-17:30 (x=304..620) -->
     <text x="10" y="230" font-size="12" font-weight="600" fill="currentColor">Calgary, AB</text>
     <rect x="264" y="216" width="316" height="11" rx="2" fill="#ea580c" />
     <text x="259" y="225" font-size="10" fill="#ea580c" text-anchor="end">8:36a</text>
     <rect x="304" y="230" width="316" height="11" rx="2" fill="#64748b" />
     <text x="308" y="239" font-size="10" fill="#fff">DST 9:36a–5:30p</text>
-
     <!-- 6. Edmonton (53.5N): Std 8:48-16:15 (x=272..570), DST 9:48-17:15 (x=312..610) -->
     <text x="10" y="275" font-size="12" font-weight="600" fill="currentColor">Edmonton, AB</text>
     <rect x="272" y="261" width="298" height="11" rx="2" fill="#ea580c" />
