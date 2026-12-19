@@ -1,15 +1,16 @@
 ---
-stage: "full"
+stage: "teaser"
 id: "eighteen-containers-on-four-gigs-of-ram"
 title: "Eighteen Containers on Four Gigs of RAM: Turning a $50 Mini PC Into a Private Homelab"
 seo_title: "18 Docker Containers on 4GB RAM: Mini PC Homelab — Thoms Foolery"
 type: "article"
-status: "draft"
+status: "published"
 access: "public"
 author: "Jonathan Thoms"
 created: 2026-12-18
 updated: 2026-12-19
 date: "2026-12-18"
+image: "/images/og/eighteen-containers-on-four-gigs-of-ram.jpg"
 summary: "A DNS box that grew up: how an old dual-core mini PC with 4 GiB of RAM and a spinning hard drive became an 18-container LAN-only homelab with wildcard HTTPS, network-wide ad blocking, and household apps."
 seo_description: "How a dual-core mini PC with 4 GiB of RAM runs AdGuard Home DNS and 18 Docker containers on a home LAN, with Caddy wildcard HTTPS and no open ports."
 topics:

@@ -1,10 +1,10 @@
 ---
-stage: "full"
+stage: "teaser"
 id: "the-privilege-of-the-punchline"
 title: "The Privilege of the Punchline"
 seo_title: "The Privilege of the Punchline — Thoms Foolery"
 type: "article"
-status: "draft"
+status: "published"
 access: "public"
 author: "Jonathan Thoms"
 created: 2026-12-15

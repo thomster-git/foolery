@@ -1,15 +1,18 @@
 ---
-stage: "full"
+stage: "teaser"
 id: "wanting-to-be-part-of-the-room"
 title: "Wanting to Be Part of the Room: Silence, Small Talk, and Misread Signals in AuDHD"
+seo_title: "Wanting to Be Part of the Room: Silence & RSD in AuDHD — Thoms Foolery"
 type: "article"
-status: "draft"
+status: "published"
 access: "public"
 author: "Jonathan Thoms"
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-19
 date: "2026-12-05"
+image: "/images/og/wanting-to-be-part-of-the-room.jpg"
 summary: "Why going quiet in a crowded room doesn't mean wanting to be left alone, how small talk and rigid childhood social rules collide with Rejection Sensitive Dysphoria, and why explaining late-identified AuDHD to loved ones feels like a double trap."
+seo_description: "Why going quiet in a crowded room isn't coldness—and how small talk, rigid childhood rules, and Rejection Sensitive Dysphoria collide in AuDHD."
 topics:
   - health-and-fitness
   - personal-growth

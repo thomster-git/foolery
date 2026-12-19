@@ -1,10 +1,10 @@
 ---
-stage: "full"
+stage: "teaser"
 id: "designing-business-networks-assuming-your-firewall-fails"
 title: "Why I Would Design Business Networks Assuming Your Firewall Fails Tomorrow"
 seo_title: "Designing Business Networks Assuming Your Firewall Fails — Thoms Foolery"
 type: "article"
-status: "draft"
+status: "published"
 access: "public"
 author: "Jonathan Thoms"
 created: 2026-12-19
