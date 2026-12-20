@@ -166,7 +166,82 @@
             </p>
         </div>
 
-        <!-- Related Sports Analytics Tools Cross-Linking -->
+        <!-- Methodology & Metrics Guide + FAQ Accordion -->
+        <section aria-label="Methodology and Frequently Asked Questions" style="text-align: left; max-width: 860px; margin: 0 auto 3rem auto; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem;">
+            <h2 style="font-size: 1.45rem; color: var(--accent-cyan); margin: 0 0 0.5rem 0;">Methodology &amp; Metrics Guide — FAQ</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0 0 1.25rem 0; line-height: 1.6;">
+                Quick reference on how the NHL Trend Analyzer evaluates goal differential, Pythagorean win expectation, 5v5 PDO, special teams, and rolling form windows.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How do Goal Differential and Pythagorean Expected Points % work in the NHL?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        Cumulative Goal Differential (Goals For minus Goals Against) strips out overtime and shootout noise to measure true territorial dominance across the 82-game season. Pythagorean Expected Points Percentage converts Goals For and Goals Against into an expected standings rate, highlighting teams outperforming or underperforming their underlying scoring margin.
+                    </p>
+                </details>
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">What is 5v5 PDO and how does it signal puck luck or regression?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        PDO is the sum of a team's Shooting Percentage (SH%) and Save Percentage (SV%), centered around a league-average baseline of 100.0 (or 1.000). Because extreme finishing and goaltending streaks tend to regress toward 100.0 over an 82-game sample, a team riding a PDO above 102 is often benefiting from unsustainable puck luck, while a team below 98 is frequently due for positive regression.
+                    </p>
+                </details>
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">What is the Special Teams Index (PP% + PK%) and why does it matter?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        The Special Teams Index adds a team's Power Play conversion rate (PP%) and Penalty Kill success rate (PK%) into a single composite benchmark. A combined score above 100 indicates a net advantage on special teams, while elite playoff contenders typically sustain a Special Teams Index of 105 or higher.
+                    </p>
+                </details>
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How should I use rolling form windows compared to full-season trends?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        The Full Season (Cumulative) view shows a team's overall trajectory from Game 1 to today, while rolling windows (Last 3, 5, 10, 14, or 20 games) isolate recent form. Comparing a 10-game rolling window against the full-season curve makes it easy to spot trade-deadline surges, coaching changes, or goaltending slumps before they show up in the standings.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do Goal Differential and Pythagorean Expected Points % work in the NHL?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Cumulative Goal Differential (Goals For minus Goals Against) strips out overtime and shootout noise to measure true territorial dominance across the 82-game season. Pythagorean Expected Points Percentage converts Goals For and Goals Against into an expected standings rate, highlighting teams outperforming or underperforming their underlying scoring margin."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is 5v5 PDO and how does it signal puck luck or regression?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "PDO is the sum of a team's Shooting Percentage (SH%) and Save Percentage (SV%), centered around a league-average baseline of 100.0 (or 1.000). Because extreme finishing and goaltending streaks tend to regress toward 100.0 over an 82-game sample, a team riding a PDO above 102 is often benefiting from unsustainable puck luck, while a team below 98 is frequently due for positive regression."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the Special Teams Index (PP% + PK%) and why does it matter?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Special Teams Index adds a team's Power Play conversion rate (PP%) and Penalty Kill success rate (PK%) into a single composite benchmark. A combined score above 100 indicates a net advantage on special teams, while elite playoff contenders typically sustain a Special Teams Index of 105 or higher."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How should I use rolling form windows compared to full-season trends?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Full Season (Cumulative) view shows a team's overall trajectory from Game 1 to today, while rolling windows (Last 3, 5, 10, 14, or 20 games) isolate recent form. Comparing a 10-game rolling window against the full-season curve makes it easy to spot trade-deadline surges, coaching changes, or goaltending slumps before they show up in the standings."
+              }
+            }
+          ]
+        }
+        </script>
+
+        <!-- Related Sports Analytics Tools & Monday Dispatch Retention Strip -->
         <nav aria-label="Related Sports Analytics Tools" style="text-align: left; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; margin: 0 auto 3rem auto; max-width: 860px;">
             <h2 style="font-size: 1.3rem; color: var(--accent-cyan); margin: 0 0 1rem 0;">Explore Related Sports Analytics Tools</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem;">
@@ -175,6 +250,10 @@
                 <a href="/tools/postseason-baseball-analyzer/" style="text-decoration: none; padding: 0.9rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-weight: 600; font-size: 0.9rem;">⚾🔥 MLB Postseason Momentum Analyzer &rarr;</a>
                 <a href="/tools/umpire-simulator/" style="text-decoration: none; padding: 0.9rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-weight: 600; font-size: 0.9rem;">⚾🥽 3D MLB Umpire Pitch Simulator &rarr;</a>
                 <a href="/tools/f1-championship-calculator/" style="text-decoration: none; padding: 0.9rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-weight: 600; font-size: 0.9rem;">🏎️ F1 2026 Championship Calculator &rarr;</a>
+            </div>
+            <div style="margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-size: 0.88rem; color: var(--text-muted);">
+                <span>Enjoying these analytics tools? Get weekly notes on sports data, engineering, and new tools in <strong>The Monday Dispatch</strong>.</span>
+                <a href="https://buttondown.com/thomsfoolery" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); font-weight: 600; text-decoration: none; white-space: nowrap;">Subscribe to Monday Dispatch &rarr;</a>
             </div>
         </nav>
 

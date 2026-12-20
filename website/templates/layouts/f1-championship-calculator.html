@@ -193,14 +193,122 @@
             <strong>Scoring:</strong> GP Top 10 (25–18–15–12–10–8–6–4–2–1) &middot; Sprint Top 8 (8–7–6–5–4–3–2–1) &middot; No fastest-lap bonus point &middot; Points ties broken by GP wins.
         </p>
 
-        <!-- Related Sports & Simulation Tools -->
+        <!-- Below-the-Fold SEO & Retention: How It Works & Methodology -->
+        <section class="f1-guide-section" aria-labelledby="f1-methodology-heading">
+            <h2 id="f1-methodology-heading" class="f1-guide-heading">How It Works &amp; Methodology</h2>
+            <p class="f1-guide-intro">
+                This calculator models the official FIA Formula 1 World Drivers' Championship (WDC) and World Constructors' Championship (WCC) points structure so you can test exact title-clinching scenarios, elimination thresholds, and race-by-race swings without spreadsheet guesswork.
+            </p>
+            <div class="f1-guide-grid">
+                <article class="f1-guide-card">
+                    <h3>2026 Points &amp; Sprint Structure</h3>
+                    <p>
+                        Grand Prix finishes award <strong>25–18–15–12–10–8–6–4–2–1</strong> points to the top 10 classified drivers. Sprint weekends add <strong>8–7–6–5–4–3–2–1</strong> points for the top 8. Following the FIA's removal of the fastest-lap bonus point, the maximum haul is <strong>25 pts</strong> on a standard weekend and <strong>33 pts</strong> on a Sprint weekend (<strong>43</strong> / <strong>58 pts</strong> for Constructors).
+                    </p>
+                </article>
+                <article class="f1-guide-card">
+                    <h3>Clinch &amp; Elimination Math</h3>
+                    <p>
+                        A driver or constructor is mathematically eliminated when their current points plus the maximum remaining points cannot match the leader's total—or when a tie is still broken against them on Grand Prix win countback. Magic numbers reflect the exact point margin needed to lock out every rival.
+                    </p>
+                </article>
+                <article class="f1-guide-card">
+                    <h3>Interactive What-If Modeling</h3>
+                    <p>
+                        Edit any driver's or team's points and GP wins directly in the standings table, switch to any round on the calendar, or use the <strong>Clinch &amp; Race What-If</strong> tab to simulate Sprint and Grand Prix top finishers and immediately see who stays alive.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section class="f1-faq-section" aria-labelledby="f1-faq-heading">
+            <h2 id="f1-faq-heading" class="f1-guide-heading">Frequently Asked Questions</h2>
+            <div class="f1-faq-list">
+                <details class="f1-faq-item">
+                    <summary>What is the 2026 Formula 1 WDC and WCC points system?</summary>
+                    <p>In Formula 1, the top 10 finishers in a Grand Prix score 25, 18, 15, 12, 10, 8, 6, 4, 2, and 1 points. On Sprint weekends, the top 8 finishers in the Sprint score 8, 7, 6, 5, 4, 3, 2, and 1 points. There is no longer a bonus point for setting the fastest lap. Constructors earn the combined points of both their drivers in every Sprint and Grand Prix.</p>
+                </details>
+                <details class="f1-faq-item">
+                    <summary>How are mathematical clinch and elimination scenarios computed?</summary>
+                    <p>The calculator multiplies the remaining Grand Prix rounds by 25 points and remaining Sprint races by 8 points for Drivers (43 points per GP and 15 points per Sprint for Constructors). If a contender's maximum possible final score is strictly below the leader's current total—or equal with no way to beat the leader on the Grand Prix wins tiebreaker—they are marked mathematically eliminated.</p>
+                </details>
+                <details class="f1-faq-item">
+                    <summary>How do Formula 1 Championship tiebreakers work?</summary>
+                    <p>If two or more drivers or constructors finish the season tied on total points, the FIA breaks the tie by countback: most Grand Prix victories first, then most second-place finishes, most third-place finishes, and so on until a winner is determined. Sprint wins do not count toward the Grand Prix wins tiebreaker.</p>
+                </details>
+                <details class="f1-faq-item">
+                    <summary>How can I model remaining races, Sprint weekends, or custom standings?</summary>
+                    <p>Use the Round selector at the top to jump to any point in the season and automatically update the remaining GP and Sprint counts. You can edit any driver's or team's points and wins inline, or open the Clinch &amp; Race What-If tab to assign Sprint and Grand Prix finishing orders and preview or apply the points swing.</p>
+                </details>
+                <details class="f1-faq-item">
+                    <summary>What is the maximum number of points a Constructor can score in one weekend?</summary>
+                    <p>On a standard Grand Prix weekend, a team finishing 1st and 2nd scores 43 points (25 + 18). On a Sprint weekend, a team sweeping 1st and 2nd in both the Sprint (8 + 7 = 15) and the Grand Prix (25 + 18 = 43) scores a maximum of 58 points.</p>
+                </details>
+            </div>
+        </section>
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is the 2026 Formula 1 WDC and WCC points system?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In Formula 1, the top 10 finishers in a Grand Prix score 25, 18, 15, 12, 10, 8, 6, 4, 2, and 1 points. On Sprint weekends, the top 8 finishers in the Sprint score 8, 7, 6, 5, 4, 3, 2, and 1 points. There is no longer a bonus point for setting the fastest lap. Constructors earn the combined points of both their drivers in every Sprint and Grand Prix."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How are mathematical clinch and elimination scenarios computed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The calculator multiplies the remaining Grand Prix rounds by 25 points and remaining Sprint races by 8 points for Drivers (43 points per GP and 15 points per Sprint for Constructors). If a contender's maximum possible final score is strictly below the leader's current total—or equal with no way to beat the leader on the Grand Prix wins tiebreaker—they are marked mathematically eliminated."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do Formula 1 Championship tiebreakers work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "If two or more drivers or constructors finish the season tied on total points, the FIA breaks the tie by countback: most Grand Prix victories first, then most second-place finishes, most third-place finishes, and so on until a winner is determined. Sprint wins do not count toward the Grand Prix wins tiebreaker."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can I model remaining races, Sprint weekends, or custom standings?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use the Round selector at the top to jump to any point in the season and automatically update the remaining GP and Sprint counts. You can edit any driver's or team's points and wins inline, or open the Clinch & Race What-If tab to assign Sprint and Grand Prix finishing orders and preview or apply the points swing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the maximum number of points a Constructor can score in one weekend?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "On a standard Grand Prix weekend, a team finishing 1st and 2nd scores 43 points (25 + 18). On a Sprint weekend, a team sweeping 1st and 2nd in both the Sprint (8 + 7 = 15) and the Grand Prix (25 + 18 = 43) scores a maximum of 58 points."
+              }
+            }
+          ]
+        }
+        </script>
+
+        <!-- Related Sports & Simulation Tools + Monday Dispatch -->
         <nav aria-label="Related Sports Analytics Tools" class="f1-related-nav">
             <h2 style="font-size: 1.1rem; color: var(--accent-cyan); margin: 0 0 0.85rem 0;">Related Tools</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.7rem;">
                 <a href="/tools/nfl-trend-analyzer/" class="f1-related-link">🏈 NFL Trend &amp; Playoff Picture &rarr;</a>
                 <a href="/tools/nhl-trend-analyzer/" class="f1-related-link">🏒 NHL 25-Metric Trend Analyzer &rarr;</a>
                 <a href="/tools/umpire-simulator/" class="f1-related-link">⚾ 3D MLB Umpire Pitch Simulator &rarr;</a>
-                <a href="/tools/baseball-trend-analyzer/" class="f1-related-link">⚾ Baseball Trend Analyzer &rarr;</a>
+                <a href="/tools/" class="f1-related-link">🧰 Browse All Tools &rarr;</a>
+            </div>
+            <div class="f1-dispatch-strip">
+                <span>Enjoy interactive sports &amp; engineering tools?</span>
+                <a href="https://buttondown.com/thomsfoolery" target="_blank" rel="noopener">Subscribe to the Monday Dispatch &rarr;</a>
             </div>
         </nav>
 
@@ -641,6 +749,127 @@
 .f1-related-link:hover {
     border-color: var(--accent-cyan);
     color: var(--accent-cyan);
+}
+
+.f1-guide-section,
+.f1-faq-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem 1.5rem;
+    margin: 0 auto 1.5rem;
+}
+
+.f1-guide-heading {
+    font-size: 1.15rem;
+    color: var(--text-bright);
+    margin: 0 0 0.65rem 0;
+}
+
+.f1-guide-intro {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0 0 1.1rem 0;
+    max-width: 78ch;
+}
+
+.f1-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.9rem;
+}
+
+.f1-guide-card {
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+}
+
+.f1-guide-card h3 {
+    font-size: 0.92rem;
+    color: var(--accent-cyan);
+    margin: 0 0 0.4rem 0;
+}
+
+.f1-guide-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin: 0;
+}
+
+.f1-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.f1-faq-item {
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+}
+
+.f1-faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-bright);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.f1-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.f1-faq-item summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+    color: var(--accent-cyan);
+    font-size: 1.05rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.f1-faq-item[open] summary::after {
+    content: "−";
+}
+
+.f1-faq-item p {
+    margin: 0.6rem 0 0 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.f1-dispatch-strip {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.f1-dispatch-strip a {
+    color: var(--accent-cyan);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.f1-dispatch-strip a:hover {
+    text-decoration: underline;
 }
 
 @media (max-width: 640px) {

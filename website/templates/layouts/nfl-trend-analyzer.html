@@ -298,7 +298,82 @@
             </p>
         </div>
 
-        <!-- Related Sports Analytics Tools Cross-Linking -->
+        <!-- Methodology & Metrics Guide + FAQ Accordion -->
+        <section aria-label="Methodology and Frequently Asked Questions" style="text-align: left; max-width: 860px; margin: 0 auto 3rem auto; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem;">
+            <h2 style="font-size: 1.45rem; color: var(--accent-cyan); margin: 0 0 0.5rem 0;">Methodology &amp; Metrics Guide — FAQ</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0 0 1.25rem 0; line-height: 1.6;">
+                Quick reference on how the NFL Trend Analyzer computes Pythagorean win expectation, rolling form windows, playoff clinch math, and live league data.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How is NFL Pythagorean Expected Win % calculated?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        Pythagorean Expected Win Percentage estimates a team's true win rate from Points For (PF) and Points Against (PA) using the NFL standard exponent of 2.37: PF^2.37 / (PF^2.37 + PA^2.37). Teams whose actual win percentage sits well above their Pythagorean expectation are often winning close one-score games and are prime candidates for regression, while teams below it are frequently better than their record suggests.
+                    </p>
+                </details>
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How do the rolling 3-game, 5-game, and full-season windows work?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        The Full Season (Cumulative) window tracks every team's running total or season-to-date average from Week 1 through the latest completed game. Switching to a rolling 3-game or 5-game window recalculates each data point using only the most recent 3 or 5 games played, isolating mid-season hot streaks, coordinator adjustments, and injury-driven slumps that cumulative season averages hide.
+                    </p>
+                </details>
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How does the NFL playoff clinch, elimination, and tiebreaker logic work?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        The Playoff Picture seeds all 16 AFC and 16 NFC teams across the 14-team postseason format (4 division winners plus 3 wild cards per conference) using official NFL tiebreakers: head-to-head, division and conference win percentage, common games (minimum 4), Strength of Victory (SOV), Strength of Schedule (SOS), and net points. A schedule-aware solver tests remaining head-to-head matchups to determine exact Clinched, In the Hunt, On the Bubble, and Eliminated statuses.
+                    </p>
+                </details>
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">Where does the live NFL game and stats data come from?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        Game results, team box scores, yardage, turnovers, sacks, and conversion rates are fetched directly from the public ESPN NFL scoreboard and team game-log endpoints in your browser. As soon as a weekly slate finishes, the charts, matchup predictor, and playoff standings update automatically without requiring a manual page rebuild.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is NFL Pythagorean Expected Win % calculated?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pythagorean Expected Win Percentage estimates a team's true win rate from Points For (PF) and Points Against (PA) using the NFL standard exponent of 2.37: PF^2.37 / (PF^2.37 + PA^2.37). Teams whose actual win percentage sits well above their Pythagorean expectation are often winning close one-score games and are prime candidates for regression, while teams below it are frequently better than their record suggests."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do the rolling 3-game, 5-game, and full-season windows work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Full Season (Cumulative) window tracks every team's running total or season-to-date average from Week 1 through the latest completed game. Switching to a rolling 3-game or 5-game window recalculates each data point using only the most recent 3 or 5 games played, isolating mid-season hot streaks, coordinator adjustments, and injury-driven slumps that cumulative season averages hide."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the NFL playoff clinch, elimination, and tiebreaker logic work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Playoff Picture seeds all 16 AFC and 16 NFC teams across the 14-team postseason format (4 division winners plus 3 wild cards per conference) using official NFL tiebreakers: head-to-head, division and conference win percentage, common games (minimum 4), Strength of Victory (SOV), Strength of Schedule (SOS), and net points. A schedule-aware solver tests remaining head-to-head matchups to determine exact Clinched, In the Hunt, On the Bubble, and Eliminated statuses."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where does the live NFL game and stats data come from?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Game results, team box scores, yardage, turnovers, sacks, and conversion rates are fetched directly from the public ESPN NFL scoreboard and team game-log endpoints in your browser. As soon as a weekly slate finishes, the charts, matchup predictor, and playoff standings update automatically without requiring a manual page rebuild."
+              }
+            }
+          ]
+        }
+        </script>
+
+        <!-- Related Sports Analytics Tools & Monday Dispatch Retention Strip -->
         <nav aria-label="Related Sports Analytics Tools" style="text-align: left; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; margin: 0 auto 3rem auto; max-width: 860px;">
             <h2 style="font-size: 1.3rem; color: var(--accent-cyan); margin: 0 0 1rem 0;">Explore Related Sports Analytics Tools</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem;">
@@ -307,6 +382,10 @@
                 <a href="/tools/postseason-baseball-analyzer/" style="text-decoration: none; padding: 0.9rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-weight: 600; font-size: 0.9rem;">⚾🔥 MLB Postseason Momentum Analyzer &rarr;</a>
                 <a href="/tools/umpire-simulator/" style="text-decoration: none; padding: 0.9rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-weight: 600; font-size: 0.9rem;">⚾🥽 3D MLB Umpire Pitch Simulator &rarr;</a>
                 <a href="/tools/f1-championship-calculator/" style="text-decoration: none; padding: 0.9rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-weight: 600; font-size: 0.9rem;">🏎️ F1 2026 Championship Calculator &rarr;</a>
+            </div>
+            <div style="margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-size: 0.88rem; color: var(--text-muted);">
+                <span>Enjoying these analytics tools? Get weekly notes on sports data, engineering, and new tools in <strong>The Monday Dispatch</strong>.</span>
+                <a href="https://buttondown.com/thomsfoolery" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); font-weight: 600; text-decoration: none; white-space: nowrap;">Subscribe to Monday Dispatch &rarr;</a>
             </div>
         </nav>
 

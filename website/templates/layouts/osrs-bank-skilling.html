@@ -269,6 +269,124 @@
             </div>
         </div>
 
+        <!-- Below-the-Fold SEO & Retention: How It Works & Methodology -->
+        <section class="osrs-guide-section" aria-labelledby="osrs-methodology-heading">
+            <h2 id="osrs-methodology-heading" class="osrs-guide-heading">How It Works &amp; Methodology</h2>
+            <p class="osrs-guide-intro">
+                Every row in the calculator pulls live trade data from the Old School RuneScape Wiki Real-Time Prices API and computes exact net profit per action, GP/XP efficiency, and GP/hr across all major bank-standing skills and overnight Grand Exchange flips.
+            </p>
+            <div class="osrs-guide-grid">
+                <article class="osrs-guide-card">
+                    <h3>Live GE Prices &amp; 2% Tax Math</h3>
+                    <p>
+                        Ingredient costs and output values refresh directly from live RuneLite Grand Exchange transactions. For every Grand Exchange sale, the engine automatically deducts the <strong>2% GE tax</strong> (floored to the nearest GP, capped at <strong>5,000,000 GP</strong> per item, with items under 50 GP exempt).
+                    </p>
+                </article>
+                <article class="osrs-guide-card">
+                    <h3>GP/XP &amp; GP/hr Calculations</h3>
+                    <p>
+                        Net profit per action is divided by XP gained per action to produce <strong>GP/XP</strong> (positive values mean you make money while training), and multiplied by realistic hourly action rates to estimate <strong>GP/hr</strong> and <strong>XP/hr</strong>. Toggle between <strong>Instant</strong> (fast dump) and <strong>Patient</strong> (margin orders) to match your playstyle.
+                    </p>
+                </article>
+                <article class="osrs-guide-card">
+                    <h3>Supported Bank-Standing Skills</h3>
+                    <p>
+                        Filter across <strong>Fletching</strong>, <strong>Magic / High Alch</strong>, <strong>Herblore</strong>, <strong>Crafting</strong>, <strong>Cooking</strong>, and <strong>Smithing</strong>, or switch to the <strong>Overnight Flips</strong> tab to scan high-liquidity dip margins that fill while you sleep.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section class="osrs-faq-section" aria-labelledby="osrs-faq-heading">
+            <h2 id="osrs-faq-heading" class="osrs-guide-heading">Frequently Asked Questions</h2>
+            <div class="osrs-faq-list">
+                <details class="osrs-faq-item">
+                    <summary>How are live Grand Exchange prices and the 2% GE tax factored in?</summary>
+                    <p>Prices are fetched live from the OSRS Wiki Real-Time Prices API, which aggregates real player trades from RuneLite. Whenever a method sells its output on the Grand Exchange, the calculator automatically applies the 2% GE convenience tax (capped at 5,000,000 GP per item) and shows both the exact unrounded GE listing price and your net after-tax profit.</p>
+                </details>
+                <details class="osrs-faq-item">
+                    <summary>How are GP/XP and GP/hr profit calculated?</summary>
+                    <p>Profit per action equals your net sale or High Alchemy revenue minus all ingredient and rune costs. GP/XP divides that net profit by the XP earned per action, while GP/hr multiplies net profit per action by realistic bank-standing action rates. Use Instant mode for immediate buy-high/sell-low execution, or Patient mode to model slower margin offers.</p>
+                </details>
+                <details class="osrs-faq-item">
+                    <summary>Which OSRS bank-standing skills are supported?</summary>
+                    <p>The calculator covers Fletching (stringing bows, cutting logs, darts, and bolts), Magic and High Alchemy (zero-tax alch margins and plank make/enchanting), Herblore (cleaning herbs, unfinished potions, and finished potions), Crafting (gem cutting, jewelry, glassblowing, dragonhide, and battlestaves), Cooking, and Smithing.</p>
+                </details>
+                <details class="osrs-faq-item">
+                    <summary>How do I use this tool for profitable 99s vs. fast XP training?</summary>
+                    <p>Set the Profit Filter to "Profitable Only (Net &gt; 0)" and sort by GP/hr or XP/hr to find bank-standing methods that pay you while grinding toward 99. If you want maximum XP/hr and only want to minimize losses, switch the filter to "Show All Items" or "Training Losses (XP Focused)" and compare GP/XP across methods.</p>
+                </details>
+                <details class="osrs-faq-item">
+                    <summary>How do overnight "sleep flips" work with 4-hour GE buy limits?</summary>
+                    <p>High-volume items frequently dip overnight when players instant-sell supplies before logging off. By placing patient buy offers near the recent low before bed, you can capture those dips and collect up to two 4-hour GE buy-limit cycles over 6–8 hours, then list them for a clean margin the next morning.</p>
+                </details>
+            </div>
+        </section>
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How are live Grand Exchange prices and the 2% GE tax factored in?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Prices are fetched live from the OSRS Wiki Real-Time Prices API, which aggregates real player trades from RuneLite. Whenever a method sells its output on the Grand Exchange, the calculator automatically applies the 2% GE convenience tax (capped at 5,000,000 GP per item) and shows both the exact unrounded GE listing price and your net after-tax profit."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How are GP/XP and GP/hr profit calculated?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Profit per action equals your net sale or High Alchemy revenue minus all ingredient and rune costs. GP/XP divides that net profit by the XP earned per action, while GP/hr multiplies net profit per action by realistic bank-standing action rates. Use Instant mode for immediate buy-high/sell-low execution, or Patient mode to model slower margin offers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which OSRS bank-standing skills are supported?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The calculator covers Fletching (stringing bows, cutting logs, darts, and bolts), Magic and High Alchemy (zero-tax alch margins and plank make/enchanting), Herblore (cleaning herbs, unfinished potions, and finished potions), Crafting (gem cutting, jewelry, glassblowing, dragonhide, and battlestaves), Cooking, and Smithing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I use this tool for profitable 99s vs. fast XP training?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Set the Profit Filter to \"Profitable Only (Net > 0)\" and sort by GP/hr or XP/hr to find bank-standing methods that pay you while grinding toward 99. If you want maximum XP/hr and only want to minimize losses, switch the filter to \"Show All Items\" or \"Training Losses (XP Focused)\" and compare GP/XP across methods."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do overnight \"sleep flips\" work with 4-hour GE buy limits?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "High-volume items frequently dip overnight when players instant-sell supplies before logging off. By placing patient buy offers near the recent low before bed, you can capture those dips and collect up to two 4-hour GE buy-limit cycles over 6–8 hours, then list them for a clean margin the next morning."
+              }
+            }
+          ]
+        }
+        </script>
+
+        <!-- Related Tools & Monday Dispatch Retention Strip -->
+        <nav aria-label="Related Gaming & Interactive Tools" class="osrs-related-nav">
+            <h2 class="osrs-related-heading">Related Tools</h2>
+            <div class="osrs-related-grid">
+                <a href="/tools/dragonwilds-tracker/" class="osrs-related-link">🐉 RuneScape: Dragonwilds 100% Tracker &rarr;</a>
+                <a href="/tools/ocarina/" class="osrs-related-link">🎵 Interactive Ocarina Studio &rarr;</a>
+                <a href="/tools/" class="osrs-related-link">🧰 Browse All Tools &rarr;</a>
+            </div>
+            <div class="osrs-dispatch-strip">
+                <span>Want weekly builds, data tools &amp; notes?</span>
+                <a href="https://buttondown.com/thomsfoolery" target="_blank" rel="noopener">Subscribe to the Monday Dispatch &rarr;</a>
+            </div>
+        </nav>
+
     </div>
 </div>
 
@@ -527,6 +645,131 @@
     @keyframes spin {
         from { transform: rotate(0deg); }
         to { transform: rotate(360deg); }
+    }
+    .osrs-guide-section,
+    .osrs-faq-section,
+    .osrs-related-nav {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem 1.75rem;
+        margin-top: 1.5rem;
+    }
+    .osrs-guide-heading,
+    .osrs-related-heading {
+        color: #d4a843;
+        font-size: 1.15rem;
+        margin: 0 0 0.7rem 0;
+    }
+    .osrs-guide-intro {
+        color: var(--text-muted);
+        font-size: 0.92rem;
+        line-height: 1.65;
+        margin: 0 0 1.1rem 0;
+        max-width: 82ch;
+    }
+    .osrs-guide-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+    }
+    .osrs-guide-card {
+        background: var(--bg-dark);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1rem 1.15rem;
+    }
+    .osrs-guide-card h3 {
+        color: var(--text-main);
+        font-size: 0.94rem;
+        margin: 0 0 0.4rem 0;
+    }
+    .osrs-guide-card p {
+        color: var(--text-muted);
+        font-size: 0.86rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+    .osrs-faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+    }
+    .osrs-faq-item {
+        background: var(--bg-dark);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 0.8rem 1rem;
+    }
+    .osrs-faq-item summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: var(--text-main);
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .osrs-faq-item summary::-webkit-details-marker {
+        display: none;
+    }
+    .osrs-faq-item summary::after {
+        content: "+";
+        color: #d4a843;
+        font-size: 1.05rem;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+    .osrs-faq-item[open] summary::after {
+        content: "−";
+    }
+    .osrs-faq-item p {
+        margin: 0.65rem 0 0 0;
+        font-size: 0.87rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+    .osrs-related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.75rem;
+    }
+    .osrs-related-link {
+        text-decoration: none;
+        padding: 0.75rem 0.95rem;
+        background: var(--bg-dark);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        color: var(--text-main);
+        font-weight: 600;
+        font-size: 0.88rem;
+        transition: border-color 0.2s, color 0.2s;
+    }
+    .osrs-related-link:hover {
+        border-color: #d4a843;
+        color: #d4a843;
+    }
+    .osrs-dispatch-strip {
+        margin-top: 1rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        font-size: 0.86rem;
+        color: var(--text-muted);
+    }
+    .osrs-dispatch-strip a {
+        color: #d4a843;
+        font-weight: 600;
+        text-decoration: none;
+    }
+    .osrs-dispatch-strip a:hover {
+        text-decoration: underline;
     }
 </style>
 
