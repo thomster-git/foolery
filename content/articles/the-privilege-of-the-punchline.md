@@ -36,7 +36,6 @@ related:
   - the-quiet-cost-of-low-support-needs
   - wanting-to-be-part-of-the-room
   - built-for-one-brain-at-a-time
-  - my-story-with-autistic-burnout-and-sensory-regulation
   - manifesto
 ---
 

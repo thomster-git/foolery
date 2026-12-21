@@ -259,7 +259,7 @@ class BlackjackView(View):
 
 ## Live Baseball Diamonds & Bullpen Fatigue Without Paid APIs
 
-Commercial sports data feeds charge hundreds of dollars a month. Instead, we query ESPN's public scoreboard JSON (`site.api.espn.com`), `statsapi.mlb.com`, and `api.openf1.org` directly over `aiohttp` with local caching.
+Commercial sports data feeds charge hundreds of dollars a month. Instead, we query ESPN's public scoreboard JSON (`site.api.espn.com`), `statsapi.mlb.com`, and `api.openf1.org` directly over `aiohttp` with local caching. Those same free data feeds also power the standalone browser tools on this site—including the [MLB Trend Analyzer](/tools/baseball-trend-analyzer/), [NFL Trend Analyzer](/tools/nfl-trend-analyzer/), [NHL Trend Analyzer](/tools/nhl-trend-analyzer/), and [F1 Championship Calculator](/tools/f1-championship-calculator/).
 
 For Blue Jays games (`/jays_live`), the bot does two things that make the `#baseball` channel feel like a live dugout monitor:
 1. **3-Bit Base-Runner Diamond Emojis:** The live `situation` object reports three booleans (`onFirst`, `onSecond`, `onThird`). We pack those three flags into a 3-bit integer (`0b000` through `0b111`) and map all eight base-runner states to custom diamond emojis uploaded to the server, alongside automated reaction triggers whenever community favorites like Alejandro Kirk or Vladimir Guerrero Jr. drive in a run.

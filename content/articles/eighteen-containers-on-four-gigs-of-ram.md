@@ -34,7 +34,7 @@ tags:
 related:
   - sensible-infrastructure-and-white-box-servers
   - building-a-comprehensive-discord-ecosystem
-  - my-story-with-home-lab-and-proxmox
+  - designing-business-networks-assuming-your-firewall-fails
   - manifesto
 ---
 
