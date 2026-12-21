@@ -12,7 +12,7 @@ updated: 2026-12-15
 date: "2026-12-15"
 image: "/images/og/the-privilege-of-the-punchline.jpg"
 summary: "Reclaiming old insults feels empowering once you've already cleared the hurdle of shame. For late-diagnosed adults just learning they're allowed to use accommodations, ironic jokes pull the rug right back out."
-seo_description: "Why ironic reclamation of ableist labels like 'sped-phones' lands differently for late-diagnosed AuDHD adults still giving themselves permission to use accommodations."
+seo_description: "Why ironic reclamation of ableist labels lands differently for late-diagnosed AuDHD adults still learning to allow themselves accommodations."
 topics:
   - culture-and-media
   - health-and-fitness

@@ -30,6 +30,8 @@ related:
   - sennheiser-hd25
   - ocarina-practice-tool
   - project-atlas
+seo_title: "Practicing Mixxx With a Keyboard, Mouse & Python"
+seo_description: "No DJ controller, no local scene, and no mentor—so I built a Mixxx DJ practice rig out of a custom keyboard layout, a mouse, and Python scripts."
 ---
 
 I bought my first DJ controller when I was 15. It was a hundred-dollar starter model, and I enjoyed it far more than I knew what to do with.

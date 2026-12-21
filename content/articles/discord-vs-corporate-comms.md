@@ -28,6 +28,8 @@ related:
   - sensible-infrastructure-and-white-box-servers
   - my-story-with-the-akira-ransomware-attack
   - project-atlas
+seo_title: "Why Discord Often Beats Slack & Microsoft Teams"
+seo_description: "Where Teams, Slack, and WhatsApp make sense—and why a locked-down Discord server is faster, cheaper, and better for small technical teams."
 ---
 
 Almost every time I sit down with a small technical team or contractor group to clean up their internal tooling, someone says within the first ten minutes: *"We just need to get everyone onto Teams or buy a Slack plan."*

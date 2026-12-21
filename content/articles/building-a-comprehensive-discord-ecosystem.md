@@ -31,6 +31,8 @@ related:
   - sensible-infrastructure-and-white-box-servers
   - project-atlas
   - discord
+seo_title: "Discord Community Bot in Python, SQLite & ESPN"
+seo_description: "How I built a self-sustaining Discord hub with 23 Python cogs, SQLite WAL, live ESPN & OpenF1 feeds, a sportsbook, and channel-aware AI agents."
 ---
 
 Most private Discord servers follow the exact same arc: an enthusiastic launch, two weeks of busy conversation, and then a slow slide into silence.

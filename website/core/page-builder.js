@@ -331,12 +331,12 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
 
-        const title = "12-Hole Ocarina Fingering Chart, Live Pitch Tuner & Zelda OoT Songbook";
+        const title = "Free 12-Hole Ocarina Tuner, Fingering Chart & Songbook";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Free interactive 12-hole Alto C ocarina practice tool featuring a complete fingering chart, live microphone pitch tuner, playable Zelda: Ocarina of Time melodies, and OBS stream overlay.",
+                description: "Free 12-hole Alto C ocarina practice suite with a fingering chart, live microphone pitch tuner, playable Zelda OoT melodies, and OBS overlay.",
                 path: "/tools/ocarina/",
                 ogType: "website"
             }
@@ -381,7 +381,7 @@ export default class PageBuilder {
             contentHtml,
             title,
             {
-                description: "Free interactive web tools by Jonathan Thoms: 3D MLB Umpire Pitch Simulator, 12-Hole Ocarina Tuner & Zelda OoT Songbook, 2026 F1 Championship Calculator, and NHL/NFL/MLB Trend Analyzers, plus game trackers still under construction.",
+                description: "Free browser-native tools: 3D MLB Umpire Simulator, 12-Hole Ocarina Tuner, 2026 F1 Calculator, NFL/NHL/MLB Trend Analyzers, and game trackers.",
                 path: "/tools/",
                 ogType: "website"
             }
@@ -447,12 +447,12 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
         
-        const title = "Final Fantasy X (FFX) 100% Completionist Guide & Checklist Tracker";
+        const title = "Free Final Fantasy X (FFX) 100% Completion Checklist";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Comprehensive interactive Final Fantasy X 100% completionist tracker: Al Bhed Primers, Celestial Weapons, Monster Arena captures, Sphere Grid stat maxing, and Dark Aeon strategies.",
+                description: "Free interactive Final Fantasy X 100% completionist tracker: Al Bhed Primers, Celestial Weapons, Monster Arena captures, Sphere Grid & Dark Aeons.",
                 path: "/tools/ffx-tracker/",
                 ogType: "website"
             }
@@ -473,7 +473,7 @@ export default class PageBuilder {
             this.renderer.render(template, {}),
             title,
             {
-                description: "Interactive Grand Theft Auto V (GTA 5) 100% completion and single-player achievement walkthrough checklist. Chronological mission order, heist crew choices, $2.14B LCN/BAWSAQ stock market timings, collectibles, and video guides.",
+                description: "Free GTA V 100% completion & achievement checklist: chronological missions, optimal heist crews, $2.14B Lester stock market timings & collectibles.",
                 path: "/tools/gta-v-tracker/",
                 ogType: "website"
             }
@@ -491,12 +491,12 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
         
-        const title = "RuneScape: Dragonwilds Progression Guide, Quest Checklist & Gear Tracker";
+        const title = "RuneScape: Dragonwilds Guide, Quest & Shard Tracker";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Complete interactive RuneScape: Dragonwilds progression walkthrough (Chapters 1–10), quest checklist, all 13 Dreaming Stone shard locations, armor tier stats, vault timers, and dedicated server guide.",
+                description: "Free RuneScape: Dragonwilds walkthrough (Chapters 1–10), quest checklist, all 13 Dreaming Stone shard locations, armor tiers, and vault timers.",
                 path: "/tools/dragonwilds-tracker/",
                 ogType: "website"
             }
@@ -514,7 +514,7 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
         
-        const title = "Interactive Tier List Maker — Instant Clipboard Paste & Export";
+        const title = "Free Tier List Maker — Clipboard Paste & PNG Export";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
@@ -537,12 +537,12 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
         
-        const title = "MLB 3D Umpire Simulator — Call Balls & Strikes Behind Home Plate";
+        const title = "Free 3D MLB Umpire Simulator — Call Balls & Strikes";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Interactive 3D MLB baseball umpire simulator behind home plate featuring swept-sphere Statcast pitch physics, shadow zone accuracy grading, and post-game ABS challenge scorecards.",
+                description: "Free 3D MLB umpire simulator behind home plate with Statcast pitch physics, shadow-zone accuracy grading, and post-game ABS challenge scorecards.",
                 path: "/tools/umpire-simulator/",
                 ogType: "website"
             }
@@ -560,12 +560,12 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
         
-        const title = "F1 2026 Championship Calculator — WDC & WCC Clinch & Elimination Scenarios";
+        const title = "Free 2026 F1 Championship Calculator — WDC & WCC";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Interactive 2026 Formula 1 Championship Calculator. Simulate Grand Prix and Sprint finishes to compute exact WDC Driver and WCC Constructor title clinch and elimination scenarios.",
+                description: "Free 2026 Formula 1 Championship Calculator. Simulate GP and Sprint finishes for exact WDC Driver and WCC Constructor clinch & magic numbers.",
                 path: "/tools/f1-championship-calculator/",
                 ogType: "website"
             }
@@ -588,7 +588,7 @@ export default class PageBuilder {
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Interactive Twitch broadcast schedule for Jonathan Thoms (Thoms Foolery) with automatic local timezone conversion, weekly/monthly grid views, and RFC 5545 iCal (.ics) export.",
+                description: "Interactive Twitch broadcast schedule for Thoms Foolery with automatic local timezone conversion, weekly/monthly views, and iCal (.ics) export.",
                 path: "/tools/stream-schedule/",
                 ogType: "website"
             }
@@ -604,12 +604,12 @@ export default class PageBuilder {
 
         const template = await this.loadLayout("osrs-bank-skilling.html");
         
-        const title = "OSRS Bank Skilling & Magic/Alch Profit Calculator — Real-Time GE Margins";
+        const title = "Free OSRS Bank Skilling & GE Flip Profit Calculator";
         let html = await this.wrapPage(
             this.renderer.render(template, {}),
             title,
             {
-                description: "Real-time Old School RuneScape (OSRS) bank skilling profit calculator. Live GE margins, GP/XP, GP/hr, and 2% GE tax calculations for Fletching, Herblore, Crafting, High Alch, Smithing, and Cooking.",
+                description: "Free real-time OSRS bank skilling & GE flip calculator with live margins, 2% GE tax, GP/XP, and GP/hr for Fletching, Herblore, Alch & Crafting.",
                 path: "/tools/osrs-bank-skilling/",
                 ogType: "website"
             }
@@ -627,12 +627,12 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
         
-        const title = "NHL Team Trend Analyzer — 25 Advanced Metrics, PDO & Special Teams";
+        const title = "Free 2026 NHL Trend Analyzer — PDO & Goal Diff";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Compare all 32 NHL teams across 25 game-by-game metrics: Points Pace, Pythagorean Expectation, 5-on-5 Goal Differential, Power Play & Penalty Kill Net Efficiency, PDO, and One-Goal Wins.",
+                description: "Free 2026 NHL analyzer comparing all 32 teams across 25 metrics: Points Pace, 5-on-5 Goal Differential, PP%/PK% efficiency, PDO & Pythagorean wins.",
                 path: "/tools/nhl-trend-analyzer/",
                 ogType: "website"
             }
@@ -650,12 +650,12 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
         
-        const title = "NFL Team Trend Analyzer — Point Differential, Pythagorean Win % & Form";
+        const title = "Free 2026 NFL Trend Analyzer & Playoff Picture";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Interactive NFL team performance visualizer comparing all 32 franchises across Cumulative Point Differential, Pythagorean Win Percentage, Offensive/Defensive PPG, and Rolling Form.",
+                description: "Free 2026 NFL analyzer & mathematical AFC/NFC Playoff Picture: point differential, Pythagorean win %, PPG splits, and head-to-head predictor.",
                 path: "/tools/nfl-trend-analyzer/",
                 ogType: "website"
             }
@@ -673,12 +673,12 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
         
-        const title = "MLB Baseball Trend Analyzer (2016–2026) — Run Differential & Sabermetrics";
+        const title = "Free 2026 MLB Trend Analyzer — Run Diff & Stats";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Explore 10+ seasons of MLB team trajectories (2016–2026) across 20 metrics: Run Differential, Pythagorean Win %, Luck Gap, 1-Run Games, Blowout Wins, Shutouts, and Home/Road splits.",
+                description: "Free MLB trend analyzer (2016–2026) across 20 metrics: Run Differential, Pythagorean Win %, Luck Gap, 1-run games, shutouts & home/road splits.",
                 path: "/tools/baseball-trend-analyzer/",
                 ogType: "website"
             }
@@ -696,12 +696,12 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
         
-        const title = "MLB Postseason Momentum Analyzer — Round-Aligned Playoff Trajectories";
+        const title = "Free MLB Postseason Momentum Analyzer (PMI)";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Interactive MLB Postseason Momentum Index (PMI) visualizer featuring round-milestone alignment, rest bridge trajectories, velocity swings, and historical World Series winner comparisons.",
+                description: "Free MLB Postseason Momentum Index (PMI) visualizer with round-milestone alignment, rest bridges, velocity swings, and World Series comparisons.",
                 path: "/tools/postseason-baseball-analyzer/",
                 ogType: "website"
             }

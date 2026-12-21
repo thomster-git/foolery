@@ -378,7 +378,82 @@
             </p>
         </section>
 
-        <!-- Related Sports Analytics Tools Cross-Linking (Full Width) -->
+        <!-- Methodology & Guide — FAQ Accordion -->
+        <section aria-label="Methodology and Frequently Asked Questions" class="umpire-methodology-section" style="text-align: left;">
+            <h2 style="font-size: 1.45rem; color: var(--accent-cyan); margin: 0 0 0.5rem 0;">Methodology &amp; Guide — FAQ</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0 0 1.25rem 0; line-height: 1.6;">
+                Quick reference on Statcast strike zone physics, umpire scorecard accuracy and run favor, pitch tunneling, and tips for sharpening your eye behind the plate.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <details style="background: var(--ump-subcard-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How do Statcast strike zone physics and dynamic batter heights work?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        Home plate is 17 inches wide (8.5 inches from center to each edge), and a baseball has a 1.45-inch radius. Any part of the ball clipping the 3D pentagonal prism over the plate counts as a strike. Vertically, Statcast scales the top and bottom of the zone to each hitter's stance—so a 5'6" batter like Jose Altuve has a compact 1.34' to 3.16' zone, while a 6'7" slugger like Aaron Judge has a much taller 1.72' to 3.94' zone.
+                    </p>
+                </details>
+                <details style="background: var(--ump-subcard-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How are Umpire Accuracy and Net Run Value Favor calculated?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        Overall Accuracy is the percentage of taken pitches called correctly compared to the true 3D rulebook collision, with separate splits for Called Strikes, Called Balls, and Shadow Zone pitches within ±1.45 inches of the edge. Net Run Favor measures the cumulative run expectancy swing caused by missed calls—a blown strike three or ball four carries far more run value than a missed 0-0 pitch.
+                    </p>
+                </details>
+                <details style="background: var(--ump-subcard-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How do pitch movement and tunneling make calling balls and strikes so difficult?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        A 95 mph 4-seam fastball reaches the plate in roughly 400 milliseconds, while sliders, 12-6 curveballs, and circle changeups travel along the same initial release tunnel before breaking sharply in the final 15 feet. Late horizontal sweep or vertical drop can pull a pitch that looks like a strike out of the zone—or backdoor it onto the black—right as it crosses the front edge of home plate.
+                    </p>
+                </details>
+                <details style="background: var(--ump-subcard-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How can I improve my called-strike accuracy in the Umpire Simulator?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        Track the ball all the way to the front edge of home plate rather than reacting to where the catcher's glove finishes, and always recalibrate your vertical landmarks when a new batter steps in. Reviewing your Established Strike Zone plot after 15 to 20 pitches quickly reveals whether you are pinching the corners or expanding the low-and-away shadow zone.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do Statcast strike zone physics and dynamic batter heights work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Home plate is 17 inches wide (8.5 inches from center to each edge), and a baseball has a 1.45-inch radius. Any part of the ball clipping the 3D pentagonal prism over the plate counts as a strike. Vertically, Statcast scales the top and bottom of the zone to each hitter's stance—so a 5'6\" batter like Jose Altuve has a compact 1.34' to 3.16' zone, while a 6'7\" slugger like Aaron Judge has a much taller 1.72' to 3.94' zone."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How are Umpire Accuracy and Net Run Value Favor calculated?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Overall Accuracy is the percentage of taken pitches called correctly compared to the true 3D rulebook collision, with separate splits for Called Strikes, Called Balls, and Shadow Zone pitches within ±1.45 inches of the edge. Net Run Favor measures the cumulative run expectancy swing caused by missed calls—a blown strike three or ball four carries far more run value than a missed 0-0 pitch."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do pitch movement and tunneling make calling balls and strikes so difficult?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A 95 mph 4-seam fastball reaches the plate in roughly 400 milliseconds, while sliders, 12-6 curveballs, and circle changeups travel along the same initial release tunnel before breaking sharply in the final 15 feet. Late horizontal sweep or vertical drop can pull a pitch that looks like a strike out of the zone—or backdoor it onto the black—right as it crosses the front edge of home plate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can I improve my called-strike accuracy in the Umpire Simulator?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Track the ball all the way to the front edge of home plate rather than reacting to where the catcher's glove finishes, and always recalibrate your vertical landmarks when a new batter steps in. Reviewing your Established Strike Zone plot after 15 to 20 pitches quickly reveals whether you are pinching the corners or expanding the low-and-away shadow zone."
+              }
+            }
+          ]
+        }
+        </script>
+
+        <!-- Related Sports Analytics Tools & Monday Dispatch Retention Strip (Full Width) -->
         <nav aria-label="Related Sports Analytics Tools" class="umpire-related-nav">
             <h2 style="font-size: 1.2rem; color: var(--accent-cyan); margin: 0 0 0.85rem 0;">Explore Related Baseball &amp; Sports Analytics Tools</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem;">
@@ -387,6 +462,11 @@
                 <a href="/tools/f1-championship-calculator/" class="umpire-related-link">🏎️ F1 2026 Championship Calculator &rarr;</a>
                 <a href="/tools/nhl-trend-analyzer/" class="umpire-related-link">🏒 NHL 25-Metric Trend Analyzer &rarr;</a>
                 <a href="/tools/nfl-trend-analyzer/" class="umpire-related-link">🏈 NFL Point Differential Analyzer &rarr;</a>
+                <a href="/tools/" class="umpire-related-link">🧰 All Sports &amp; Analytics Tools &rarr;</a>
+            </div>
+            <div style="margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-size: 0.88rem; color: var(--text-muted);">
+                <span>Enjoying these analytics tools? Get weekly notes on sports data, engineering, and new tools in <strong>The Monday Dispatch</strong>.</span>
+                <a href="https://buttondown.com/thomsfoolery" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); font-weight: 600; text-decoration: none; white-space: nowrap;">Subscribe to Monday Dispatch &rarr;</a>
             </div>
         </nav>
 

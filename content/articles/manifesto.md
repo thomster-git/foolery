@@ -29,6 +29,8 @@ related:
   - sensible-infrastructure-and-white-box-servers
   - my-story-with-the-akira-ransomware-attack
   - discord-vs-corporate-comms
+seo_title: "The Project Atlas Manifesto: Connected Knowledge"
+seo_description: "Why a home workshop PC build leads to a fluorspar mine server—and why Project Atlas is built as a connected knowledge graph, not a blog."
 ---
 
 > *"The reason you make your decisions the way you do today is the product of every event and circumstance that has shaped your life up to this moment."*

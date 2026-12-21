@@ -2,7 +2,7 @@
 stage: "teaser"
 id: "designing-business-networks-assuming-your-firewall-fails"
 title: "Why I Would Design Business Networks Assuming Your Firewall Fails Tomorrow"
-seo_title: "Designing Business Networks Assuming Your Firewall Fails — Thoms Foolery"
+seo_title: "Design Networks Assuming Your Firewall Fails"
 type: "article"
 status: "published"
 access: "public"

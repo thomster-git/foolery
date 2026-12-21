@@ -23,6 +23,8 @@ related:
   - project-atlas
   - my-story-with-the-akira-ransomware-attack
   - my-story-with-medical-stigma-and-advocacy
+seo_title: "The Grade 9 French Test & My Dad's Certificate"
+seo_description: "Accused of cheating for reviewing a vocab page at recess and given a zero on my best test—and why my dad offered to return his college certificate."
 ---
 
 I got the highest mark of my entire school year on a Grade 9 French test. The school's records say zero.

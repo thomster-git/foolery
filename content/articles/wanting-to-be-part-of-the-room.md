@@ -2,7 +2,7 @@
 stage: "teaser"
 id: "wanting-to-be-part-of-the-room"
 title: "Wanting to Be Part of the Room: Silence, Small Talk, and Misread Signals in AuDHD"
-seo_title: "Wanting to Be Part of the Room: Silence & RSD in AuDHD — Thoms Foolery"
+seo_title: "Wanting to Be Part of the Room: AuDHD & RSD"
 type: "article"
 status: "published"
 access: "public"

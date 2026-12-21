@@ -27,6 +27,8 @@ tags:
 related:
   - building-a-comprehensive-discord-ecosystem
   - project-atlas
+seo_title: "Surviving the Akira Ransomware Attack at a Mine"
+seo_description: "14 days of bare-metal triage after an Akira ransomware detonation at a remote Newfoundland mine—pulling fiber uplinks and reimaging 60 PCs."
 ---
 
 I had a clear plan for what I was going to do that morning.

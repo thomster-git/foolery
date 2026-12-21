@@ -31,6 +31,8 @@ related:
   - sensible-infrastructure-and-white-box-servers
   - building-a-comprehensive-discord-ecosystem
   - project-atlas
+seo_title: "DIY Product Photography: Sony a6400 & Darktable"
+seo_description: "Repeatable tabletop photography for laser-engraved slate and wood coasters using a Sony a6400, one softbox, and a batch RAW pipeline in Darktable."
 ---
 
 When we put together the storefront at [thomsfoolery.com/store](/store/), we immediately hit a photography problem: the first batch of laser-engraved coasters and bottle openers spanned the widest possible contrast range. We were shooting dark charcoal riven slate right next to warm bamboo, walnut, and white Carrara marble.

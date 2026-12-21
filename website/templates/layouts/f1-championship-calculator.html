@@ -57,6 +57,7 @@
             </div>
 
             <div class="f1-toolbar-actions">
+                <button type="button" id="btn-share-link" class="f1-btn" title="Copy a shareable link to this championship view">🔗 Share View</button>
                 <button type="button" id="btn-reset-data" class="f1-btn">Reset Preset</button>
                 <button type="button" id="btn-zero-data" class="f1-btn f1-btn--subtle">Zero All Points</button>
             </div>
@@ -1509,6 +1510,121 @@
         });
     });
 
+    // Shareable URL State (defensively guarded for Node VM & browser environments)
+    function getActiveTabKey() {
+        const active = tabs.find(btn => btn.getAttribute('aria-selected') === 'true');
+        return active ? active.getAttribute('data-tab') : 'wdc';
+    }
+
+    function buildF1ShareUrl() {
+        const params = typeof URLSearchParams !== 'undefined' ? new URLSearchParams() : null;
+        if (params) {
+            if (currentRound !== DEFAULT_PRESET.round) {
+                params.set('round', String(currentRound));
+            }
+            const activeTab = getActiveTabKey();
+            if (activeTab && activeTab !== 'wdc') {
+                params.set('tab', activeTab);
+            }
+            if (scenarioCategory && scenarioCategory !== 'wdc') {
+                params.set('cat', scenarioCategory);
+            }
+            if (selectedRivalId) {
+                params.set('rival', selectedRivalId);
+            }
+            const hideWdcEl = document.getElementById('hide-elim-wdc');
+            if (hideWdcEl && hideWdcEl.checked) {
+                params.set('hideWdc', '1');
+            }
+            const hideWccEl = document.getElementById('hide-elim-wcc');
+            if (hideWccEl && hideWccEl.checked) {
+                params.set('hideWcc', '1');
+            }
+        }
+        const qs = params ? params.toString() : '';
+        const origin = (typeof window !== 'undefined' && window.location && window.location.origin) ? window.location.origin : '';
+        const pathname = (typeof window !== 'undefined' && window.location && window.location.pathname) ? window.location.pathname : '';
+        return origin + pathname + (qs ? '?' + qs : '');
+    }
+
+    function applyF1UrlState() {
+        try {
+            if (typeof window === 'undefined' || !window.location || !window.location.search || typeof URLSearchParams === 'undefined') {
+                return;
+            }
+            const params = new URLSearchParams(window.location.search);
+            const roundParam = parseInt(params.get('round') || '', 10);
+            if (!Number.isNaN(roundParam) && roundParam >= 1 && roundParam <= CALENDAR.length + 1) {
+                currentRound = roundParam;
+                roundSelect.value = String(currentRound);
+            }
+            const catParam = params.get('cat');
+            if (catParam === 'wdc' || catParam === 'wcc') {
+                scenarioCategory = catParam;
+                const catEl = document.getElementById('scenario-category-select');
+                if (catEl) catEl.value = scenarioCategory;
+            }
+            const rivalParam = params.get('rival');
+            if (rivalParam) {
+                selectedRivalId = rivalParam;
+            }
+            const hideWdcEl = document.getElementById('hide-elim-wdc');
+            if (hideWdcEl && params.get('hideWdc') === '1') {
+                hideWdcEl.checked = true;
+            }
+            const hideWccEl = document.getElementById('hide-elim-wcc');
+            if (hideWccEl && params.get('hideWcc') === '1') {
+                hideWccEl.checked = true;
+            }
+            const tabParam = params.get('tab');
+            if (tabParam) {
+                const targetTab = tabs.find(btn => btn.getAttribute('data-tab') === tabParam);
+                if (targetTab) activateTab(targetTab, false);
+            }
+        } catch (e) {}
+    }
+
+    const shareLinkBtn = document.getElementById('btn-share-link');
+    if (shareLinkBtn) {
+        shareLinkBtn.addEventListener('click', async () => {
+            const shareUrl = buildF1ShareUrl();
+            try {
+                if (typeof window !== 'undefined' && window.history && typeof window.history.replaceState === 'function') {
+                    window.history.replaceState(null, '', shareUrl);
+                }
+            } catch (e) {}
+
+            let copied = false;
+            try {
+                if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    await navigator.clipboard.writeText(shareUrl);
+                    copied = true;
+                }
+            } catch (e) {}
+
+            if (!copied && typeof document !== 'undefined' && typeof document.execCommand === 'function') {
+                try {
+                    const tmp = document.createElement('textarea');
+                    tmp.value = shareUrl;
+                    tmp.setAttribute('readonly', '');
+                    tmp.style.position = 'fixed';
+                    tmp.style.opacity = '0';
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    copied = document.execCommand('copy');
+                    document.body.removeChild(tmp);
+                } catch (e) {}
+            }
+
+            const origText = shareLinkBtn.textContent;
+            shareLinkBtn.textContent = '✓ Link Copied';
+            setTimeout(() => {
+                shareLinkBtn.textContent = origText;
+            }, 2000);
+        });
+    }
+
+    applyF1UrlState();
     updateAllViews();
 })();
 </script>

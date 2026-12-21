@@ -31,6 +31,8 @@ related:
   - building-a-comprehensive-discord-ecosystem
   - manifesto
   - project-atlas
+seo_title: "White-Box Proxmox Server vs. $80k MSP Quote"
+seo_description: "Replacing an $80,000 OEM server quote at a remote Newfoundland mine with a single-socket Proxmox build, warm spares, and a 3:00 AM runbook."
 ---
 
 > *"Building a server is not wizardry. It is like building a PC with higher stakes: better parts, licensing you actually read, discipline around backup and disaster recovery, and the care required to document it properly."*
