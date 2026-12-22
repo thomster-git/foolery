@@ -1,3 +1,34 @@
+<style>
+/* Critical above-the-fold layout rules to prevent mid-stream FOUC/reflow before full stylesheet at line 525 */
+.umpire-layout-top-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+    margin-bottom: 2rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+@media (min-width: 992px) {
+    .umpire-layout-top-grid {
+        grid-template-columns: minmax(0, 1fr) 350px;
+    }
+}
+.canvas-viewport-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    min-height: 420px;
+    max-height: 560px;
+    background: radial-gradient(circle at 50% 25%, #1e293b 0%, #0a0f1d 80%, #050811 100%);
+    overflow: hidden;
+}
+@media (max-width: 640px) {
+    .canvas-viewport-wrap {
+        min-height: 260px;
+    }
+}
+</style>
 <div class="page-container" style="width: 100%;">
     <div class="content-wrapper tool-layout" style="width: 100%; max-width: 1280px; margin: 1.5rem auto; padding: 0 1rem; box-sizing: border-box;">
         
@@ -1041,6 +1072,8 @@
     width: 100%;
     box-sizing: border-box;
     scroll-margin-top: 5rem;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 360px;
 }
 
 /* Related Tools Navigation (Full Width) */
@@ -1053,6 +1086,8 @@
     box-shadow: var(--shadow-card);
     width: 100%;
     box-sizing: border-box;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 260px;
 }
 
 .umpire-related-link {
@@ -1674,15 +1709,15 @@ html {
 
     function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
         ctx.resetTransform ? ctx.resetTransform() : ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.scale(dpr, dpr);
         camera.update(rect.width, rect.height);
     }
     window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
 
     // ----------------------------------------------------
     // Generator: Random Statcast Pitch Targets
@@ -2099,8 +2134,10 @@ html {
     // ----------------------------------------------------
     function render(time) {
         requestAnimationFrame(render);
+        if (document.hidden) return;
         const w = camera.width;
         const h = camera.height;
+        if (!w || !h) return;
         ctx.clearRect(0, 0, w, h);
 
         // State Machine Update
@@ -2156,13 +2193,20 @@ html {
         drawVignette();
     }
 
+    let vignetteGrad = null;
+    let vignetteKey = '';
     function drawVignette() {
         const w = camera.width, h = camera.height;
-        const vg = ctx.createRadialGradient(w / 2, h * 0.5, h * 0.3, w / 2, h * 0.5, Math.hypot(w, h) * 0.55);
-        vg.addColorStop(0, 'rgba(0,0,0,0)');
-        vg.addColorStop(0.65, 'rgba(0,0,0,0.18)');
-        vg.addColorStop(1, 'rgba(0,0,0,0.62)');
-        ctx.fillStyle = vg;
+        const key = `${w}x${h}`;
+        if (!vignetteGrad || vignetteKey !== key) {
+            const vg = ctx.createRadialGradient(w / 2, h * 0.5, h * 0.3, w / 2, h * 0.5, Math.hypot(w, h) * 0.55);
+            vg.addColorStop(0, 'rgba(0,0,0,0)');
+            vg.addColorStop(0.65, 'rgba(0,0,0,0.18)');
+            vg.addColorStop(1, 'rgba(0,0,0,0.62)');
+            vignetteGrad = vg;
+            vignetteKey = key;
+        }
+        ctx.fillStyle = vignetteGrad;
         ctx.fillRect(0, 0, w, h);
     }
 
@@ -2170,7 +2214,7 @@ html {
     let bgCache = null;
     let bgKey = '';
     function drawStadium() {
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const key = `${camera.width}x${camera.height}@${dpr}`;
         if (!bgCache || bgKey !== key) {
             bgCache = document.createElement('canvas');
@@ -3704,11 +3748,11 @@ html {
         const badgeEl = document.getElementById('virtual-zone-tendency-badge');
 
         const rect = vzCanvas.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = rect.width > 0 ? rect.width : 300;
         const h = rect.height > 0 ? rect.height : 250;
-        vzCanvas.width = w * dpr;
-        vzCanvas.height = h * dpr;
+        vzCanvas.width = Math.round(w * dpr);
+        vzCanvas.height = Math.round(h * dpr);
         g.resetTransform ? g.resetTransform() : g.setTransform(1, 0, 0, 1, 0, 0);
         g.scale(dpr, dpr);
 
@@ -4276,11 +4320,16 @@ https://thomsfoolery.com/tools/umpire-simulator/`;
     // Window resize also updates virtual zone
     window.addEventListener('resize', drawVirtualStrikeZone);
 
-    // Initial setup of batter display and virtual strike zone
-    updateBatterDisplay(state.currentBatter);
-    drawVirtualStrikeZone();
+    // Defer initial canvas measurement and below-the-fold draw until after first paint to protect LCP
+    requestAnimationFrame((time) => {
+        resizeCanvas();
+        render(time);
+    });
 
-    // Start Animation Loop
-    requestAnimationFrame(render);
+    if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(() => drawVirtualStrikeZone(), { timeout: 500 });
+    } else {
+        setTimeout(drawVirtualStrikeZone, 100);
+    }
 })();
 </script>

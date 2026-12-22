@@ -1,3 +1,182 @@
+<style>
+.ffx-content h2 {
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-top: 3rem;
+}
+.ffx-content h3 {
+    color: var(--accent-cyan);
+    margin-top: 2rem;
+}
+.ffx-content ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+.ffx-content .task-item {
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    transition: background 0.2s;
+}
+.ffx-content .task-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+.ffx-content label {
+    display: flex;
+    align-items: flex-start;
+    cursor: pointer;
+    line-height: 1.5;
+}
+.ffx-content input[type="checkbox"] {
+    margin-top: 0.25rem;
+    margin-right: 1rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    accent-color: var(--accent-cyan);
+}
+.ffx-content .task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--text-dim);
+}
+.ffx-content blockquote {
+    background: rgba(59, 130, 246, 0.1);
+    border-left: 4px solid #3b82f6;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.ffx-guide-section,
+.ffx-faq-section,
+.ffx-related-nav {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.75rem;
+    margin-top: 1.5rem;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+}
+.ffx-guide-heading,
+.ffx-related-heading {
+    color: var(--accent-cyan);
+    font-size: 1.15rem;
+    margin: 0 0 0.7rem 0;
+}
+.ffx-guide-intro {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin: 0 0 1.1rem 0;
+    max-width: 82ch;
+}
+.ffx-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+}
+.ffx-guide-card {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+}
+.ffx-guide-card h3 {
+    color: var(--text-main);
+    font-size: 0.94rem;
+    margin: 0 0 0.4rem 0;
+}
+.ffx-guide-card p {
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    margin: 0;
+}
+.ffx-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+.ffx-faq-item {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+}
+.ffx-faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text-main);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+.ffx-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+.ffx-faq-item summary::after {
+    content: "+";
+    color: var(--accent-cyan);
+    font-size: 1.05rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.ffx-faq-item[open] summary::after {
+    content: "−";
+}
+.ffx-faq-item p {
+    margin: 0.65rem 0 0 0;
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+.ffx-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+}
+.ffx-related-link {
+    text-decoration: none;
+    padding: 0.75rem 0.95rem;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: border-color 0.2s, color 0.2s;
+}
+.ffx-related-link:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+.ffx-dispatch-strip {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+.ffx-dispatch-strip a {
+    color: var(--accent-cyan);
+    font-weight: 600;
+    text-decoration: none;
+}
+.ffx-dispatch-strip a:hover {
+    text-decoration: underline;
+}
+</style>
+
 <div class="page-container" style="width: 100%;">
     <div class="content-wrapper tool-layout" style="margin: 1.5rem auto; width: 100%;">
         <div class="article-content" style="width: 100%; max-width: 100%;">
@@ -31,9 +210,9 @@
             <button class="share-btn" data-title="FFX 100% Tracker" data-text="I'm tracking my FFX 100% completion using Project Atlas." data-url="https://thomsfoolery.com/tools/ffx-tracker/" style="display: inline-block; padding: 0.4rem 0.8rem; font-size: 0.85rem; font-family: monospace; background: rgba(168, 85, 247, 0.1); color: var(--accent-purple); border: 1px solid var(--accent-purple); border-radius: 4px; cursor: pointer; transition: all 0.2s; margin-right: 0.5rem;" onmouseover="this.style.background='var(--accent-purple)'; this.style.color='white';" onmouseout="this.style.background='rgba(168, 85, 247, 0.1)'; this.style.color='var(--accent-purple)';">[ 🔗 Share Tool ]</button>
             <button onclick="window.print()" style="display: inline-block; padding: 0.4rem 0.8rem; font-size: 0.85rem; font-family: monospace; background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); border-radius: 4px; text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.background='var(--accent-cyan)'; this.style.color='white';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-cyan)';">[ 🖨️ Save Checklist as PDF ]</button>
             <div class="progress-container" style="margin-top: 1.5rem; background: var(--bg-card); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
                     <span style="font-weight: bold; font-size: 1.2rem;">Overall Progress</span>
-                    <span id="progress-text" style="color: var(--accent-cyan); font-weight: bold; font-size: 1.2rem;">0% (0 / 0)</span>
+                    <span id="progress-text" style="color: var(--accent-cyan); font-weight: bold; font-size: 1.2rem; font-variant-numeric: tabular-nums; white-space: nowrap;">0% (0 / 0)</span>
                 </div>
                 <div style="width: 100%; height: 12px; background: rgba(0,0,0,0.2); border-radius: 6px; overflow: hidden; margin-bottom: 1rem;">
                     <div id="progress-bar" style="width: 0%; height: 100%; background: var(--accent-cyan); transition: width 0.3s ease;"></div>
@@ -777,183 +956,6 @@ Use Kimahri's <strong>Lancet</strong> ability on these enemies:
         {{ad_sidebar}}
     </div>
 </div>
-
-<style>
-.ffx-content h2 {
-    color: var(--text-main);
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 0.5rem;
-    margin-top: 3rem;
-}
-.ffx-content h3 {
-    color: var(--accent-cyan);
-    margin-top: 2rem;
-}
-.ffx-content ul {
-    list-style-type: none;
-    padding-left: 0;
-}
-.ffx-content .task-item {
-    margin-bottom: 0.75rem;
-    padding: 0.5rem;
-    border-radius: var(--radius-sm);
-    transition: background 0.2s;
-}
-.ffx-content .task-item:hover {
-    background: rgba(255, 255, 255, 0.03);
-}
-.ffx-content label {
-    display: flex;
-    align-items: flex-start;
-    cursor: pointer;
-    line-height: 1.5;
-}
-.ffx-content input[type="checkbox"] {
-    margin-top: 0.25rem;
-    margin-right: 1rem;
-    width: 1.2rem;
-    height: 1.2rem;
-    cursor: pointer;
-    flex-shrink: 0;
-    accent-color: var(--accent-cyan);
-}
-.ffx-content .task-item.completed .task-text {
-    text-decoration: line-through;
-    color: var(--text-dim);
-}
-.ffx-content blockquote {
-    background: rgba(59, 130, 246, 0.1);
-    border-left: 4px solid #3b82f6;
-    padding: 1rem;
-    margin: 1.5rem 0;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-.ffx-guide-section,
-.ffx-faq-section,
-.ffx-related-nav {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    padding: 1.5rem 1.75rem;
-    margin-top: 1.5rem;
-}
-.ffx-guide-heading,
-.ffx-related-heading {
-    color: var(--accent-cyan);
-    font-size: 1.15rem;
-    margin: 0 0 0.7rem 0;
-}
-.ffx-guide-intro {
-    color: var(--text-muted);
-    font-size: 0.92rem;
-    line-height: 1.65;
-    margin: 0 0 1.1rem 0;
-    max-width: 82ch;
-}
-.ffx-guide-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1rem;
-}
-.ffx-guide-card {
-    background: var(--bg-dark);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 1rem 1.15rem;
-}
-.ffx-guide-card h3 {
-    color: var(--text-main);
-    font-size: 0.94rem;
-    margin: 0 0 0.4rem 0;
-}
-.ffx-guide-card p {
-    color: var(--text-muted);
-    font-size: 0.86rem;
-    line-height: 1.6;
-    margin: 0;
-}
-.ffx-faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-}
-.ffx-faq-item {
-    background: var(--bg-dark);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 0.8rem 1rem;
-}
-.ffx-faq-item summary {
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.92rem;
-    color: var(--text-main);
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-}
-.ffx-faq-item summary::-webkit-details-marker {
-    display: none;
-}
-.ffx-faq-item summary::after {
-    content: "+";
-    color: var(--accent-cyan);
-    font-size: 1.05rem;
-    line-height: 1;
-    flex-shrink: 0;
-}
-.ffx-faq-item[open] summary::after {
-    content: "−";
-}
-.ffx-faq-item p {
-    margin: 0.65rem 0 0 0;
-    font-size: 0.87rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-}
-.ffx-related-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 0.75rem;
-}
-.ffx-related-link {
-    text-decoration: none;
-    padding: 0.75rem 0.95rem;
-    background: var(--bg-dark);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    color: var(--text-main);
-    font-weight: 600;
-    font-size: 0.88rem;
-    transition: border-color 0.2s, color 0.2s;
-}
-.ffx-related-link:hover {
-    border-color: var(--accent-cyan);
-    color: var(--accent-cyan);
-}
-.ffx-dispatch-strip {
-    margin-top: 1rem;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--border-color);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem 1rem;
-    font-size: 0.86rem;
-    color: var(--text-muted);
-}
-.ffx-dispatch-strip a {
-    color: var(--accent-cyan);
-    font-weight: 600;
-    text-decoration: none;
-}
-.ffx-dispatch-strip a:hover {
-    text-decoration: underline;
-}
-</style>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {

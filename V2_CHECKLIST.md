@@ -1,16 +1,38 @@
 # Project Atlas — v2.0.0 "Close the Loop" Checklist
 
-## Phase 1 — Quick Wins
+> **Current Reality (Dec 22, 2026):** Phases 1–3 and the Dec 22 technical/distribution hygiene pass are done. Focus ONLY on the short **Active Focus** block below this week—everything else (including the photo shot list) is optional and rolling.
+
+---
+
+## Active Focus — Week of Dec 22–28, 2026
+
+### Automated Track A & OG Refresh Pass (Completed Dec 22)
+- [x] `#main-content` CLS fix and `.html` redirect / canonical URL hygiene
+- [x] Ocarina project → `/tools/ocarina/` funnel link polish
+- [x] Flagship tool graduation out of `Beta` in `website/templates/layouts/tools.html`
+- [x] F1 2026 Calculator & NFL Weeks 17–18 Playoff Picture metadata polish
+- [x] Refreshed `website/static/images/og-card.jpg` and `website/static/images/og-card.png` to match Scorebook & Riven Slate *(live Discord/X preview verification pending deploy)*
+- [x] Created `docs/distribution-week-of-2026-12-22.md` weekly sharing & Cloudflare playbook
+
+### Jonathan's Light Action List (Before Monday, Dec 28)
+- [ ] **Cloudflare `www` → Apex 301 Redirect Rule (5 min):** Add rule in Cloudflare Dashboard (step-by-step in `docs/distribution-week-of-2026-12-22.md`).
+- [ ] **#1 Streaming & Tool Accuracy Priority — Start FFX 100% Verification Playthrough (`/live/` → `/tools/ffx-tracker/`):** `/tools/ffx-tracker/` is the #1 entry page on the site (19 visits/week). Play through Final Fantasy X on stream (`thomsfooiery` / `/live/`) and log any checklist, missable Al Bhed Primer, Destruction Sphere, Celestial Weapon, or Monster Arena corrections in [`KNOWN_ISSUES.md`](./KNOWN_ISSUES.md).
+- [ ] **#1 Ocarina Backlog Priority — Transcribe `littleroot` (Littleroot Town — Pokémon R/S/E):** Next songbook transcription for `/tools/ocarina/` when energy allows (details in [`KNOWN_ISSUES.md`](./KNOWN_ISSUES.md)).
+- [ ] **Optional Distribution & Preview Check:** After deploy, share 1–2 zero-UTM links (NFL Weeks 17–18 Playoff Picture & F1 2026 Calculator) from `docs/distribution-week-of-2026-12-22.md` and verify the refreshed OG card preview on Discord/X.
+
+---
+
+## Phase 1 — Quick Wins (Completed)
 - [x] Polish `/start/` interactive Venn inspector alignment (`website/templates/layouts/start.html`)
 - [x] Publish Mixxx practice rig essay (`content/articles/practicing-mixxx-with-a-keyboard-a-mouse-and-a-pile-of-python.md`)
 - [x] Clean up `website/static/data/stream-schedule.json` (remove past Nov 4 one-off event, route Morning Review to `/live/`)
 
-## Phase 2 — Stream-to-Site Flywheel (`/live/` & Navigation)
+## Phase 2 — Stream-to-Site Flywheel (`/live/` & Navigation — Completed)
 - [x] Rebuild `/live/` (`website/templates/layouts/live.html`) into a Scorebook & Riven Slate Broadcast Hub with schedule-aware countdown, theme-synced chat, multi-platform bar, active workbench links, support card, and Monday Dispatch signup
 - [x] Surface `/live/` across primary header (with schedule-aware live status dot in `atlas.js`), footer nav, homepage hero, `/now/`, `/start/`, standalone `/store/` & `/contact/`, and as `workbench-live` in the Knowledge Graph
 - [x] Restyle `/tools/stream-schedule/` (`website/templates/layouts/stream-schedule.html`) for Scorebook & Riven Slate light + dark modes and route primary Watch CTA to `/live/`
 
-## Phase 3 — Conversion & Visual Unification ("Money Pages")
+## Phase 3 — Conversion & Visual Unification ("Money Pages" — Completed)
 - [x] Unify article paywall card (`website/core/page-builder.js`) and `/resume/` autobiography modal (`website/templates/layouts/resume.html`) with Scorebook & Riven Slate theme + "One Supporter Pass Unlocks" perks list
 - [x] Restyle `/hire/` (`website/templates/layouts/hire.html`) for Scorebook & Riven Slate light + dark modes
 - [x] Add tasteful "Build Something Like This" CTA on technical essays (`article.html` / `page-builder.js`) and `/tools/` (`tools.html`)
@@ -18,7 +40,18 @@
 
 ---
 
-## Phase 4 — Photo Capture Shot List (In Progress — Jonathan)
+## Phase 5 — Tool Graduation, Distribution & Release Cut
+- [x] Graduate flagship tools out of `Beta` in `website/templates/layouts/tools.html` *(Completed in Dec 22 pass; `littleroot`/`blue-bird` re-transcription tracked in [`KNOWN_ISSUES.md`](./KNOWN_ISSUES.md))*
+- [x] Verify `thomsfoolery.com` in Google Search Console and submit `sitemap.xml`
+- [x] Refresh `website/static/images/og-card.png` and `og-card.jpg` to match Scorebook & Riven Slate *(test live link previews on Discord & X after deploy)*
+- [ ] Ship 1 new PWYW companion PDF when ready (e.g., Printable 12-Hole Ocarina Songbook & Finger Chart — deferred until post-`littleroot` / January+)
+- [ ] Merge `teaser-launch` → `main` (when ready) and cut `v2.0.0`
+
+---
+
+## Phase 4 — Photo Capture Shot List (Optional / Rolling Capture — No Blocker)
+
+> **Zero pressure:** None of these photos block `v2.0.0`, traffic, or streaming. Snap 1–2 photos organically when convenient (e.g., when a mug, scorebook, or desk setup already looks good in natural light).
 
 ### Priority A — Live Core Pages (6 photos)
 - [ ] `/images/now/2026-11-desk.jpg` (`website/templates/layouts/now.html`) — Current desk view in Carbonear: monitors, 12-hole Alto C ocarina, scorebook, and coffee mug
@@ -60,12 +93,3 @@
 - [ ] `/images/articles/hospital-visitor-pass-chair.jpg` (`content/articles/my-story-with-the-nicu-and-corporate-coldness.md`)
 - [ ] `/images/articles/mechanical-keyboard-closeup.jpg` (`content/articles/my-story-with-typing-trainers-and-early-internet.md`)
 - [ ] `/images/articles/consoles-and-controllers-shelf.jpg` (`content/articles/my-story-with-videogames-and-adhd.md`)
-
----
-
-## Phase 5 — Tool Graduation & Distribution Hygiene (Paused)
-- [ ] Graduate 2–3 flagship tools out of `Beta` in `website/templates/layouts/tools.html` (Umpire Simulator, Ocarina Practice Suite + `littleroot`/`blue-bird` re-transcription, 1 active game tracker)
-- [ ] Ship 1 new PWYW companion PDF (e.g., Printable 12-Hole Ocarina Songbook & Finger Chart)
-- [ ] Verify `thomsfoolery.com` in Google Search Console and submit `sitemap.xml`
-- [ ] Refresh `website/static/images/og-card.png` to match Scorebook & Riven Slate and test link previews on Discord & X
-- [ ] Merge `teaser-launch` → `main` (if ready) and cut `v2.0.0`

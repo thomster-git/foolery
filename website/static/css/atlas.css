@@ -2,6 +2,34 @@
    Project Atlas — Scorebook & Riven Slate Design System
    ============================================================ */
 
+/* Metric-matched local fallback faces to prevent CLS during Google Font swap */
+@font-face {
+  font-family: 'IBM Plex Sans Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Roboto'), local('Liberation Sans');
+  size-adjust: 99.51%;
+  ascent-override: 103%;
+  descent-override: 27.64%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Times New Roman'), local('Liberation Serif'), local('Times');
+  size-adjust: 100%;
+  ascent-override: 73.5%;
+  descent-override: 26.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono Fallback';
+  src: local('Courier New'), local('Consolas'), local('Liberation Mono'), local('Menlo');
+  size-adjust: 100%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light;
   --bg-dark: #F5F1E8;
@@ -27,9 +55,9 @@
   --accent-color: var(--accent-cyan);
   accent-color: var(--accent-color);
 
-  --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
-  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --font-serif: 'Newsreader', 'Newsreader Fallback', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   --radius-sm: 3px;
   --radius-md: 4px;
@@ -46,7 +74,6 @@ body {
   background-color: var(--bg-dark);
   color: var(--text-main);
   font-family: var(--font-sans);
-  font-size-adjust: from-font;
   line-height: 1.6;
   margin: 0;
   padding: 0;
@@ -84,6 +111,7 @@ body > header {
   position: sticky;
   top: 0;
   z-index: 100;
+  min-height: 61px;
   padding: 0.75rem 2rem;
   display: flex;
   align-items: center;
@@ -114,8 +142,8 @@ body > header {
 
 .site-title {
   font-family: var(--font-serif);
-  font-size-adjust: from-font;
   font-size: 1.32rem;
+  line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--text-bright);
@@ -125,12 +153,14 @@ body > header {
 .site-tagline {
   font-family: var(--font-serif);
   font-size: 0.82rem;
+  line-height: 1.2;
   color: var(--text-dim);
   font-style: italic;
+  white-space: nowrap;
   display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .site-tagline { display: block; }
 }
 
@@ -156,11 +186,34 @@ header nav {
   justify-content: center;
 }
 
+@media (min-width: 1024px) {
+  header nav {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  header nav {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  header.site-header,
+  body > header {
+    flex-wrap: wrap;
+    padding: 0.65rem 1.25rem;
+    gap: 0.5rem 0.75rem;
+  }
+}
+
 header nav a {
   color: var(--text-muted);
   text-decoration: none;
   font-weight: 500;
   font-size: 0.88rem;
+  line-height: 1.25;
   transition: var(--transition-fast);
   padding: 0.32rem 0.58rem;
   border-radius: var(--radius-sm);
@@ -198,7 +251,6 @@ main {
 /* Editorial Serif Headings */
 h1, h2 {
   font-family: var(--font-serif);
-  font-size-adjust: from-font;
 }
 
 /* Hero Section */
@@ -445,7 +497,6 @@ pre {
   padding: 1.15rem 1.25rem;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size-adjust: from-font;
   font-size: 0.88rem;
   line-height: 1.65;
   color: #EAE4D7;
@@ -457,7 +508,6 @@ code {
   padding: 0.12rem 0.38rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size-adjust: from-font;
   font-size: 0.86em;
   color: var(--accent-purple);
 }
@@ -2460,7 +2510,8 @@ footer {
    ============================================================ */
 @media (max-width: 768px) {
 
-  header {
+  header.site-header,
+  body > header {
     padding: 0.6rem 1.25rem;
     flex-wrap: wrap;
     gap: 0.5rem;
@@ -2548,8 +2599,9 @@ footer {
    ============================================================ */
 @media (max-width: 480px) {
 
-  header {
-    padding: 0.5rem 1rem;
+  header.site-header,
+  body > header {
+    padding: 0.5rem 0.75rem;
   }
 
   /* Hide lower-priority nav items on very small screens */
@@ -3312,6 +3364,9 @@ details.code-rollup pre {
     align-items: center;
     min-height: 44px;
     min-width: 44px;
+  }
+  header nav a {
+    justify-content: center;
   }
   .theme-toggle-btn,
   .search-close,
@@ -4316,7 +4371,9 @@ details.code-rollup .rollup-body {
 header nav a.nav-live-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.38rem;
+  min-width: 4.1rem;
 }
 
 .nav-live-dot {

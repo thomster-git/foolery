@@ -560,12 +560,12 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
         
-        const title = "Free 2026 F1 Championship Calculator — WDC & WCC";
+        const title = "2026 F1 Championship Calculator — WDC & WCC Sim";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Free 2026 Formula 1 Championship Calculator. Simulate GP and Sprint finishes for exact WDC Driver and WCC Constructor clinch & magic numbers.",
+                description: "Free 2026 F1 Championship Calculator & what-if simulator. Test 2026 GP and Sprint finishes for exact Drivers' (WDC) and Constructors' (WCC) magic numbers.",
                 path: "/tools/f1-championship-calculator/",
                 ogType: "website"
             }
@@ -650,12 +650,12 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
         
-        const title = "Free 2026 NFL Trend Analyzer & Playoff Picture";
+        const title = "2026 NFL Playoff Picture & Trend Analyzer";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Free 2026 NFL analyzer & mathematical AFC/NFC Playoff Picture: point differential, Pythagorean win %, PPG splits, and head-to-head predictor.",
+                description: "Live 2026 NFL Playoff Picture, mathematical AFC/NFC clinching & elimination solver, 26-metric team trend charts, and head-to-head matchup win probability.",
                 path: "/tools/nfl-trend-analyzer/",
                 ogType: "website"
             }
@@ -1935,16 +1935,17 @@ export default class PageBuilder {
         let projectActionsHtml = "";
         if (project.metadata.github_url || project.metadata.demo_url) {
             projectActionsHtml += `<div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; margin: 2rem 0; display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap;">`;
+            if (project.metadata.demo_url) {
+                const demoLabel = escapeHtmlAttr(project.metadata.demo_label || "Launch Live Demo");
+                projectActionsHtml += `
+                <a href="${project.metadata.demo_url}" style="background: linear-gradient(135deg, #7c3aed, #06b6d4); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 700; border: none; display: flex; align-items: center; gap: 0.5rem; transition: opacity 0.2s;">
+                  <span>🚀</span> ${demoLabel}
+                </a>`;
+            }
             if (project.metadata.github_url) {
                 projectActionsHtml += `
                 <a href="${project.metadata.github_url}" target="_blank" rel="noopener noreferrer" style="background: var(--bg-element); color: var(--text-main); padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 0.5rem; transition: background 0.2s;">
                   <span>💻</span> View on GitHub
-                </a>`;
-            }
-            if (project.metadata.demo_url) {
-                projectActionsHtml += `
-                <a href="${project.metadata.demo_url}" style="background: linear-gradient(135deg, #7c3aed, #06b6d4); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 700; border: none; display: flex; align-items: center; gap: 0.5rem; transition: opacity 0.2s;">
-                  <span>🚀</span> Launch Live Demo
                 </a>`;
             }
             projectActionsHtml += `</div>`;

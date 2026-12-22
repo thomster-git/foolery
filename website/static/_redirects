@@ -22,10 +22,37 @@
 /articles/my-story-with-everything-is-connected/ /articles/manifesto 301
 
 # Legacy .html aliases for directory-backed pages
+# Note: File-backed routes (/articles/<slug>.html, /projects/<slug>.html, /topics/<slug>.html,
+# /tags/<slug>.html, /field-notes/<slug>.html, /themes/<slug>.html) already return HTTP 308
+# permanent redirects to extensionless canonicals via Cloudflare Pages Pretty URLs.
+# Do NOT add mid-path wildcard rules like /articles/*.html here (unsupported by Cloudflare
+# Pages _redirects syntax and shadowed by static assets).
 /now.html /now/ 301
 /tools.html /tools/ 301
 /interests.html /interests/ 301
 /hire.html /hire/ 301
+/start.html /start/ 301
+/start/field-notes.html /start/field-notes/ 301
+/start/build-logs.html /start/build-logs/ 301
+/start/proof-of-work.html /start/proof-of-work/ 301
+/start/workbench.html /start/workbench/ 301
+/uses.html /uses/ 301
+/resume.html /resume/ 301
+/contact.html /contact/ 301
+/live.html /live/ 301
+/sponsors.html /sponsors/ 301
+/wishlist.html /wishlist/ 301
+/store.html /store/ 301
+/articles.html /articles/ 301
+/field-notes.html /field-notes/ 301
+/projects.html /projects/ 301
+/topics.html /topics/ 301
+/themes.html /themes/ 301
+/tags.html /tags/ 301
+/library.html /library/ 301
+/collections.html /collections/ 301
+/tweets.html /tweets/ 301
+/shit-list.html /shit-list/ 301
 /tools/twitter-db.html /tools/twitter-db/ 301
 /tools/ocarina.html /tools/ocarina/ 301
 /tools/sports-betting.html /tools/sports-betting/ 301

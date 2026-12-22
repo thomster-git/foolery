@@ -1,6 +1,24 @@
 # Project Atlas — Known Issues & Content Backlog
 
-This document tracks active bugs, pending note corrections, UI modernization plans, and songbook expansions across Project Atlas interactive tools and assets.
+This document tracks active tool accuracy audits, pending songbook transcriptions, and lower-priority backlog items across Project Atlas interactive tools and assets.
+
+---
+
+## Active Verification Track — Final Fantasy X 100% Tracker (`/tools/ffx-tracker/`)
+
+> **#1 Streaming & Tool Accuracy Priority (Dec 22+):** `/tools/ffx-tracker/` is currently the #1 entry page on `thomsfoolery.com` (19 visits/week). Jonathan is running a live **Final Fantasy X 100% Verification Playthrough** on stream (`thomsfooiery` / [`/live/`](file:///home/keel/Project-Atlas-main/website/templates/layouts/live.html)) to verify every step against live gameplay and keep the guide 100% accurate and up to date.
+
+**Primary Source File:** [`website/templates/layouts/ffx-tracker.html`](file:///home/keel/Project-Atlas-main/website/templates/layouts/ffx-tracker.html)
+
+### Live Playthrough Audit Checklist
+- [ ] **Story Walkthrough & Missable Al Bhed Primers (Chapters 1–2):** Verify chronological progression order, strict missable callouts (Al Bhed Home, Bevelle / Via Purifico, Calm Lands, Mt. Gagazet, Zanarkand Dome), all 26 Al Bhed Primers, Airship Passwords / Secret Coordinates, and all 10 Jecht Spheres.
+- [ ] **Cloister of Trials & Destruction Spheres (Chapter 1 & Secret Aeons):** Confirm every temple's Destruction Sphere step (especially Besaid & Macalania before Dark Aeons block return, plus Bevelle's mandatory chest) and Secret Aeon prerequisites (Anima, Yojimbo, Magus Sisters).
+- [ ] **Celestial Weapons, Crests & Sigils (Chapter 3):** Audit Celestial Mirror acquisition and all 7 weapon + Crest + Sigil unlocks, mini-game tips, and International / HD Remaster naming consistency (e.g., Mars/Saturn Sigil labels).
+- [ ] **Monster Arena Captures & Overdrives (Chapters 5 & 7):** Verify exact fiend names, capture zone groupings, and 10× capture totals across all zones, plus Kimahri's 12 Ronso Rages and Wakka/Tidus Overdrive requirements.
+- [ ] **Dark Aeons, Penance & Endgame Finale (Chapters 9–10):** Audit superboss requirements, Inside Sin steps, and any minor formatting/chapter-numbering discrepancies spotted during the playthrough.
+
+### Stream Audit Notes Log
+- *(Add quick timestamped notes or step fixes here after each stream session.)*
 
 ---
 
@@ -9,12 +27,12 @@ This document tracks active bugs, pending note corrections, UI modernization pla
 **Primary Source File:** [`website/templates/layouts/ocarina.html`](file:///home/keel/Project-Atlas-main/website/templates/layouts/ocarina.html)  
 **Assets Directory:** [`website/static/images/website-assets/`](file:///home/keel/Project-Atlas-main/website/static/images/website-assets/)
 
-### 1.1 Songbook Melodic Corrections (High Priority)
-- [ ] **`littleroot` — Littleroot Town (Pokémon R/S/E)**
+### 1.1 Songbook Melodic Corrections (Active Ocarina Priorities)
+- [ ] **Priority #1 (Next Up — #1 Ocarina Backlog Priority): `littleroot` — Littleroot Town (Pokémon R/S/E)**
   - *Location:* `ocarina.html` (temporarily removed from `SONGS` and cleared from `localStorage` in `initSongs()` pending re-transcription)
   - *Issue:* Note pitches and measure groupings in the opening phrases do not accurately match the original Hoenn town theme.
   - *Action Required:* Transcribe authentic GBA soundfont melody into 12-hole Alto C range ($C_5$ to $F_6$), fixing accidentals and note durations, then restore to `SONGS`.
-- [ ] **`blue-bird` — Blue Bird (Naruto Shippuden OP 3)**
+- [ ] **Priority #2 (After Littleroot): `blue-bird` — Blue Bird (Naruto Shippuden OP 3)**
   - *Location:* `ocarina.html` (temporarily removed from `SONGS` and cleared from `localStorage` in `initSongs()` pending re-transcription)
   - *Issue:* Vocal cadence and rhythmic subdivisions in the chorus hook need realignment to match Ikimono-gakari's vocal melody.
   - *Action Required:* Audit note values (`dur: 'q'`, `'e'`, `'h'`), adjust octave leaps for smooth 12-hole breath pressure, then restore to `SONGS`.
@@ -23,7 +41,7 @@ This document tracks active bugs, pending note corrections, UI modernization pla
 
 ### 1.2 Visual UI & Asset Modernization
 
-#### A. Emoji to Vector SVG Replacement Plan
+#### A. Emoji to Vector SVG Replacement Plan *(Lower Priority / Backlog — Defer Until Needed)*
 - [ ] Replace raw Unicode emojis across the tool navigation with crisp, dark-mode-optimized inline/linked SVGs:
   - Finger Chart tab: Replace `📊` with custom fingering / ocarina grid icon.
   - Live Tuner tab: Replace `🎙️` with a microphone / audio wave SVG.
@@ -31,15 +49,15 @@ This document tracks active bugs, pending note corrections, UI modernization pla
   - OoT Melodies tab: Replace `🎮` with an N64 controller / Triforce emblem.
   - Practice mode & audio triggers: Replace `▶` and `🎙️` with clean stroke SVGs.
 
-#### B. OoT Melodies Missing SVG Medallions & Symbols
-Currently, only 5 melodies have visual badge artwork mapped in `loadOotSong()` (lines ~1646–1652):
+#### B. OoT Melodies SVG Medallions & Symbols *(Completed ✅)*
+Initial 5 mapped in `loadOotSong()`:
 - `oot-zelda`: `/images/website-assets/royal-crest.svg` ✅
 - `oot-epona`: `/images/website-assets/epona.svg` ✅
 - `oot-saria`: `/images/website-assets/sarias-Song.svg` ✅
 - `oot-minuet`: `/images/website-assets/forest-medal.svg` ✅
 - `oot-bolero`: `/images/website-assets/fire-medal.svg` ✅
 
-**Assets Needed to Create / Source in `website/static/images/website-assets/`:**
+Additional assets created & sourced in `website/static/images/website-assets/`:
 - [x] **`water-medallion.svg`**: Water Medallion (for `oot-serenade` / Serenade of Water) ✅
 - [x] **`shadow-medallion.svg`**: Shadow Medallion (for `oot-nocturne` / Nocturne of Shadow) ✅
 - [x] **`spirit-medallion.svg`**: Spirit Medallion (for `oot-requiem` / Requiem of Spirit) ✅
@@ -51,13 +69,13 @@ Currently, only 5 melodies have visual badge artwork mapped in `loadOotSong()` (
 
 ---
 
-### 1.3 Full Songbook Versions (Ocarina of Time Thematic Arrangements)
-The current `OOT_MELODIES` dictionary (lines ~1610–1624) stores only the brief 6-to-8 note warp cue inputs played in-game to trigger warp teleports or cutscenes. 
+### 1.3 Full Songbook Versions — Ocarina of Time Thematic Arrangements *(Lower Priority / Backlog — Defer Until Needed)*
+The current `OOT_MELODIES` dictionary stores only the brief 6-to-8 note warp cue inputs played in-game to trigger warp teleports or cutscenes.
 
-The goal is to compose/add **complete, multi-measure playable pieces** in the main **📖 Songbook tab** for each iconic theme:
+The long-term goal is to compose/add **complete, multi-measure playable pieces** in the main **📖 Songbook tab** for each iconic theme (after `littleroot` and `blue-bird` are done):
 
 - [x] **Ocarina of Time Start Menu / Title Screen Theme** ✅
-  - *Structure:* The iconic introductory piano & ocarina duet that plays when the N64 game boots up. Needs full A and B melodies arranged for Alto C.
+  - *Structure:* The iconic introductory piano & ocarina duet that plays when the N64 game boots up. Full A and B melodies arranged for Alto C.
 - [x] **Saria's Song (Lost Woods Theme)** ✅
   - *Structure:* Extended beyond the opening `F5-A5-B5 F5-A5-B5` cue to include the playful syncopated bridge and looping chorus.
 - [x] **Song of Time (Temple of Time Choral Theme)** ✅
@@ -81,15 +99,15 @@ The goal is to compose/add **complete, multi-measure playable pieces** in the ma
 
 ---
 
-## 2. 🐉 Dragonwilds Tracker (`/tools/dragonwilds-tracker/`)
+## 2. 🐉 Dragonwilds Tracker (`/tools/dragonwilds-tracker/`) *(Lower Priority / Backlog — Defer Until Needed)*
 
-- [x] **Dedicated Server Vault Respawn Timer:** Build real-time countdown tracking the 72-minute (3 in-game days) core respawn cadence with audio/visual notification. ✅
+- [x] **Dedicated Server Vault Respawn Timer:** Real-time countdown tracking the 72-minute (3 in-game days) core respawn cadence with audio/visual notification. ✅
 - [ ] **Interactive Regional Fishing Map:** Sourcing and embedding interactive spot coordinates matching the 5 rod tiers.
-- [ ] **Shareable Collection Goal / Supply Log:** Sync URL state mechanism via URL hash / localStorage.
+- [ ] **Shareable Collection Goal / Supply Log:** Sync URL state mechanism via URL hash / `localStorage`.
 
 ---
 
-## 3. 🌐 Project Atlas Infrastructure & Polish
+## 3. 🌐 Project Atlas Infrastructure & Polish *(Lower Priority / Backlog — Defer Until Needed)*
 
 - [x] **Lemon.js Checkout Overlay Integration:** Wire PWYW PDF checkouts directly into tools/articles without page redirects. ✅
 - [ ] **Full Autobiography Access Flow:** Transition the `/contact/` mailto gate into an automated Supporter Token / Tally vetting flow.
