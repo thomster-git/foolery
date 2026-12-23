@@ -18,7 +18,8 @@ This document tracks active tool accuracy audits, pending songbook transcription
 - [ ] **Dark Aeons, Penance & Endgame Finale (Chapters 9–10):** Audit superboss requirements, Inside Sin steps, and any minor formatting/chapter-numbering discrepancies spotted during the playthrough.
 
 ### Stream Audit Notes Log
-- *(Add quick timestamped notes or step fixes here after each stream session.)*
+- **2026-12-23 (Ch. 1, Sec. 1 — Dream Zanarkand & Submerged Ruins):** Verified & expanded opening sequence in `ffx-tracker.html` — added pink-shirt girl 2× Potions (multi-talk tip), Sinscale targeting/Attack advice, Sinspawn Ammes & Geosgaeno no-KO notes, exact Submerged Ruins water/walkway/circular hall chests (2× Potions, 200 Gil, Hi-Potion, X-Potion, Flint, Ether, Withered Bouquet, Hi-Potion), Klikk Potion warning, Salvage Ship 3× Potions NPC, Al Bhed Primer Vol. I deck location, and Tros boss entry.
+- **2026-12-23 (Ch. 1, Sec. 2 — Besaid Island):** Fixed chronological ordering bug (Besaid Cloister of Trials now comes *before* backtracking for Valefor's Energy Blast), added collapsible step-by-step Besaid Cloister solution, added Beach left Antidote chest, Jassu/Keepa/Botta multi-talk free items, Lagoon 3 underwater chests (Phoenix Down, Hi-Potion, Antidotes), Village entrance + west alcove chests, Primer Vol. II location, corrected shop/dog house positions (bottom-left → top-left), and Besaid Docks send-off items (Seeker's Ring, Ether, 400 Gil, 3× Phoenix Downs, plank boy ×2 Remedy).
 
 ---
 
