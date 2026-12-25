@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <path id="cc-shape" d="M16 25 L16 22 A15 15 0 0 1 46 22 L46 50 A5.5 5.5 0 0 1 35 50 L35 22 A4 4 0 0 0 27 22 L27 25 A5.5 5.5 0 0 1 16 25 Z"/>
+    <clipPath id="cc-clip">
+      <use href="#cc-shape"/>
+    </clipPath>
+    <linearGradient id="cc-shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#7f1d1d" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#450a0a" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="cc-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="55%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(14 32 32)">
+    <use href="#cc-shape" fill="#ffffff"/>
+    <g clip-path="url(#cc-clip)">
+      <!-- Evenly spaced radial stripes around hook + crisp diagonal stripes down shaft -->
+      <polygon points="13,26 29,22.5 29,27.8 13,31.3" fill="url(#cc-red)"/>
+      <polygon points="13,16.2 28.5,19.4 27.8,14.2 15.5,9.5" fill="url(#cc-red)"/>
+      <polygon points="27.2,5.5 34,5.5 32.8,19.5 28.6,19.5" fill="url(#cc-red)"/>
+      <polygon points="41.2,8.5 47.5,14.2 35,22 33.2,17.5" fill="url(#cc-red)"/>
+      <polygon points="33,26.5 48,20.8 48,26 33,31.7" fill="url(#cc-red)"/>
+      <polygon points="33,36.8 48,31.1 48,36.3 33,42" fill="url(#cc-red)"/>
+      <polygon points="33,47.1 48,41.4 48,46.6 33,52.3" fill="url(#cc-red)"/>
+      <use href="#cc-shape" fill="url(#cc-shade)"/>
+      <path d="M19.5 24.8 L19.5 22 A11.5 11.5 0 0 1 40.5 15.5" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity="0.65"/>
+      <line x1="38.2" y1="22.5" x2="38.2" y2="49.5" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.52"/>
+    </g>
+    <use href="#cc-shape" fill="none" stroke="#5c1218" stroke-width="2.3" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -11,11 +11,11 @@
     </div>
   </section>
 
-  <!-- Birthday Broadcast Ticker & Party Celebration (Active Oct 31, 2026) -->
-  <div class="news-ticker-banner" id="birthday-party-banner" role="button" tabindex="0" aria-label="Special Broadcast: Happy Birthday! Click to party!" title="Click to play celebration track & dance party!" style="display: none;">
+  <!-- Seasonal Broadcast Ticker & Celebration (Oct 31, 2026 Birthday & Annual Dec 25 Christmas) -->
+  <div class="news-ticker-banner" id="birthday-party-banner" role="button" tabindex="0" aria-pressed="false" aria-label="Special Broadcast: Happy Birthday! Click to party!" title="Click to play celebration track & dance party!" style="display: none;">
     <div class="ticker-badge" id="ticker-badge">BROADCAST</div>
     <div class="ticker-content">
-      <div class="ticker-text">Happy Birthday shoutout to my dad, and my son's friend "Ei"!</div>
+      <div class="ticker-text" id="ticker-text">Happy Birthday shoutout to my dad, and my son's friend "Ei"!</div>
     </div>
     <div class="ticker-party-action" id="ticker-party-action">
       <span class="party-btn-label">Party Mode</span>
@@ -252,12 +252,16 @@
     border-color: var(--accent-cyan);
     box-shadow: 0 8px 24px rgba(0, 229, 255, 0.2);
   }
+  .news-ticker-banner:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
+  }
   .news-ticker-banner:active {
     transform: translateY(0);
   }
   .ticker-badge {
     background: var(--accent-cyan);
-    color: #0b0f19;
+    color: #faf8f3;
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -266,7 +270,7 @@
     white-space: nowrap;
     text-transform: uppercase;
     flex-shrink: 0;
-    transition: background 0.3s;
+    transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
   }
   .ticker-content {
     flex: 1;
@@ -275,7 +279,7 @@
   }
   .ticker-text {
     font-size: 0.92rem;
-    color: var(--text-main);
+    color: #f8fafc;
     font-weight: 500;
     line-height: 1.4;
   }
@@ -283,13 +287,13 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     padding: 0.3rem 0.65rem;
     border-radius: 6px;
     font-size: 0.78rem;
     font-weight: 700;
-    color: #fff;
+    color: #faf8f3;
     white-space: nowrap;
     flex-shrink: 0;
     transition: all 0.2s ease;
@@ -297,7 +301,7 @@
   .news-ticker-banner:hover .ticker-party-action {
     background: var(--accent-cyan);
     border-color: var(--accent-cyan);
-    color: #0b0f19;
+    color: #faf8f3;
   }
   .party-audio-wave {
     display: none;
@@ -325,7 +329,7 @@
   .news-ticker-banner.is-partying {
     border-color: #ff007f;
     box-shadow: 0 0 25px rgba(255, 0, 128, 0.45);
-    background: linear-gradient(135deg, rgba(255, 0, 128, 0.15), rgba(121, 40, 202, 0.25));
+    background: linear-gradient(135deg, rgba(64, 10, 48, 0.96), rgba(45, 16, 82, 0.96));
   }
   .news-ticker-banner.is-partying .ticker-badge {
     background: linear-gradient(135deg, #ff007f, #7928ca);
@@ -335,7 +339,61 @@
     display: inline-flex;
   }
 
-  /* Dancing Screen Animation */
+  /* Christmas Broadcast Theme (High-Contrast in Scorebook Light & Riven Slate Dark) */
+  .news-ticker-banner.is-christmas {
+    background: linear-gradient(135deg, #0f2e1f 0%, #14261c 58%, #1c1e26 100%);
+    border: 1px solid rgba(212, 175, 55, 0.62);
+    box-shadow: 0 4px 18px rgba(15, 46, 31, 0.32), inset 0 1px 0 rgba(212, 175, 55, 0.25);
+  }
+  .news-ticker-banner.is-christmas:hover {
+    border-color: #d4af37;
+    box-shadow: 0 8px 26px rgba(212, 175, 55, 0.28), 0 0 0 1px rgba(220, 38, 38, 0.35);
+  }
+  .news-ticker-banner.is-christmas:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 3px;
+  }
+  .news-ticker-banner.is-christmas .ticker-badge {
+    background: linear-gradient(135deg, #b91c1c, #dc2626);
+    color: #faf8f3;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+  }
+  .news-ticker-banner.is-christmas .ticker-text {
+    color: #faf8f3;
+  }
+  .news-ticker-banner.is-christmas .ticker-party-action {
+    background: rgba(212, 175, 55, 0.16);
+    border: 1px solid rgba(212, 175, 55, 0.72);
+    color: #faf8f3;
+  }
+  .news-ticker-banner.is-christmas:hover .ticker-party-action {
+    background: #d4af37;
+    border-color: #d4af37;
+    color: #0f2e1f;
+  }
+  .news-ticker-banner.is-christmas.is-partying {
+    background: linear-gradient(135deg, #123826 0%, #192d22 52%, #3a1419 100%);
+    border-color: #d4af37;
+    box-shadow: 0 0 26px rgba(212, 175, 55, 0.38), 0 0 14px rgba(220, 38, 38, 0.34);
+  }
+  .news-ticker-banner.is-christmas.is-partying .ticker-badge {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: #faf8f3;
+    border-color: #facc15;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.32);
+  }
+  .news-ticker-banner.is-christmas.is-partying .ticker-party-action {
+    background: rgba(220, 38, 38, 0.32);
+    border-color: #d4af37;
+    color: #faf8f3;
+  }
+  .news-ticker-banner.is-christmas.is-partying:hover .ticker-party-action {
+    background: #d4af37;
+    border-color: #d4af37;
+    color: #0f2e1f;
+  }
+
+  /* Dancing Screen Animation (Birthday Mode) */
   body.screen-dancing #main-content {
     animation: screenDance 0.82s infinite ease-in-out;
     transform-origin: center 200px;
@@ -364,7 +422,27 @@
     }
   }
 
-  /* Disco Ambient Vignette */
+  /* Cozy Holiday Sway (Christmas Mode) */
+  body.screen-dancing.christmas-mode #main-content {
+    animation: christmasSway 3.8s infinite ease-in-out;
+    transform-origin: center 240px;
+  }
+  @keyframes christmasSway {
+    0%, 100% {
+      transform: scale(1) rotate(0deg) translate(0, 0);
+    }
+    25% {
+      transform: scale(1.006) rotate(-0.3deg) translate(-2px, -1.5px);
+    }
+    50% {
+      transform: scale(1.009) rotate(0deg) translate(0, -2.5px);
+    }
+    75% {
+      transform: scale(1.006) rotate(0.3deg) translate(2px, -1.5px);
+    }
+  }
+
+  /* Disco Ambient Vignette (Birthday Mode) */
   body.screen-dancing::after {
     content: "";
     position: fixed;
@@ -388,6 +466,25 @@
     }
   }
 
+  /* Festive Holiday Ambient Glow (Christmas Mode) */
+  body.screen-dancing.christmas-mode::after {
+    animation: christmasVignette 6s infinite alternate ease-in-out;
+  }
+  @keyframes christmasVignette {
+    0% {
+      box-shadow: inset 0 0 105px rgba(212, 175, 55, 0.34), inset 0 0 38px rgba(22, 163, 74, 0.24);
+    }
+    33% {
+      box-shadow: inset 0 0 115px rgba(22, 163, 74, 0.32), inset 0 0 42px rgba(220, 38, 38, 0.24);
+    }
+    66% {
+      box-shadow: inset 0 0 110px rgba(220, 38, 38, 0.3), inset 0 0 42px rgba(125, 211, 252, 0.28);
+    }
+    100% {
+      box-shadow: inset 0 0 120px rgba(125, 211, 252, 0.34), inset 0 0 45px rgba(212, 175, 55, 0.3);
+    }
+  }
+
   /* Staggered card groove */
   body.screen-dancing .quick-link-card {
     animation: cardGroove 0.41s infinite alternate ease-in-out;
@@ -395,9 +492,16 @@
   body.screen-dancing .quick-link-card:nth-child(even) {
     animation-delay: 0.2s;
   }
+  body.screen-dancing.christmas-mode .quick-link-card {
+    animation: christmasCardSway 1.9s infinite alternate ease-in-out;
+  }
   @keyframes cardGroove {
     0% { transform: translateY(0) rotate(0deg); }
     100% { transform: translateY(-5px) rotate(1.2deg); }
+  }
+  @keyframes christmasCardSway {
+    0% { transform: translateY(0) rotate(-0.35deg); }
+    100% { transform: translateY(-3px) rotate(0.35deg); }
   }
 
   /* Fullscreen Confetti Canvas */
@@ -413,10 +517,13 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    body.screen-dancing #main-content {
-      animation: none !important;
-    }
-    body.screen-dancing .quick-link-card {
+    body.screen-dancing #main-content,
+    body.screen-dancing.christmas-mode #main-content,
+    body.screen-dancing .quick-link-card,
+    body.screen-dancing.christmas-mode .quick-link-card,
+    body.screen-dancing::after,
+    body.screen-dancing.christmas-mode::after,
+    .party-audio-wave span {
       animation: none !important;
     }
   }
@@ -448,50 +555,133 @@
   const banner = document.getElementById('birthday-party-banner');
   if (!banner) return;
 
-  // Active Schedule: From 12:00 AM on Oct 31, 2026 to 12:00 AM on Nov 1, 2026 (local time)
+  // Seasonal Celebration Schedule (user's local clock)
+  // - Birthday Mode: Oct 31, 2026 (00:00 to Nov 1, 2026 00:00) or ?party=true / ?birthday=true / ?preview=birthday
+  // - Christmas Mode: Permanent every December 25 or ?christmas=true / ?xmas=true / ?preview=christmas
   const now = new Date();
-  const startDate = new Date(2026, 9, 31, 0, 0, 0); // Oct 31 2026 00:00:00
-  const endDate = new Date(2026, 10, 1, 0, 0, 0);   // Nov 1 2026 00:00:00
-  const urlParams = new URLSearchParams(window.location.search);
-  const forceShow = urlParams.get('party') === 'true' || urlParams.get('birthday') === 'true' || urlParams.get('preview') === 'birthday';
+  const birthdayStart = new Date(2026, 9, 31, 0, 0, 0);
+  const birthdayEnd = new Date(2026, 10, 1, 0, 0, 0);
+  const isBirthdayDate = now >= birthdayStart && now < birthdayEnd;
+  const isChristmasDate = now.getMonth() === 11 && now.getDate() === 25;
 
-  if (!(now >= startDate && now < endDate) && !forceShow) {
+  const urlParams = new URLSearchParams(window.location.search);
+  const forceBirthday = urlParams.get('party') === 'true' || urlParams.get('birthday') === 'true' || urlParams.get('preview') === 'birthday';
+  const forceChristmas = urlParams.get('christmas') === 'true' || urlParams.get('xmas') === 'true' || urlParams.get('preview') === 'christmas';
+
+  let activeHoliday = null;
+  if (forceBirthday) {
+    activeHoliday = 'birthday';
+  } else if (forceChristmas) {
+    activeHoliday = 'christmas';
+  } else if (isChristmasDate) {
+    activeHoliday = 'christmas';
+  } else if (isBirthdayDate) {
+    activeHoliday = 'birthday';
+  }
+
+  // Zero overhead on normal days: keep hidden and skip YouTube API & SVG preloads
+  if (!activeHoliday) {
     banner.style.display = 'none';
     return;
   }
 
-  // Display banner on Oct 31 or when testing with ?party=true
-  banner.style.display = 'flex';
+  const isChristmas = activeHoliday === 'christmas';
 
-  // Lazy-load YouTube IFrame API only when celebration banner is active
-  if (!document.getElementById('yt-iframe-api-script')) {
-    const ytScript = document.createElement('script');
-    ytScript.id = 'yt-iframe-api-script';
-    ytScript.src = 'https://www.youtube.com/iframe_api';
-    ytScript.async = true;
-    document.head.appendChild(ytScript);
-  }
+  const HOLIDAY_CONFIG = {
+    birthday: {
+      videoId: 'sVjk5nrb_lI',
+      startTime: 5,
+      idleBadge: 'BROADCAST',
+      stoppedBadge: '⚡ BROADCAST',
+      playingBadge: '🎂 CELEBRATE!',
+      text: 'Happy Birthday shoutout to my dad, and my son\'s friend "Ei"!',
+      ariaLabel: 'Special Broadcast: Happy Birthday! Click to party!',
+      title: 'Click to play celebration track & dance party!',
+      idleAction: 'Party Mode',
+      stoppedAction: 'Party Mode!',
+      playingAction: 'Pause Party'
+    },
+    christmas: {
+      videoId: 'WMDjVMgfC_o',
+      startTime: 0,
+      idleBadge: '🎄 CHRISTMAS',
+      stoppedBadge: '🎄 CHRISTMAS',
+      playingBadge: '🎄 MERRY CHRISTMAS!',
+      text: 'Merry Christmas! Click to play the holiday track & festive snowfall!',
+      ariaLabel: 'Special Christmas Broadcast: Merry Christmas! Click to play the holiday track and festive snowfall!',
+      title: 'Click to play Christmas track & festive snowfall!',
+      idleAction: 'Holiday Mode',
+      stoppedAction: 'Holiday Mode',
+      playingAction: 'Pause Music'
+    }
+  };
+
+  const config = HOLIDAY_CONFIG[activeHoliday];
+  const YOUTUBE_VIDEO_ID = config.videoId;
+  const YOUTUBE_START_TIME = config.startTime;
 
   const badge = document.getElementById('ticker-badge');
+  const tickerText = document.getElementById('ticker-text') || banner.querySelector('.ticker-text');
   const actionLabel = document.querySelector('#ticker-party-action .party-btn-label');
   const actionIcon = document.querySelector('#ticker-party-action .party-btn-icon');
   const confettiCanvas = document.getElementById('party-confetti-canvas');
   if (!confettiCanvas) return;
   const ctx = confettiCanvas.getContext('2d');
+  if (!ctx) return;
+
+  // Configure banner appearance & accessible metadata for the active holiday
+  banner.dataset.holiday = activeHoliday;
+  if (isChristmas) {
+    banner.classList.add('is-christmas');
+  } else {
+    banner.classList.remove('is-christmas');
+  }
+  if (badge) badge.textContent = config.idleBadge;
+  if (tickerText) tickerText.textContent = config.text;
+  if (actionLabel) actionLabel.textContent = config.idleAction;
+  banner.setAttribute('aria-label', config.ariaLabel);
+  banner.setAttribute('title', config.title);
+  banner.setAttribute('aria-pressed', 'false');
+  banner.style.display = 'flex';
+
+  // Preload custom Christmas SVG icons ONLY when Christmas mode is active
+  const CHRISTMAS_SVG_PATHS = [
+    '/images/christmas/snowflake.svg',
+    '/images/christmas/pine-tree.svg',
+    '/images/christmas/holly.svg',
+    '/images/christmas/gingerbread.svg',
+    '/images/christmas/mitten.svg',
+    '/images/christmas/ornament.svg',
+    '/images/christmas/candy-cane.svg',
+    '/images/christmas/gift-box.svg',
+    '/images/christmas/santa-hat.svg',
+    '/images/christmas/jingle-bell.svg'
+  ];
+  const christmasImages = [];
+  if (isChristmas) {
+    for (let i = 0; i < CHRISTMAS_SVG_PATHS.length; i++) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = CHRISTMAS_SVG_PATHS[i];
+      christmasImages.push(img);
+    }
+  }
 
   let isPartying = false;
   let ytPlayer = null;
   let playerReady = false;
   let cannonTimer = null;
+  let flurryTimer = null;
+  let flurryFromLeft = true;
   let animationFrameId = null;
+  let lastFrameTime = 0;
+  let breezeTime = 0;
+  let snowSpawnCarry = 0;
   let particles = [];
 
-  // Birthday Celebration Song
-  const YOUTUBE_VIDEO_ID = 'sVjk5nrb_lI';
-  const YOUTUBE_START_TIME = 5;
-
   // Setup YouTube Player API
-  window.onYouTubeIframeAPIReady = function() {
+  function initYouTubePlayer() {
+    if (ytPlayer) return;
     try {
       ytPlayer = new YT.Player('yt-player-target', {
         height: '200',
@@ -509,7 +699,7 @@
         events: {
           onReady: function(e) {
             playerReady = true;
-            if (isPartying) {
+            if (isPartying && !document.getElementById('yt-fallback-frame')) {
               e.target.seekTo(YOUTUBE_START_TIME);
               e.target.playVideo();
             }
@@ -524,26 +714,55 @@
     } catch (err) {
       console.warn('YouTube API init error:', err);
     }
-  };
+  }
 
-  // Confetti Engine
+  if (window.YT && window.YT.Player) {
+    initYouTubePlayer();
+  } else {
+    window.onYouTubeIframeAPIReady = initYouTubePlayer;
+    if (!document.getElementById('yt-iframe-api-script')) {
+      const ytScript = document.createElement('script');
+      ytScript.id = 'yt-iframe-api-script';
+      ytScript.src = 'https://www.youtube.com/iframe_api';
+      ytScript.async = true;
+      document.head.appendChild(ytScript);
+    }
+  }
+
+  // HiDPI-Aware Confetti & Snowfall Canvas
+  let viewportW = window.innerWidth;
+  let viewportH = window.innerHeight;
+  let canvasDpr = Math.min(window.devicePixelRatio || 1, 2);
+
   function resizeCanvas() {
-    confettiCanvas.width = window.innerWidth;
-    confettiCanvas.height = window.innerHeight;
+    viewportW = window.innerWidth;
+    viewportH = window.innerHeight;
+    canvasDpr = Math.min(window.devicePixelRatio || 1, 2);
+    confettiCanvas.width = Math.round(viewportW * canvasDpr);
+    confettiCanvas.height = Math.round(viewportH * canvasDpr);
+    ctx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
   }
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
-  const COLORS = ['#ff007f', '#00e5ff', '#ffb700', '#7928ca', '#00ff88', '#ff3366', '#ffffff', '#e040fb', '#ffeb3b'];
+  // Palettes
+  const BIRTHDAY_COLORS = ['#ff007f', '#00e5ff', '#ffb700', '#7928ca', '#00ff88', '#ff3366', '#ffffff', '#e040fb', '#ffeb3b'];
+  const CHRISTMAS_COLORS = ['#dc2626', '#16a34a', '#facc15', '#ffffff', '#7dd3fc', '#e2e8f0'];
+  const SNOW_COLORS = ['#ffffff', '#7dd3fc', '#e2e8f0'];
+  const MAX_CHRISTMAS_PARTICLES = 260;
 
+  // =========================================================================
+  // BIRTHDAY MODE CONFETTI ENGINE (100% Preserved)
+  // =========================================================================
   function createConfettiPiece(x, y, vx, vy, color, shape) {
     return {
+      mode: 'birthday',
       x: x,
       y: y,
       vx: vx,
       vy: vy,
       size: Math.random() * 8 + 6,
-      color: color || COLORS[Math.floor(Math.random() * COLORS.length)],
+      color: color || BIRTHDAY_COLORS[Math.floor(Math.random() * BIRTHDAY_COLORS.length)],
       shape: shape || (Math.random() > 0.35 ? 'rect' : 'circle'),
       rotation: Math.random() * 360,
       rotSpeed: (Math.random() - 0.5) * 12,
@@ -564,22 +783,20 @@
       const vy = Math.sin(angle) * speed;
       particles.push(createConfettiPiece(originX, originY, vx, vy));
     }
-    if (!animationFrameId) {
-      runConfettiLoop();
-    }
+    ensureLoopRunning();
   }
 
   function launchCannons() {
-    if (!isPartying) return;
+    if (!isPartying || isChristmas) return;
     // Left bottom cannon
-    burstConfetti(20, window.innerHeight - 20, 50, {
+    burstConfetti(20, viewportH - 20, 50, {
       min: -80,
       max: -30,
       minSpeed: 18,
       maxSpeed: 30
     });
     // Right bottom cannon
-    burstConfetti(window.innerWidth - 20, window.innerHeight - 20, 50, {
+    burstConfetti(viewportW - 20, viewportH - 20, 50, {
       min: -150,
       max: -100,
       minSpeed: 18,
@@ -587,42 +804,282 @@
     });
   }
 
-  function runConfettiLoop() {
-    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.vx *= p.drag;
-      p.vy = p.vy * p.drag + p.gravity;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.rotation += p.rotSpeed;
-      p.tilt += p.tiltSpeed;
+  // =========================================================================
+  // CHRISTMAS MODE SNOWFALL & FESTIVE FLURRY ENGINE (SVGs + Confetti + Snow)
+  // =========================================================================
+  function createChristmasPiece(opts) {
+    const kind = opts.kind;
+    const depth = opts.depth !== undefined ? opts.depth : (0.45 + Math.random() * 0.55);
+    let size;
+    if (opts.size !== undefined) {
+      size = opts.size;
+    } else if (kind === 'svg') {
+      size = 22 + Math.random() * 24; // 22–46px crisp Christmas SVGs
+    } else if (kind === 'snow') {
+      size = 3 + Math.random() * 4.5; // 3–7.5px sparkling snow circles
+    } else {
+      size = 6.5 + Math.random() * 6.5; // 6.5–13px original tumbling confetti
+    }
 
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate((p.rotation * Math.PI) / 180);
-      const tiltW = Math.cos(p.tilt) * p.size;
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = p.opacity;
+    const palette = kind === 'snow' ? SNOW_COLORS : CHRISTMAS_COLORS;
 
-      if (p.shape === 'circle') {
-        ctx.beginPath();
-        ctx.arc(0, 0, Math.abs(tiltW) / 2, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.fillRect(-tiltW / 2, -p.size / 2, tiltW, p.size);
-      }
-      ctx.restore();
+    return {
+      mode: 'christmas',
+      kind: kind,
+      x: opts.x,
+      y: opts.y,
+      vx: opts.vx !== undefined ? opts.vx : (Math.random() - 0.5) * 0.6,
+      vy: opts.vy !== undefined ? opts.vy : (0.7 + depth * 1.5),
+      size: size,
+      depth: depth,
+      color: opts.color || palette[Math.floor(Math.random() * palette.length)],
+      shape: opts.shape || (kind === 'snow' ? 'circle' : (Math.random() > 0.35 ? 'rect' : 'circle')),
+      svgIndex: opts.svgIndex !== undefined ? opts.svgIndex : Math.floor(Math.random() * CHRISTMAS_SVG_PATHS.length),
+      rotation: Math.random() * 360,
+      rotSpeed: kind === 'svg' ? (Math.random() - 0.5) * 2.4 : (Math.random() - 0.5) * 8.5,
+      tilt: Math.random() * Math.PI * 2,
+      tiltSpeed: kind === 'svg' ? (0.025 + Math.random() * 0.03) : (0.06 + Math.random() * 0.12),
+      swayPhase: Math.random() * Math.PI * 2,
+      swaySpeed: 0.018 + Math.random() * 0.032,
+      swayAmp: (kind === 'svg' ? 0.55 : 0.45) + Math.random() * 1.15,
+      gravity: opts.gravity !== undefined ? opts.gravity : (0.018 + depth * 0.022),
+      drag: opts.drag !== undefined ? opts.drag : 0.985,
+      terminalVy: opts.terminalVy !== undefined ? opts.terminalVy : (kind === 'snow' ? (0.9 + depth * 1.4) : (1.15 + depth * 1.65)),
+      twinklePhase: Math.random() * Math.PI * 2,
+      twinkleSpeed: 0.06 + Math.random() * 0.08,
+      age: 0,
+      fadeInFrames: opts.fadeInFrames !== undefined ? opts.fadeInFrames : 26,
+      targetOpacity: kind === 'snow' ? (0.65 + depth * 0.35) : (0.84 + depth * 0.16)
+    };
+  }
 
-      if (p.y > window.innerHeight + 30 || p.x < -40 || p.x > window.innerWidth + 40) {
-        particles.splice(i, 1);
+  function burstChristmasBannerFlurry() {
+    confettiCanvas.style.display = 'block';
+    const rect = banner.getBoundingClientRect();
+    const count = 140;
+
+    // Opening joyful fountain/scatter burst along the banner mixing ~45% SVGs (26–44px) & ~55% festive confetti
+    for (let i = 0; i < count; i++) {
+      const isSvg = Math.random() < 0.45;
+      const originX = rect.left + Math.random() * Math.max(rect.width, 120);
+      const originY = rect.top + rect.height * (0.25 + Math.random() * 0.5);
+      const angle = (-165 + Math.random() * 150) * (Math.PI / 180);
+      const speed = isSvg ? (4.5 + Math.random() * 8.5) : (5.5 + Math.random() * 11.5);
+      particles.push(createChristmasPiece({
+        kind: isSvg ? 'svg' : 'confetti',
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.2,
+        size: isSvg ? (26 + Math.random() * 18) : (6.5 + Math.random() * 7),
+        gravity: 0.055 + Math.random() * 0.035,
+        drag: 0.958,
+        terminalVy: isSvg ? (1.45 + Math.random() * 1.1) : (1.7 + Math.random() * 1.3),
+        fadeInFrames: 8
+      }));
+    }
+
+    // Seed an immediate gentle winter curtain across the upper viewport
+    for (let i = 0; i < 34; i++) {
+      spawnTopSnowParticle(true);
+    }
+
+    ensureLoopRunning();
+  }
+
+  function spawnTopSnowParticle(initialSeed) {
+    if (particles.length >= MAX_CHRISTMAS_PARTICLES) return;
+    const roll = Math.random();
+    let kind = 'confetti';
+    if (roll < 0.30) {
+      kind = 'svg';
+    } else if (roll < 0.62) {
+      kind = 'snow';
+    }
+
+    const depth = 0.45 + Math.random() * 0.55;
+    const size = kind === 'svg' ? (22 + depth * 24) : (kind === 'snow' ? (2.8 + depth * 4.4) : (6 + depth * 6.5));
+    const startY = initialSeed ? (-size - Math.random() * 80) : (-size - Math.random() * 24);
+
+    particles.push(createChristmasPiece({
+      kind: kind,
+      x: Math.random() * (viewportW + 80) - 40,
+      y: startY,
+      vx: (Math.random() - 0.5) * 0.65,
+      vy: 0.6 + depth * 1.3,
+      size: size,
+      depth: depth,
+      gravity: 0.014 + depth * 0.018,
+      drag: 0.99,
+      terminalVy: kind === 'snow' ? (0.85 + depth * 1.45) : (1.1 + depth * 1.65),
+      fadeInFrames: initialSeed ? 22 : 30
+    }));
+  }
+
+  function launchChristmasSideFlurry() {
+    if (!isPartying || !isChristmas) return;
+    const fromLeft = flurryFromLeft;
+    flurryFromLeft = !flurryFromLeft;
+
+    const count = 18;
+    const dir = fromLeft ? 1 : -1;
+    const startX = fromLeft ? -26 : viewportW + 26;
+
+    for (let i = 0; i < count; i++) {
+      if (particles.length >= MAX_CHRISTMAS_PARTICLES + 24) break;
+      const roll = Math.random();
+      const kind = roll < 0.40 ? 'svg' : (roll < 0.72 ? 'confetti' : 'snow');
+      const depth = 0.55 + Math.random() * 0.45;
+      particles.push(createChristmasPiece({
+        kind: kind,
+        x: startX - dir * (Math.random() * 30),
+        y: viewportH * (0.06 + Math.random() * 0.48),
+        vx: dir * (3.6 + Math.random() * 4.4),
+        vy: -1.4 + Math.random() * 2.4,
+        size: kind === 'svg' ? (24 + Math.random() * 18) : (kind === 'snow' ? (3 + Math.random() * 4) : (6.5 + Math.random() * 6)),
+        depth: depth,
+        gravity: 0.024 + depth * 0.02,
+        drag: 0.976,
+        terminalVy: 1.2 + depth * 1.5,
+        fadeInFrames: 18
+      }));
+    }
+    ensureLoopRunning();
+  }
+
+  function drawFallbackShape(p, scale) {
+    const baseSize = p.size * scale;
+    const tiltW = Math.cos(p.tilt) * baseSize;
+    ctx.fillStyle = p.color;
+    if (p.shape === 'circle') {
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(1.5, Math.abs(tiltW) / 2), 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillRect(-tiltW / 2, -baseSize / 2, tiltW, baseSize);
+    }
+  }
+
+  function ensureLoopRunning() {
+    if (!animationFrameId) {
+      lastFrameTime = 0;
+      animationFrameId = requestAnimationFrame(runConfettiLoop);
+    }
+  }
+
+  function runConfettiLoop(timestamp) {
+    const nowTs = typeof timestamp === 'number' ? timestamp : performance.now();
+    const dtMs = lastFrameTime ? Math.min(Math.max(nowTs - lastFrameTime, 4), 50) : 16.667;
+    const dt = dtMs / 16.667;
+    lastFrameTime = nowTs;
+
+    ctx.clearRect(0, 0, viewportW, viewportH);
+
+    // Continuous winter snowfall stream while Christmas mode is active
+    let globalBreeze = 0;
+    if (isChristmas) {
+      breezeTime += 0.012 * dt;
+      globalBreeze = Math.sin(breezeTime) * 0.42 + Math.sin(breezeTime * 2.3) * 0.16;
+
+      if (isPartying) {
+        snowSpawnCarry += dtMs;
+        while (snowSpawnCarry >= 115) {
+          snowSpawnCarry -= 115;
+          spawnTopSnowParticle(false);
+        }
       }
     }
 
-    if (particles.length > 0) {
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+
+      if (p.mode === 'christmas') {
+        p.age += dt;
+        p.swayPhase += p.swaySpeed * dt;
+        p.rotation += p.rotSpeed * dt;
+        p.tilt += p.tiltSpeed * dt;
+        p.twinklePhase += p.twinkleSpeed * dt;
+
+        const dragPow = Math.pow(p.drag, dt);
+        p.vx *= dragPow;
+        p.vy = p.vy * dragPow + p.gravity * dt;
+        if (p.vy > p.terminalVy) {
+          p.vy += (p.terminalVy - p.vy) * Math.min(1, 0.08 * dt);
+        }
+
+        const swayX = Math.sin(p.swayPhase) * p.swayAmp;
+        p.x += (p.vx + swayX + globalBreeze * p.depth) * dt;
+        p.y += p.vy * dt;
+
+        const fadeIn = p.fadeInFrames > 0 ? Math.min(1, p.age / p.fadeInFrames) : 1;
+        const bottomFade = p.y > viewportH - 55 ? Math.max(0, 1 - (p.y - (viewportH - 55)) / 100) : 1;
+        const twinkle = p.kind === 'snow' ? (0.62 + 0.38 * Math.sin(p.twinklePhase)) : 1;
+        const alpha = Math.max(0, Math.min(1, p.targetOpacity * fadeIn * bottomFade * twinkle));
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.globalAlpha = alpha;
+
+        if (p.kind === 'svg') {
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          const img = christmasImages[p.svgIndex];
+          if (img && img.complete && img.naturalWidth > 0) {
+            const swayScaleX = 0.88 + 0.12 * Math.cos(p.tilt);
+            ctx.scale(swayScaleX, 1);
+            ctx.drawImage(img, -p.size / 2, -p.size / 2, p.size, p.size);
+          } else {
+            drawFallbackShape(p, 0.38);
+          }
+        } else if (p.kind === 'snow') {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          drawFallbackShape(p, 1);
+        }
+        ctx.restore();
+
+        if (p.y > viewportH + 70 || p.x < -120 || p.x > viewportW + 120) {
+          particles.splice(i, 1);
+        }
+      } else {
+        // Original Birthday Mode physics (100% preserved)
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotSpeed;
+        p.tilt += p.tiltSpeed;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        const tiltW = Math.cos(p.tilt) * p.size;
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.opacity;
+
+        if (p.shape === 'circle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, Math.abs(tiltW) / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-tiltW / 2, -p.size / 2, tiltW, p.size);
+        }
+        ctx.restore();
+
+        if (p.y > viewportH + 30 || p.x < -40 || p.x > viewportW + 40) {
+          particles.splice(i, 1);
+        }
+      }
+    }
+
+    if (particles.length > 0 || (isPartying && isChristmas)) {
       animationFrameId = requestAnimationFrame(runConfettiLoop);
     } else {
       animationFrameId = null;
+      lastFrameTime = 0;
       if (!isPartying) {
         confettiCanvas.style.display = 'none';
       }
@@ -632,9 +1089,13 @@
   function startParty() {
     isPartying = true;
     document.body.classList.add('screen-dancing');
+    if (isChristmas) {
+      document.body.classList.add('christmas-mode');
+    }
     banner.classList.add('is-partying');
-    badge.textContent = '🎂 CELEBRATE!';
-    if (actionLabel) actionLabel.textContent = 'Pause Party';
+    banner.setAttribute('aria-pressed', 'true');
+    if (badge) badge.textContent = config.playingBadge;
+    if (actionLabel) actionLabel.textContent = config.playingAction;
     if (actionIcon) actionIcon.textContent = '⏸';
 
     // Play YouTube Audio
@@ -642,49 +1103,66 @@
       ytPlayer.seekTo(YOUTUBE_START_TIME);
       ytPlayer.playVideo();
     } else {
-      // Fallback: embed autoplay iframe directly
+      // Fallback: embed autoplay iframe alongside player target without destroying it
       const container = document.getElementById('yt-audio-container');
       if (container) {
-        container.innerHTML = '<iframe id="yt-fallback-frame" width="200" height="200" src="https://www.youtube-nocookie.com/embed/' + YOUTUBE_VIDEO_ID + '?autoplay=1&start=' + YOUTUBE_START_TIME + '&enablejsapi=1" allow="autoplay; encrypted-media"></iframe>';
+        const existingFallback = document.getElementById('yt-fallback-frame');
+        if (existingFallback) existingFallback.remove();
+        const fallback = document.createElement('iframe');
+        fallback.id = 'yt-fallback-frame';
+        fallback.width = '200';
+        fallback.height = '200';
+        fallback.src = 'https://www.youtube-nocookie.com/embed/' + YOUTUBE_VIDEO_ID + '?autoplay=1&start=' + YOUTUBE_START_TIME + '&enablejsapi=1';
+        fallback.allow = 'autoplay; encrypted-media';
+        container.appendChild(fallback);
       }
     }
 
-    // Confetti Explosion originating from the banner
-    const rect = banner.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    burstConfetti(centerX, centerY, 240, {
-      min: -165,
-      max: -15,
-      minSpeed: 14,
-      maxSpeed: 32
-    });
-
-    // Ongoing celebration cannons while party mode runs
     clearInterval(cannonTimer);
-    cannonTimer = setInterval(launchCannons, 2800);
+    clearInterval(flurryTimer);
+
+    if (isChristmas) {
+      snowSpawnCarry = 0;
+      burstChristmasBannerFlurry();
+      flurryTimer = setInterval(launchChristmasSideFlurry, 3500);
+    } else {
+      // Birthday Confetti Explosion originating from the banner
+      const rect = banner.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      burstConfetti(centerX, centerY, 240, {
+        min: -165,
+        max: -15,
+        minSpeed: 14,
+        maxSpeed: 32
+      });
+
+      // Ongoing celebration cannons while party mode runs
+      cannonTimer = setInterval(launchCannons, 2800);
+    }
   }
 
   function stopParty() {
     isPartying = false;
-    document.body.classList.remove('screen-dancing');
+    document.body.classList.remove('screen-dancing', 'christmas-mode');
     banner.classList.remove('is-partying');
-    badge.textContent = '⚡ BROADCAST';
-    if (actionLabel) actionLabel.textContent = 'Party Mode!';
-    if (actionIcon) actionIcon.textContent = '🎉';
+    banner.setAttribute('aria-pressed', 'false');
+    if (badge) badge.textContent = config.stoppedBadge;
+    if (actionLabel) actionLabel.textContent = config.stoppedAction;
+    if (actionIcon) actionIcon.textContent = isChristmas ? '🎄' : '🎉';
 
     clearInterval(cannonTimer);
+    clearInterval(flurryTimer);
 
     if (playerReady && ytPlayer && ytPlayer.pauseVideo) {
       ytPlayer.pauseVideo();
-    } else {
-      const fallback = document.getElementById('yt-fallback-frame');
-      if (fallback) {
-        try {
-          fallback.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
-        } catch (e) {}
-        fallback.remove();
-      }
+    }
+    const fallback = document.getElementById('yt-fallback-frame');
+    if (fallback) {
+      try {
+        fallback.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+      } catch (e) {}
+      fallback.remove();
     }
   }
 
