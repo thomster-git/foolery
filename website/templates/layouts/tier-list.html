@@ -38,11 +38,11 @@
 
             <!-- Toolbar Actions -->
             <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
-                <div style="display: flex; align-items: center; gap: 0.45rem; background: rgba(0,0,0,0.35); border: 1px solid var(--border-color); padding: 0.35rem 0.65rem; border-radius: 6px;">
+                <div style="display: flex; align-items: center; gap: 0.45rem; background: var(--bg-main); border: 1px solid var(--border-color); padding: 0.35rem 0.65rem; border-radius: 6px;">
                     <label for="export-image-title" style="color: var(--text-muted); font-size: 0.82rem; font-weight: 700; white-space: nowrap; cursor: pointer;">🖼️ Export Title:</label>
                     <input type="text" id="export-image-title" value="My Tier List" maxlength="60" placeholder="Title on exported PNG..." style="background: transparent; border: none; color: var(--accent-cyan); font-family: 'Space Grotesk', sans-serif; font-size: 0.92rem; font-weight: 700; outline: none; min-width: 160px; max-width: 250px;" title="This title will be drawn at the top of your exported image">
                 </div>
-                <button id="btn-export-png" class="btn" style="background: var(--accent-cyan); color: #000; font-weight: 800; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1rem; border-radius: 6px; border: none; cursor: pointer; transition: all 0.2s;">
+                <button id="btn-export-png" class="btn" style="background: var(--accent-cyan); color: #fff; font-weight: 800; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1rem; border-radius: 6px; border: none; cursor: pointer; transition: all 0.2s;">
                     <span>📸</span> Export PNG
                 </button>
                 <button id="btn-copy-board" class="btn" style="background: rgba(6, 182, 212, 0.15); border: 1px solid var(--accent-cyan); color: var(--accent-cyan); font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.9rem; border-radius: 6px; cursor: pointer; transition: all 0.2s;">
@@ -55,12 +55,12 @@
                     <button id="btn-presets" class="btn" style="background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-color); color: var(--text-main); font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.9rem; border-radius: 6px; cursor: pointer;">
                         <span>⚡</span> Presets
                     </button>
-                    <div id="presets-menu" style="display: none; position: absolute; right: 0; top: 110%; background: #0f172a; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); z-index: 50; width: 220px; padding: 0.4rem 0;">
+                    <div id="presets-menu" style="display: none; position: absolute; right: 0; top: 110%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); z-index: 50; width: 220px; padding: 0.4rem 0;">
                         <button class="preset-opt" data-preset="skills" style="width: 100%; text-align: left; padding: 0.6rem 1rem; background: none; border: none; color: var(--text-main); cursor: pointer; font-size: 0.88rem;">🐉 Dragonwilds Skills</button>
                         <button class="preset-opt" data-preset="baseball" style="width: 100%; text-align: left; padding: 0.6rem 1rem; background: none; border: none; color: var(--text-main); cursor: pointer; font-size: 0.88rem;">⚾ Baseball Positions</button>
                         <button class="preset-opt" data-preset="f1-drivers" style="width: 100%; text-align: left; padding: 0.6rem 1rem; background: none; border: none; color: var(--text-main); cursor: pointer; font-size: 0.88rem;">🏎️ F1 Drivers (2026 Grid)</button>
                         <button class="preset-opt" data-preset="f1-teams" style="width: 100%; text-align: left; padding: 0.6rem 1rem; background: none; border: none; color: var(--text-main); cursor: pointer; font-size: 0.88rem;">🏁 F1 Teams (2026 Grid)</button>
-                        <button class="preset-opt" data-preset="blank" style="width: 100%; text-align: left; padding: 0.6rem 1rem; background: none; border: none; color: #ef4444; cursor: pointer; font-size: 0.88rem; border-top: 1px solid rgba(255,255,255,0.08);">🗑️ Clear to Blank</button>
+                        <button class="preset-opt" data-preset="blank" style="width: 100%; text-align: left; padding: 0.6rem 1rem; background: none; border: none; color: #ef4444; cursor: pointer; font-size: 0.88rem; border-top: 1px solid var(--border-color);">🗑️ Clear to Blank</button>
                     </div>
                 </div>
                 <button id="btn-reset-board" class="btn" style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; font-weight: 600; padding: 0.55rem 0.8rem; border-radius: 6px; cursor: pointer;" title="Reset all rows and items to default">
@@ -90,7 +90,7 @@
 
                 <!-- Input Controls: Paste Hint, File Upload, Text Add -->
                 <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
-                    <span style="font-size: 0.82rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(0,0,0,0.3); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06);">
+                    <span style="font-size: 0.82rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 0.35rem; background: var(--bg-main); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border-color);">
                         <span>💡</span> Paste screenshots with <kbd style="color: var(--accent-cyan); font-family: monospace;">Ctrl+V</kbd>
                     </span>
 
@@ -101,18 +101,18 @@
 
                     <!-- Quick Text Option Form -->
                     <div style="display: flex; align-items: center; gap: 0.3rem;">
-                        <input type="text" id="quick-text-input" placeholder="Or type a label..." maxlength="30" style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-color); color: var(--text-main); font-size: 0.85rem; padding: 0.45rem 0.7rem; border-radius: 6px; width: 140px; outline: none;">
+                        <input type="text" id="quick-text-input" placeholder="Or type a label..." maxlength="30" style="background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); font-size: 0.85rem; padding: 0.45rem 0.7rem; border-radius: 6px; width: 140px; outline: none;">
                         <button id="btn-add-text" style="background: rgba(6, 182, 212, 0.2); border: 1px solid var(--accent-cyan); color: var(--accent-cyan); font-weight: bold; padding: 0.45rem 0.75rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem;">+ Add</button>
                     </div>
 
-                    <button id="btn-clear-stash" style="background: none; border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); font-size: 0.8rem; padding: 0.45rem 0.7rem; border-radius: 6px; cursor: pointer; transition: color 0.2s;" title="Clear unranked pool">
+                    <button id="btn-clear-stash" style="background: none; border: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.8rem; padding: 0.45rem 0.7rem; border-radius: 6px; cursor: pointer; transition: color 0.2s;" title="Clear unranked pool">
                         Clear Stash
                     </button>
                 </div>
             </div>
 
             <!-- Stash Dropzone (Accepts pasted items, file drops, or dragged-back items) -->
-            <div id="stash-dropzone" class="tier-dropzone" data-tier="stash" style="min-height: 110px; background: rgba(10, 15, 30, 0.5); border: 2px dashed rgba(255, 255, 255, 0.12); border-radius: var(--radius-md); padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; align-items: center; transition: border-color 0.2s, background 0.2s;">
+            <div id="stash-dropzone" class="tier-dropzone" data-tier="stash" style="min-height: 110px; background: var(--bg-main); border: 2px dashed var(--border-color); border-radius: var(--radius-md); padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; align-items: center; transition: border-color 0.2s, background 0.2s;">
                 <div id="stash-empty-msg" style="width: 100%; text-align: center; color: var(--text-muted); font-size: 0.9rem; padding: 2rem 1rem; pointer-events: none; user-select: none;">
                     <div style="font-size: 2rem; margin-bottom: 0.5rem; opacity: 0.6;">📸</div>
                     <div><strong>Drop images here or press <kbd style="color: var(--accent-cyan);">Ctrl+V</kbd> to paste a screenshot</strong></div>
@@ -143,7 +143,7 @@
 .tier-row {
     display: flex;
     min-height: 84px;
-    background: rgba(15, 23, 42, 0.6);
+    background: var(--bg-main);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     overflow: hidden;

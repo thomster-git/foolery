@@ -1263,13 +1263,23 @@ function escapeHtml(str) {
 
 function initMemberPaywallAuth(container = document) {
   const paywallCard = container.querySelector("#paywall-card");
-  const gatedContent = container.querySelector("#gated-full-content");
-  const unlockBtn = container.querySelector("#btn-unlock-test");
+  const gatedContent = container.querySelector("#gated-full-content, .gated-full-content");
+  const unlockBtn = container.querySelector("#btn-unlock-test, #passcode-submit-btn");
   const passInput = container.querySelector("#passcode-input");
   const authError = container.querySelector("#auth-error");
   const teaserContent = container.querySelector("#teaser-content");
 
   if (!paywallCard || !gatedContent) return;
+
+  const unlockGatedContent = () => {
+    paywallCard.style.display = "none";
+    gatedContent.classList.remove("premium-blur");
+    gatedContent.style.filter = "";
+    gatedContent.style.maxHeight = "";
+    gatedContent.style.opacity = "";
+    if (teaserContent) teaserContent.style.display = "none";
+    if (authError) authError.style.display = "none";
+  };
 
   const cyrb53 = (str, seed = 0) => {
     let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
@@ -1310,35 +1320,107 @@ function initMemberPaywallAuth(container = document) {
 
   const storedToken = localStorage.getItem("atlas_unlocked_token");
   if (validateToken(storedToken)) {
-    paywallCard.style.display = "none";
-    gatedContent.classList.remove("premium-blur");
-    if (teaserContent) teaserContent.style.display = "none";
+    unlockGatedContent();
     return;
+  }
+
+  const storedLS = localStorage.getItem("atlas_ls_license");
+  if (storedLS) {
+    try {
+      const record = JSON.parse(storedLS);
+      if (record && record.key) {
+        if (!record.expiresAt || Date.now() < record.expiresAt) {
+          unlockGatedContent();
+          return;
+        } else {
+          localStorage.removeItem("atlas_ls_license");
+        }
+      }
+    } catch(e) {}
+  }
+
+  const handleUnlock = async () => {
+    if (!passInput) return;
+    const pass = passInput.value.trim();
+    if (!pass) {
+      if (authError) {
+        authError.style.display = "block";
+        authError.textContent = "Please enter your license key or supporter token.";
+      }
+      return;
+    }
+
+    if (pass.startsWith("Atlas-")) {
+      if (validateToken(pass)) {
+        localStorage.setItem("atlas_unlocked_token", pass);
+        unlockGatedContent();
+      } else if (authError) {
+        authError.style.display = "block";
+        authError.textContent = "Invalid or expired supporter token";
+      }
+      return;
+    }
+
+    // Lemon Squeezy license key validation
+    const origText = unlockBtn ? unlockBtn.textContent : "Unlock";
+    if (unlockBtn) {
+      unlockBtn.textContent = "Verifying...";
+      unlockBtn.disabled = true;
+    }
+    if (authError) authError.style.display = "none";
+
+    try {
+      const valData = new FormData();
+      valData.append("license_key", pass);
+      const valRes = await fetch("https://api.lemonsqueezy.com/v1/licenses/validate", {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: valData
+      });
+      const valJson = await valRes.json();
+      if (valJson.valid === true) {
+        const exp = valJson.license_key && valJson.license_key.expires_at
+          ? new Date(valJson.license_key.expires_at).getTime()
+          : null;
+        localStorage.setItem("atlas_ls_license", JSON.stringify({
+          key: pass,
+          instanceId: valJson.instance && valJson.instance.id,
+          expiresAt: exp,
+          productName: valJson.meta && valJson.meta.product_name,
+          verifiedAt: Date.now()
+        }));
+        unlockGatedContent();
+      } else if (authError) {
+        authError.style.display = "block";
+        authError.textContent = valJson.error || "Invalid or expired license key.";
+      }
+    } catch(err) {
+      if (authError) {
+        authError.style.display = "block";
+        authError.textContent = "Unable to reach license verification server. Please check your connection.";
+      }
+    } finally {
+      if (unlockBtn) {
+        unlockBtn.textContent = origText;
+        unlockBtn.disabled = false;
+      }
+    }
+  };
+
+  // Expose safe global fallback so inline onclick="checkArticlePasscode()" in drawer-injected HTML never throws ReferenceError
+  if (typeof window.checkArticlePasscode !== "function") {
+    window.checkArticlePasscode = handleUnlock;
   }
 
   // Ensure listeners are not duplicated if called multiple times on the same element
   if (unlockBtn && !unlockBtn.hasAttribute("data-listener-attached")) {
+    unlockBtn.removeAttribute("onclick");
     unlockBtn.setAttribute("data-listener-attached", "true");
-    unlockBtn.addEventListener("click", () => {
-      const pass = passInput.value.trim();
-      
-      if (validateToken(pass)) {
-        localStorage.setItem("atlas_unlocked_token", pass);
-        paywallCard.style.display = "none";
-        gatedContent.classList.remove("premium-blur");
-        if (teaserContent) teaserContent.style.display = "none";
-        authError.style.display = "none";
-      } else {
-        if (authError) {
-          authError.style.display = "block";
-          authError.textContent = "Invalid or expired supporter token";
-        }
-      }
-    });
+    unlockBtn.addEventListener("click", handleUnlock);
 
     if (passInput) {
       passInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") unlockBtn.click();
+        if (e.key === "Enter") handleUnlock();
       });
     }
   }

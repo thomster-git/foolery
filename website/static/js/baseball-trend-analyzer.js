@@ -771,9 +771,32 @@ document.addEventListener('DOMContentLoaded', async () => {
             chartInstance.destroy();
         }
 
-        // Configure Chart.js dark theme defaults
-        Chart.defaults.color = '#888';
-        Chart.defaults.font.family = 'Inter, sans-serif';
+        function getChartThemeTokens() {
+            let textColor = '#4E4940';
+            let titleColor = '#292621';
+            let gridColor = '#DCD4C4';
+            let fontFamily = "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+            try {
+                if (typeof document !== 'undefined' && document.documentElement && typeof getComputedStyle === 'function') {
+                    const cs = getComputedStyle(document.documentElement);
+                    const muted = (cs.getPropertyValue('--text-muted') || '').trim();
+                    const main = (cs.getPropertyValue('--text-main') || '').trim();
+                    const border = (cs.getPropertyValue('--border-color') || '').trim();
+                    const font = (cs.getPropertyValue('--font-sans') || '').trim();
+                    if (muted) textColor = muted;
+                    if (main) titleColor = main;
+                    if (border) gridColor = border;
+                    if (font) fontFamily = font;
+                }
+            } catch (e) {}
+            return { textColor, titleColor, gridColor, fontFamily };
+        }
+
+        const chartTheme = getChartThemeTokens();
+
+        // Configure Chart.js theme defaults
+        Chart.defaults.color = chartTheme.textColor;
+        Chart.defaults.font.family = chartTheme.fontFamily;
 
         const baseMetricLabel = metricSelect ? metricSelect.options[metricSelect.selectedIndex].text : 'Metric';
         const yAxisLabel = isRolling ? `${baseMetricLabel} (Last ${windowSize} Games Rolling)` : baseMetricLabel;
@@ -846,19 +869,27 @@ document.addEventListener('DOMContentLoaded', async () => {
                         type: 'linear',
                         title: {
                             display: true,
-                            text: 'Games Played'
+                            text: 'Games Played',
+                            color: chartTheme.titleColor
                         },
                         grid: {
-                            color: '#333'
+                            color: chartTheme.gridColor
+                        },
+                        ticks: {
+                            color: chartTheme.textColor
                         }
                     },
                     y: {
                         title: {
                             display: true,
-                            text: yAxisLabel
+                            text: yAxisLabel,
+                            color: chartTheme.titleColor
                         },
                         grid: {
-                            color: '#333'
+                            color: chartTheme.gridColor
+                        },
+                        ticks: {
+                            color: chartTheme.textColor
                         }
                     }
                 }

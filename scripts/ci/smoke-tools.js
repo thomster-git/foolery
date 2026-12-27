@@ -28,7 +28,7 @@ const TOOL_ROUTES = [
   '/tools/sports-betting/',
   '/tools/tier-list/',
   '/tools/stream-schedule/',
-  '/tools/ffx-100-tracker/',
+  '/tools/ffx-tracker/',
   '/store/'
 ];
 

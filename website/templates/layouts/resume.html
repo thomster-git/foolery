@@ -1387,7 +1387,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
 
                     <div class="paywall-unlock-row">
-                        <input type="password" id="passcode-input" class="paywall-input" placeholder="Enter Supporter Token (Atlas-...)" aria-label="Enter Supporter Token" />
+                        <input type="password" id="passcode-input" class="paywall-input" placeholder="Enter License Key or Supporter Token" aria-label="Enter License Key or Supporter Token" />
                         <button type="button" class="paywall-unlock-btn" id="passcode-submit-btn">Unlock</button>
                     </div>
                     <p id="auth-error" class="paywall-error">Invalid or expired supporter token</p>
@@ -1414,7 +1414,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const validateToken = (token) => {
             if (!token) return false;
             const cleaned = token.trim();
-            // Accept cryptographically signed Atlas- tokens only
+            // Accept cryptographically signed Atlas- tokens
             if (!cleaned.startsWith("Atlas-")) return false;
             try {
                 const b64 = cleaned.replace("Atlas-", "");
@@ -1448,17 +1448,103 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
-        const attemptUnlock = () => {
+        const hasValidStoredLicense = () => {
+            const storedToken = localStorage.getItem("atlas_unlocked_token");
+            if (validateToken(storedToken)) return true;
+
+            const storedLS = localStorage.getItem("atlas_ls_license");
+            if (storedLS) {
+                try {
+                    const record = JSON.parse(storedLS);
+                    if (record && record.key) {
+                        if (!record.expiresAt || Date.now() < record.expiresAt) {
+                            return true;
+                        } else {
+                            localStorage.removeItem("atlas_ls_license");
+                        }
+                    }
+                } catch(e) {}
+            }
+            return false;
+        };
+
+        const validateLemonSqueezyKey = async (key) => {
+            try {
+                const stored = localStorage.getItem("atlas_ls_license");
+                let existingRecord = null;
+                try { existingRecord = stored ? JSON.parse(stored) : null; } catch(e) {}
+
+                const valData = new FormData();
+                valData.append("license_key", key);
+                if (existingRecord && existingRecord.instanceId) {
+                    valData.append("instance_id", existingRecord.instanceId);
+                }
+
+                const valRes = await fetch("https://api.lemonsqueezy.com/v1/licenses/validate", {
+                    method: "POST",
+                    headers: { "Accept": "application/json" },
+                    body: valData
+                });
+                const valJson = await valRes.json();
+                if (valJson.valid === true) {
+                    const exp = valJson.license_key && valJson.license_key.expires_at
+                        ? new Date(valJson.license_key.expires_at).getTime()
+                        : null;
+                    const updated = {
+                        key: key,
+                        instanceId: (existingRecord && existingRecord.instanceId) || (valJson.instance && valJson.instance.id),
+                        expiresAt: exp,
+                        productName: valJson.meta && valJson.meta.product_name,
+                        verifiedAt: Date.now()
+                    };
+                    localStorage.setItem("atlas_ls_license", JSON.stringify(updated));
+                    return { success: true };
+                }
+                return { success: false, error: valJson.error || "Invalid or expired license key." };
+            } catch(err) {
+                return { success: false, error: "Unable to reach license verification server. Please check your connection." };
+            }
+        };
+
+        const attemptUnlock = async () => {
             const pass = inputPass.value.trim();
-            if (validateToken(pass)) {
-                localStorage.setItem("atlas_unlocked_token", pass);
+            if (!pass) {
+                authError.style.display = 'block';
+                authError.textContent = "Please enter your license key or supporter token.";
+                return;
+            }
+
+            // Offline Atlas- token fallback
+            if (pass.startsWith("Atlas-")) {
+                if (validateToken(pass)) {
+                    localStorage.setItem("atlas_unlocked_token", pass);
+                    overlay.style.display = 'none';
+                    authError.style.display = 'none';
+                    updateToggleLogic(true);
+                } else {
+                    authError.style.display = 'block';
+                    authError.textContent = "Invalid or expired supporter token";
+                }
+                return;
+            }
+
+            // Lemon Squeezy License Key validation
+            const origText = btnUnlock.textContent;
+            btnUnlock.textContent = "Verifying...";
+            btnUnlock.disabled = true;
+            authError.style.display = 'none';
+
+            const result = await validateLemonSqueezyKey(pass);
+            btnUnlock.textContent = origText;
+            btnUnlock.disabled = false;
+
+            if (result.success) {
                 overlay.style.display = 'none';
                 authError.style.display = 'none';
-                // Success! Re-run update logic
                 updateToggleLogic(true);
             } else {
                 authError.style.display = 'block';
-                authError.textContent = "Invalid or expired supporter token";
+                authError.textContent = result.error || "Invalid or expired supporter token";
             }
         };
 
@@ -1467,14 +1553,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'Enter') attemptUnlock();
         });
 
-        // Ensure default state on load
-        toggle.checked = false;
+        // Auto-unlock on load if already validated via Lemon Squeezy or offline token
+        toggle.checked = hasValidStoredLicense();
 
         toggle.addEventListener('change', (e) => {
             if (toggle.checked) {
                 // They want to turn it ON
-                const storedToken = localStorage.getItem("atlas_unlocked_token");
-                if (validateToken(storedToken)) {
+                if (hasValidStoredLicense()) {
                     updateToggleLogic(true);
                 } else {
                     // Prevent toggle visually until they unlock

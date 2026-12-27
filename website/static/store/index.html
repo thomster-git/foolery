@@ -85,8 +85,10 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 
   <!-- Core Thoms Foolery Styles -->
+  <link rel="alternate" type="text/plain" title="LLMs Directory" href="/llms.txt">
+  <link rel="alternate" type="application/rss+xml" title="Thoms Foolery RSS Feed" href="/rss.xml">
   <link rel="stylesheet" href="/css/normalize.css">
-  <link rel="stylesheet" href="/css/atlas.css?v=1.12.0">
+  <link rel="stylesheet" href="/css/atlas.css?v=1.12.2">
 
   <style>
     /* ── THOMS FOOLERY STORE EXTENSIONS ────────────────────────────── */
@@ -132,6 +134,11 @@
       box-shadow: var(--shadow-card);
     }
     .guide-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      font: inherit;
+      text-align: left;
       padding: 0.85rem 1.25rem;
       display: flex;
       justify-content: space-between;
@@ -538,7 +545,6 @@
 
   <nav aria-label="Primary navigation">
     <a href="/start/" style="font-weight: 600;">Start Here</a>
-    <a href="/">Home</a>
     <a href="/articles/">Articles</a>
     <a href="/tools/">Tools</a>
     <a href="/live/" class="nav-live-link" id="nav-live-link"><span class="nav-live-dot" aria-hidden="true"></span>Live</a>
@@ -599,13 +605,13 @@
 
   <!-- Personalization & Pricing Tiers Guide -->
   <div class="pricing-guide-card">
-    <div class="guide-header" onclick="togglePricingGuide()">
-      <div style="display:flex; align-items:center; gap:10px;">
+    <button type="button" class="guide-header" onclick="togglePricingGuide()">
+      <span style="display:flex; align-items:center; gap:10px;">
         <span class="guide-badge">Pricing Tiers</span>
         <span style="font-weight:700; font-size:0.95rem; color:var(--text-bright);">How our engraving tiers &amp; customization work</span>
-      </div>
+      </span>
       <span id="guide-toggle-icon" style="font-size:0.85rem; color:var(--accent-cyan); font-weight:600;">View details ▾</span>
-    </div>
+    </button>
     <div class="guide-content" id="pricing-guide-content" style="display:none;">
       <div class="tier-grid">
         <div class="tier-col">
@@ -673,23 +679,23 @@
     </p>
     <form id="orderForm">
       <div class="form-group">
-        <label>Your Name / Discord Handle</label>
+        <label for="contactName">Your Name / Discord Handle</label>
         <input type="text" id="contactName" required placeholder="e.g. Keel#1234 or Jonathan">
       </div>
       <div class="form-group">
-        <label>Email Address</label>
+        <label for="contactEmail">Email Address</label>
         <input type="email" id="contactEmail" required placeholder="For the invoice/receipt">
       </div>
       <div class="form-group">
-        <label>Location / Postal Code</label>
+        <label for="contactLocation">Location / Postal Code</label>
         <input type="text" id="contactLocation" required placeholder="For shipping estimates">
       </div>
       <div class="form-group">
-        <label>Timeline</label>
+        <label for="contactTimeline">Timeline</label>
         <input type="text" id="contactTimeline" placeholder="When do you need this by?">
       </div>
       <div class="form-group">
-        <label>Design Details / Ideas</label>
+        <label for="contactNotes">Design Details / Ideas</label>
         <textarea id="contactNotes" rows="4" required placeholder="Describe what you want engraved on these items..."></textarea>
       </div>
       <button type="submit" class="submit-btn">Send Order Request</button>
@@ -790,7 +796,7 @@
 </script>
 
 <!-- Scripts -->
-<script defer src="/js/atlas.js?v=1.12.0"></script>
+<script defer src="/js/atlas.js?v=1.12.2"></script>
 <script defer src="/store/store.js"></script>
 
 </body>

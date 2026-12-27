@@ -35,6 +35,7 @@ export default class Exporter {
             if (value && typeof value === "object" && value.xml) {
                 const xmlFile = path.join(this.outputDirectory, `${name}.xml`);
                 await fs.writeFile(xmlFile, value.xml);
+                continue;
             }
             
             if (value && typeof value === "object" && value.text) {
@@ -107,6 +108,10 @@ export default class Exporter {
             return obj;
         }
 
+        if (obj instanceof Date) {
+            return obj.toISOString();
+        }
+
         if (seen.has(obj)) {
             return obj.metadata?.id || null;
         }
@@ -116,8 +121,28 @@ export default class Exporter {
         }
 
         seen.add(obj);
+        const isGated = (
+            obj.access === "paid" ||
+            obj.access === "members" ||
+            obj.metadata?.access === "paid" ||
+            obj.metadata?.access === "members"
+        );
+
         const res = {};
         for (const [key, val] of Object.entries(obj)) {
+            if (key === "prevArticle" || key === "nextArticle") {
+                continue;
+            }
+            if ((key === "path" || key === "filePath") && typeof val === "string" && (val.startsWith("/home/") || val.includes("Project-Atlas"))) {
+                continue;
+            }
+            if (key === "body" && isGated && typeof val === "string") {
+                const moreMatch = val.match(/<!--\s*more\s*-->/i);
+                res[key] = moreMatch
+                    ? val.slice(0, moreMatch.index).trim()
+                    : (obj.summary || obj.metadata?.summary || "");
+                continue;
+            }
             if (key === "links" && val && typeof val === "object") {
                 const cleanLinks = {};
                 for (const [linkType, linkItems] of Object.entries(val)) {

@@ -139,12 +139,12 @@
         </div>
 
         <!-- 🌙 Dedicated Overnight Roster & Bankroll Banner (Visible only on overnight tab) -->
-        <div id="overnightBanner" style="display: none; background: linear-gradient(135deg, rgba(30, 20, 50, 0.7), rgba(20, 15, 35, 0.9)); border: 1px solid rgba(168, 85, 247, 0.35); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem;">
+        <div id="overnightBanner" style="display: none; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 1rem;">
                 <div>
                     <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
                         <span style="font-size: 1.6rem;">🌙</span>
-                        <h2 style="font-size: 1.4rem; color: #c084fc; margin: 0; font-family: 'Cinzel', serif;">Overnight "Sleep Flip" Scanner</h2>
+                        <h2 style="font-size: 1.4rem; color: var(--accent-purple); margin: 0; font-family: 'Cinzel', serif;">Overnight "Sleep Flip" Scanner</h2>
                     </div>
                     <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0; max-width: 800px; line-height: 1.5;">
                         Place low-ball buy offers on staple items before bed. As people dump items overnight at low ask prices, your offers fill while you sleep—bypassing the 4-hour buy limit window! In the morning, flip them back for profit at the target sell price.
@@ -152,10 +152,10 @@
                 </div>
 
                 <!-- Cash Stack Input & 8-Slot Generator -->
-                <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 8px; padding: 0.85rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
-                        <label style="font-size: 0.75rem; text-transform: uppercase; color: #c084fc; font-weight: 600;">Available Cash Stack</label>
-                        <input type="number" id="bankrollInput" value="25000000" step="5000000" oninput="renderAll()" style="background: var(--bg-dark); border: 1px solid rgba(168, 85, 247, 0.4); color: #e9d5ff; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.95rem; width: 140px; text-align: right;">
+                        <label for="bankrollInput" style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Available Cash Stack</label>
+                        <input type="number" id="bankrollInput" value="25000000" step="5000000" oninput="renderAll()" style="background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-bright); font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.95rem; width: 140px; text-align: right;">
                     </div>
                     <div style="display: flex; gap: 0.4rem; justify-content: flex-end;">
                         <button onclick="setBankroll(5000000)" class="quick-cash-btn">5M</button>
@@ -168,9 +168,9 @@
             </div>
 
             <!-- Auto-Generated 8-Slot Allocation Preview -->
-            <div id="overnightSlotContainer" style="border-top: 1px solid rgba(168, 85, 247, 0.2); padding-top: 1rem;">
+            <div id="overnightSlotContainer" style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                    <strong style="color: #e9d5ff; font-size: 0.88rem; display: flex; align-items: center; gap: 0.4rem;">
+                    <strong style="color: var(--text-main); font-size: 0.88rem; display: flex; align-items: center; gap: 0.4rem;">
                         <span>📋</span> Suggested 8-Slot GE Overnight Setup (Budget: <span id="allocatedBudgetDisplay" style="color:#d4a843;">25M GP</span>)
                     </strong>
                     <span id="totalSleepProfitDisplay" style="color: #10b981; font-weight: 700; font-size: 0.95rem;">Est. Morning Profit: +0 GP</span>
@@ -635,8 +635,8 @@
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
     }
     .sleep-slot-card {
-        background: rgba(0, 0, 0, 0.4);
-        border: 1px solid rgba(168, 85, 247, 0.25);
+        background: var(--bg-main);
+        border: 1px solid var(--border-color);
         border-radius: 6px;
         padding: 0.75rem;
         display: flex;

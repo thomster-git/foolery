@@ -162,7 +162,14 @@ export default class SitemapBuilder {
         for (const page of published) {
             if (page.metadata?.type === "wishlist") continue;
             const pageUrl = page.url || `/${getPlural(page.metadata.type)}/${page.metadata.id}`;
-            const updated = page.metadata.updated || page.metadata.created || null;
+            let updated = page.metadata.updated || page.metadata.created || page.metadata.date || null;
+            if (!toIsoDate(updated) && page.path) {
+                try {
+                    updated = fs.statSync(page.path).mtime.toISOString().slice(0, 10);
+                } catch {
+                    // Fall back safely if source file cannot be stat'd
+                }
+            }
             addEntry(pageUrl, updated);
         }
 

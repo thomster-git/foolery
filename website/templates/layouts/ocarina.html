@@ -147,7 +147,7 @@
 
       <!-- Note reference table -->
       <div style="margin-top: 2.5rem;">
-        <h3 style="color: var(--text-main); margin-bottom: 1rem; text-align: center;">C Major Reference Notes (Alto C: C5–F6)</h3>
+        <h2 style="font-size: 1.17rem; color: var(--text-main); margin-bottom: 1rem; text-align: center;">C Major Reference Notes (Alto C: C5–F6)</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 100px), 1fr)); gap: 0.5rem; max-width: 600px; margin: 0 auto;">
           <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
             <div style="font-weight: 700; color: var(--accent-cyan);">C5</div><div style="color: var(--text-muted);">523.3 Hz</div>
@@ -730,7 +730,7 @@
   .practice-active .note-name {
     font-size: 1.35rem !important;
     font-weight: 800 !important;
-    color: #000 !important;
+    color: #fff !important;
     background: var(--accent-cyan) !important;
     border-color: var(--accent-cyan) !important;
     box-shadow: 0 2px 8px rgba(6, 182, 212, 0.5);
@@ -756,7 +756,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    background: rgba(0, 0, 0, 0.4);
+    background: var(--bg-card);
+    color: var(--text-main);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 0.2rem 0.4rem;
@@ -787,7 +788,7 @@
   }
   .oot-zoom-pill.active {
     background: var(--accent-cyan);
-    color: #000;
+    color: #fff;
     border-color: var(--accent-cyan);
     box-shadow: 0 2px 8px rgba(6, 182, 212, 0.35);
   }
@@ -988,7 +989,7 @@
   }
   #oot-display .practice-active .note-name {
     background: var(--accent-cyan) !important;
-    color: #000 !important;
+    color: #fff !important;
     font-weight: 900 !important;
   }
   #oot-display .practice-active .note-fingering svg {
@@ -1034,7 +1035,7 @@
     opacity: 0.85;
   }
   .oot-repeat-badge.oot-repeat-active {
-    color: #000;
+    color: #fff;
     background: var(--accent-cyan);
     border-color: var(--accent-cyan);
     box-shadow: 0 0 24px rgba(6, 182, 212, 0.8);
@@ -1484,7 +1485,7 @@
   }
   .btn-copied {
     background: #10b981 !important;
-    color: #000 !important;
+    color: #fff !important;
     border-color: #10b981 !important;
     font-weight: 700 !important;
   }
@@ -1502,6 +1503,7 @@
     --text-bright: #F4F0E8;
     --text-muted: #B5ADA0;
     --text-dim: #9C9486;
+    --accent-cyan: #38bdf8;
     border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 10px;
     padding: 0.6rem 1rem;
@@ -1593,7 +1595,7 @@
   }
   .oot-hud-pill.active {
     background: var(--accent-cyan);
-    color: #000;
+    color: #fff;
     box-shadow: 0 1px 6px rgba(6, 182, 212, 0.4);
   }
   #oot-controller-toggle-btn {
@@ -1612,7 +1614,7 @@
   }
   .oot-hud-copy-btn:hover {
     background: var(--accent-cyan);
-    color: #000;
+    color: #fff;
   }
 
   /* ============================================================
@@ -1714,7 +1716,7 @@
   }
   html.oot-popout-active #oot-buttons-container .song-btn.active {
     background: var(--accent-cyan) !important;
-    color: #000 !important;
+    color: #fff !important;
     font-weight: 800 !important;
     border-color: var(--accent-cyan) !important;
     box-shadow: 0 0 12px rgba(6, 182, 212, 0.6) !important;
@@ -1756,7 +1758,7 @@
   }
   html.oot-popout-active[data-overlay-bg="transparent"] #oot-buttons-container .song-btn.active {
     background: var(--accent-cyan) !important;
-    color: #000 !important;
+    color: #fff !important;
     border-color: var(--accent-cyan) !important;
   }
   html.oot-popout-active[data-overlay-bg="transparent"] #oot-display {
@@ -2534,7 +2536,7 @@ function loadSong(id, btn) {
         ${songBadge}
       </div>
       <div>
-        <button class="practice-btn" onclick="startPracticeMode('builtin')" style="background: var(--accent-emerald); border: none; color: #000; padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold; margin-right: 0.5rem; transition: background 0.2s;">🎙️ Practice Mode</button>
+        <button class="practice-btn" onclick="startPracticeMode('builtin')" style="background: var(--accent-emerald); border: none; color: #fff; padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold; margin-right: 0.5rem; transition: background 0.2s;">🎙️ Practice Mode</button>
       </div>
     </div>
     <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.75rem;">${song.info}</p>
@@ -2578,11 +2580,11 @@ function loadCustomTabUI(btn) {
     <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Type notes separated by spaces (e.g. <code>E4 G4 D4</code>). Use <code>|</code> to create a visual phrase break.</p>
     <textarea id="custom-tab-input" style="width: 100%; height: 100px; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 1rem; margin-bottom: 1rem; resize: vertical;" placeholder="E4 G4 D4 | E4 G4 D4 | E4 G4 D5 C5 G4 | F4 E4 D4"></textarea>
     <div style="display: flex; gap: 1rem; align-items: flex-end; margin-bottom: 1rem; flex-wrap: wrap;">
-      <button onclick="renderCustomTab()" style="background: var(--accent-cyan); color: #000; border: none; padding: 0.6rem 1.5rem; border-radius: 8px; font-weight: 700; cursor: pointer;">Render Tab</button>
-      <div style="flex: 1; min-width: 200px; display: flex; gap: 0.5rem; align-items: center; background: rgba(255,255,255,0.05); padding: 0.5rem; border-radius: 8px; border: 1px solid var(--border-color);">
-        <input type="text" id="save-song-id" placeholder="ID (e.g. new-song)" style="flex: 1; background: transparent; border: none; color: white; padding: 0.2rem; font-size: 0.8rem;" />
-        <input type="text" id="save-song-title" placeholder="Title" style="flex: 2; background: transparent; border: none; color: white; padding: 0.2rem; font-size: 0.8rem; border-left: 1px solid var(--border-color);" />
-        <button onclick="saveCustomTab()" style="background: var(--accent-emerald); color: #000; border: none; padding: 0.3rem 0.8rem; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 0.8rem;">💾 Save</button>
+      <button onclick="renderCustomTab()" style="background: var(--accent-cyan); color: #fff; border: none; padding: 0.6rem 1.5rem; border-radius: 8px; font-weight: 700; cursor: pointer;">Render Tab</button>
+      <div style="flex: 1; min-width: 200px; display: flex; gap: 0.5rem; align-items: center; background: var(--bg-card); padding: 0.5rem; border-radius: 8px; border: 1px solid var(--border-color);">
+        <input type="text" id="save-song-id" placeholder="ID (e.g. new-song)" style="flex: 1; background: var(--bg-main); border: none; color: var(--text-bright); padding: 0.2rem; font-size: 0.8rem;" />
+        <input type="text" id="save-song-title" placeholder="Title" style="flex: 2; background: var(--bg-main); border: none; color: var(--text-bright); padding: 0.2rem; font-size: 0.8rem; border-left: 1px solid var(--border-color);" />
+        <button onclick="saveCustomTab()" style="background: var(--accent-emerald); color: #fff; border: none; padding: 0.3rem 0.8rem; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 0.8rem;">💾 Save</button>
       </div>
     </div>
     <div id="save-feedback" style="color: var(--accent-emerald); font-size: 0.8rem; margin-bottom: 1rem; display: none;">Saved successfully!</div>
@@ -2610,7 +2612,7 @@ function renderCustomTab() {
   output.innerHTML = `
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
       <h4 style="color: var(--text-main); margin: 0;">Generated Tab</h4>
-      <button class="practice-btn" onclick="startPracticeMode('custom')" style="background: var(--accent-emerald); border: none; color: #000; padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold; transition: background 0.2s;">🎙️ Practice Mode</button>
+      <button class="practice-btn" onclick="startPracticeMode('custom')" style="background: var(--accent-emerald); border: none; color: #fff; padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold; transition: background 0.2s;">🎙️ Practice Mode</button>
     </div>
     <div class="song-notes">${notesHtml}</div>
   `;
@@ -2893,7 +2895,7 @@ function loadOotSong(id, btn) {
           <button type="button" class="oot-zoom-pill" data-zoom="jumbo" onclick="setOotZoom('jumbo')" title="Jumbo size (330px)">2x</button>
         </div>
         <button class="preview-btn" onclick="previewOotMelody('${id}')" style="background: rgba(56, 189, 248, 0.15); border: 1px solid var(--accent-cyan); color: var(--accent-cyan); padding: 0.45rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: bold; transition: all 0.2s;">▶ Preview Melody</button>
-        <button class="practice-btn" onclick="startPracticeMode('oot')" style="background: var(--accent-emerald); border: none; color: #000; padding: 0.45rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: bold; transition: background 0.2s;">🎙️ Practice Mode</button>
+        <button class="practice-btn" onclick="startPracticeMode('oot')" style="background: var(--accent-emerald); border: none; color: #fff; padding: 0.45rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: bold; transition: background 0.2s;">🎙️ Practice Mode</button>
       </div>
     </div>
     <p class="oot-n64-info">N64: ${song.info}</p>

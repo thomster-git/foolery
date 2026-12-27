@@ -70,7 +70,9 @@ export default class Builder {
         const graph = this.graphBuilder.build(routed);
         console.log("✓ Graph");
 
-        const navigation = this.navigationBuilder.build(routed);
+        const published = routed.filter(item => item.metadata?.status !== "draft");
+
+        const navigation = this.navigationBuilder.build(published);
         console.log("✓ Navigation");
 
         const recommendations =
@@ -94,7 +96,7 @@ export default class Builder {
         console.log("✓ RSS");
 
         const database =
-            this.databaseBuilder.build(routed);
+            this.databaseBuilder.build(published);
 
         console.log("✓ Database");
 
@@ -110,7 +112,7 @@ export default class Builder {
         console.log("✓ Index Pages");
 
         const feed =
-            this.feedBuilder.build(routed);
+            this.feedBuilder.build(published);
 
         console.log("✓ Feed");
 
@@ -123,7 +125,7 @@ export default class Builder {
 
         await this.exporter.export({
 
-            content: routed,
+            content: published,
 
             search,
             graph,

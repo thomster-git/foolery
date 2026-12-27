@@ -8,6 +8,8 @@ export default class DatabaseBuilder {
 
     build(content) {
 
+        const published = content.filter(item => item.metadata?.status !== "draft");
+
         return {
 
             generated:
@@ -15,9 +17,9 @@ export default class DatabaseBuilder {
 
             version: "0.1.0",
 
-            objectCount: content.length,
+            objectCount: published.length,
 
-            objects: content
+            objects: published
 
         };
 

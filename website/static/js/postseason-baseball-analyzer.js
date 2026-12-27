@@ -954,14 +954,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     if (isRest) {
                         return `
-                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;">
+                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #f8fafc;">
                                 <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.3rem;">
                                     <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${team?.color || '#10B981'};"></span>
-                                    <strong style="font-size:0.95rem; color:#fff;">${team?.name || params.seriesName}</strong>
+                                    <strong style="font-size:0.95rem; color:#f8fafc;">${team?.name || params.seriesName}</strong>
                                     <span style="color:#10B981; font-weight:bold; margin-left:auto;">Rest &amp; Prep</span>
                                 </div>
-                                <div style="color:var(--text-bright); margin-bottom: 0.2rem;">Stage: <strong>${dataItem[2].restLabel || 'Rest & Rotation Reset'}</strong></div>
-                                <div style="color:var(--text-muted); margin-bottom: 0.2rem;">${metricLabels[selectedMetric]}: <strong style="color:#10B981; font-size:1rem;">${val > 0 ? '+' : ''}${val}</strong></div>
+                                <div style="color:#f8fafc; margin-bottom: 0.2rem;">Stage: <strong>${dataItem[2].restLabel || 'Rest & Rotation Reset'}</strong></div>
+                                <div style="color:#cbd5e1; margin-bottom: 0.2rem;">${metricLabels[selectedMetric]}: <strong style="color:#10B981; font-size:1rem;">${val > 0 ? '+' : ''}${val}</strong></div>
                                 <div style="font-size:0.75rem; color:#94A3B8; margin-top:0.4rem;">Rotation aligned &amp; bullpen rested before next series</div>
                             </div>
                         `;
@@ -982,16 +982,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
 
                     return `
-                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;">
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #f8fafc;">
                             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.3rem;">
                                 <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${team?.color || '#38BDF8'};"></span>
-                                <strong style="font-size:0.95rem; color:#fff;">${team?.name || params.seriesName}</strong>
-                                <span style="color:var(--text-dim); margin-left:auto;">${gameNumLabel}</span>
+                                <strong style="font-size:0.95rem; color:#f8fafc;">${team?.name || params.seriesName}</strong>
+                                <span style="color:#94a3b8; margin-left:auto;">${gameNumLabel}</span>
                             </div>
-                            <div style="color:var(--text-muted); margin-bottom: 0.2rem;">Round: <strong>${ROUND_NAMES[rawGame?.round] || 'Postseason'}</strong></div>
-                            <div style="color:var(--text-muted); margin-bottom: 0.2rem;">Score: <strong style="color:#fff;">${rawGame ? `${rawGame.isWin ? 'W' : 'L'} ${rawGame.teamScore}-${rawGame.oppScore} vs ${rawGame.opponentName}` : '--'}</strong></div>
-                            <div style="color:var(--text-muted); margin-bottom: 0.2rem;">${metricLabels[selectedMetric]}: <strong style="color:${isPositive ? '#10B981' : '#EF4444'}; font-size:1rem;">${signPrefix}${val}</strong></div>
-                            ${rawGame ? `<div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.4rem;">${rawGame.decision}</div>` : ''}
+                            <div style="color:#cbd5e1; margin-bottom: 0.2rem;">Round: <strong style="color:#f8fafc;">${ROUND_NAMES[rawGame?.round] || 'Postseason'}</strong></div>
+                            <div style="color:#cbd5e1; margin-bottom: 0.2rem;">Score: <strong style="color:#f8fafc;">${rawGame ? `${rawGame.isWin ? 'W' : 'L'} ${rawGame.teamScore}-${rawGame.oppScore} vs ${rawGame.opponentName}` : '--'}</strong></div>
+                            <div style="color:#cbd5e1; margin-bottom: 0.2rem;">${metricLabels[selectedMetric]}: <strong style="color:${isPositive ? '#10B981' : '#EF4444'}; font-size:1rem;">${signPrefix}${val}</strong></div>
+                            ${rawGame ? `<div style="font-size:0.75rem; color:#94a3b8; margin-top:0.4rem;">${rawGame.decision}</div>` : ''}
                             <div style="margin-top:0.5rem; font-size:0.75rem; color:#EA580C; text-align:right;">Click node for game telemetry &rarr;</div>
                         </div>
                     `;
@@ -1184,11 +1184,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     const t = params.data?.team;
                     if (!t) return '';
                     return `
-                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;">
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #f8fafc;">
                             <strong style="font-size:1rem; color:${t.color};">${t.name}</strong> (${t.totalWins}-${t.totalLosses})
-                            <div style="color:var(--text-muted); margin-top:0.3rem;">Offense: <strong>${t.avgRS} Runs/G</strong> (Avg: ${avgLeagueRS})</div>
-                            <div style="color:var(--text-muted);">Pitching Allowed: <strong>${t.avgRA} Runs/G</strong> (Avg: ${avgLeagueRA})</div>
-                            <div style="color:var(--text-muted);">Lead Inning Share: <strong>${t.finalLeadShare}%</strong></div>
+                            <div style="color:#cbd5e1; margin-top:0.3rem;">Offense: <strong style="color:#f8fafc;">${t.avgRS} Runs/G</strong> (Avg: ${avgLeagueRS})</div>
+                            <div style="color:#cbd5e1;">Pitching Allowed: <strong style="color:#f8fafc;">${t.avgRA} Runs/G</strong> (Avg: ${avgLeagueRA})</div>
+                            <div style="color:#cbd5e1;">Lead Inning Share: <strong style="color:#f8fafc;">${t.finalLeadShare}%</strong></div>
                             <div style="color:${t.finalPMI >= 0 ? '#10B981' : '#EF4444'}; margin-top:0.3rem;">Momentum Index: <strong>${t.finalPMI > 0 ? '+' : ''}${t.finalPMI}</strong></div>
                         </div>
                     `;

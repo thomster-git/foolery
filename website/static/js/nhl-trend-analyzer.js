@@ -902,8 +902,31 @@ document.addEventListener('DOMContentLoaded', async () => {
             chartInstance.destroy();
         }
 
-        Chart.defaults.color = '#888';
-        Chart.defaults.font.family = 'Inter, sans-serif';
+        function getChartThemeTokens() {
+            let textColor = '#4E4940';
+            let titleColor = '#292621';
+            let gridColor = '#DCD4C4';
+            let fontFamily = "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+            try {
+                if (typeof document !== 'undefined' && document.documentElement && typeof getComputedStyle === 'function') {
+                    const cs = getComputedStyle(document.documentElement);
+                    const muted = (cs.getPropertyValue('--text-muted') || '').trim();
+                    const main = (cs.getPropertyValue('--text-main') || '').trim();
+                    const border = (cs.getPropertyValue('--border-color') || '').trim();
+                    const font = (cs.getPropertyValue('--font-sans') || '').trim();
+                    if (muted) textColor = muted;
+                    if (main) titleColor = main;
+                    if (border) gridColor = border;
+                    if (font) fontFamily = font;
+                }
+            } catch (e) {}
+            return { textColor, titleColor, gridColor, fontFamily };
+        }
+
+        const chartTheme = getChartThemeTokens();
+
+        Chart.defaults.color = chartTheme.textColor;
+        Chart.defaults.font.family = chartTheme.fontFamily;
 
         const baseMetricLabel = metricSelect.options[metricSelect.selectedIndex].text;
         const yAxisLabel = isRolling ? `${baseMetricLabel} (Last ${windowSize} Games Rolling)` : baseMetricLabel;
@@ -951,14 +974,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                 scales: {
                     x: {
                         type: 'linear',
-                        title: { display: true, text: 'Games Played' },
-                        grid: { color: '#333' },
+                        title: { display: true, text: 'Games Played', color: chartTheme.titleColor },
+                        grid: { color: chartTheme.gridColor },
                         min: 0,
-                        ticks: { stepSize: 1 }
+                        ticks: { stepSize: 1, color: chartTheme.textColor }
                     },
                     y: {
-                        title: { display: true, text: yAxisLabel },
-                        grid: { color: '#333' },
+                        title: { display: true, text: yAxisLabel, color: chartTheme.titleColor },
+                        grid: { color: chartTheme.gridColor },
+                        ticks: { color: chartTheme.textColor },
                         suggestedMin: (function() {
                             if (metricVal === 'savePct') return 86;
                             if (metricVal === 'shootingPct') return 6;

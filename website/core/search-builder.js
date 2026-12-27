@@ -24,29 +24,37 @@ export default class SearchBuilder {
 
         return content
             .filter(item => item.metadata?.status !== "draft")
-            .map(item => ({
+            .map(item => {
+                const access = item.metadata?.access;
+                const isGated = access === "paid" || access === "members";
+                let body = item.body;
+                if (isGated && typeof body === "string") {
+                    const moreMatch = body.match(/<!--\s*more\s*-->/i);
+                    body = moreMatch
+                        ? body.slice(0, moreMatch.index).trim()
+                        : (item.metadata?.summary || "");
+                }
 
-            id: item.metadata.id,
+                return {
+                    id: item.metadata.id,
 
-            title: item.metadata.title,
+                    title: item.metadata.title,
 
-            summary: item.metadata.summary,
+                    summary: item.metadata.summary,
 
-            type: item.metadata.type,
+                    type: item.metadata.type,
 
-            url: item.url,
+                    url: item.url,
 
-            topics: item.metadata.topics,
+                    topics: item.metadata.topics,
 
-            themes: item.metadata.themes,
+                    themes: item.metadata.themes,
 
-            tags: item.metadata.tags,
+                    tags: item.metadata.tags,
 
-            path: item.path,
-
-            body: item.body
-
-        }));
+                    body
+                };
+            });
 
     }
 

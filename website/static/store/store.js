@@ -327,7 +327,7 @@ function renderCatalog() {
   });
 
   if (filtered.length === 0) {
-    container.innerHTML = '<p style="color:var(--text-light); grid-column:1/-1; text-align:center; padding:3rem;">No products match this filter.</p>';
+    container.innerHTML = '<p style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:3rem;">No products match this filter.</p>';
     return;
   }
 
@@ -413,7 +413,7 @@ function renderCatalog() {
           '</button>' +
           '<button type="button" class="pack-opt ' + (currentPackType === 'single' ? 'active' : '') + '" data-pack="single">' +
             '<span>Single (1x)</span>' +
-            '<span class="pack-badge" style="color:var(--text-light); font-weight:normal;">Individual</span>' +
+            '<span class="pack-badge" style="color:var(--text-muted); font-weight:normal;">Individual</span>' +
           '</button>' +
         '</div>' +
 
@@ -425,7 +425,7 @@ function renderCatalog() {
 
         // Price Row
         '<div class="item-pricing-row">' +
-          '<div class="item-main-price">$' + currentOpt.price.toFixed(2) + ' <span style="font-size:0.75rem; font-weight:600; color:var(--text-light);">CAD</span></div>' +
+          '<div class="item-main-price">$' + currentOpt.price.toFixed(2) + ' <span style="font-size:0.75rem; font-weight:600; color:var(--text-muted);">CAD</span></div>' +
           '<div class="item-unit-note">' + currentOpt.unitNote + '</div>' +
         '</div>' +
 
@@ -521,8 +521,8 @@ function addToCart(productId, packType, optKey, btnElement) {
   if (btnElement) {
     var originalText = btnElement.textContent;
     btnElement.textContent = 'Added to Request! ✅';
-    btnElement.style.background = 'var(--green)';
-    btnElement.style.borderColor = 'var(--green)';
+    btnElement.style.background = 'var(--accent-emerald)';
+    btnElement.style.borderColor = 'var(--accent-emerald)';
     btnElement.style.color = 'white';
 
     setTimeout(function() {
@@ -617,9 +617,9 @@ function updateCartUI() {
     row.className = 'cart-item';
     row.innerHTML =
       '<div style="flex-grow:1; padding-right:1rem;">' +
-        '<div style="font-weight:700; color:var(--text); font-size:0.95rem;">' + prod.name + '</div>' +
-        '<div style="font-size:0.82rem; color:var(--cyan); margin-top:2px;">' + pack.label + ' · ' + opt.label + '</div>' +
-        '<div style="font-size:0.75rem; color:var(--text-light); margin-top:1px;">' + pieceCount + ' coaster' + (pieceCount !== 1 ? 's' : '') + ' total · $' + opt.price.toFixed(2) + ' CAD each</div>' +
+        '<div style="font-weight:700; color:var(--text-main); font-size:0.95rem;">' + prod.name + '</div>' +
+        '<div style="font-size:0.82rem; color:var(--accent-cyan); margin-top:2px;">' + pack.label + ' · ' + opt.label + '</div>' +
+        '<div style="font-size:0.75rem; color:var(--text-muted); margin-top:1px;">' + pieceCount + ' coaster' + (pieceCount !== 1 ? 's' : '') + ' total · $' + opt.price.toFixed(2) + ' CAD each</div>' +
         '<div class="cart-qty-ctrl">' +
           '<button type="button" class="cart-qty-btn dec-btn" aria-label="Decrease quantity">−</button>' +
           '<span style="font-size:0.88rem; font-weight:700; min-width:20px; text-align:center;">' + qty + '</span>' +
@@ -627,7 +627,7 @@ function updateCartUI() {
         '</div>' +
       '</div>' +
       '<div style="text-align:right;">' +
-        '<div style="font-weight:800; color:var(--green); font-size:1.05rem; margin-bottom:0.5rem;">$' + rowTotal.toFixed(2) + '</div>' +
+        '<div style="font-weight:800; color:var(--accent-emerald); font-size:1.05rem; margin-bottom:0.5rem;">$' + rowTotal.toFixed(2) + '</div>' +
         '<button type="button" class="remove-btn">Remove</button>' +
       '</div>';
 
@@ -641,12 +641,12 @@ function updateCartUI() {
   var totalEl = document.getElementById('cartTotal');
   if (totalEl) {
     totalEl.innerHTML =
-      '<div style="font-size:0.85rem; color:var(--text-light); font-weight:normal; margin-bottom:4px;">Total Coasters: ' + totalPieces + ' piece' + (totalPieces !== 1 ? 's' : '') + '</div>' +
+      '<div style="font-size:0.85rem; color:var(--text-muted); font-weight:normal; margin-bottom:4px;">Total Coasters: ' + totalPieces + ' piece' + (totalPieces !== 1 ? 's' : '') + '</div>' +
       'Estimated Total: $' + total.toFixed(2) + ' CAD';
   }
 
   if (totalItems === 0) {
-    cartDiv.innerHTML = '<p style="color:var(--text-light); margin-bottom:1.5rem; text-align:center; padding:1.5rem 0;">Your request cart is empty. Pick a coaster and add it to start!</p>';
+    cartDiv.innerHTML = '<p style="color:var(--text-muted); margin-bottom:1.5rem; text-align:center; padding:1.5rem 0;">Your request cart is empty. Pick a coaster and add it to start!</p>';
   }
 }
 
@@ -834,7 +834,7 @@ if (orderForm) {
     })
       .then(function(res) {
         if (!res.ok) throw new Error('Network response was not ok');
-        status.style.color = 'var(--green)';
+        status.style.color = 'var(--accent-emerald)';
         status.textContent = 'Order request sent directly to Jonathan! He will review your design and follow up shortly.';
         cart = {};
         saveCart();
@@ -845,7 +845,7 @@ if (orderForm) {
       })
       .catch(function(err) {
         console.error('Submit error:', err);
-        status.style.color = 'var(--red)';
+        status.style.color = '#dc2626';
         status.textContent = 'Error sending request via webhook. Please contact social@thomsfoolery.com directly.';
         btn.disabled = false;
         btn.textContent = 'Retry Order Request';
