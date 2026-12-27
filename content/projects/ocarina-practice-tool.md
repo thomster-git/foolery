@@ -2,10 +2,10 @@
 stage: "teaser"
 type: "project"
 id: ocarina-practice-tool
-title: Ocarina Practice Tool
+title: "Building a Browser-Native Ocarina Pitch Tuner with Web Audio Autocorrelation"
 status: active
 created: 2026-09-21
-summary: Free browser-native 12-hole Alto C ocarina practice suite with an interactive fingering chart, live microphone pitch tuner, and Zelda & Ghibli songbook.
+summary: "Engineering case study: building a browser-native ocarina pitch tuner with Web Audio API autocorrelation, hysteresis smoothing, and data-driven SVG fingering charts."
 tags:
   - web-audio-api
   - javascript
@@ -31,7 +31,7 @@ demo_label: Open the Free 12-Hole Ocarina Practice Suite →
 > **Looking to play right now?** Jump straight into the free **[12-Hole Alto C Ocarina Practice Suite](/tools/ocarina/)**—no account, no downloads, and all microphone audio stays 100% on-device.
 > Quick jumps: **[Interactive 12-Hole Fingering Chart](/tools/ocarina/#chart)** · **[Live Microphone Pitch Tuner](/tools/ocarina/#tuner)** · **[Zelda & Studio Ghibli Songbook](/tools/ocarina/#songs)** · **[Playable Ocarina of Time Melodies](/tools/ocarina/#oot)**.
 
-The **[Ocarina Practice Tool](/tools/ocarina/)** is an interactive web application I built to help players practice the 12-hole Alto C ocarina directly in the browser. Built with vanilla JavaScript, the Web Audio API, and dynamic SVGs, this tool solves the everyday friction points beginner and intermediate players run into—from inconsistent breath-curve intonation to static, hard-to-read fingering diagrams.
+This engineering case study walks through how I built the **[Ocarina Practice Suite](/tools/ocarina/)** in vanilla JavaScript, the Web Audio API, and data-driven SVGs. Instead of shipping static fingering PNGs or sending audio to a backend, the app handles real-time breath-curve pitch detection and cross-fingering diagram rendering completely client-side.
 
 ## Core Features
 

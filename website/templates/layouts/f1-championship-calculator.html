@@ -11,7 +11,8 @@
           "operatingSystem": "Any",
           "offers": {
             "@type": "Offer",
-            "price": "0"
+            "price": "0",
+            "priceCurrency": "USD"
           },
           "description": "Free interactive 2026 Formula 1 Drivers' (WDC) and Constructors' (WCC) Championship calculator and what-if simulator for testing points, magic numbers, clinches, and eliminations."
         }
@@ -882,6 +883,9 @@
     .f1-table tbody td {
         padding-inline: 0.48rem;
     }
+    .f1-num-input {
+        min-height: 40px;
+    }
 }
 </style>
 
@@ -1511,74 +1515,208 @@
     });
 
     // Shareable URL State (defensively guarded for Node VM & browser environments)
+    const DEFAULT_DRIVERS_BY_ID = new Map(DEFAULT_PRESET.drivers.map(d => [d.id, d]));
+    const DEFAULT_CONSTRUCTORS_BY_ID = new Map(DEFAULT_PRESET.constructors.map(c => [c.id, c]));
+
     function getActiveTabKey() {
         const active = tabs.find(btn => btn.getAttribute('aria-selected') === 'true');
         return active ? active.getAttribute('data-tab') : 'wdc';
     }
 
-    function buildF1ShareUrl() {
-        const params = typeof URLSearchParams !== 'undefined' ? new URLSearchParams() : null;
-        if (params) {
-            if (currentRound !== DEFAULT_PRESET.round) {
-                params.set('round', String(currentRound));
-            }
-            const activeTab = getActiveTabKey();
-            if (activeTab && activeTab !== 'wdc') {
-                params.set('tab', activeTab);
-            }
-            if (scenarioCategory && scenarioCategory !== 'wdc') {
-                params.set('cat', scenarioCategory);
-            }
-            if (selectedRivalId) {
-                params.set('rival', selectedRivalId);
-            }
-            const hideWdcEl = document.getElementById('hide-elim-wdc');
-            if (hideWdcEl && hideWdcEl.checked) {
-                params.set('hideWdc', '1');
-            }
-            const hideWccEl = document.getElementById('hide-elim-wcc');
-            if (hideWccEl && hideWccEl.checked) {
-                params.set('hideWcc', '1');
-            }
+    function encodeF1StatePayload(obj) {
+        const json = JSON.stringify(obj);
+        let b64 = '';
+        if (typeof btoa === 'function') {
+            const bin = typeof TextEncoder !== 'undefined'
+                ? Array.from(new TextEncoder().encode(json), b => String.fromCharCode(b)).join('')
+                : unescape(encodeURIComponent(json));
+            b64 = btoa(bin);
+        } else if (typeof Buffer !== 'undefined') {
+            b64 = Buffer.from(json, 'utf8').toString('base64');
         }
-        const qs = params ? params.toString() : '';
+        return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeF1StatePayload(token) {
+        if (!token || typeof token !== 'string') return null;
+        const normalized = token.replace(/-/g, '+').replace(/_/g, '/');
+        const pad = normalized.length % 4 === 0 ? '' : '='.repeat(4 - (normalized.length % 4));
+        const b64 = normalized + pad;
+        let json = '';
+        if (typeof atob === 'function') {
+            const bin = atob(b64);
+            if (typeof TextDecoder !== 'undefined') {
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                json = new TextDecoder().decode(bytes);
+            } else {
+                json = decodeURIComponent(escape(bin));
+            }
+        } else if (typeof Buffer !== 'undefined') {
+            json = Buffer.from(b64, 'base64').toString('utf8');
+        }
+        if (!json) return null;
+        const parsed = JSON.parse(json);
+        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : null;
+    }
+
+    function buildF1ShareUrl() {
+        const payload = {};
+        if (currentRound !== DEFAULT_PRESET.round) {
+            payload.r = currentRound;
+        }
+        const activeTab = getActiveTabKey();
+        if (activeTab && activeTab !== 'wdc') {
+            payload.t = activeTab;
+        }
+        if (scenarioCategory && scenarioCategory !== 'wdc') {
+            payload.c = scenarioCategory;
+        }
+        const activeList = scenarioCategory === 'wcc' ? constructors : drivers;
+        const defaultRivalId = activeList[1] ? activeList[1].id : '';
+        if (selectedRivalId && selectedRivalId !== defaultRivalId) {
+            payload.rv = selectedRivalId;
+        }
+        const hideWdcEl = document.getElementById('hide-elim-wdc');
+        if (hideWdcEl && hideWdcEl.checked) {
+            payload.hw = 1;
+        }
+        const hideWccEl = document.getElementById('hide-elim-wcc');
+        if (hideWccEl && hideWccEl.checked) {
+            payload.hc = 1;
+        }
+
+        const driverDeltas = {};
+        drivers.forEach(d => {
+            const def = DEFAULT_DRIVERS_BY_ID.get(d.id);
+            const pts = Math.max(0, Math.floor(Number(d.points) || 0));
+            const wins = Math.max(0, Math.floor(Number(d.wins) || 0));
+            if (!def || pts !== def.points || wins !== (def.wins || 0)) {
+                driverDeltas[d.id] = [pts, wins];
+            }
+        });
+        if (Object.keys(driverDeltas).length > 0) {
+            payload.d = driverDeltas;
+        }
+
+        const constructorDeltas = {};
+        constructors.forEach(c => {
+            const def = DEFAULT_CONSTRUCTORS_BY_ID.get(c.id);
+            const pts = Math.max(0, Math.floor(Number(c.points) || 0));
+            const wins = Math.max(0, Math.floor(Number(c.wins) || 0));
+            if (!def || pts !== def.points || wins !== (def.wins || 0)) {
+                constructorDeltas[c.id] = [pts, wins];
+            }
+        });
+        if (Object.keys(constructorDeltas).length > 0) {
+            payload.k = constructorDeltas;
+        }
+
         const origin = (typeof window !== 'undefined' && window.location && window.location.origin) ? window.location.origin : '';
         const pathname = (typeof window !== 'undefined' && window.location && window.location.pathname) ? window.location.pathname : '';
-        return origin + pathname + (qs ? '?' + qs : '');
+        if (Object.keys(payload).length === 0) {
+            return origin + pathname;
+        }
+        try {
+            const encoded = encodeF1StatePayload(payload);
+            return origin + pathname + (encoded ? '#s=' + encoded : '');
+        } catch (e) {
+            return origin + pathname;
+        }
+    }
+
+    function applyF1EntryDeltas(list, deltaMap) {
+        if (!deltaMap || typeof deltaMap !== 'object') return;
+        const byId = new Map(list.map(item => [item.id, item]));
+        Object.entries(deltaMap).forEach(([id, tuple]) => {
+            const target = byId.get(id);
+            if (!target || !Array.isArray(tuple) || tuple.length < 1) return;
+            const pts = Number(tuple[0]);
+            const wins = tuple.length > 1 ? Number(tuple[1]) : target.wins;
+            if (Number.isFinite(pts) && pts >= 0) target.points = Math.floor(pts);
+            if (Number.isFinite(wins) && wins >= 0) target.wins = Math.floor(wins);
+        });
     }
 
     function applyF1UrlState() {
         try {
-            if (typeof window === 'undefined' || !window.location || !window.location.search || typeof URLSearchParams === 'undefined') {
+            if (typeof window === 'undefined' || !window.location || typeof URLSearchParams === 'undefined') {
                 return;
             }
-            const params = new URLSearchParams(window.location.search);
-            const roundParam = parseInt(params.get('round') || '', 10);
-            if (!Number.isNaN(roundParam) && roundParam >= 1 && roundParam <= CALENDAR.length + 1) {
-                currentRound = roundParam;
+            const applySimpleParams = (params) => {
+                if (!params) return;
+                const roundParam = parseInt(params.get('round') || '', 10);
+                if (!Number.isNaN(roundParam) && roundParam >= 1 && roundParam <= CALENDAR.length + 1) {
+                    currentRound = roundParam;
+                    roundSelect.value = String(currentRound);
+                }
+                const catParam = params.get('cat');
+                if (catParam === 'wdc' || catParam === 'wcc') {
+                    scenarioCategory = catParam;
+                    const catEl = document.getElementById('scenario-category-select');
+                    if (catEl) catEl.value = scenarioCategory;
+                }
+                const rivalParam = params.get('rival');
+                if (rivalParam) {
+                    selectedRivalId = rivalParam;
+                }
+                const hideWdcEl = document.getElementById('hide-elim-wdc');
+                if (hideWdcEl && params.get('hideWdc') === '1') {
+                    hideWdcEl.checked = true;
+                }
+                const hideWccEl = document.getElementById('hide-elim-wcc');
+                if (hideWccEl && params.get('hideWcc') === '1') {
+                    hideWccEl.checked = true;
+                }
+                const tabParam = params.get('tab');
+                if (tabParam) {
+                    const targetTab = tabs.find(btn => btn.getAttribute('data-tab') === tabParam);
+                    if (targetTab) activateTab(targetTab, false);
+                }
+            };
+
+            // 1. Backward-compatible query string hydration (?round=...&tab=...&cat=...&rival=...)
+            if (window.location.search) {
+                applySimpleParams(new URLSearchParams(window.location.search));
+            }
+
+            // 2. Hash state hydration (#s=<base64url> or #round=...&s=...)
+            const rawHash = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
+            if (!rawHash) return;
+            const hashParams = new URLSearchParams(rawHash);
+            applySimpleParams(hashParams);
+
+            const token = hashParams.get('s');
+            if (!token) return;
+            const state = decodeF1StatePayload(token);
+            if (!state) return;
+
+            const rVal = parseInt(state.r, 10);
+            if (!Number.isNaN(rVal) && rVal >= 1 && rVal <= CALENDAR.length + 1) {
+                currentRound = rVal;
                 roundSelect.value = String(currentRound);
             }
-            const catParam = params.get('cat');
-            if (catParam === 'wdc' || catParam === 'wcc') {
-                scenarioCategory = catParam;
+            if (state.d) applyF1EntryDeltas(drivers, state.d);
+            if (state.k) applyF1EntryDeltas(constructors, state.k);
+
+            if (state.c === 'wdc' || state.c === 'wcc') {
+                scenarioCategory = state.c;
                 const catEl = document.getElementById('scenario-category-select');
                 if (catEl) catEl.value = scenarioCategory;
             }
-            const rivalParam = params.get('rival');
-            if (rivalParam) {
-                selectedRivalId = rivalParam;
+            if (typeof state.rv === 'string' && state.rv) {
+                selectedRivalId = state.rv;
             }
             const hideWdcEl = document.getElementById('hide-elim-wdc');
-            if (hideWdcEl && params.get('hideWdc') === '1') {
+            if (hideWdcEl && (state.hw === 1 || state.hw === true)) {
                 hideWdcEl.checked = true;
             }
             const hideWccEl = document.getElementById('hide-elim-wcc');
-            if (hideWccEl && params.get('hideWcc') === '1') {
+            if (hideWccEl && (state.hc === 1 || state.hc === true)) {
                 hideWccEl.checked = true;
             }
-            const tabParam = params.get('tab');
-            if (tabParam) {
-                const targetTab = tabs.find(btn => btn.getAttribute('data-tab') === tabParam);
+            if (typeof state.t === 'string' && state.t) {
+                const targetTab = tabs.find(btn => btn.getAttribute('data-tab') === state.t);
                 if (targetTab) activateTab(targetTab, false);
             }
         } catch (e) {}
@@ -1621,6 +1759,26 @@
             setTimeout(() => {
                 shareLinkBtn.textContent = origText;
             }, 2000);
+        });
+    }
+
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('hashchange', () => {
+            currentRound = DEFAULT_PRESET.round;
+            roundSelect.value = String(currentRound);
+            drivers = structuredClone(DEFAULT_PRESET.drivers);
+            constructors = structuredClone(DEFAULT_PRESET.constructors);
+            scenarioCategory = 'wdc';
+            selectedRivalId = '';
+            const catEl = document.getElementById('scenario-category-select');
+            if (catEl) catEl.value = 'wdc';
+            const hideWdcEl = document.getElementById('hide-elim-wdc');
+            if (hideWdcEl) hideWdcEl.checked = false;
+            const hideWccEl = document.getElementById('hide-elim-wcc');
+            if (hideWccEl) hideWccEl.checked = false;
+            if (tabs[0]) activateTab(tabs[0], false);
+            applyF1UrlState();
+            updateAllViews();
         });
     }
 

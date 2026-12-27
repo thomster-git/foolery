@@ -44,6 +44,10 @@ export default class Exporter {
                     const indexFile = path.join(this.outputDirectory, `${name}s.txt`);
                     await fs.writeFile(indexFile, value.index);
                 }
+                if (value.fullText || value.index) {
+                    const fullFile = path.join(this.outputDirectory, `${name}s-full.txt`);
+                    await fs.writeFile(fullFile, value.fullText || value.text);
+                }
                 continue;
             }
 

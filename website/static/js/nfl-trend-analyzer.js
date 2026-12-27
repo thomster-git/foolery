@@ -1029,6 +1029,39 @@ document.addEventListener('DOMContentLoaded', async () => {
         const highlightId = teamSelect.value;
         const highlightId2 = teamSelect2.value;
 
+        function getChartThemeTokens() {
+            let textColor = '#4E4940';
+            let titleColor = '#292621';
+            let gridColor = '#DCD4C4';
+            let fontFamily = "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+            let isDark = false;
+            try {
+                if (typeof document !== 'undefined' && document.documentElement) {
+                    isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                    if (typeof getComputedStyle === 'function') {
+                        const cs = getComputedStyle(document.documentElement);
+                        const muted = (cs.getPropertyValue('--text-muted') || '').trim();
+                        const main = (cs.getPropertyValue('--text-main') || '').trim();
+                        const border = (cs.getPropertyValue('--border-color') || '').trim();
+                        const font = (cs.getPropertyValue('--font-sans') || '').trim();
+                        if (muted) textColor = muted;
+                        if (main) titleColor = main;
+                        if (border) gridColor = border;
+                        if (font) fontFamily = font;
+                    }
+                }
+            } catch (e) {}
+            return {
+                textColor,
+                titleColor,
+                gridColor,
+                dimLineColor: isDark ? 'rgba(181, 173, 160, 0.28)' : 'rgba(99, 93, 82, 0.28)',
+                fontFamily
+            };
+        }
+
+        const chartTheme = getChartThemeTokens();
+
         let datasets = [];
         allTeamsData.forEach(team => {
             let include = false;
@@ -1039,7 +1072,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             if (include) {
                 let isHighlighted = (highlightId === 'none' && highlightId2 === 'none') || highlightId == team.id || highlightId2 == team.id;
-                let color = isHighlighted ? team.color : '#333333';
+                let color = isHighlighted ? team.color : chartTheme.dimLineColor;
                 let borderWidth = isHighlighted ? 3 : 1;
                 let zIndex = isHighlighted ? 10 : 1;
                 
@@ -1071,8 +1104,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             chartInstance.destroy();
         }
 
-        Chart.defaults.color = '#888';
-        Chart.defaults.font.family = 'Inter, sans-serif';
+        Chart.defaults.color = chartTheme.textColor;
+        Chart.defaults.font.family = chartTheme.fontFamily;
 
         const selectedOption = metricSelect.options[metricSelect.selectedIndex];
         const baseMetricLabel = selectedOption ? selectedOption.text : metricVal;
@@ -1118,14 +1151,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                 scales: {
                     x: {
                         type: 'linear',
-                        title: { display: true, text: 'Games Played' },
-                        grid: { color: '#333' },
+                        title: { display: true, text: 'Games Played', color: chartTheme.titleColor },
+                        grid: { color: chartTheme.gridColor },
                         min: 0,
-                        ticks: { stepSize: 1 }
+                        ticks: { stepSize: 1, color: chartTheme.textColor }
                     },
                     y: {
-                        title: { display: true, text: yAxisLabel },
-                        grid: { color: '#333' },
+                        title: { display: true, text: yAxisLabel, color: chartTheme.titleColor },
+                        grid: { color: chartTheme.gridColor },
+                        ticks: { color: chartTheme.textColor },
                         suggestedMin: (metricVal === 'winPct' || metricVal === 'pythagorean') ? 0 : undefined,
                         suggestedMax: (metricVal === 'winPct' || metricVal === 'pythagorean') ? 100 : undefined
                     }
@@ -1960,20 +1994,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // 1. Render Scoreboard Banner
         matchupScoreboard.innerHTML = `
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.82rem; color: var(--text-muted); border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.65rem;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.82rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 0.65rem;">
                 <span><strong>Model Weighting:</strong> ${pred.meta.weightingLabel}</span>
                 <span>${venueBadge}</span>
                 <span><strong>NFL Avg Scoring Env:</strong> ${pred.meta.leagueAvgPPG.toFixed(1)} PPG</span>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.25rem; align-items: center; text-align: center; margin-bottom: 1.35rem;">
+            <div class="nfl-scoreboard-grid">
                 <!-- Team 1 Column -->
-                <div style="padding: 0.85rem; border-radius: var(--radius-md); background: rgba(255,255,255,0.02); border-left: 4px solid ${p1.color}; text-align: left;">
+                <div class="nfl-scoreboard-team-card nfl-scoreboard-team-card--t1" style="border-left: 4px solid ${p1.color};">
                     <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">${venueMode === 'away' ? '🏠 Home Team' : '✈️ Away Team'} &bull; ${p1.divisionId}</div>
-                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin: 0.15rem 0;">${p1.name}</div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-bright); margin: 0.15rem 0;">${p1.name}</div>
                     <div style="font-size: 0.84rem; color: var(--text-muted);">Record: <strong>${p1.summary.recordStr}</strong> &bull; Last 4: <strong>${p1.summary.recentRecordStr}</strong></div>
-                    <div style="margin-top: 0.65rem; display: flex; align-items: baseline; gap: 0.6rem;">
-                        <span style="font-size: 2.65rem; font-weight: 900; line-height: 1; color: ${winnerIs1 ? '#10b981' : 'var(--text-main)'};">${p1.predictedScore}</span>
+                    <div class="nfl-scoreboard-score-row" style="margin-top: 0.65rem; display: flex; align-items: baseline; gap: 0.6rem;">
+                        <span style="font-size: 2.65rem; font-weight: 900; line-height: 1; color: ${winnerIs1 ? 'var(--accent-emerald)' : 'var(--text-bright)'};">${p1.predictedScore}</span>
                         <span style="font-size: 0.84rem; color: var(--text-muted);">(Raw: ${p1.rawScore.toFixed(1)} pts)</span>
                     </div>
                 </div>
@@ -1981,34 +2015,34 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <!-- Center Matchup Line / Spread / O-U -->
                 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.5rem 0.9rem;">
                     <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-cyan);">Projected Line</div>
-                    <div style="background: rgba(6, 182, 212, 0.15); border: 1px solid var(--accent-cyan); color: var(--text-main); font-weight: 800; font-size: 1.05rem; padding: 0.35rem 0.85rem; border-radius: 999px; white-space: nowrap;">
+                    <div style="background: rgba(6, 182, 212, 0.12); border: 1px solid var(--accent-cyan); color: var(--text-bright); font-weight: 800; font-size: 1.05rem; padding: 0.35rem 0.85rem; border-radius: 999px; white-space: nowrap;">
                         ${spreadDisplay}
                     </div>
                     <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">
-                        Total O/U: <strong style="color: var(--text-main);">${pred.meta.projectedTotal.toFixed(1)}</strong>
+                        Total O/U: <strong style="color: var(--text-bright);">${pred.meta.projectedTotal.toFixed(1)}</strong>
                     </div>
                 </div>
 
                 <!-- Team 2 Column -->
-                <div style="padding: 0.85rem; border-radius: var(--radius-md); background: rgba(255,255,255,0.02); border-right: 4px solid ${p2.color}; text-align: right;">
+                <div class="nfl-scoreboard-team-card nfl-scoreboard-team-card--t2" style="--team-accent: ${p2.color}; border-right: 4px solid ${p2.color};">
                     <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">${venueMode === 'home' ? '🏠 Home Team' : venueMode === 'away' ? '✈️ Away Team' : '⚖️ Neutral'} &bull; ${p2.divisionId}</div>
-                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin: 0.15rem 0;">${p2.name}</div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-bright); margin: 0.15rem 0;">${p2.name}</div>
                     <div style="font-size: 0.84rem; color: var(--text-muted);">Record: <strong>${p2.summary.recordStr}</strong> &bull; Last 4: <strong>${p2.summary.recentRecordStr}</strong></div>
-                    <div style="margin-top: 0.65rem; display: flex; align-items: baseline; justify-content: flex-end; gap: 0.6rem;">
+                    <div class="nfl-scoreboard-score-row" style="margin-top: 0.65rem; display: flex; align-items: baseline; gap: 0.6rem;">
                         <span style="font-size: 0.84rem; color: var(--text-muted);">(Raw: ${p2.rawScore.toFixed(1)} pts)</span>
-                        <span style="font-size: 2.65rem; font-weight: 900; line-height: 1; color: ${!winnerIs1 ? '#10b981' : 'var(--text-main)'};">${p2.predictedScore}</span>
+                        <span style="font-size: 2.65rem; font-weight: 900; line-height: 1; color: ${!winnerIs1 ? 'var(--accent-emerald)' : 'var(--text-bright)'};">${p2.predictedScore}</span>
                     </div>
                 </div>
             </div>
 
             <!-- Win Probability Bar -->
             <div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; margin-bottom: 0.35rem;">
-                    <span style="color: var(--text-main);">${short1} Win Prob: ${p1.winProb.toFixed(1)}%</span>
+                <div class="nfl-scoreboard-prob-row">
+                    <span style="color: var(--text-bright);">${short1} Win Prob: ${p1.winProb.toFixed(1)}%</span>
                     <span style="color: var(--text-muted); font-weight: 600;">Implied Margin: ${formatSigned(pred.meta.rawMargin1, 1)} pts</span>
-                    <span style="color: var(--text-main);">${short2} Win Prob: ${p2.winProb.toFixed(1)}%</span>
+                    <span style="color: var(--text-bright);">${short2} Win Prob: ${p2.winProb.toFixed(1)}%</span>
                 </div>
-                <div style="width: 100%; height: 12px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; display: flex;">
+                <div style="width: 100%; height: 12px; background: var(--border-color); border-radius: 999px; overflow: hidden; display: flex;">
                     <div style="width: ${p1.winProb.toFixed(1)}%; background: ${p1.color}; height: 100%; transition: width 0.3s ease;"></div>
                     <div style="width: ${p2.winProb.toFixed(1)}%; background: ${p2.color}; height: 100%; transition: width 0.3s ease;"></div>
                 </div>

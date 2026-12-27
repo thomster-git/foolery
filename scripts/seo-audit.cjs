@@ -214,12 +214,40 @@ for (const f of html) {
     return tag ? getAttr(tag, 'href') : null;
   };
 
-  // Validate all JSON-LD blocks on every HTML file
+  // Validate all JSON-LD blocks on every HTML file (including Offer priceCurrency requirement)
+  const validateJsonLdOffers = (node, pageUrl) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      for (const item of node) validateJsonLdOffers(item, pageUrl);
+      return;
+    }
+    const types = Array.isArray(node['@type'])
+      ? node['@type']
+      : (node['@type'] ? [node['@type']] : []);
+    if (types.includes('Offer')) {
+      const hasPrice =
+        Object.prototype.hasOwnProperty.call(node, 'price') &&
+        node.price !== null &&
+        node.price !== undefined &&
+        String(node.price).trim() !== '';
+      const hasCurrency =
+        typeof node.priceCurrency === 'string' &&
+        node.priceCurrency.trim().length > 0;
+      if (hasPrice && !hasCurrency) {
+        bad(`JSON-LD Offer with price missing priceCurrency: ${pageUrl}`);
+      }
+    }
+    for (const val of Object.values(node)) {
+      if (val && typeof val === 'object') validateJsonLdOffers(val, pageUrl);
+    }
+  };
+
   for (const m of t.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     if (/type\s*=\s*["']?application\/ld\+json/i.test(m[1])) {
       ld++;
       try {
-        JSON.parse(m[2]);
+        const parsedLd = JSON.parse(m[2]);
+        validateJsonLdOffers(parsedLd, u);
       } catch (e) {
         bad(`bad JSON-LD: ${u}: ${e.message}`);
       }

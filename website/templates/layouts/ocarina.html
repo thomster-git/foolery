@@ -12,7 +12,8 @@
       "operatingSystem": "Any",
       "offers": {
         "@type": "Offer",
-        "price": "0"
+        "price": "0",
+        "priceCurrency": "USD"
       },
       "description": "Interactive ocarina fingering chart, live microphone tuner, and Zelda songbook for 12-hole Alto C ocarinas."
     }
@@ -43,7 +44,7 @@
     </div>
 
     <div class="ocarina-header-block ocarina-site-chrome" style="text-align: center; margin-bottom: 2.5rem;">
-      <h1 style="font-size: 2.5rem; color: var(--accent-cyan); margin-bottom: 0.5rem;">🎵 Ocarina Practice Hub</h1>
+      <h1 style="font-size: clamp(1.85rem, 4vw, 2.5rem); color: var(--accent-cyan); margin-bottom: 0.5rem;">12-Hole Alto C Ocarina Tuner, Fingering Chart &amp; Songbook</h1>
       <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1rem;">Ocarina tuner and fingering chart</p>
     </div>
 
@@ -57,7 +58,7 @@
     </div>
 
     <!-- Tabs -->
-    <div class="oc-tab-bar ocarina-site-chrome" style="display: flex; gap: 0; margin-bottom: 0; border-bottom: 2px solid var(--border-color);">
+    <div class="oc-tab-bar ocarina-site-chrome" style="display: flex; gap: 0; margin-bottom: 0; border-bottom: 2px solid var(--border-color); overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch;">
       <button class="oc-tab active" data-tab="chart" onclick="switchTab('chart')">📊 Finger Chart</button>
       <button class="oc-tab" data-tab="tuner" onclick="switchTab('tuner')">🎙️ Live Tuner</button>
       <button class="oc-tab" data-tab="songs" onclick="switchTab('songs')">📖 Songbook</button>
@@ -146,29 +147,8 @@
 
       <!-- Note reference table -->
       <div style="margin-top: 2.5rem;">
-        <h3 style="color: var(--text-main); margin-bottom: 1rem; text-align: center;">C Major Reference Notes</h3>
+        <h3 style="color: var(--text-main); margin-bottom: 1rem; text-align: center;">C Major Reference Notes (Alto C: C5–F6)</h3>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 100px), 1fr)); gap: 0.5rem; max-width: 600px; margin: 0 auto;">
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
-            <div style="font-weight: 700; color: var(--accent-cyan);">C4</div><div style="color: var(--text-muted);">261.6 Hz</div>
-          </div>
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
-            <div style="font-weight: 700; color: var(--accent-cyan);">D4</div><div style="color: var(--text-muted);">293.7 Hz</div>
-          </div>
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
-            <div style="font-weight: 700; color: var(--accent-cyan);">E4</div><div style="color: var(--text-muted);">329.6 Hz</div>
-          </div>
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
-            <div style="font-weight: 700; color: var(--accent-cyan);">F4</div><div style="color: var(--text-muted);">349.2 Hz</div>
-          </div>
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
-            <div style="font-weight: 700; color: var(--accent-cyan);">G4</div><div style="color: var(--text-muted);">392.0 Hz</div>
-          </div>
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
-            <div style="font-weight: 700; color: var(--accent-cyan);">A4</div><div style="color: var(--text-muted);">440.0 Hz</div>
-          </div>
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
-            <div style="font-weight: 700; color: var(--accent-cyan);">B4</div><div style="color: var(--text-muted);">493.9 Hz</div>
-          </div>
           <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
             <div style="font-weight: 700; color: var(--accent-cyan);">C5</div><div style="color: var(--text-muted);">523.3 Hz</div>
           </div>
@@ -180,6 +160,27 @@
           </div>
           <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
             <div style="font-weight: 700; color: var(--accent-cyan);">F5</div><div style="color: var(--text-muted);">698.5 Hz</div>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
+            <div style="font-weight: 700; color: var(--accent-cyan);">G5</div><div style="color: var(--text-muted);">784.0 Hz</div>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
+            <div style="font-weight: 700; color: var(--accent-cyan);">A5</div><div style="color: var(--text-muted);">880.0 Hz</div>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
+            <div style="font-weight: 700; color: var(--accent-cyan);">B5</div><div style="color: var(--text-muted);">987.8 Hz</div>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
+            <div style="font-weight: 700; color: var(--accent-cyan);">C6</div><div style="color: var(--text-muted);">1046.5 Hz</div>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
+            <div style="font-weight: 700; color: var(--accent-cyan);">D6</div><div style="color: var(--text-muted);">1174.7 Hz</div>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
+            <div style="font-weight: 700; color: var(--accent-cyan);">E6</div><div style="color: var(--text-muted);">1318.5 Hz</div>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.85rem;">
+            <div style="font-weight: 700; color: var(--accent-cyan);">F6</div><div style="color: var(--text-muted);">1396.9 Hz</div>
           </div>
         </div>
       </div>
@@ -387,7 +388,7 @@
       </div>
 
       <!-- Recommended Hardware / Instrument Spotlight -->
-      <section class="ocarina-hardware-card ocarina-site-chrome" style="margin: 3.5rem auto 1rem auto; max-width: 800px; background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.85)); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem; box-shadow: 0 8px 24px -4px rgba(0,0,0,0.25);">
+      <section class="ocarina-hardware-card ocarina-site-chrome" style="margin: 3.5rem auto 1rem auto; max-width: 800px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-card);">
         <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--accent-cyan); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">
           <span>🎶</span> Tested Instrument Recommendation
         </div>
@@ -395,10 +396,10 @@
           OcarinaWind 12-Hole Alto C (Blue Ice-Crack)
         </h3>
         <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
-          When building this practice tool and programming the Web Audio pitch detection algorithms, I tested multiple instruments. 90% of decorative Zelda ocarinas on the internet are unplayable ceramic novelties with muffled breath curves and screechy high notes. The <strong>OcarinaWind 12-Hole Alto C</strong> is the exact instrument I play on stream and used to calibrate this practice suite.
+          When building this practice tool and programming the Web Audio pitch detection algorithms, I tested multiple instruments. 90% of decorative Zelda ocarinas on the internet are unplayable ceramic novelties with muffled breath curves and screechy high notes. The <strong>OcarinaWind 12-Hole Alto C</strong> is the exact instrument I <a href="/live/" style="color: var(--accent-cyan); text-decoration: underline;">play on stream</a> and used to calibrate this practice suite.
         </p>
         
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; background: rgba(15, 23, 42, 0.6); padding: 1rem; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.05);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; background: var(--bg-main); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
           <div>
             <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-dim); font-weight: 700;">Pitch Range</div>
             <div style="font-size: 0.95rem; color: var(--text-bright); font-family: var(--font-mono); font-weight: 600;">A4 – F6 (21 Chromatic Notes)</div>
@@ -414,7 +415,7 @@
         </div>
 
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
-          <a href="https://www.amazon.ca/dp/B00T0HVIY6" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent-cyan); color: #000; padding: 0.75rem 1.5rem; border-radius: 9999px; text-decoration: none; font-weight: 800; font-size: 0.95rem; transition: var(--transition-fast); box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);">
+          <a href="https://www.amazon.ca/dp/B00T0HVIY6" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent-cyan); color: #fff; padding: 0.75rem 1.5rem; border-radius: 9999px; text-decoration: none; font-weight: 800; font-size: 0.95rem; transition: var(--transition-fast); box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);">
             <span>🛒</span> View on Amazon Canada &rarr;
           </a>
           <span style="font-size: 0.8rem; color: var(--text-dim); font-style: italic;">
@@ -424,7 +425,7 @@
       </section>
 
       <!-- Static Crawlable Reference: All 13 Ocarina of Time Songs & 12-Hole Alto C Notes -->
-      <section class="ocarina-static-reference ocarina-site-chrome" style="text-align: left; max-width: 800px; margin: 2.5rem auto 1rem auto; background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem;">
+      <section class="ocarina-static-reference ocarina-site-chrome" style="text-align: left; max-width: 800px; margin: 2.5rem auto 1rem auto; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem;">
         <h2 style="font-size: 1.5rem; color: var(--accent-cyan); margin: 0 0 0.75rem 0;">Ocarina of Time Complete 12-Hole Alto C Note &amp; N64 Button Reference</h2>
         <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem;">
           In <em>The Legend of Zelda: Ocarina of Time</em>, the N64 controller maps five core concert pitches on a 12-Hole Alto C Ocarina: <strong>A Button = D5</strong>, <strong>C-Down (▼) = F5</strong>, <strong>C-Right (▶) = A5</strong>, <strong>C-Left (◀) = B5</strong>, and <strong>C-Up (▲) = D6</strong>. Click any melody tab above to view interactive 12-hole SVG fingering diagrams, hear Web Audio playback, or practice with live microphone pitch detection:
@@ -439,18 +440,18 @@
               </tr>
             </thead>
             <tbody style="font-family: var(--font-mono, monospace);">
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Zelda's Lullaby</td><td style="padding: 0.45rem;">◀ ▲ ▶ · ◀ ▲ ▶</td><td style="padding: 0.45rem;">B5 D6 A5 · B5 D6 A5 (Full: + B5 D6 A6 G6 D6 C6 B5 A5)</td></tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Epona's Song</td><td style="padding: 0.45rem;">▲ ◀ ▶ · ▲ ◀ ▶</td><td style="padding: 0.45rem;">D6 B5 A5 · D6 B5 A5 · D6 B5 A5 B5 A5</td></tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Saria's Song (Lost Woods)</td><td style="padding: 0.45rem;">▼ ▶ ◀ · ▼ ▶ ◀</td><td style="padding: 0.45rem;">F5 A5 B5 (×2) · F5 A5 B5 E6 D6 · B5 C6 B5 G5 E5</td></tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Sun's Song</td><td style="padding: 0.45rem;">▶ ▼ ▲ · ▶ ▼ ▲</td><td style="padding: 0.45rem;">A5 F5 D6 · A5 F5 D6</td></tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Song of Time</td><td style="padding: 0.45rem;">▶ A ▼ · ▶ A ▼</td><td style="padding: 0.45rem;">A5 D5 F5 · A5 D5 F5 · A5 C6 B5 G5 F5 G5 A5 D5 C5 E5 D5</td></tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Song of Storms</td><td style="padding: 0.45rem;">A ▼ ▲ · A ▼ ▲</td><td style="padding: 0.45rem;">D5 F5 D6 · D5 F5 D6 · E6 F6 E6 F6 E6 C6 A5</td></tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Minuet of Forest</td><td style="padding: 0.45rem;">A ▲ ◀ ▶ ◀ ▶</td><td style="padding: 0.45rem;">D5 D6 B5 A5 B5 A5</td></tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Bolero of Fire</td><td style="padding: 0.45rem;">▼ A ▼ A ▶ ▼ ▶ ▼</td><td style="padding: 0.45rem;">F5 D5 F5 D5 A5 F5 A5 F5</td></tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Serenade of Water</td><td style="padding: 0.45rem;">A ▼ ▶ ▶ ◀</td><td style="padding: 0.45rem;">D5 F5 A5 A5 B5</td></tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Requiem of Spirit</td><td style="padding: 0.45rem;">A ▼ A ▶ ▼ A</td><td style="padding: 0.45rem;">D5 F5 D5 A5 F5 D5</td></tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Nocturne of Shadow</td><td style="padding: 0.45rem;">◀ ▶ ▶ A ◀ ▶ ▼</td><td style="padding: 0.45rem;">B5 A5 A5 D5 B5 A5 F5</td></tr>
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Prelude of Light</td><td style="padding: 0.45rem;">▲ ▶ ▲ ▶ ◀ ▲</td><td style="padding: 0.45rem;">D6 A5 D6 A5 B5 D6</td></tr>
+              <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Zelda's Lullaby</td><td style="padding: 0.45rem;">◀ ▲ ▶ · ◀ ▲ ▶</td><td style="padding: 0.45rem;">B5 D6 A5 · B5 D6 A5 (Full: + B5 D6 A6 G6 D6 C6 B5 A5)</td></tr>
+              <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Epona's Song</td><td style="padding: 0.45rem;">▲ ◀ ▶ · ▲ ◀ ▶</td><td style="padding: 0.45rem;">D6 B5 A5 · D6 B5 A5 · D6 B5 A5 B5 A5</td></tr>
+              <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Saria's Song (Lost Woods)</td><td style="padding: 0.45rem;">▼ ▶ ◀ · ▼ ▶ ◀</td><td style="padding: 0.45rem;">F5 A5 B5 (×2) · F5 A5 B5 E6 D6 · B5 C6 B5 G5 E5</td></tr>
+              <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Sun's Song</td><td style="padding: 0.45rem;">▶ ▼ ▲ · ▶ ▼ ▲</td><td style="padding: 0.45rem;">A5 F5 D6 · A5 F5 D6</td></tr>
+              <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Song of Time</td><td style="padding: 0.45rem;">▶ A ▼ · ▶ A ▼</td><td style="padding: 0.45rem;">A5 D5 F5 · A5 D5 F5 · A5 C6 B5 G5 F5 G5 A5 D5 C5 E5 D5</td></tr>
+              <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Song of Storms</td><td style="padding: 0.45rem;">A ▼ ▲ · A ▼ ▲</td><td style="padding: 0.45rem;">D5 F5 D6 · D5 F5 D6 · E6 F6 E6 F6 E6 C6 A5</td></tr>
+              <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Minuet of Forest</td><td style="padding: 0.45rem;">A ▲ ◀ ▶ ◀ ▶</td><td style="padding: 0.45rem;">D5 D6 B5 A5 B5 A5</td></tr>
+              <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Bolero of Fire</td><td style="padding: 0.45rem;">▼ A ▼ A ▶ ▼ ▶ ▼</td><td style="padding: 0.45rem;">F5 D5 F5 D5 A5 F5 A5 F5</td></tr>
+              <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Serenade of Water</td><td style="padding: 0.45rem;">A ▼ ▶ ▶ ◀</td><td style="padding: 0.45rem;">D5 F5 A5 A5 B5</td></tr>
+              <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Requiem of Spirit</td><td style="padding: 0.45rem;">A ▼ A ▶ ▼ A</td><td style="padding: 0.45rem;">D5 F5 D5 A5 F5 D5</td></tr>
+              <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Nocturne of Shadow</td><td style="padding: 0.45rem;">◀ ▶ ▶ A ◀ ▶ ▼</td><td style="padding: 0.45rem;">B5 A5 A5 D5 B5 A5 F5</td></tr>
+              <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Prelude of Light</td><td style="padding: 0.45rem;">▲ ▶ ▲ ▶ ◀ ▲</td><td style="padding: 0.45rem;">D6 A5 D6 A5 B5 D6</td></tr>
               <tr><td style="padding: 0.45rem; font-family: inherit; font-weight: 600;">Song of Healing (Majora's Mask)</td><td style="padding: 0.45rem;">◀ ▶ ▼ · ◀ ▶ ▼</td><td style="padding: 0.45rem;">B5 A5 F5 · B5 A5 F5 · B5 A5 E5 D5 E5</td></tr>
             </tbody>
           </table>
@@ -469,27 +470,27 @@
 
         <h3 style="font-size: 1.15rem; color: var(--text-main); margin: 0 0 0.85rem 0;">Frequently Asked Questions</h3>
         <div class="oc-faq-list" style="display: flex; flex-direction: column; gap: 0.65rem;">
-          <details class="oc-faq-item" style="background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
+          <details class="oc-faq-item" style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
             <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.95rem;">What note range does a standard 12-hole Alto C ocarina cover?</summary>
             <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0.65rem 0 0 0;">A standard 12-hole Alto C ocarina covers 21 chromatic notes spanning A4 to F6 (about an octave and a sixth). Covering all 10 main tone holes plays C5, while adding the right and left sub-holes extends the range down to B4, A#4, and A4. All sharps and flats across the range are playable using standard cross-fingerings or sub-hole combinations.</p>
           </details>
 
-          <details class="oc-faq-item" style="background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
+          <details class="oc-faq-item" style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
             <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.95rem;">How does the built-in microphone tuner work, and is audio uploaded anywhere?</summary>
             <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0.65rem 0 0 0;">The online ocarina tuner runs 100% client-side in your browser using the Web Audio API and real-time autocorrelation pitch detection to measure your fundamental frequency in Hz and cent deviation. Zero audio is ever recorded, stored, or uploaded to any server—everything stays strictly local on your device.</p>
           </details>
 
-          <details class="oc-faq-item" style="background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
+          <details class="oc-faq-item" style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
             <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.95rem;">Why do high notes on an ocarina go flat or sharp?</summary>
             <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0.65rem 0 0 0;">Ocarinas follow a rising breath curve: low notes require gentle air pressure, while high notes (D6, E6, and F6) require significantly stronger, focused airspeed to stay in tune. If high notes sound airy or flat, increase breath support and use the acute-bend technique—tilting the ocarina slightly down toward your chest—to stabilize airflow and lock the pitch onto center.</p>
           </details>
 
-          <details class="oc-faq-item" style="background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
+          <details class="oc-faq-item" style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
             <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.95rem;">How do Legend of Zelda: Ocarina of Time C-button songs map to a 12-hole Alto C ocarina?</summary>
             <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0.65rem 0 0 0;">In Ocarina of Time, the five N64 ocarina inputs map directly to five concert pitches on a 12-hole Alto C ocarina: A = D5, C-Down = F5, C-Right = A5, C-Left = B5, and C-Up = D6. You can play all 12 Ocarina of Time warp and utility melodies (plus Song of Healing) using the OoT Melodies tab above.</p>
           </details>
 
-          <details class="oc-faq-item" style="background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
+          <details class="oc-faq-item" style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
             <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.95rem;">Can I use the transparent OBS overlay mode for Twitch or YouTube streams?</summary>
             <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0.65rem 0 0 0;">Yes. Open the OoT Melodies tab and launch the popout overlay (or add ?popout=oot&amp;bg=transparent to the URL) inside an OBS Browser Source. It strips away site navigation and renders a clean, transparent N64 controller and live note display ready for Twitch or YouTube streams.</p>
           </details>
@@ -570,6 +571,15 @@
 <div class="ocarina-suggestions-wrapper ocarina-site-chrome">{{suggestions-cta}}</div>
 
 <style>
+  .oc-tab-bar {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .oc-tab-bar::-webkit-scrollbar {
+    display: none;
+  }
   .oc-tab {
     background: none;
     border: none;
@@ -581,6 +591,8 @@
     cursor: pointer;
     transition: color 0.2s, border-color 0.2s;
     font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .oc-tab.active {
     color: var(--accent-cyan);
@@ -959,7 +971,7 @@
   #oot-display .note-name {
     font-size: var(--oot-note-font);
     font-weight: 800;
-    color: #fff;
+    color: var(--text-bright);
     background: rgba(6, 182, 212, 0.18);
     border: 1.5px solid var(--accent-cyan);
     border-radius: 8px;
@@ -1047,6 +1059,13 @@
      ============================================================ */
   .n64-controller-wrapper {
     background: linear-gradient(145deg, #182234, #0b1120);
+    color: #E5DFD3;
+    --text-main: #E5DFD3;
+    --text-bright: #F4F0E8;
+    --text-muted: #B5ADA0;
+    --text-dim: #9C9486;
+    --accent-cyan: #38bdf8;
+    --border-color: rgba(148, 163, 184, 0.32);
     border: 1px solid rgba(56, 189, 248, 0.25);
     border-radius: var(--radius-lg);
     padding: 1.5rem;
@@ -1326,6 +1345,10 @@
     align-items: center;
     gap: 0.75rem;
     background: rgba(15, 23, 42, 0.85);
+    color: #E5DFD3;
+    --text-main: #E5DFD3;
+    --text-muted: #B5ADA0;
+    --text-dim: #9C9486;
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 0.6rem 1rem;
@@ -1441,7 +1464,7 @@
     filter: brightness(1.1);
   }
   .oot-copy-url-btn {
-    background: rgba(15, 23, 42, 0.6);
+    background: var(--bg-card);
     color: var(--accent-cyan);
     border: 1px solid rgba(6, 182, 212, 0.4);
     font-weight: 600;
@@ -1474,6 +1497,11 @@
     flex-wrap: wrap;
     gap: 0.75rem 1.25rem;
     background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+    color: #E5DFD3;
+    --text-main: #E5DFD3;
+    --text-bright: #F4F0E8;
+    --text-muted: #B5ADA0;
+    --text-dim: #9C9486;
     border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 10px;
     padding: 0.6rem 1rem;
@@ -1733,6 +1761,11 @@
   }
   html.oot-popout-active[data-overlay-bg="transparent"] #oot-display {
     background: rgba(11, 15, 25, 0.85) !important;
+    color: #E5DFD3;
+    --text-main: #E5DFD3;
+    --text-bright: #F4F0E8;
+    --text-muted: #B5ADA0;
+    --text-dim: #9C9486;
     backdrop-filter: blur(16px) !important;
     border: 1px solid rgba(56, 189, 248, 0.4) !important;
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6) !important;
@@ -1748,6 +1781,11 @@
   html.oot-popout-active[data-overlay-bg="green"] .oot-overlay-hud,
   html.oot-popout-active[data-overlay-bg="green"] .n64-controller-wrapper {
     background: #0b1120 !important;
+    color: #E5DFD3;
+    --text-main: #E5DFD3;
+    --text-bright: #F4F0E8;
+    --text-muted: #B5ADA0;
+    --text-dim: #9C9486;
     box-shadow: none !important;
   }
 
@@ -1789,7 +1827,7 @@
 const FINGERINGS = [
   { note: 'A4',  holes: [1,1,1,1, 1,1,1,1, 1,1], thumbs: [1,1], label: 'A (Lowest)' },
   { note: 'Bb4', holes: [1,1,1,1, 1,1,1,1, 1,0], thumbs: [1,1], label: 'A# or Bb' },
-  { note: 'B4',  holes: [1,1,1,1, 1,1,1,0, 0,1], thumbs: [1,1], label: 'B' },
+  { note: 'B4',  holes: [1,1,1,1, 1,1,1,1, 0,1], thumbs: [1,1], label: 'B' },
   { note: 'C5',  holes: [1,1,1,1, 1,1,1,1, 0,0], thumbs: [1,1], label: 'C' },
   { note: 'C#5', holes: [1,1,1,1, 1,1,1,0, 0,1], thumbs: [1,1], label: 'C# or Db' },
   { note: 'D5',  holes: [1,1,1,1, 1,1,1,0, 0,0], thumbs: [1,1], label: 'D' },

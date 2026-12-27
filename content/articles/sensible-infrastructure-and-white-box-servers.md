@@ -58,6 +58,8 @@ For a site with roughly 60 endpoints and 8 core virtual machines, the quote made
 
 MSPs quote what their vendor partnerships incentivize them to sell: branded hardware boxes, tiered licensing packs, and recurring management contracts. I turned down the quote and asked for a week to spec an alternative in-house.
 
+<!-- more -->
+
 ---
 
 ## From Custom PCs to a 4U Chassis

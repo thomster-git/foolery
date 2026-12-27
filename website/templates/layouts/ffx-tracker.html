@@ -205,7 +205,7 @@
         </div>
 
         <div class="tracker-header" style="margin-bottom: 2rem;">
-            <h1 style="font-size: 3rem; color: var(--accent-cyan); margin-bottom: 1rem;">FFX 100% Completion Tracker</h1>
+            <h1 style="font-size: clamp(1.85rem, 4.5vw, 2.75rem); color: var(--accent-cyan); margin-bottom: 1rem;">FFX 100% Completion Tracker</h1>
             <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 1rem;">Your comprehensive checklist for achieving true 100% completion and the Platinum Trophy in Final Fantasy X.</p>
             <button class="share-btn" data-title="FFX 100% Tracker" data-text="I'm tracking my FFX 100% completion using Project Atlas." data-url="https://thomsfoolery.com/tools/ffx-tracker/" style="display: inline-block; padding: 0.4rem 0.8rem; font-size: 0.85rem; font-family: monospace; background: rgba(168, 85, 247, 0.1); color: var(--accent-purple); border: 1px solid var(--accent-purple); border-radius: 4px; cursor: pointer; transition: all 0.2s; margin-right: 0.5rem;" onmouseover="this.style.background='var(--accent-purple)'; this.style.color='white';" onmouseout="this.style.background='rgba(168, 85, 247, 0.1)'; this.style.color='var(--accent-purple)';">[ 🔗 Share Tool ]</button>
             <button onclick="window.print()" style="display: inline-block; padding: 0.4rem 0.8rem; font-size: 0.85rem; font-family: monospace; background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); border-radius: 4px; text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.background='var(--accent-cyan)'; this.style.color='white';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-cyan)';">[ 🖨️ Save Checklist as PDF ]</button>
@@ -220,6 +220,10 @@
                 <div style="text-align: right;">
                     <button id="reset-btn" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); padding: 0.5rem 1rem; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s;">Reset Progress</button>
                 </div>
+            </div>
+            <div style="margin-top: 0.85rem; padding: 0.65rem 1rem; background: var(--bg-card); border: 1px solid var(--border-color); border-left: 3px solid var(--accent-cyan); border-radius: var(--radius-md); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; font-size: 0.9rem; color: var(--text-muted);">
+                <span>Actively verifying every step live on stream</span>
+                <a href="/live/" style="color: var(--accent-cyan); font-weight: 700; text-decoration: none; white-space: nowrap;">Watch /live/ &rarr;</a>
             </div>
         </div>
 
@@ -277,10 +281,10 @@
 
 <h3>3. S.S. Liki & Kilika</h3>
 <ul>
-  <li class="task-item"><label for="ffx-check-19"><input type="checkbox" id="ffx-check-19" class="ffx-checkbox"> <span class="task-text"><strong>S.S. Liki:</strong> Go below deck into the Engine Room (past the chocobo) to pick up <strong>[ ] Al Bhed Primer Vol. III</strong> on the floor.</span></label></li>
+  <li class="task-item"><label for="ffx-check-19"><input type="checkbox" id="ffx-check-19" class="ffx-checkbox"> <span class="task-text"><strong>S.S. Liki:</strong> Go below deck into the Engine Room (past the chocobo) to pick up <strong>Al Bhed Primer Vol. III</strong> on the floor.</span></label></li>
   <li class="task-item"><label for="ffx-check-liki-1"><input type="checkbox" id="ffx-check-liki-1" class="ffx-checkbox"> <span class="task-text"><strong>Free Items:</strong> Kick the suitcase in O'aka's cabin repeatedly for up to 20 Potions, and lend O'aka some Gil to help him out.</span></label></li>
   <li class="task-item"><label for="ffx-check-20"><input type="checkbox" id="ffx-check-20" class="ffx-checkbox"> <span class="task-text">Defeat Sin and Sinspawn Echuilles.</span></label></li>
-  <li class="task-item"><label for="ffx-check-21"><input type="checkbox" id="ffx-check-21" class="ffx-checkbox"> <span class="task-text"><strong>Kilika Port:</strong> Enter the tavern/bar to pick up <strong>[ ] Al Bhed Primer Vol. IV</strong> on the counter.</span></label></li>
+  <li class="task-item"><label for="ffx-check-21"><input type="checkbox" id="ffx-check-21" class="ffx-checkbox"> <span class="task-text"><strong>Kilika Port:</strong> Enter the tavern/bar to pick up <strong>Al Bhed Primer Vol. IV</strong> on the counter.</span></label></li>
   <li class="task-item"><label for="ffx-check-kilika-1"><input type="checkbox" id="ffx-check-kilika-1" class="ffx-checkbox"> <span class="task-text"><strong>Free Items:</strong> Rescue the little girl trapped in the collapsed tavern ruins, then speak to her family later to receive a Red Armlet.</span></label></li>
   <li class="task-item"><label for="ffx-check-22"><input type="checkbox" id="ffx-check-22" class="ffx-checkbox"> <span class="task-text"><strong>Kilika Woods:</strong> Defeat Lord Ochu (or come back later) and Sinspawn Geneaux.</span></label></li>
   <li class="task-item"><label for="ffx-check-kilika-lancet-1"><input type="checkbox" id="ffx-check-kilika-lancet-1" class="ffx-checkbox"> <span class="task-text"><em>Lancet:</em> Kimahri can Lancet <strong>Seed Cannon</strong> from Ragora.</span></label></li>
@@ -307,21 +311,21 @@
 <h3>5. Mi'ihen Highroad</h3>
 <ul>
   <li class="task-item"><label for="ffx-check-29"><input type="checkbox" id="ffx-check-29" class="ffx-checkbox"> <span class="task-text">Recruit <strong>Ropp</strong> at Rin's Travel Agency (one of the best defenders in the game).</span></label></li>
-  <li class="task-item"><label for="ffx-check-30"><input type="checkbox" id="ffx-check-30" class="ffx-checkbox"> <span class="task-text"><strong>Rin's Travel Agency:</strong> Speak with Rin inside to receive <strong>[ ] Al Bhed Primer Vol. VIII</strong>.</span></label></li>
-  <li class="task-item"><label for="ffx-check-31"><input type="checkbox" id="ffx-check-31" class="ffx-checkbox"> <span class="task-text"><strong>Mi'ihen Highroad - Newroad North:</strong> Pick up <strong>[ ] Al Bhed Primer Vol. IX</strong> on the path.</span></label></li>
+  <li class="task-item"><label for="ffx-check-30"><input type="checkbox" id="ffx-check-30" class="ffx-checkbox"> <span class="task-text"><strong>Rin's Travel Agency:</strong> Speak with Rin inside to receive <strong>Al Bhed Primer Vol. VIII</strong>.</span></label></li>
+  <li class="task-item"><label for="ffx-check-31"><input type="checkbox" id="ffx-check-31" class="ffx-checkbox"> <span class="task-text"><strong>Mi'ihen Highroad - Newroad North:</strong> Pick up <strong>Al Bhed Primer Vol. IX</strong> on the path.</span></label></li>
   <li class="task-item"><label for="ffx-check-miihen-1"><input type="checkbox" id="ffx-check-miihen-1" class="ffx-checkbox"> <span class="task-text"><strong>Free Items:</strong> Make sure to speak to all the traveling NPCs walking along the Highroad. They give you free weapons and armor (Hunter's Spear, Ice Brand, Red Ring, etc.).</span></label></li>
   <li class="task-item"><label for="ffx-check-32"><input type="checkbox" id="ffx-check-32" class="ffx-checkbox"> <span class="task-text">Defeat <strong>Chocobo Eater</strong> by pushing it off the cliff to get 2x Lv. 1 Key Spheres and free chocobo rides.</span></label></li>
-  <li class="task-item"><label for="ffx-check-33"><input type="checkbox" id="ffx-check-33" class="ffx-checkbox"> <span class="task-text"><strong>Mi'ihen Highroad - Oldroad South:</strong> Ride a chocobo to the southernmost dead-end of the Old Road to open the chest with the <strong>[ ] Mars / Saturn Crest</strong> (Auron's Celestial Crest).</span></label></li>
+  <li class="task-item"><label for="ffx-check-33"><input type="checkbox" id="ffx-check-33" class="ffx-checkbox"> <span class="task-text"><strong>Mi'ihen Highroad - Oldroad South:</strong> Ride a chocobo to the southernmost dead-end of the Old Road to open the chest with the <strong>Mars / Saturn Crest</strong> (Auron's Celestial Crest).</span></label></li>
   <li class="task-item"><label for="ffx-check-34"><input type="checkbox" id="ffx-check-34" class="ffx-checkbox"> <span class="task-text"><em>Lancet:</em> Kimahri can learn <strong>Fire Breath</strong> (Dual Horn) and <strong>Self-Destruct</strong> (Bomb).</span></label></li>
 </ul>
 
 <h3>6. Mushroom Rock Road & Djose</h3>
 <ul>
-  <li class="task-item"><label for="ffx-check-35"><input type="checkbox" id="ffx-check-35" class="ffx-checkbox"> <span class="task-text"><strong>Mushroom Rock Precipice:</strong> Before taking the elevator up to the command center, grab <strong>[ ] Al Bhed Primer Vol. X</strong> tucked in an alcove.</span></label></li>
+  <li class="task-item"><label for="ffx-check-35"><input type="checkbox" id="ffx-check-35" class="ffx-checkbox"> <span class="task-text"><strong>Mushroom Rock Precipice:</strong> Before taking the elevator up to the command center, grab <strong>Al Bhed Primer Vol. X</strong> tucked in an alcove.</span></label></li>
   <li class="task-item"><label for="ffx-check-36"><input type="checkbox" id="ffx-check-36" class="ffx-checkbox"> <span class="task-text">Talk to Gatta and Luzzu (your dialogue choices decide who survives Operation Mi'ihen).</span></label></li>
   <li class="task-item"><label for="ffx-check-37"><input type="checkbox" id="ffx-check-37" class="ffx-checkbox"> <span class="task-text">Defeat Sinspawn Gui.</span></label></li>
   <li class="task-item"><label for="ffx-check-mush-1"><input type="checkbox" id="ffx-check-mush-1" class="ffx-checkbox"> <span class="task-text"><strong>Free Items:</strong> Speak to the Crusaders along the path leading up to the command center to receive a Tough Bangle, Serene Bracer, and Mega-Potion.</span></label></li>
-  <li class="task-item"><label for="ffx-check-38"><input type="checkbox" id="ffx-check-38" class="ffx-checkbox"> <span class="task-text"><strong>Djose Highroad:</strong> Pick up <strong>[ ] Al Bhed Primer Vol. XI</strong> along the main path behind a boulder.</span></label></li>
+  <li class="task-item"><label for="ffx-check-38"><input type="checkbox" id="ffx-check-38" class="ffx-checkbox"> <span class="task-text"><strong>Djose Highroad:</strong> Pick up <strong>Al Bhed Primer Vol. XI</strong> along the main path behind a boulder.</span></label></li>
   <li class="task-item"><label for="ffx-check-39"><input type="checkbox" id="ffx-check-39" class="ffx-checkbox"> <span class="task-text"><em>Lancet:</em> Kimahri can learn <strong>Stone Breath</strong> (Basilisk).</span></label></li>
   <li class="task-item"><label for="ffx-check-40"><input type="checkbox" id="ffx-check-40" class="ffx-checkbox"> <span class="task-text"><strong>Djose Cloister of Trials:</strong> Complete the trial.</span></label></li>
   <li class="task-item"><label for="ffx-check-djose-trials-1"><input type="checkbox" id="ffx-check-djose-trials-1" class="ffx-checkbox"> <span class="task-text">Solve the puzzle using the Destruction Sphere.</span></label></li>
@@ -330,7 +334,7 @@
 
 <h3>7. Moonflow & Guadosalam</h3>
 <ul>
-  <li class="task-item"><label for="ffx-check-41"><input type="checkbox" id="ffx-check-41" class="ffx-checkbox"> <span class="task-text"><strong>Moonflow North Wharf:</strong> Pick up <strong>[ ] Al Bhed Primer Vol. XII</strong> on the ground near the ramp.</span></label></li>
+  <li class="task-item"><label for="ffx-check-41"><input type="checkbox" id="ffx-check-41" class="ffx-checkbox"> <span class="task-text"><strong>Moonflow North Wharf:</strong> Pick up <strong>Al Bhed Primer Vol. XII</strong> on the ground near the ramp.</span></label></li>
   <li class="task-item"><label for="ffx-check-42"><input type="checkbox" id="ffx-check-42" class="ffx-checkbox"> <span class="task-text">Ride the Shoopuf; defeat Extractor to rescue Rikku (Rikku joins the party).</span></label></li>
   <li class="task-item"><label for="ffx-check-43"><input type="checkbox" id="ffx-check-43" class="ffx-checkbox"> <span class="task-text"><strong>Guadosalam:</strong> Enter the house on the far left to find <strong>Al Bhed Primer Vol. XIII</strong>.</span></label></li>
   <li class="task-item"><label for="ffx-check-guado-farplane-1"><input type="checkbox" id="ffx-check-guado-farplane-1" class="ffx-checkbox"> <span class="task-text"><strong>Farplane:</strong> After Seymour leaves Guadosalam, return to the Farplane to open the chest on the left containing the <strong>Venus / Mars Crest</strong> (Lulu's Celestial Crest).</span></label></li>
@@ -338,13 +342,13 @@
 
 <h3>8. Thunder Plains & Macalania Woods</h3>
 <ul>
-  <li class="task-item"><label for="ffx-check-44"><input type="checkbox" id="ffx-check-44" class="ffx-checkbox"> <span class="task-text"><strong>Thunder Plains Agency:</strong> Speak with Rin and choose "Okay" / "Pretty good" when asked about your Al Bhed study to receive <strong>[ ] Al Bhed Primer Vol. XIV</strong>.</span></label></li>
+  <li class="task-item"><label for="ffx-check-44"><input type="checkbox" id="ffx-check-44" class="ffx-checkbox"> <span class="task-text"><strong>Thunder Plains Agency:</strong> Speak with Rin and choose "Okay" / "Pretty good" when asked about your Al Bhed study to receive <strong>Al Bhed Primer Vol. XIV</strong>.</span></label></li>
   <li class="task-item"><label for="ffx-check-45"><input type="checkbox" id="ffx-check-45" class="ffx-checkbox"> <span class="task-text">Pray at 3 glowing Qactuar stones with <code>[Square]</code> (required to unlock Kimahri's Spirit Lance weapon).</span></label></li>
   <li class="task-item"><label for="ffx-check-46"><input type="checkbox" id="ffx-check-46" class="ffx-checkbox"> <span class="task-text"><em>Lancet:</em> Kimahri can learn <strong>Aqua Breath</strong> (Chimera) and <strong>Thrust Kick</strong> (YKT-63 machina in Bevelle / Thunder Plains).</span></label></li>
-  <li class="task-item"><label for="ffx-check-47"><input type="checkbox" id="ffx-check-47" class="ffx-checkbox"> <span class="task-text"><strong>Macalania Woods - Lake Road:</strong> Pick up <strong>[ ] Al Bhed Primer Vol. XV</strong> near the Save Sphere.</span></label></li>
-  <li class="task-item"><label for="ffx-check-48"><input type="checkbox" id="ffx-check-48" class="ffx-checkbox"> <span class="task-text"><strong>Macalania Travel Agency:</strong> Grab <strong>[ ] Al Bhed Primer Vol. XVI</strong> sitting on the ground outside the agency.</span></label></li>
+  <li class="task-item"><label for="ffx-check-47"><input type="checkbox" id="ffx-check-47" class="ffx-checkbox"> <span class="task-text"><strong>Macalania Woods - Lake Road:</strong> Pick up <strong>Al Bhed Primer Vol. XV</strong> near the Save Sphere.</span></label></li>
+  <li class="task-item"><label for="ffx-check-48"><input type="checkbox" id="ffx-check-48" class="ffx-checkbox"> <span class="task-text"><strong>Macalania Travel Agency:</strong> Grab <strong>Al Bhed Primer Vol. XVI</strong> sitting on the ground outside the agency.</span></label></li>
   <li class="task-item"><label for="ffx-check-mac-1"><input type="checkbox" id="ffx-check-mac-1" class="ffx-checkbox"> <span class="task-text"><strong>Free Items:</strong> Speak to Tromell repeatedly before fighting Seymour to receive several free items.</span></label></li>
-  <li class="task-item"><label for="ffx-check-49"><input type="checkbox" id="ffx-check-49" class="ffx-checkbox"> <span class="task-text">Defeat <strong>Spherimorph</strong> in Macalania Woods to automatically receive <strong>[ ] Jecht Sphere #1</strong>.</span></label></li>
+  <li class="task-item"><label for="ffx-check-49"><input type="checkbox" id="ffx-check-49" class="ffx-checkbox"> <span class="task-text">Defeat <strong>Spherimorph</strong> in Macalania Woods to automatically receive <strong>Jecht Sphere #1</strong>.</span></label></li>
 </ul>
 
 <blockquote>💡 <strong>OPTIONAL BACKTRACK WINDOW (Pre-Dark Aeon Safety):</strong>  </blockquote>
@@ -365,9 +369,9 @@
 <h3>9. Sanubia Desert (Bikanel Island)</h3>
 <ul>
   <li class="task-item"><label for="ffx-check-52"><input type="checkbox" id="ffx-check-52" class="ffx-checkbox"> <span class="task-text">Rejoin separated party members in the desert.</span></label></li>
-  <li class="task-item"><label for="ffx-check-53"><input type="checkbox" id="ffx-check-53" class="ffx-checkbox"> <span class="task-text"><strong>Sanubia Desert - Central:</strong> Pick up <strong>[ ] Al Bhed Primer Vol. XVII</strong> in the ruins.</span></label></li>
-  <li class="task-item"><label for="ffx-check-54"><input type="checkbox" id="ffx-check-54" class="ffx-checkbox"> <span class="task-text"><strong>Sanubia Desert - Central (North):</strong> Pick up <strong>[ ] Al Bhed Primer Vol. XVIII</strong> near the signpost.</span></label></li>
-  <li class="task-item"><label for="ffx-check-55"><input type="checkbox" id="ffx-check-55" class="ffx-checkbox"> <span class="task-text">Open the chest in the western desert pit to find the <strong>[ ] Mercury / Venus Crest</strong> (Rikku's Celestial Crest).</span></label></li>
+  <li class="task-item"><label for="ffx-check-53"><input type="checkbox" id="ffx-check-53" class="ffx-checkbox"> <span class="task-text"><strong>Sanubia Desert - Central:</strong> Pick up <strong>Al Bhed Primer Vol. XVII</strong> in the ruins.</span></label></li>
+  <li class="task-item"><label for="ffx-check-54"><input type="checkbox" id="ffx-check-54" class="ffx-checkbox"> <span class="task-text"><strong>Sanubia Desert - Central (North):</strong> Pick up <strong>Al Bhed Primer Vol. XVIII</strong> near the signpost.</span></label></li>
+  <li class="task-item"><label for="ffx-check-55"><input type="checkbox" id="ffx-check-55" class="ffx-checkbox"> <span class="task-text">Open the chest in the western desert pit to find the <strong>Mercury / Venus Crest</strong> (Rikku's Celestial Crest).</span></label></li>
 </ul>
 
 <h3>10. Al Bhed Home (🔴 STRICTLY MISSABLE ZONE)</h3>
@@ -375,9 +379,9 @@
     <strong>🔴 Permanent Missables:</strong> Once you evacuate Home, you <strong>can never return</strong>. You must grab Primers XIX, XX, and XXI right now.
   </div>
 <ul>
-  <li class="task-item"><label for="ffx-check-56"><input type="checkbox" id="ffx-check-56" class="ffx-checkbox"> <span class="task-text"><strong>[ ] Al Bhed Primer Vol. XIX:</strong> Pick up near the Save Sphere in the entrance area.</span></label></li>
-  <li class="task-item"><label for="ffx-check-57"><input type="checkbox" id="ffx-check-57" class="ffx-checkbox"> <span class="task-text"><strong>[ ] Al Bhed Primer Vol. XX:</strong> Enter the Living Quarters (first door on the right) and pick it up on the desk before leaving.</span></label></li>
-  <li class="task-item"><label for="ffx-check-58"><input type="checkbox" id="ffx-check-58" class="ffx-checkbox"> <span class="task-text"><strong>[ ] Al Bhed Primer Vol. XXI:</strong> Pick up on the floor in the main hallway corridor.</span></label></li>
+  <li class="task-item"><label for="ffx-check-56"><input type="checkbox" id="ffx-check-56" class="ffx-checkbox"> <span class="task-text"><strong>Al Bhed Primer Vol. XIX:</strong> Pick up near the Save Sphere in the entrance area.</span></label></li>
+  <li class="task-item"><label for="ffx-check-57"><input type="checkbox" id="ffx-check-57" class="ffx-checkbox"> <span class="task-text"><strong>Al Bhed Primer Vol. XX:</strong> Enter the Living Quarters (first door on the right) and pick it up on the desk before leaving.</span></label></li>
+  <li class="task-item"><label for="ffx-check-58"><input type="checkbox" id="ffx-check-58" class="ffx-checkbox"> <span class="task-text"><strong>Al Bhed Primer Vol. XXI:</strong> Pick up on the floor in the main hallway corridor.</span></label></li>
   <li class="task-item"><label for="ffx-check-59"><input type="checkbox" id="ffx-check-59" class="ffx-checkbox"> <span class="task-text">Board the Airship Fahrenheit; defeat Evrae.</span></label></li>
 </ul>
 
@@ -386,7 +390,7 @@
     <strong>🔴 Permanent Missables:</strong> You only have one chance to grab Primer XXII on the priests' passage, and the Destruction Sphere in the Cloister of Trials is required but impossible to skip if you open the chest.
   </div>
 <ul>
-  <li class="task-item"><label for="ffx-check-60"><input type="checkbox" id="ffx-check-60" class="ffx-checkbox"> <span class="task-text"><strong>[ ] Al Bhed Primer Vol. XXII:</strong> Immediately after the wedding scene on the highbridge, pick this up on the floor in the <strong>Priests' Passage</strong> <em>before</em> stepping onto the elevator to the Cloister of Trials!</span></label></li>
+  <li class="task-item"><label for="ffx-check-60"><input type="checkbox" id="ffx-check-60" class="ffx-checkbox"> <span class="task-text"><strong>Al Bhed Primer Vol. XXII:</strong> Immediately after the wedding scene on the highbridge, pick this up on the floor in the <strong>Priests' Passage</strong> <em>before</em> stepping onto the elevator to the Cloister of Trials!</span></label></li>
   <li class="task-item"><label for="ffx-check-61"><input type="checkbox" id="ffx-check-61" class="ffx-checkbox"> <span class="task-text"><strong>Bevelle Cloister of Trials:</strong> Navigate the sliding glyph platforms.</span></label></li>
   <li class="task-item"><label for="ffx-check-bevelle-trials-1"><input type="checkbox" id="ffx-check-bevelle-trials-1" class="ffx-checkbox"> <span class="task-text">Open the mandatory Destruction Sphere chest containing the <strong>HP Sphere</strong> <em>(Required for Anima)</em>.</span></label></li>
   <li class="task-item"><label for="ffx-check-bevelle-trials-2"><input type="checkbox" id="ffx-check-bevelle-trials-2" class="ffx-checkbox"> <span class="task-text"><em>(Optional but recommended)</em> Open the optional chest containing Kimahri's <strong>Knight Lance</strong>.</span></label></li>
@@ -397,35 +401,34 @@
   <div class="critical-warning" style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
     <strong>🔴 Permanent Missables:</strong> You <strong>must</strong> buy the Magic Counter Buckler from the hovercraft merchant on your <em>very first entry</em> to the Calm Lands. Also recruit Blitzball Player Durren in the gorge before progressing past Mt. Gagazet.
   </div>
-  <li class="task-item"><label for="ffx-check-calm-1"><input type="checkbox" id="ffx-check-calm-1" class="ffx-checkbox"> <span class="task-text"><strong>Chests:</strong> Check the perimeter of the Calm Lands to find chests containing Farplane Winds and other valuable items.</span></label></li>
 <ul>
-  <li class="task-item"><label for="ffx-check-63"><input type="checkbox" id="ffx-check-63" class="ffx-checkbox"> <span class="task-text"><strong>[ ] Magic Counter Buckler (Missable):</strong> Immediately talk to the merchant on the hovercraft upon first entering the Calm Lands and purchase this shield.</span></label></li>
-  <li class="task-item"><label for="ffx-check-64"><input type="checkbox" id="ffx-check-64" class="ffx-checkbox"> <span class="task-text"><strong>[ ] Al Bhed Primer Vol. XXIII:</strong> Pick up in the northwest section of the Calm Lands.</span></label></li>
+  <li class="task-item"><label for="ffx-check-calm-1"><input type="checkbox" id="ffx-check-calm-1" class="ffx-checkbox"> <span class="task-text"><strong>Chests:</strong> Check the perimeter of the Calm Lands to find chests containing Farplane Winds and other valuable items.</span></label></li>
+  <li class="task-item"><label for="ffx-check-63"><input type="checkbox" id="ffx-check-63" class="ffx-checkbox"> <span class="task-text"><strong>Magic Counter Buckler (Missable):</strong> Immediately talk to the merchant on the hovercraft upon first entering the Calm Lands and purchase this shield.</span></label></li>
+  <li class="task-item"><label for="ffx-check-64"><input type="checkbox" id="ffx-check-64" class="ffx-checkbox"> <span class="task-text"><strong>Al Bhed Primer Vol. XXIII:</strong> Pick up in the northwest section of the Calm Lands.</span></label></li>
   <li class="task-item"><label for="ffx-check-65"><input type="checkbox" id="ffx-check-65" class="ffx-checkbox"> <span class="task-text"><strong>Monster Arena:</strong> Visit the Arena in the east, buy capture weapons, and begin catching 1 of each fiend in the Calm Lands.</span></label></li>
-  <li class="task-item"><label for="ffx-check-66"><input type="checkbox" id="ffx-check-66" class="ffx-checkbox"> <span class="task-text"><strong>Chocobo Training:</strong> Complete all 4 training mini-games (Wobbly, Dodger, Hyper Dodger, Catcher Chocobo). Getting a 0:00.0 time on Catcher Chocobo awards the <strong>[ ] Sun Sigil</strong>.</span></label></li>
+  <li class="task-item"><label for="ffx-check-66"><input type="checkbox" id="ffx-check-66" class="ffx-checkbox"> <span class="task-text"><strong>Chocobo Training:</strong> Complete all 4 training mini-games (Wobbly, Dodger, Hyper Dodger, Catcher Chocobo). Getting a 0:00.0 time on Catcher Chocobo awards the <strong>Sun Sigil</strong>.</span></label></li>
   <li class="task-item"><label for="ffx-check-67"><input type="checkbox" id="ffx-check-67" class="ffx-checkbox"> <span class="task-text"><strong>Remiem Temple:</strong> Pick up <strong>Al Bhed Primer Vol. XXIV</strong> on the ground near the chocobo pen.</span></label></li>
   <li class="task-item"><label for="ffx-check-remiem-chocobo-1"><input type="checkbox" id="ffx-check-remiem-chocobo-1" class="ffx-checkbox"> <span class="task-text">Win the Remiem Chocobo Race to obtain the <strong>Cloudy Mirror</strong>.</span></label></li>
   <li class="task-item"><label for="ffx-check-68"><input type="checkbox" id="ffx-check-68" class="ffx-checkbox"> <span class="task-text"><strong>Cavern of the Stolen Fayth:</strong> Pick up <strong>Al Bhed Primer Vol. XXV</strong> in the deep cave branch.</span></label></li>
   <li class="task-item"><label for="ffx-check-yojimbo-defeat"><input type="checkbox" id="ffx-check-yojimbo-defeat" class="ffx-checkbox"> <span class="task-text">Defeat Lady Ginnem's Yojimbo.</span></label></li>
   <li class="task-item"><label for="ffx-check-yojimbo-recruit"><input type="checkbox" id="ffx-check-yojimbo-recruit" class="ffx-checkbox"> <span class="task-text"><strong>Recruit Yojimbo:</strong> Select the dialogue option <em>"To defeat, with the most powerful of enemies"</em> and negotiate his fee (~190,000 - 250,000 Gil).</span></label></li>
   <li class="task-item"><label for="ffx-check-rusty-sword-1"><input type="checkbox" id="ffx-check-rusty-sword-1" class="ffx-checkbox"> <span class="task-text">Pick up the <strong>Rusty Sword</strong> embedded in the ground outside the cave entrance.</span></label></li>
-  <li class="task-item"><label for="ffx-check-69"><input type="checkbox" id="ffx-check-69" class="ffx-checkbox"> <span class="task-text"><strong>[ ] Durren (Missable Blitzball Player):</strong> Speak to Durren near the gorge pool by the Sunken Cave to recruit him if desired before progressing past Mt. Gagazet.</span></label></li>
+  <li class="task-item"><label for="ffx-check-69"><input type="checkbox" id="ffx-check-69" class="ffx-checkbox"> <span class="task-text"><strong>Durren (Missable Blitzball Player):</strong> Speak to Durren near the gorge pool by the Sunken Cave to recruit him if desired before progressing past Mt. Gagazet.</span></label></li>
 </ul>
 
 <h3>13. Mt. Gagazet (🔴 CRITICAL NPC)</h3>
   <div class="critical-warning" style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
     <strong>🔴 Permanent Missable:</strong> You <strong>must</strong> speak to Wantz on the mountain path during your first ascent. If you skip talking to him, he will never appear in Macalania Woods later to sell empty 4-slot gear.
   </div>
-  <li class="task-item"><label for="ffx-check-gagazet-1"><input type="checkbox" id="ffx-check-gagazet-1" class="ffx-checkbox"> <span class="task-text"><strong>Chests:</strong> Open the chests on the mountain trail to find a Defending Bracer and an HP Sphere.</span></label></li>
 <ul>
-  
+  <li class="task-item"><label for="ffx-check-gagazet-1"><input type="checkbox" id="ffx-check-gagazet-1" class="ffx-checkbox"> <span class="task-text"><strong>Chests:</strong> Open the chests on the mountain trail to find a Defending Bracer and an HP Sphere.</span></label></li>
   <li class="task-item"><label for="ffx-check-71"><input type="checkbox" id="ffx-check-71" class="ffx-checkbox"> <span class="task-text"><strong>Biran & Yenke Ronso Boss Fight:</strong> Kimahri can Lancet almost all of his Ronso Rages here:</span></label></li>
   <li class="task-item"><label for="ffx-check-rage-doom"><input type="checkbox" id="ffx-check-rage-doom" class="ffx-checkbox"> <span class="task-text">Lancet <strong>Doom</strong> from Biran or Yenke.</span></label></li>
   <li class="task-item"><label for="ffx-check-rage-whitewind"><input type="checkbox" id="ffx-check-rage-whitewind" class="ffx-checkbox"> <span class="task-text">Lancet <strong>White Wind</strong> (wait for Yenke to cast it first).</span></label></li>
   <li class="task-item"><label for="ffx-check-rage-mightyguard"><input type="checkbox" id="ffx-check-rage-mightyguard" class="ffx-checkbox"> <span class="task-text">Lancet <strong>Mighty Guard</strong> (wait for Biran to cast it first).</span></label></li>
   <li class="task-item"><label for="ffx-check-rage-other"><input type="checkbox" id="ffx-check-rage-other" class="ffx-checkbox"> <span class="task-text"><em>Also available:</em> Fire Breath, Aqua Breath, Stone Breath, Self-Destruct, Thrust Kick, Seed Cannon.</span></label></li>
   <li class="task-item"><label for="ffx-check-72"><input type="checkbox" id="ffx-check-72" class="ffx-checkbox"> <span class="task-text">Defeat <strong>Seymour Flux</strong>.</span></label></li>
-  <li class="task-item"><label for="ffx-check-73"><input type="checkbox" id="ffx-check-73" class="ffx-checkbox"> <span class="task-text">Open the hidden chest between the pillars along the trail to obtain the <strong>[ ] Saturn / Jupiter Crest</strong> (Kimahri's Celestial Crest).</span></label></li>
+  <li class="task-item"><label for="ffx-check-73"><input type="checkbox" id="ffx-check-73" class="ffx-checkbox"> <span class="task-text">Open the hidden chest between the pillars along the trail to obtain the <strong>Saturn / Jupiter Crest</strong> (Kimahri's Celestial Crest).</span></label></li>
   <li class="task-item"><label for="ffx-check-74"><input type="checkbox" id="ffx-check-74" class="ffx-checkbox"> <span class="task-text">Gagazet Mountain Cave: Complete Wakka and Rikku's swimming trials.</span></label></li>
   <li class="task-item"><label for="ffx-check-75"><input type="checkbox" id="ffx-check-75" class="ffx-checkbox"> <span class="task-text">Defeat Sanctuary Keeper.</span></label></li>
 </ul>
@@ -435,7 +438,7 @@
   <li class="task-item"><label for="ffx-check-76"><input type="checkbox" id="ffx-check-76" class="ffx-checkbox"> <span class="task-text">Solve the Zanarkand Cloister of Trials puzzle (step on floor tetris shapes in both rooms).</span></label></li>
   <li class="task-item"><label for="ffx-check-77"><input type="checkbox" id="ffx-check-77" class="ffx-checkbox"> <span class="task-text">Defeat Spectral Keeper.</span></label></li>
   <li class="task-item"><label for="ffx-check-78"><input type="checkbox" id="ffx-check-78" class="ffx-checkbox"> <span class="task-text">Defeat <strong>Lady Yunalesca</strong>.</span></label></li>
-  <li class="task-item"><label for="ffx-check-79"><input type="checkbox" id="ffx-check-79" class="ffx-checkbox"> <span class="task-text"><strong>[ ] Sun Crest (CRITICAL):</strong> Do <strong>NOT</strong> leave the arena! Walk down the staircase at the back of the chamber. The chest will materialize at the top. Open it to receive the <strong>Sun Crest</strong> for Tidus.</span></label></li>
+  <li class="task-item"><label for="ffx-check-79"><input type="checkbox" id="ffx-check-79" class="ffx-checkbox"> <span class="task-text"><strong>Sun Crest (CRITICAL):</strong> Do <strong>NOT</strong> leave the arena! Walk down the staircase at the back of the chamber. The chest will materialize at the top. Open it to receive the <strong>Sun Crest</strong> for Tidus.</span></label></li>
   <div class="critical-warning" style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
     <strong>⚠️ Dark Bahamut Blockade:</strong> If you leave the Zanarkand Dome without grabbing the Sun Crest, Dark Bahamut will guard the arena upon your return.
   </div>
@@ -449,18 +452,31 @@
 <p>Once you have control of the Airship, visit the Highbridge in Bevelle to view the scene with Maester Mika. This permanently unlocks all world travel and activates Wantz in Macalania Woods.</p>
 
 <h3>1. Airship Passwords & Secret Coordinates</h3>
-Enter these exact coordinates and passwords in the Airship navigation console:
+<p>Enter these exact coordinates and passwords in the Airship navigation console:</p>
 
-<p>#### Passwords (Input on Nav Map)<br><ul><br>  <li class="task-item"><label for="ffx-check-81"><input type="checkbox" id="ffx-check-81" class="ffx-checkbox"> <span class="task-text"><code>GODHAND</code> -> Unlocks Mushroom Rock Ravine (Chest containing Rikku's Celestial Weapon: <strong>Godhand</strong>).</span></label></li><br>  <li class="task-item"><label for="ffx-check-82"><input type="checkbox" id="ffx-check-82" class="ffx-checkbox"> <span class="task-text"><code>VICTORIOUS</code> -> Unlocks Besaid Ruins 1 (Chest containing Rikku's <strong>Victorious</strong> armor).</span></label></li><br>  <li class="task-item"><label for="ffx-check-83"><input type="checkbox" id="ffx-check-83" class="ffx-checkbox"> <span class="task-text"><code>MURASAME</code> -> Unlocks Besaid Ruins 2 (Chest containing Auron's <strong>Murasame</strong> weapon).</span></label></li><br></ul></p>
+<h4>Passwords (Input on Nav Map)</h4>
+<ul>
+  <li class="task-item"><label for="ffx-check-81"><input type="checkbox" id="ffx-check-81" class="ffx-checkbox"> <span class="task-text"><code>GODHAND</code> -> Unlocks Mushroom Rock Ravine (Chest containing Rikku's Celestial Weapon: <strong>Godhand</strong>).</span></label></li>
+  <li class="task-item"><label for="ffx-check-82"><input type="checkbox" id="ffx-check-82" class="ffx-checkbox"> <span class="task-text"><code>VICTORIOUS</code> -> Unlocks Besaid Ruins 1 (Chest containing Rikku's <strong>Victorious</strong> armor).</span></label></li>
+  <li class="task-item"><label for="ffx-check-83"><input type="checkbox" id="ffx-check-83" class="ffx-checkbox"> <span class="task-text"><code>MURASAME</code> -> Unlocks Besaid Ruins 2 (Chest containing Auron's <strong>Murasame</strong> weapon).</span></label></li>
+</ul>
 
-<p>#### Hidden Coordinates (Search Nav Map)<br><ul><br>  <li class="task-item"><label for="ffx-check-84"><input type="checkbox" id="ffx-check-84" class="ffx-checkbox"> <span class="task-text"><strong>Baaj Temple:</strong> <code>X: 11-16, Y: 57-63</code> (Anima & Onion Knight).</span></label></li><br>  <li class="task-item"><label for="ffx-check-85"><input type="checkbox" id="ffx-check-85" class="ffx-checkbox"> <span class="task-text"><strong>Sanubia Sands:</strong> <code>X: 12-16, Y: 41-45</code> (Tidus's Ascalon sword).</span></label></li><br>  <li class="task-item"><label for="ffx-check-86"><input type="checkbox" id="ffx-check-86" class="ffx-checkbox"> <span class="task-text"><strong>Besaid Falls:</strong> <code>X: 29-32, Y: 73-76</code> (Kimahri's Dragoon Lance).</span></label></li><br>  <li class="task-item"><label for="ffx-check-87"><input type="checkbox" id="ffx-check-87" class="ffx-checkbox"> <span class="task-text"><strong>Mi'ihen Ruins:</strong> <code>X: 33-36, Y: 55-60</code> (Rikku's Sonar armor).</span></label></li><br>  <li class="task-item"><label for="ffx-check-88"><input type="checkbox" id="ffx-check-88" class="ffx-checkbox"> <span class="task-text"><strong>Battle Site:</strong> <code>X: 39-43, Y: 56-60</code> (Lulu's Phantom Ring).</span></label></li><br>  <li class="task-item"><label for="ffx-check-89"><input type="checkbox" id="ffx-check-89" class="ffx-checkbox"> <span class="task-text"><strong>Omega Ruins:</strong> <code>X: 69-75, Y: 33-38</code> (Ultimate dungeon, Omega Weapon, Primer XXVI).</span></label></li><br></ul></p>
+<h4>Hidden Coordinates (Search Nav Map)</h4>
+<ul>
+  <li class="task-item"><label for="ffx-check-84"><input type="checkbox" id="ffx-check-84" class="ffx-checkbox"> <span class="task-text"><strong>Baaj Temple:</strong> <code>X: 11-16, Y: 57-63</code> (Anima & Onion Knight).</span></label></li>
+  <li class="task-item"><label for="ffx-check-85"><input type="checkbox" id="ffx-check-85" class="ffx-checkbox"> <span class="task-text"><strong>Sanubia Sands:</strong> <code>X: 12-16, Y: 41-45</code> (Tidus's Ascalon sword).</span></label></li>
+  <li class="task-item"><label for="ffx-check-86"><input type="checkbox" id="ffx-check-86" class="ffx-checkbox"> <span class="task-text"><strong>Besaid Falls:</strong> <code>X: 29-32, Y: 73-76</code> (Kimahri's Dragoon Lance).</span></label></li>
+  <li class="task-item"><label for="ffx-check-87"><input type="checkbox" id="ffx-check-87" class="ffx-checkbox"> <span class="task-text"><strong>Mi'ihen Ruins:</strong> <code>X: 33-36, Y: 55-60</code> (Rikku's Sonar armor).</span></label></li>
+  <li class="task-item"><label for="ffx-check-88"><input type="checkbox" id="ffx-check-88" class="ffx-checkbox"> <span class="task-text"><strong>Battle Site:</strong> <code>X: 39-43, Y: 56-60</code> (Lulu's Phantom Ring).</span></label></li>
+  <li class="task-item"><label for="ffx-check-89"><input type="checkbox" id="ffx-check-89" class="ffx-checkbox"> <span class="task-text"><strong>Omega Ruins:</strong> <code>X: 69-75, Y: 33-38</code> (Ultimate dungeon, Omega Weapon, Primer XXVI).</span></label></li>
+</ul>
 
 <hr>
 
 <h3>2. Complete Al Bhed Primer Collection (26 Total)</h3>
 Ensure you have all 26 volumes. (Check Chapter 2 for I through XXV).
 <ul>
-  <li class="task-item"><label for="ffx-check-90"><input type="checkbox" id="ffx-check-90" class="ffx-checkbox"> <span class="task-text"><strong>[ ] Al Bhed Primer Vol. XXVI:</strong> Found on the ground in the main hall of the <strong>Omega Ruins</strong>.</span></label></li>
+  <li class="task-item"><label for="ffx-check-90"><input type="checkbox" id="ffx-check-90" class="ffx-checkbox"> <span class="task-text"><strong>Al Bhed Primer Vol. XXVI:</strong> Found on the ground in the main hall of the <strong>Omega Ruins</strong>.</span></label></li>
   <li class="task-item"><label for="ffx-check-91"><input type="checkbox" id="ffx-check-91" class="ffx-checkbox"> <span class="task-text"><strong>Reward:</strong> Speak to <strong>Rin on the Airship</strong> after collecting all 26 Primers to earn the <strong>Master Linguist Trophy</strong> and <strong>99x Underdog's Secret</strong>.</span></label></li>
 </ul>
 

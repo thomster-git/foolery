@@ -1548,9 +1548,24 @@ export default class PageBuilder {
         `;
 
         const articleTopics = (article.metadata.topics || []).map(t => String(t).toLowerCase());
-        const isTechArticle = articleTopics.includes("technology") &&
-            !articleTopics.includes("health-and-fitness") &&
-            !articleTopics.includes("audhd");
+        const normalizedArticleTags = (article.metadata.tags || []).map(t => String(t).toLowerCase());
+        const articleSlug = String(article.metadata.id || "").toLowerCase();
+        const personalExclusionTopics = new Set(["health-and-fitness", "personal-growth"]);
+        const personalExclusionTags = new Set([
+            "audhd",
+            "autism",
+            "adhd",
+            "neurodiversity",
+            "autistic-burnout",
+            "autigender",
+            "unmasking",
+            "sensory-regulation"
+        ]);
+        const isPersonalOrAudhd =
+            articleTopics.some(t => personalExclusionTopics.has(t)) ||
+            normalizedArticleTags.some(t => personalExclusionTags.has(t)) ||
+            /(?:^|-)(?:audhd|autism|autistic|adhd|neurodiversity|autigender)(?:-|$)/.test(articleSlug);
+        const isTechArticle = articleTopics.includes("technology") && !isPersonalOrAudhd;
         const hireCtaHtml = isTechArticle ? `
         <aside class="hire-callout-card" aria-label="Build something like this">
             <div>

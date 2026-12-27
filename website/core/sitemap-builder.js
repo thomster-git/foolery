@@ -1,5 +1,11 @@
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 import config from "../config/atlas.config.js";
 import { slugifyTag } from "./seo-helpers.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const WEBSITE_DIR = path.resolve(__dirname, "..");
 
 const LIBRARY_TYPES = [
     "book",
@@ -47,6 +53,31 @@ export default class SitemapBuilder {
             return best;
         };
 
+        const maxIsoDate = (...dates) => {
+            let best = null;
+            for (const val of dates) {
+                const d = toIsoDate(val);
+                if (d && (!best || d > best)) best = d;
+            }
+            return best;
+        };
+
+        const fileMtimeIso = (...relPaths) => {
+            let best = null;
+            for (const relPath of relPaths) {
+                if (!relPath) continue;
+                try {
+                    const fullPath = path.join(WEBSITE_DIR, relPath);
+                    const stat = fs.statSync(fullPath);
+                    const d = toIsoDate(stat.mtime);
+                    if (d && (!best || d > best)) best = d;
+                } catch {
+                    // Fall back safely if source file does not exist
+                }
+            }
+            return best;
+        };
+
         const addEntry = (urlPath, updated = null) => {
             if (!urlPath || urlPath.includes("#")) return;
             const absoluteUrl = urlPath.startsWith("http") ? urlPath : `${siteUrl}${urlPath}`;
@@ -57,42 +88,43 @@ export default class SitemapBuilder {
 
         const published = content.filter(page => page.metadata?.status !== "draft");
         const latestPublishedDate = latestDateOf(published);
+        const latestWishlistDate = latestDateOf(published.filter(p => p.metadata?.type === "wishlist"));
 
         // 1. Structural static pages & public interactive tools (excluding noindex canvas/unlisted views)
         const staticRoutes = [
-            "/",
-            "/start/",
-            "/start/field-notes/",
-            "/start/build-logs/",
-            "/start/proof-of-work/",
-            "/start/workbench/",
-            "/store/",
-            "/contact/",
-            "/resume/",
-            "/hire/",
-            "/interests/",
-            "/uses/",
-            "/now/",
-            "/sponsors/",
-            "/live/",
-            "/wishlist/",
-            "/tools/",
-            "/tools/f1-championship-calculator/",
-            "/tools/umpire-simulator/",
-            "/tools/ocarina/",
-            "/tools/dragonwilds-tracker/",
-            "/tools/ffx-tracker/",
-            "/tools/gta-v-tracker/",
-            "/tools/tier-list/",
-            "/tools/postseason-baseball-analyzer/",
-            "/tools/baseball-trend-analyzer/",
-            "/tools/nhl-trend-analyzer/",
-            "/tools/nfl-trend-analyzer/",
-            "/tools/stream-schedule/",
-            "/tools/osrs-bank-skilling/"
+            ["/", ["templates/layouts/homepage.html"], latestPublishedDate],
+            ["/start/", ["templates/layouts/start.html"]],
+            ["/start/field-notes/", ["templates/layouts/start-intersection.html"]],
+            ["/start/build-logs/", ["templates/layouts/start-intersection.html"]],
+            ["/start/proof-of-work/", ["templates/layouts/start-intersection.html"]],
+            ["/start/workbench/", ["templates/layouts/start-intersection.html"]],
+            ["/store/", ["static/store/index.html", "static/store/store.js"]],
+            ["/contact/", ["static/contact/index.html"]],
+            ["/resume/", ["templates/layouts/resume.html"]],
+            ["/hire/", ["templates/layouts/hire.html"]],
+            ["/interests/", ["templates/layouts/interests.html"]],
+            ["/uses/", ["templates/layouts/uses.html"]],
+            ["/now/", ["templates/layouts/now.html"]],
+            ["/sponsors/", ["templates/layouts/sponsors.html"]],
+            ["/live/", ["templates/layouts/live.html"]],
+            ["/wishlist/", ["templates/layouts/wishlist.html"], latestWishlistDate],
+            ["/tools/", ["templates/layouts/tools.html"]],
+            ["/tools/f1-championship-calculator/", ["templates/layouts/f1-championship-calculator.html"]],
+            ["/tools/umpire-simulator/", ["templates/layouts/umpire-simulator.html"]],
+            ["/tools/ocarina/", ["templates/layouts/ocarina.html"]],
+            ["/tools/dragonwilds-tracker/", ["templates/layouts/dragonwilds-tracker.html"]],
+            ["/tools/ffx-tracker/", ["templates/layouts/ffx-tracker.html"]],
+            ["/tools/gta-v-tracker/", ["templates/layouts/gta-v-tracker.html"]],
+            ["/tools/tier-list/", ["templates/layouts/tier-list.html"]],
+            ["/tools/postseason-baseball-analyzer/", ["templates/layouts/postseason-baseball-analyzer.html"]],
+            ["/tools/baseball-trend-analyzer/", ["templates/layouts/baseball-trend-analyzer.html"]],
+            ["/tools/nhl-trend-analyzer/", ["templates/layouts/nhl-trend-analyzer.html"]],
+            ["/tools/nfl-trend-analyzer/", ["templates/layouts/nfl-trend-analyzer.html"]],
+            ["/tools/stream-schedule/", ["templates/layouts/stream-schedule.html"]],
+            ["/tools/osrs-bank-skilling/", ["templates/layouts/osrs-bank-skilling.html"]]
         ];
-        for (const route of staticRoutes) {
-            addEntry(route, route === "/" ? latestPublishedDate : null);
+        for (const [route, sourceFiles, extraDate] of staticRoutes) {
+            addEntry(route, maxIsoDate(fileMtimeIso(...sourceFiles), extraDate));
         }
 
         // 2. Dynamic hub indexes (included iff non-draft item count > 0, matching IndexBuilder noindex rules)

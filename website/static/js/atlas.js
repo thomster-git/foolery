@@ -1669,8 +1669,9 @@ async function openNodeDrawer(node) {
 
     if (extracted) {
       document.getElementById("node-drawer-body").innerHTML = `<div class="drawer-content-body">${extracted}</div>`;
-      // Re-initialize paywall if the loaded article has a paywall
+      // Re-initialize paywall and checkout overlay if the loaded article has them
       initMemberPaywallAuth(document.getElementById("node-drawer-body"));
+      initLemonSqueezyOverlay();
     } else {
       document.getElementById("node-drawer-body").innerHTML = `<p class="drawer-empty">Content available on full page.</p>`;
     }
@@ -1729,47 +1730,51 @@ function initImageLightbox() {
 }
 
 /* ============================================================
-   8. Lemon Squeezy Checkout Overlay Support
+   8. Lemon Squeezy Checkout Overlay Support (Lazy-Loaded)
    ============================================================ */
 
 function initLemonSqueezyOverlay() {
-  const tryInit = () => {
+  if (!document.querySelector('.lemonsqueezy-button, a[href*="lemonsqueezy.com"]')) {
+    return;
+  }
+
+  const setupLemonSqueezy = () => {
     if (typeof window.createLemonSqueezy === "function") {
       window.createLemonSqueezy();
     }
+    if (window.LemonSqueezy && typeof window.LemonSqueezy.Setup === "function") {
+      try {
+        window.LemonSqueezy.Setup({
+          eventHandler: (event) => {
+            if (event && event.event === "Checkout.Success") {
+              console.log("Lemon Squeezy checkout succeeded:", event.data);
+            }
+          }
+        });
+      } catch (e) {
+        console.warn("LemonSqueezy Setup warning:", e);
+      }
+    }
   };
 
-  tryInit();
-
-  if (typeof window.createLemonSqueezy !== "function") {
-    window.addEventListener("load", tryInit, { once: true });
-    // Fallback polling for slow deferred script loading
-    let attempts = 0;
-    const interval = setInterval(() => {
-      attempts++;
-      if (typeof window.createLemonSqueezy === "function") {
-        window.createLemonSqueezy();
-        clearInterval(interval);
-      } else if (attempts > 15) {
-        clearInterval(interval);
-      }
-    }, 200);
+  if (typeof window.createLemonSqueezy === "function") {
+    setupLemonSqueezy();
+    return;
   }
 
-  // Setup Lemon Squeezy event hooks if available
-  if (window.LemonSqueezy && typeof window.LemonSqueezy.Setup === "function") {
-    try {
-      window.LemonSqueezy.Setup({
-        eventHandler: (event) => {
-          if (event && event.event === "Checkout.Success") {
-            console.log("Lemon Squeezy checkout succeeded:", event.data);
-          }
-        }
-      });
-    } catch (e) {
-      console.warn("LemonSqueezy Setup warning:", e);
-    }
+  const existingScript = document.querySelector('script[src*="assets.lemonsqueezy.com/lemon.js"]');
+  if (existingScript) {
+    existingScript.addEventListener("load", setupLemonSqueezy, { once: true });
+    window.addEventListener("load", setupLemonSqueezy, { once: true });
+    return;
   }
+
+  const script = document.createElement("script");
+  script.id = "lemonsqueezy-checkout-js";
+  script.src = "https://assets.lemonsqueezy.com/lemon.js";
+  script.defer = true;
+  script.onload = setupLemonSqueezy;
+  document.head.appendChild(script);
 }
 
 /* ============================================================
