@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Domain &amp; Email Handoff Kit</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --bg-tint: #f8fafc;
+      --accent: #0f766e;
+      --pass-bg: #dcfce7;
+      --pass-ink: #166534;
+    }
+
+    @page {
+      size: letter;
+      margin: 0.45in 0.5in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.4;
+      font-size: 9.2pt;
+    }
+
+    .toolbar {
+      max-width: 8.5in;
+      margin: 0 auto 14px auto;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .toolbar button {
+      background: #14b8a6;
+      color: #042f2e;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page {
+      width: 8.5in;
+      min-height: 10in;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 0.45in 0.5in;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .title-block h1 {
+      font-size: 14pt;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .title-block .sub {
+      font-size: 8.8pt;
+      color: var(--muted);
+    }
+
+    .meta-block {
+      text-align: right;
+      font-size: 8.5pt;
+      color: var(--muted);
+    }
+
+    .meta-block strong {
+      color: var(--accent);
+      font-size: 10pt;
+      display: block;
+    }
+
+    [contenteditable="true"] {
+      background: rgba(20, 184, 166, 0.08);
+      border-bottom: 1px dashed #94a3b8;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 1px solid var(--accent);
+      background: #ffffff;
+    }
+
+    h2 {
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 3px;
+      margin: 11px 0 6px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-tint);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 8px 10px;
+    }
+
+    .card-title {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kv {
+      margin: 2px 0;
+      font-size: 8.8pt;
+    }
+
+    .kv strong {
+      display: inline-block;
+      min-width: 105px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.6pt;
+      margin-top: 4px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 5px 7px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-tint);
+      font-size: 7.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 8.2pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .badge-pass {
+      display: inline-block;
+      background: var(--pass-bg);
+      color: var(--pass-ink);
+      font-weight: 700;
+      font-size: 7.5pt;
+      padding: 1px 6px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 4px 0 0 0;
+      padding: 0;
+    }
+
+    .checklist li {
+      margin-bottom: 4px;
+      padding-left: 18px;
+      position: relative;
+      font-size: 8.8pt;
+    }
+
+    .checklist li::before {
+      content: "☐";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .revocation-box {
+      margin-top: 10px;
+      border: 1px solid #16a34a;
+      background: #f0fdf4;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 8.6pt;
+    }
+
+    footer {
+      margin-top: 12px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--muted);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .page {
+        width: auto;
+        min-height: auto;
+        padding: 0;
+        box-shadow: none;
+      }
+      [contenteditable="true"] {
+        background: transparent;
+        border-bottom: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>Editable 1-Page Handoff Kit:</strong> Fill in client details &amp; verification results, then Save as PDF.</span>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="page">
+    <header>
+      <div class="title-block">
+        <h1>Creator Domain &amp; Email Handoff Kit</h1>
+        <div class="sub">Prepared for <strong contenteditable="true">[Client / Channel Name]</strong> · Keep this sheet with your password manager / backup codes</div>
+      </div>
+      <div class="meta-block">
+        <strong contenteditable="true">yourname.com</strong>
+        Completed: <span contenteditable="true">2026-12-27</span>
+      </div>
+    </header>
+
+    <h2>1. Account Ownership &amp; Renewal Summary</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Domain Registrar &amp; DNS</div>
+        <div class="kv"><strong>Registrar:</strong> <span contenteditable="true">Cloudflare Registrar / Porkbun</span></div>
+        <div class="kv"><strong>Login Portal:</strong> <span contenteditable="true">dash.cloudflare.com</span></div>
+        <div class="kv"><strong>Renewal Date:</strong> <span contenteditable="true">2027-12-27 (Auto-Renew: ON)</span></div>
+        <div class="kv"><strong>Protections:</strong> <span contenteditable="true">WHOIS Privacy ON · Registrar Lock ON · 2FA ON</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Email Provider &amp; Admin Console</div>
+        <div class="kv"><strong>Provider:</strong> <span contenteditable="true">Google Workspace / Microsoft 365 (Outlook)</span></div>
+        <div class="kv"><strong>Webmail URL:</strong> <span contenteditable="true">mail.google.com / outlook.office.com</span></div>
+        <div class="kv"><strong>Admin Portal:</strong> <span contenteditable="true">admin.google.com / admin.microsoft.com</span></div>
+        <div class="kv"><strong>Recovery:</strong> <span contenteditable="true">2FA Backup Codes saved offline</span></div>
+      </div>
+    </div>
+
+    <h2>2. Active Email Addresses &amp; Role Aliases</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Address</th>
+          <th>Purpose</th>
+          <th>Routes To</th>
+          <th>Publicly Listed?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code contenteditable="true">collabs@yourname.com</code></td>
+          <td contenteditable="true">Brand deals, sponsors, public bio inquiries</td>
+          <td contenteditable="true">Primary Business Inbox</td>
+          <td contenteditable="true">Yes (YouTube / Socials)</td>
+        </tr>
+        <tr>
+          <td><code contenteditable="true">press@yourname.com</code></td>
+          <td contenteditable="true">Media, podcasts, speaking requests</td>
+          <td contenteditable="true">Primary Business Inbox</td>
+          <td contenteditable="true">Media Kit Only</td>
+        </tr>
+        <tr>
+          <td><code contenteditable="true">billing@yourname.com</code></td>
+          <td contenteditable="true">Invoices, W-9/W-8BEN, brand payouts</td>
+          <td contenteditable="true">Primary Business Inbox</td>
+          <td contenteditable="true">No (Direct to brands)</td>
+        </tr>
+        <tr>
+          <td><code contenteditable="true">dmarc@yourname.com</code></td>
+          <td contenteditable="true">Automated DMARC aggregate reports</td>
+          <td contenteditable="true">Filtered Folder (Skip Inbox)</td>
+          <td contenteditable="true">No (DNS only)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Cryptographic Authentication &amp; Deliverability Verification</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Record</th>
+          <th>Status</th>
+          <th>Configured Value / Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>MX</strong></td>
+          <td><span class="badge-pass">Verified</span></td>
+          <td contenteditable="true">Points cleanly to Google Workspace / Exchange Online / Zoho / Fastmail</td>
+        </tr>
+        <tr>
+          <td><strong>SPF</strong></td>
+          <td><span class="badge-pass">PASS</span></td>
+          <td contenteditable="true">Authorized mail host + newsletter sender (if applicable), strict <code>-all</code> / <code>~all</code></td>
+        </tr>
+        <tr>
+          <td><strong>DKIM</strong></td>
+          <td><span class="badge-pass">PASS</span></td>
+          <td contenteditable="true">2048-bit cryptographic signing active and verified in Gmail &amp; Outlook.com headers</td>
+        </tr>
+        <tr>
+          <td><strong>DMARC</strong></td>
+          <td><span class="badge-pass">PASS</span></td>
+          <td contenteditable="true">Policy: <code>p=reject</code> (or <code>p=quarantine</code> during 7-day newsletter warmup)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Safe Bio-Swap &amp; Channel Hygiene Checklist</h2>
+    <div class="grid-2">
+      <ul class="checklist">
+        <li>Replace public <code>@gmail.com</code> on YouTube About page with <code contenteditable="true">collabs@yourname.com</code></li>
+        <li>Update Twitch panels, Instagram/TikTok/X bios, and Linktree / Link Hub</li>
+        <li>Update PDF Media Kit, sponsor decks, and invoice templates</li>
+      </ul>
+      <ul class="checklist">
+        <li>Keep your personal YouTube-owner <code>@gmail.com</code> <strong>completely private</strong></li>
+        <li>Store 2FA recovery codes for both your Registrar and Email Admin in a password manager</li>
+        <li>Never open unverified <code>.exe</code>, <code>.scr</code>, or password-protected <code>.zip</code> "sponsor contracts"</li>
+      </ul>
+    </div>
+
+    <div class="revocation-box">
+      <strong>Zero-Trust Access Revocation Confirmed:</strong> Temporary delegated DNS / admin access for Jonathan Thoms was removed on <span contenteditable="true">2026-12-27</span>. The Client retains 100% sole administrative control of all accounts.
+    </div>
+
+    <footer>
+      <span>Prepared by Jonathan Thoms · Thoms Foolery (thomsfoolery.com/creator-email/)</span>
+      <span>Need an annual checkup or new alias? Email social@thomsfoolery.com</span>
+    </footer>
+  </div>
+</body>
+</html>

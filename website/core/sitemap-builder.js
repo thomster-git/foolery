@@ -102,6 +102,7 @@ export default class SitemapBuilder {
             ["/contact/", ["static/contact/index.html"]],
             ["/resume/", ["templates/layouts/resume.html"]],
             ["/hire/", ["templates/layouts/hire.html"]],
+            ["/creator-email/", ["templates/layouts/creator-email.html"]],
             ["/interests/", ["templates/layouts/interests.html"]],
             ["/uses/", ["templates/layouts/uses.html"]],
             ["/now/", ["templates/layouts/now.html"]],

@@ -56,6 +56,7 @@ export default class PageBuilder {
         await this.buildResumePage();
         await this.buildInterestsPage();
         await this.buildHirePage();
+        await this.buildCreatorEmailPage();
         await this.buildFitnessPage();
         await this.build404Page();
         await this.buildSubscribedPage();
@@ -1030,6 +1031,33 @@ export default class PageBuilder {
             this.renderer.render(template, {}),
             title,
             { description: "Hire Jonathan Thoms for high-density 1-on-1 systems architecture reviews, 5-day custom web tool micro-builds, and autonomous community automation bots.", path: "/hire/", ogType: "website" }
+        );
+
+        await fs.writeFile(
+            path.join(folder, "index.html"),
+            html
+        );
+    }
+
+    //--------------------------------------------------
+    // Creator Email & Domain Setup Service Page
+    //--------------------------------------------------
+
+    async buildCreatorEmailPage() {
+        const folder = path.join(this.output, "creator-email");
+        await fs.mkdir(folder, { recursive: true });
+
+        const template = await this.loadLayout("creator-email.html");
+
+        const title = "Creator Email & Domain Setup — Zero-Trust Custom Email | Thoms Foolery";
+        const html = await this.wrapPage(
+            this.renderer.render(template, {}),
+            title,
+            {
+                description: "Turnkey, zero-password custom email & DMARC setup for content creators on Google Workspace, Microsoft 365 (Outlook), Fastmail, or Zoho Mail.",
+                path: "/creator-email/",
+                ogType: "website"
+            }
         );
 
         await fs.writeFile(

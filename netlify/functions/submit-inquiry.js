@@ -28,7 +28,11 @@ exports.handler = async (event, context) => {
       'advisory': '1-on-1 Systems Architecture Review ($125 / 45 min)',
       'microbuild-tool': 'Interactive Web Tool / Micro-Build ($750 / 5 Days)',
       'microbuild-system': 'Connected Automation / Custom Bot System ($1,250 / 5 Days)',
-      'custom': 'Custom Systems Advisory & Consulting'
+      'custom': 'Custom Systems Advisory & Consulting',
+      'creator-clean-switch': 'Creator Email — Clean Switch ($225 one-time)',
+      'creator-pro-studio': 'Creator Email — Pro Studio Migration ($500 one-time)',
+      'creator-pro-hub': 'Creator Email — Pro Studio + Root Domain Hub ($800 one-time)',
+      'creator-annual-checkup': 'Creator Email — Annual Domain & Security Checkup ($175/yr)'
     };
     const serviceLabel = serviceMap[service] || service || 'General Inquiry';
 

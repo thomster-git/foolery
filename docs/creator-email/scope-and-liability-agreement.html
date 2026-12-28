@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scope of Work &amp; Liability Agreement — Creator Email Setup</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --bg-tint: #f8fafc;
+      --accent: #0f766e;
+    }
+
+    @page {
+      size: letter;
+      margin: 0.48in 0.55in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.42;
+      font-size: 9.5pt;
+    }
+
+    .toolbar {
+      max-width: 8.5in;
+      margin: 0 auto 14px auto;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .toolbar button {
+      background: #14b8a6;
+      color: #042f2e;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page {
+      width: 8.5in;
+      min-height: 10in;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 0.48in 0.55in;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      font-size: 14pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 8.5pt;
+      color: var(--muted);
+    }
+
+    .doc-title {
+      text-align: right;
+    }
+
+    .doc-title h1 {
+      font-size: 11.5pt;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .doc-title .meta {
+      font-size: 8.5pt;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .box {
+      background: var(--bg-tint);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 8px 10px;
+    }
+
+    .box-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field-line {
+      margin: 2px 0;
+      font-size: 9pt;
+    }
+
+    .field-line strong {
+      display: inline-block;
+      min-width: 92px;
+    }
+
+    [contenteditable="true"] {
+      background: rgba(20, 184, 166, 0.08);
+      border-bottom: 1px dashed #94a3b8;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 1px solid var(--accent);
+      background: #ffffff;
+    }
+
+    h2 {
+      font-size: 9.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 3px;
+      margin: 10px 0 6px 0;
+    }
+
+    p {
+      margin: 0 0 6px 0;
+    }
+
+    ul {
+      margin: 0 0 6px 18px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--bg-tint);
+      padding: 7px 10px;
+      margin: 8px 0;
+      font-size: 8.8pt;
+    }
+
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 16px;
+      padding-top: 8px;
+    }
+
+    .sig-line {
+      border-top: 1px solid var(--ink);
+      margin-top: 26px;
+      padding-top: 4px;
+      font-size: 8.5pt;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .page {
+        width: auto;
+        min-height: auto;
+        padding: 0;
+        box-shadow: none;
+      }
+      [contenteditable="true"] {
+        background: transparent;
+        border-bottom: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>Editable 1-Page Template:</strong> Click any shaded field to edit, then print or save as PDF.</span>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="page">
+    <header>
+      <div>
+        <div class="brand">Thoms Foolery — Infrastructure Services</div>
+        <div class="brand-sub">Jonathan Thoms · thomsfoolery.com/creator-email/ · social@thomsfoolery.com</div>
+      </div>
+      <div class="doc-title">
+        <h1>Scope of Work &amp; Liability Agreement</h1>
+        <div class="meta">Date: <span contenteditable="true">2026-12-27</span> · Ref: <span contenteditable="true">CE-2026-001</span></div>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <div class="box">
+        <div class="box-label">Client Information</div>
+        <div class="field-line"><strong>Client Name:</strong> <span contenteditable="true">[Client Full Name]</span></div>
+        <div class="field-line"><strong>Channel/Brand:</strong> <span contenteditable="true">[Channel Name / URL]</span></div>
+        <div class="field-line"><strong>Contact Email:</strong> <span contenteditable="true">[client@gmail.com]</span></div>
+        <div class="field-line"><strong>Target Domain:</strong> <span contenteditable="true">[yourname.com]</span></div>
+      </div>
+      <div class="box">
+        <div class="box-label">Engagement &amp; Fee Summary</div>
+        <div class="field-line"><strong>Package:</strong> <span contenteditable="true">Pro Studio Migration ($500 USD)</span></div>
+        <div class="field-line"><strong>Mail Platform:</strong> <span contenteditable="true">Google Workspace / Microsoft 365 (Outlook)</span></div>
+        <div class="field-line"><strong>Add-Ons:</strong> <span contenteditable="true">None / Root Domain Link Hub (+$300)</span></div>
+        <div class="field-line"><strong>Payment Terms:</strong> <span contenteditable="true">100% upfront prior to technical session</span></div>
+      </div>
+    </div>
+
+    <h2>1. Included Deliverables (Fixed Scope)</h2>
+    <ul>
+      <li><strong>Domain &amp; Tenant Setup Guidance:</strong> Live screen-share walkthrough for registering the Client's domain (Cloudflare/Porkbun) with WHOIS privacy and Registrar Lock enabled, and provisioning the Client's chosen mail provider (Google Workspace, Microsoft 365 Business Basic/Outlook, Zoho Mail, or Fastmail).</li>
+      <li><strong>DNS &amp; Cryptographic Authentication:</strong> Configuration and live header verification of MX, SPF, DKIM, and DMARC records (rolled out cleanly toward <code>p=quarantine</code> / <code>p=reject</code> once third-party senders such as Beehiiv, Kit, or Substack are verified).</li>
+      <li><strong>Aliases &amp; Migration (per Package):</strong> Creation of agreed role aliases (e.g., <code>collabs@</code>, <code>press@</code>) and, for Pro Studio engagements, migration of existing business threads/labels from the Client's legacy inbox.</li>
+      <li><strong>Handoff Documentation:</strong> Delivery of a 1-page Creator Domain &amp; Security Handoff Kit PDF and a Bio Swap Checklist.</li>
+    </ul>
+
+    <h2>2. Zero-Trust Access &amp; 100% Client Ownership</h2>
+    <p>
+      The Client registers and maintains direct billing and ownership of all domain registrar and email provider accounts at all times. <strong>Provider will never request or store the Client's personal Google, YouTube, Microsoft, or registrar passwords.</strong> Technical configuration is performed via live screen-share or temporary delegated DNS/admin access, which is revoked upon completion.
+    </p>
+
+    <h2>3. Operational &amp; Security Liability Boundaries</h2>
+    <div class="callout">
+      <strong>Important Scope Boundary:</strong> Jonathan Thoms ("Provider") operates as an independent infrastructure and email-authentication setup specialist, <strong>not</strong> a managed cybersecurity service provider (MSSP/SOC) or legal advisor.
+    </div>
+    <ul>
+      <li><strong>No Guarantee Against Social Engineering or Malware:</strong> Hardening DNS authentication (SPF/DKIM/DMARC) and isolating public business email materially reduces phishing blast radius and prevents domain spoofing, but cannot guarantee immunity against clicking malicious links, downloading/executing compromised files, session-token theft, or platform-side moderation/suspension.</li>
+      <li><strong>Third-Party Services &amp; Renewals:</strong> Ongoing domain renewal fees, mailbox subscription fees (Google, Microsoft, Zoho, Fastmail), and third-party service uptime are solely the responsibility of the Client.</li>
+      <li><strong>Limitation of Liability:</strong> To the maximum extent permitted by law, Provider's total aggregate liability arising out of this engagement is strictly limited to the total service fee actually paid by the Client under this Agreement.</li>
+    </ul>
+
+    <h2>4. Acceptance &amp; Authorization</h2>
+    <p>
+      By signing below (or paying the associated invoice referencing this document), both parties agree to the fixed scope, zero-trust workflow, and liability boundaries stated above.
+    </p>
+
+    <div class="sig-grid">
+      <div>
+        <div class="sig-line">
+          <span>Client Signature &amp; Printed Name</span>
+          <span>Date</span>
+        </div>
+      </div>
+      <div>
+        <div class="sig-line">
+          <span>Jonathan Thoms — Provider</span>
+          <span>Date</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

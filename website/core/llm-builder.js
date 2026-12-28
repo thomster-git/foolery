@@ -126,6 +126,7 @@ export default class LLMBuilder {
         indexMd += `- [Interactive Tools Hub](${siteUrl}/tools/): Directory of all 13 local-first, zero-account browser utilities.\n`;
         indexMd += `- [Professional Resume](${siteUrl}/resume/): Mechanical Engineering, mining operations, enterprise IT, and systems consulting.\n`;
         indexMd += `- [Work With Me](${siteUrl}/hire/): Systems architecture reviews and rapid micro-builds.\n`;
+        indexMd += `- [Creator Email & Domain Setup](${siteUrl}/creator-email/): Zero-trust custom domain email setup for content creators (Google Workspace, Microsoft 365/Outlook, Zoho, Fastmail).\n`;
         indexMd += `- [Full Text Archive (llms-full.txt)](${siteUrl}/llms-full.txt): Standard plain-text archive of published content (supporter essays limited to public teasers).\n`;
         indexMd += `- [Legacy Full Text Export (llm.txt)](${siteUrl}/llm.txt): Plain-text mirror of llms-full.txt for backwards compatibility.\n`;
 
