@@ -113,39 +113,39 @@ document.addEventListener('DOMContentLoaded', async () => {
     updateRollingWindowVisibility();
 
     const nflTeams = [
-        { id: 2, name: "Buffalo Bills", division: "AFCE", conf: "AFC", color: "#00338D" },
-        { id: 15, name: "Miami Dolphins", division: "AFCE", conf: "AFC", color: "#008E97" },
-        { id: 17, name: "New England Patriots", division: "AFCE", conf: "AFC", color: "#002244" },
-        { id: 20, name: "New York Jets", division: "AFCE", conf: "AFC", color: "#125740" },
-        { id: 33, name: "Baltimore Ravens", division: "AFCN", conf: "AFC", color: "#241773" },
-        { id: 4, name: "Cincinnati Bengals", division: "AFCN", conf: "AFC", color: "#FB4F14" },
-        { id: 5, name: "Cleveland Browns", division: "AFCN", conf: "AFC", color: "#311D00" },
-        { id: 23, name: "Pittsburgh Steelers", division: "AFCN", conf: "AFC", color: "#FFB612" },
-        { id: 34, name: "Houston Texans", division: "AFCS", conf: "AFC", color: "#03202F" },
-        { id: 11, name: "Indianapolis Colts", division: "AFCS", conf: "AFC", color: "#002C5F" },
-        { id: 30, name: "Jacksonville Jaguars", division: "AFCS", conf: "AFC", color: "#006778" },
-        { id: 10, name: "Tennessee Titans", division: "AFCS", conf: "AFC", color: "#0C2340" },
-        { id: 7, name: "Denver Broncos", division: "AFCW", conf: "AFC", color: "#FB4F14" },
-        { id: 12, name: "Kansas City Chiefs", division: "AFCW", conf: "AFC", color: "#E31837" },
-        { id: 13, name: "Las Vegas Raiders", division: "AFCW", conf: "AFC", color: "#000000" },
-        { id: 24, name: "Los Angeles Chargers", division: "AFCW", conf: "AFC", color: "#0080C6" },
+        { id: 2, abbr: "BUF", name: "Buffalo Bills", division: "AFCE", conf: "AFC", color: "#00338D" },
+        { id: 15, abbr: "MIA", name: "Miami Dolphins", division: "AFCE", conf: "AFC", color: "#008E97" },
+        { id: 17, abbr: "NE", name: "New England Patriots", division: "AFCE", conf: "AFC", color: "#002244" },
+        { id: 20, abbr: "NYJ", name: "New York Jets", division: "AFCE", conf: "AFC", color: "#125740" },
+        { id: 33, abbr: "BAL", name: "Baltimore Ravens", division: "AFCN", conf: "AFC", color: "#241773" },
+        { id: 4, abbr: "CIN", name: "Cincinnati Bengals", division: "AFCN", conf: "AFC", color: "#FB4F14" },
+        { id: 5, abbr: "CLE", name: "Cleveland Browns", division: "AFCN", conf: "AFC", color: "#311D00" },
+        { id: 23, abbr: "PIT", name: "Pittsburgh Steelers", division: "AFCN", conf: "AFC", color: "#FFB612" },
+        { id: 34, abbr: "HOU", name: "Houston Texans", division: "AFCS", conf: "AFC", color: "#03202F" },
+        { id: 11, abbr: "IND", name: "Indianapolis Colts", division: "AFCS", conf: "AFC", color: "#002C5F" },
+        { id: 30, abbr: "JAX", name: "Jacksonville Jaguars", division: "AFCS", conf: "AFC", color: "#006778" },
+        { id: 10, abbr: "TEN", name: "Tennessee Titans", division: "AFCS", conf: "AFC", color: "#0C2340" },
+        { id: 7, abbr: "DEN", name: "Denver Broncos", division: "AFCW", conf: "AFC", color: "#FB4F14" },
+        { id: 12, abbr: "KC", name: "Kansas City Chiefs", division: "AFCW", conf: "AFC", color: "#E31837" },
+        { id: 13, abbr: "LV", name: "Las Vegas Raiders", division: "AFCW", conf: "AFC", color: "#000000" },
+        { id: 24, abbr: "LAC", name: "Los Angeles Chargers", division: "AFCW", conf: "AFC", color: "#0080C6" },
 
-        { id: 6, name: "Dallas Cowboys", division: "NFCE", conf: "NFC", color: "#003594" },
-        { id: 19, name: "New York Giants", division: "NFCE", conf: "NFC", color: "#0B2265" },
-        { id: 21, name: "Philadelphia Eagles", division: "NFCE", conf: "NFC", color: "#004C54" },
-        { id: 28, name: "Washington Commanders", division: "NFCE", conf: "NFC", color: "#5A1414" },
-        { id: 3, name: "Chicago Bears", division: "NFCN", conf: "NFC", color: "#C83803" },
-        { id: 8, name: "Detroit Lions", division: "NFCN", conf: "NFC", color: "#0076B6" },
-        { id: 9, name: "Green Bay Packers", division: "NFCN", conf: "NFC", color: "#203731" },
-        { id: 16, name: "Minnesota Vikings", division: "NFCN", conf: "NFC", color: "#4F2683" },
-        { id: 1, name: "Atlanta Falcons", division: "NFCS", conf: "NFC", color: "#A71930" },
-        { id: 29, name: "Carolina Panthers", division: "NFCS", conf: "NFC", color: "#0085CA" },
-        { id: 18, name: "New Orleans Saints", division: "NFCS", conf: "NFC", color: "#D3BC8D" },
-        { id: 27, name: "Tampa Bay Buccaneers", division: "NFCS", conf: "NFC", color: "#D50A0A" },
-        { id: 22, name: "Arizona Cardinals", division: "NFCW", conf: "NFC", color: "#97233F" },
-        { id: 14, name: "Los Angeles Rams", division: "NFCW", conf: "NFC", color: "#003594" },
-        { id: 25, name: "San Francisco 49ers", division: "NFCW", conf: "NFC", color: "#AA0000" },
-        { id: 26, name: "Seattle Seahawks", division: "NFCW", conf: "NFC", color: "#002244" }
+        { id: 6, abbr: "DAL", name: "Dallas Cowboys", division: "NFCE", conf: "NFC", color: "#003594" },
+        { id: 19, abbr: "NYG", name: "New York Giants", division: "NFCE", conf: "NFC", color: "#0B2265" },
+        { id: 21, abbr: "PHI", name: "Philadelphia Eagles", division: "NFCE", conf: "NFC", color: "#004C54" },
+        { id: 28, abbr: "WSH", name: "Washington Commanders", division: "NFCE", conf: "NFC", color: "#5A1414" },
+        { id: 3, abbr: "CHI", name: "Chicago Bears", division: "NFCN", conf: "NFC", color: "#C83803" },
+        { id: 8, abbr: "DET", name: "Detroit Lions", division: "NFCN", conf: "NFC", color: "#0076B6" },
+        { id: 9, abbr: "GB", name: "Green Bay Packers", division: "NFCN", conf: "NFC", color: "#203731" },
+        { id: 16, abbr: "MIN", name: "Minnesota Vikings", division: "NFCN", conf: "NFC", color: "#4F2683" },
+        { id: 1, abbr: "ATL", name: "Atlanta Falcons", division: "NFCS", conf: "NFC", color: "#A71930" },
+        { id: 29, abbr: "CAR", name: "Carolina Panthers", division: "NFCS", conf: "NFC", color: "#0085CA" },
+        { id: 18, abbr: "NO", name: "New Orleans Saints", division: "NFCS", conf: "NFC", color: "#D3BC8D" },
+        { id: 27, abbr: "TB", name: "Tampa Bay Buccaneers", division: "NFCS", conf: "NFC", color: "#D50A0A" },
+        { id: 22, abbr: "ARI", name: "Arizona Cardinals", division: "NFCW", conf: "NFC", color: "#97233F" },
+        { id: 14, abbr: "LAR", name: "Los Angeles Rams", division: "NFCW", conf: "NFC", color: "#003594" },
+        { id: 25, abbr: "SF", name: "San Francisco 49ers", division: "NFCW", conf: "NFC", color: "#AA0000" },
+        { id: 26, abbr: "SEA", name: "Seattle Seahawks", division: "NFCW", conf: "NFC", color: "#002244" }
     ];
 
     function getGameSeed(str) {
@@ -638,6 +638,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         return {
             id: teamMeta.id,
+            abbr: teamMeta.abbr,
             name: teamMeta.name,
             divisionId: teamMeta.division,
             leagueId: teamMeta.conf,
@@ -2633,6 +2634,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             teamById.set(idStr, {
                 id: t.id,
                 idStr,
+                abbr: t.abbr || (fallbackMeta && fallbackMeta.abbr) || '',
                 name: t.name || (fallbackMeta && fallbackMeta.name) || `Team #${idStr}`,
                 color: t.color || (fallbackMeta && fallbackMeta.color) || '#64748b',
                 divisionId,
@@ -2803,6 +2805,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             profiles.set(idStr, {
                 id: t.id,
                 idStr,
+                abbr: t.abbr,
                 name: t.name,
                 color: t.color,
                 divisionId: t.divisionId,
@@ -3566,6 +3569,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 const entry = {
                     id: t.id,
+                    abbr: t.abbr,
                     name: t.name,
                     color: t.color,
                     divisionId: t.divisionId,
@@ -4300,7 +4304,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 0.08 * zTO[idx] +
                 0.08 * zTrench[idx];
             s.compositeZ = compositeZ;
-            s.powerIndex = Math.max(1, Math.min(99.9, 50 + compositeZ * 16));
+            // Scale to 0.0–10.0 (league avg = 5.0), rounded cleanly to 1 decimal place
+            s.powerIndex = Math.round(Math.max(0.1, Math.min(10.0, 5.0 + compositeZ * 1.6)) * 10) / 10;
         });
 
         snapshots.sort((a, b) => {
@@ -4315,6 +4320,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         return snapshots;
     }
+
+    let latestPowerRankingsRender = null;
 
     function renderPowerRankings() {
         if (!prTableWrap || !allTeamsData || allTeamsData.length === 0) return;
@@ -4368,19 +4375,34 @@ document.addEventListener('DOMContentLoaded', async () => {
             ? currentRanks
             : currentRanks.filter(r => r.leagueId === confFilter);
 
+        const exportRows = [];
+
         const rowsHtml = filtered.map(r => {
+            let delta = 0;
             let deltaHtml = '<span style="color: var(--text-dim); font-family: var(--font-mono); font-size: 0.78rem;">&mdash;</span>';
             if (selectedPowerRankWeek > 1 && prevRankMap.has(String(r.id))) {
-                const diff = prevRankMap.get(String(r.id)) - r.rank;
-                if (diff > 0) {
-                    deltaHtml = `<span style="color: #10b981; font-family: var(--font-mono); font-weight: 800; font-size: 0.82rem;" title="Up ${diff} from Week ${selectedPowerRankWeek - 1}">&#9650; ${diff}</span>`;
-                } else if (diff < 0) {
-                    deltaHtml = `<span style="color: #ef4444; font-family: var(--font-mono); font-weight: 800; font-size: 0.82rem;" title="Down ${Math.abs(diff)} from Week ${selectedPowerRankWeek - 1}">&#9660; ${Math.abs(diff)}</span>`;
+                delta = prevRankMap.get(String(r.id)) - r.rank;
+                if (delta > 0) {
+                    deltaHtml = `<span style="color: #10b981; font-family: var(--font-mono); font-weight: 800; font-size: 0.82rem;" title="Up ${delta} from Week ${selectedPowerRankWeek - 1}">&#9650; ${delta}</span>`;
+                } else if (delta < 0) {
+                    deltaHtml = `<span style="color: #ef4444; font-family: var(--font-mono); font-weight: 800; font-size: 0.82rem;" title="Down ${Math.abs(delta)} from Week ${selectedPowerRankWeek - 1}">&#9660; ${Math.abs(delta)}</span>`;
                 }
             }
             const ptSign = r.netPtDiff > 0 ? '+' : '';
             const ptColor = r.netPtDiff > 0 ? '#10b981' : (r.netPtDiff < 0 ? '#ef4444' : 'var(--text-muted)');
-            const barWidth = Math.max(4, Math.min(100, Math.round(r.powerIndex)));
+            const barWidth = Math.max(4, Math.min(100, Math.round(r.powerIndex * 10)));
+
+            exportRows.push({
+                rank: r.rank,
+                delta,
+                name: r.name,
+                abbr: r.abbr,
+                color: r.color,
+                recordStr: r.recordStr,
+                netPtDiff: r.netPtDiff,
+                pythPct: r.pythPct,
+                powerIndex: r.powerIndex
+            });
 
             return `
                 <tr style="border-bottom: 1px solid var(--border-color);">
@@ -4400,12 +4422,19 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <div style="flex: 1; height: 7px; background: var(--bg-main); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-color);">
                                 <div style="width: ${barWidth}%; height: 100%; background: ${escapeHtmlText(r.color)};"></div>
                             </div>
-                            <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--text-bright); min-width: 34px; text-align: right;">${r.powerIndex.toFixed(1)}</span>
+                            <span style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 800; color: var(--text-bright); min-width: 30px; text-align: right;">${r.powerIndex.toFixed(1)}</span>
                         </div>
                     </td>
                 </tr>
             `;
         }).join('');
+
+        latestPowerRankingsRender = {
+            week: selectedPowerRankWeek,
+            maxAvailableWeek,
+            confFilter,
+            rows: exportRows
+        };
 
         prTableWrap.innerHTML = `
             <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
@@ -4417,7 +4446,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <th style="padding: 0.55rem 0.6rem; text-align: left;">Record</th>
                         <th style="padding: 0.55rem 0.6rem; text-align: left;">Pt Diff</th>
                         <th style="padding: 0.55rem 0.6rem; text-align: left;">Pyth %</th>
-                        <th style="padding: 0.55rem 0.65rem; text-align: left;">Power Index</th>
+                        <th style="padding: 0.55rem 0.65rem; text-align: left;">Power (/10)</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -4425,6 +4454,265 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </tbody>
             </table>
         `;
+    }
+
+    function generatePowerRankingsCanvas() {
+        if (!latestPowerRankingsRender || !latestPowerRankingsRender.rows.length) {
+            renderPowerRankings();
+        }
+        const data = latestPowerRankingsRender;
+        if (!data || !data.rows.length) return null;
+
+        const dpr = 2;
+        const width = 940;
+        const padX = 34;
+        const headerH = 92;
+        const tableHeadH = 34;
+        const rowH = 34;
+        const footerH = 48;
+        const height = headerH + tableHeadH + data.rows.length * rowH + footerH + 16;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        // Solid warm editorial background (opaque for crisp JPEG)
+        ctx.fillStyle = '#FAF8F3';
+        ctx.fillRect(0, 0, width, height);
+
+        // Top accent bar
+        ctx.fillStyle = '#0891B2';
+        ctx.fillRect(0, 0, width, 6);
+
+        // Header title & metadata
+        const scopeText = data.confFilter === 'all' ? 'ALL 32 TEAMS' : `${data.confFilter} CONFERENCE`;
+        ctx.fillStyle = '#181613';
+        ctx.font = '700 24px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(`NFL Weekly Power Rankings — Week ${data.week}`, padX, 42);
+
+        ctx.fillStyle = '#4E4940';
+        ctx.font = '500 13px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(`Weighted Composite Model (0–10 Scale, Avg = 5.0)  •  Movement vs Week ${Math.max(1, data.week - 1)}`, padX, 66);
+
+        // Scope badge top-right
+        ctx.font = '700 12px "IBM Plex Mono", ui-monospace, monospace';
+        const badgeW = ctx.measureText(scopeText).width + 22;
+        ctx.fillStyle = '#E0F2FE';
+        ctx.fillRect(width - padX - badgeW, 24, badgeW, 26);
+        ctx.strokeStyle = '#0891B2';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(width - padX - badgeW, 24, badgeW, 26);
+        ctx.fillStyle = '#0E7490';
+        ctx.textAlign = 'center';
+        ctx.fillText(scopeText, width - padX - badgeW / 2, 41);
+        ctx.textAlign = 'left';
+
+        // Header divider
+        ctx.strokeStyle = '#DCD4C4';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padX, headerH - 8);
+        ctx.lineTo(width - padX, headerH - 8);
+        ctx.stroke();
+
+        // Column x-positions
+        const colRank = padX + 4;
+        const colDelta = padX + 78;
+        const colTeam = padX + 132;
+        const colRec = padX + 448;
+        const colDiff = padX + 542;
+        const colPyth = padX + 626;
+        const colBar = padX + 706;
+        const barMaxW = 128;
+        const colScoreRight = width - padX - 4;
+
+        // Table Header Row
+        const thY = headerH + 16;
+        ctx.fillStyle = '#635D52';
+        ctx.font = '700 11px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.fillText('RANK', colRank, thY);
+        ctx.textAlign = 'center';
+        ctx.fillText(`VS W${Math.max(1, data.week - 1)}`, colDelta, thY);
+        ctx.textAlign = 'left';
+        ctx.fillText('TEAM', colTeam, thY);
+        ctx.fillText('RECORD', colRec, thY);
+        ctx.fillText('PT DIFF', colDiff, thY);
+        ctx.fillText('PYTH %', colPyth, thY);
+        ctx.fillText('POWER (/10)', colBar, thY);
+
+        ctx.strokeStyle = '#C7BFA9';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padX, headerH + tableHeadH - 4);
+        ctx.lineTo(width - padX, headerH + tableHeadH - 4);
+        ctx.stroke();
+
+        // Rows
+        data.rows.forEach((r, idx) => {
+            const topY = headerH + tableHeadH + idx * rowH;
+            const midY = topY + rowH / 2;
+            const textY = midY + 5;
+
+            if (idx % 2 === 1) {
+                ctx.fillStyle = '#F3EFE4';
+                ctx.fillRect(padX, topY, width - padX * 2, rowH);
+            }
+
+            // Bottom subtle line
+            ctx.strokeStyle = '#E5DEC9';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padX, topY + rowH);
+            ctx.lineTo(width - padX, topY + rowH);
+            ctx.stroke();
+
+            // Rank
+            ctx.fillStyle = '#181613';
+            ctx.font = '700 13px "IBM Plex Mono", ui-monospace, monospace';
+            ctx.fillText(`#${r.rank}`, colRank, textY);
+
+            // Delta
+            ctx.textAlign = 'center';
+            if (data.week > 1 && r.delta > 0) {
+                ctx.fillStyle = '#059669';
+                ctx.font = '700 12px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.fillText(`▲ ${r.delta}`, colDelta, textY);
+            } else if (data.week > 1 && r.delta < 0) {
+                ctx.fillStyle = '#DC2626';
+                ctx.font = '700 12px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.fillText(`▼ ${Math.abs(r.delta)}`, colDelta, textY);
+            } else {
+                ctx.fillStyle = '#7C7568';
+                ctx.font = '500 12px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.fillText('—', colDelta, textY);
+            }
+            ctx.textAlign = 'left';
+
+            // Team color dot + name
+            ctx.fillStyle = r.color || '#0891B2';
+            ctx.beginPath();
+            ctx.arc(colTeam + 6, midY, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#181613';
+            ctx.font = '700 13.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            ctx.fillText(r.name, colTeam + 20, textY);
+
+            // Record
+            ctx.fillStyle = '#292621';
+            ctx.font = '600 13px "IBM Plex Mono", ui-monospace, monospace';
+            ctx.fillText(r.recordStr, colRec, textY);
+
+            // Point Diff
+            const ptSign = r.netPtDiff > 0 ? '+' : '';
+            ctx.fillStyle = r.netPtDiff > 0 ? '#059669' : (r.netPtDiff < 0 ? '#DC2626' : '#635D52');
+            ctx.font = '700 13px "IBM Plex Mono", ui-monospace, monospace';
+            ctx.fillText(`${ptSign}${r.netPtDiff}`, colDiff, textY);
+
+            // Pyth %
+            ctx.fillStyle = '#4E4940';
+            ctx.font = '500 12.5px "IBM Plex Mono", ui-monospace, monospace';
+            ctx.fillText(`${(r.pythPct * 100).toFixed(1)}%`, colPyth, textY);
+
+            // Power Bar
+            const barY = midY - 4;
+            ctx.fillStyle = '#E7E1D3';
+            ctx.fillRect(colBar, barY, barMaxW, 8);
+            const fillW = Math.max(4, Math.min(barMaxW, Math.round((r.powerIndex / 10) * barMaxW)));
+            ctx.fillStyle = r.color || '#0891B2';
+            ctx.fillRect(colBar, barY, fillW, 8);
+
+            // Score (/10)
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#181613';
+            ctx.font = '700 13.5px "IBM Plex Mono", ui-monospace, monospace';
+            ctx.fillText(r.powerIndex.toFixed(1), colScoreRight, textY);
+            ctx.textAlign = 'left';
+        });
+
+        // Footer
+        const footY = height - 20;
+        ctx.fillStyle = '#635D52';
+        ctx.font = '500 11px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.fillText('Weights: 28% PtDiff/G · 20% Win% · 14% Pyth% · 12% Yds/YPP · 10% L3G · 8% TO · 8% Trench/Sit', padX, footY);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#0E7490';
+        ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.fillText('thomsfoolery.com/tools/nfl-trend-analyzer', width - padX, footY);
+        ctx.textAlign = 'left';
+
+        const confSuffix = data.confFilter === 'all' ? 'nfl' : data.confFilter.toLowerCase();
+        return {
+            canvas,
+            filename: `nfl-power-rankings-week-${data.week}-${confSuffix}.jpg`
+        };
+    }
+
+    function downloadPowerRankingsJpg(btn) {
+        const result = generatePowerRankingsCanvas();
+        if (!result) return;
+        const { canvas, filename } = result;
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = canvas.toDataURL('image/jpeg', 0.94);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        if (btn) {
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<span>✓ Saved JPG!</span>';
+            setTimeout(() => { btn.innerHTML = orig; }, 2200);
+        }
+    }
+
+    async function copyPowerRankingsJpg(btn) {
+        const result = generatePowerRankingsCanvas();
+        if (!result) return;
+        const { canvas, filename } = result;
+
+        let copied = false;
+        if (navigator.clipboard && window.ClipboardItem) {
+            try {
+                // Re-encode through JPEG so visual appearance matches the JPG output, then place as PNG in ClipboardItem (required by browser Clipboard API)
+                const jpegUrl = canvas.toDataURL('image/jpeg', 0.94);
+                const img = new Image();
+                await new Promise((resolve, reject) => {
+                    img.onload = resolve;
+                    img.onerror = reject;
+                    img.src = jpegUrl;
+                });
+                const copyCanvas = document.createElement('canvas');
+                copyCanvas.width = canvas.width;
+                copyCanvas.height = canvas.height;
+                copyCanvas.getContext('2d').drawImage(img, 0, 0);
+
+                const item = new ClipboardItem({
+                    'image/png': new Promise(resolve => copyCanvas.toBlob(resolve, 'image/png'))
+                });
+                await navigator.clipboard.write([item]);
+                copied = true;
+            } catch (err) {
+                console.warn('Clipboard image copy failed, falling back to JPG download:', err);
+            }
+        }
+
+        if (!copied) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/jpeg', 0.94);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        if (btn) {
+            const orig = btn.innerHTML;
+            btn.innerHTML = copied ? '<span>✓ JPG Copied!</span>' : '<span>✓ JPG Downloaded!</span>';
+            setTimeout(() => { btn.innerHTML = orig; }, 2400);
+        }
     }
 
     if (prWeekSelect) {
@@ -4457,6 +4745,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         prConfFilter.addEventListener('change', () => {
             renderPowerRankings();
         });
+    }
+    const prCopyJpgBtn = document.getElementById('pr-copy-jpg-btn');
+    if (prCopyJpgBtn) {
+        prCopyJpgBtn.addEventListener('click', () => copyPowerRankingsJpg(prCopyJpgBtn));
+    }
+    const prDownloadJpgBtn = document.getElementById('pr-download-jpg-btn');
+    if (prDownloadJpgBtn) {
+        prDownloadJpgBtn.addEventListener('click', () => downloadPowerRankingsJpg(prDownloadJpgBtn));
     }
     if (prTableWrap) {
         prTableWrap.addEventListener('click', (evt) => {

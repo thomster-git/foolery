@@ -354,6 +354,14 @@
                         <option value="1">Week 1</option>
                     </select>
                     <button id="pr-next-week-btn" type="button" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.45rem 0.75rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer;" title="Next Week">Next &rarr;</button>
+                    <button id="pr-copy-jpg-btn" type="button" style="background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid #10b981; padding: 0.45rem 0.8rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;" title="Copy full Power Rankings image for the selected week to clipboard">
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Copy JPG</span>
+                    </button>
+                    <button id="pr-download-jpg-btn" type="button" style="background: rgba(6, 182, 212, 0.14); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); padding: 0.45rem 0.8rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;" title="Download full Power Rankings table as a .jpg image">
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>Save JPG</span>
+                    </button>
                 </div>
             </div>
 
@@ -381,7 +389,7 @@
             <details style="margin-top: 1.15rem; padding: 0.85rem 1rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.84rem; color: var(--text-muted);">
                 <summary style="cursor: pointer; font-weight: 700; color: var(--text-main);">Power Rankings Composite Equation &amp; Stat Weights</summary>
                 <p style="margin: 0.65rem 0 0.5rem 0; line-height: 1.55;">
-                    For each week <em>W</em> (1–18), every team's cumulative stats through Week <em>W</em> are standardized (z-scored) across all 32 NFL clubs so high-signal metrics carry proportionally greater weight in the <strong>Power Index (0–100, league avg = 50.0)</strong>:
+                    For each week <em>W</em> (1–18), every team's cumulative stats through Week <em>W</em> are standardized (z-scored) across all 32 NFL clubs so high-signal metrics carry proportionally greater weight in the <strong>Power Index (0–10 scale, league avg = 5.0)</strong>:
                 </p>
                 <ul style="margin: 0; padding-left: 1.25rem; line-height: 1.65;">
                     <li><strong>28% Net Point Differential / Game</strong> — highest-signal indicator of true scoring dominance</li>

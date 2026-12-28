@@ -489,8 +489,27 @@
   };
 
   // =========================================================================
-  // 2. HELPERS & MATH UTILITIES
+  // 2. HELPERS, NORMALIZATION & MATH UTILITIES
   // =========================================================================
+  const DIVISION_LABELS = {
+    AFCE: 'AFC East',
+    AFCN: 'AFC North',
+    AFCS: 'AFC South',
+    AFCW: 'AFC West',
+    NFCE: 'NFC East',
+    NFCN: 'NFC North',
+    NFCS: 'NFC South',
+    NFCW: 'NFC West',
+  };
+
+  const NAME_TO_ABBR = {};
+  Object.keys(FRANCHISE_HISTORY).forEach(function (code) {
+    const entry = FRANCHISE_HISTORY[code];
+    if (entry && entry.name) {
+      NAME_TO_ABBR[entry.name.toLowerCase()] = code;
+    }
+  });
+
   function esc(str) {
     if (str === null || str === undefined) return '';
     return String(str)
@@ -504,6 +523,95 @@
   function normalizeAbbr(abbr) {
     const key = String(abbr || '').trim().toUpperCase();
     return ABBR_ALIASES[key] || key;
+  }
+
+  function resolveTeamAbbr(t) {
+    if (!t) return '';
+    if (t.abbr && String(t.abbr).trim()) {
+      return normalizeAbbr(t.abbr);
+    }
+    const nameKey = String(t.name || '').trim().toLowerCase();
+    if (NAME_TO_ABBR[nameKey]) {
+      return NAME_TO_ABBR[nameKey];
+    }
+    // Partial match fallback (e.g., mascot name)
+    const keys = Object.keys(NAME_TO_ABBR);
+    for (let i = 0; i < keys.length; i++) {
+      if (nameKey && (keys[i].indexOf(nameKey) !== -1 || nameKey.indexOf(keys[i]) !== -1)) {
+        return NAME_TO_ABBR[keys[i]];
+      }
+    }
+    return '';
+  }
+
+  function resolveDivisionKey(t) {
+    if (!t) return '';
+    const raw = String(t.divisionId || t.division || '').trim();
+    if (!raw) return '';
+    const upper = raw.toUpperCase();
+    if (DIVISION_LABELS[upper]) return upper;
+    // Reverse lookup if caller passed "AFC East"
+    const codes = Object.keys(DIVISION_LABELS);
+    for (let i = 0; i < codes.length; i++) {
+      if (DIVISION_LABELS[codes[i]].toLowerCase() === raw.toLowerCase()) {
+        return codes[i];
+      }
+    }
+    return upper;
+  }
+
+  function formatDivisionName(divKeyOrName) {
+    if (!divKeyOrName) return '';
+    const upper = String(divKeyOrName).trim().toUpperCase();
+    return DIVISION_LABELS[upper] || String(divKeyOrName);
+  }
+
+  function resolveCategoryKey(t) {
+    if (!t) return 'ON_THE_BUBBLE';
+    const rawKey = String(t.categoryKey || '').trim().toUpperCase();
+    if (rawKey === 'CLINCHED' || rawKey === 'IN_THE_HUNT' || rawKey === 'ON_THE_BUBBLE' || rawKey === 'ELIMINATED') {
+      return rawKey;
+    }
+    if (t.clinchedPlayoffs || t.clinchedDivision || t.clinchedTopSeed || t.clinchedBye) {
+      return 'CLINCHED';
+    }
+    if (t.eliminated) {
+      return 'ELIMINATED';
+    }
+    const rawCat = String(t.category || '').trim().toUpperCase();
+    if (rawCat.indexOf('CLINCH') !== -1) return 'CLINCHED';
+    if (rawCat.indexOf('ELIMINAT') !== -1) return 'ELIMINATED';
+    if (rawCat.indexOf('HUNT') !== -1) return 'IN_THE_HUNT';
+    if (rawCat.indexOf('BUBBLE') !== -1) return 'ON_THE_BUBBLE';
+    return (Number(t.seed) || 99) <= 7 ? 'IN_THE_HUNT' : 'ON_THE_BUBBLE';
+  }
+
+  function normalizeTeam(t, fallbackConf) {
+    if (!t) return null;
+    const divKey = resolveDivisionKey(t);
+    const abbr = resolveTeamAbbr(t);
+    const conf = t.conference || t.leagueId || fallbackConf || (divKey.indexOf('NFC') === 0 ? 'NFC' : (divKey.indexOf('AFC') === 0 ? 'AFC' : ''));
+    const catKey = resolveCategoryKey(t);
+    return Object.assign({}, t, {
+      id: t.id,
+      name: t.name || abbr || 'Team',
+      abbr: abbr || t.name || 'Team',
+      conference: conf,
+      divisionId: divKey,
+      division: divKey,
+      divisionLabel: formatDivisionName(divKey),
+      categoryKey: catKey,
+      clinchedBye: Boolean(t.clinchedBye || t.clinchedTopSeed),
+      clinchedTopSeed: Boolean(t.clinchedTopSeed || t.clinchedBye),
+      clinchedDivision: Boolean(t.clinchedDivision),
+      clinchedPlayoffs: Boolean(t.clinchedPlayoffs || catKey === 'CLINCHED'),
+      eliminated: Boolean(t.eliminated || catKey === 'ELIMINATED'),
+    });
+  }
+
+  function shortLabel(t) {
+    if (!t) return 'Team';
+    return t.abbr || t.name || 'Team';
   }
 
   function effWins(t) {
@@ -541,26 +649,26 @@
     }
     if (!Array.isArray(allRemainingGames)) return [];
     const tid = String(team.id);
-    const tabbr = normalizeAbbr(team.abbr);
+    const tabbr = resolveTeamAbbr(team);
     const out = [];
     for (let i = 0; i < allRemainingGames.length; i++) {
       const g = allRemainingGames[i];
-      const isHome = String(g.homeId) === tid || normalizeAbbr(g.homeAbbr) === tabbr;
-      const isAway = String(g.awayId) === tid || normalizeAbbr(g.awayAbbr) === tabbr;
+      const isHome = String(g.homeId) === tid || (tabbr && normalizeAbbr(g.homeAbbr) === tabbr);
+      const isAway = String(g.awayId) === tid || (tabbr && normalizeAbbr(g.awayAbbr) === tabbr);
       if (isHome) {
         out.push({
           week: g.week,
           opponentId: g.awayId,
-          opponentAbbr: g.awayAbbr,
-          opponentName: g.awayName || g.awayAbbr,
+          opponentAbbr: g.awayAbbr || g.awayName,
+          opponentName: g.awayName || g.awayAbbr || 'Opponent',
           isHome: true,
         });
       } else if (isAway) {
         out.push({
           week: g.week,
           opponentId: g.homeId,
-          opponentAbbr: g.homeAbbr,
-          opponentName: g.homeName || g.homeAbbr,
+          opponentAbbr: g.homeAbbr || g.homeName,
+          opponentName: g.homeName || g.homeAbbr || 'Opponent',
           isHome: false,
         });
       }
@@ -581,7 +689,7 @@
         return (
           '<span class="npp-game-chip">' +
           '<span class="npp-game-wk">' + wk + '</span>' +
-          '<strong>' + prefix + ' ' + esc(g.opponentAbbr || g.opponentName) + '</strong>' +
+          '<strong>' + prefix + ' ' + esc(g.opponentAbbr || g.opponentName || 'TBD') + '</strong>' +
           '</span>'
         );
       })
@@ -589,10 +697,10 @@
   }
 
   function formatInlineSchedule(games) {
-    if (!games || games.length === 0) return 'no games left';
-    return games
+    if (!games || games.length === 0) return 'Regular season complete';
+    return 'Left: ' + games
       .map(function (g) {
-        return (g.isHome ? 'vs ' : '@ ') + (g.opponentAbbr || g.opponentName);
+        return (g.isHome ? 'vs ' : '@ ') + (g.opponentAbbr || g.opponentName || 'TBD');
       })
       .join(', ');
   }
@@ -600,14 +708,37 @@
   function findHeadToHead(teamGames, rival) {
     if (!teamGames || !rival) return null;
     const rid = String(rival.id);
-    const rabbr = normalizeAbbr(rival.abbr);
+    const rabbr = resolveTeamAbbr(rival);
     for (let i = 0; i < teamGames.length; i++) {
       const g = teamGames[i];
-      if (String(g.opponentId) === rid || normalizeAbbr(g.opponentAbbr) === rabbr) {
+      if (String(g.opponentId) === rid || (rabbr && normalizeAbbr(g.opponentAbbr) === rabbr)) {
         return g;
       }
     }
     return null;
+  }
+
+  function getDivisionContext(team, seeds) {
+    const divKey = team.division;
+    const divTeams = seeds
+      .filter(function (t) { return divKey && t.division === divKey; })
+      .sort(function (a, b) { return (a.seed || 99) - (b.seed || 99); });
+
+    let divLeader = divTeams.find(function (t) { return t.isDivisionLeader; }) || divTeams[0] || team;
+    const leadsDivision = divTeams.length > 0 && String(divLeader.id) === String(team.id);
+    const canWinDivision =
+      team.clinchedDivision ||
+      leadsDivision ||
+      (!divLeader.clinchedDivision && maxEffWins(team) >= effWins(divLeader));
+
+    return {
+      divKey: divKey,
+      divLabel: team.divisionLabel || formatDivisionName(divKey),
+      divTeams: divTeams,
+      divLeader: divLeader,
+      leadsDivision: leadsDivision,
+      canWinDivision: canWinDivision,
+    };
   }
 
   // =========================================================================
@@ -617,26 +748,37 @@
   /**
    * Scenario builder for CLINCHED teams
    */
-  function buildClinchedContent(team, confData, teamGames, allRemainingGames) {
-    const seeds = (confData && Array.isArray(confData.seeds)) ? confData.seeds : [team];
+  function buildClinchedContent(team, seeds, teamGames, allRemainingGames) {
     const others = seeds.filter(function (t) { return String(t.id) !== String(team.id); });
     const seed1 = seeds[0] || team;
     const myEff = effWins(team);
     const myMax = maxEffWins(team);
     const rem = Number(team.gamesRemaining) || 0;
+    const label = shortLabel(team);
 
-    // Determine #1 seed lock status
-    const rivalsCanCatchMyCurrent = others.filter(function (o) {
-      return maxEffWins(o) >= myEff;
+    const divCtx = getDivisionContext(team, seeds);
+    const divLeader = divCtx.divLeader;
+    const leadsDivision = divCtx.leadsDivision;
+    const canWinDiv = divCtx.canWinDivision;
+
+    // A rival can only threaten #1 if they can win their own division AND reach myEff
+    const rivalsCanWinSeed1OverMe = others.filter(function (o) {
+      if (maxEffWins(o) < myEff) return false;
+      const oDiv = getDivisionContext(o, seeds);
+      return oDiv.canWinDivision;
     });
-    const isByeLocked =
-      !!team.clinchedBye ||
-      (team.seed === 1 && rivalsCanCatchMyCurrent.length === 0);
 
-    // Check division status
-    const divTeams = seeds.filter(function (t) { return t.division && t.division === team.division; });
-    const divLeader = divTeams[0] || team;
-    const leadsDivision = String(divLeader.id) === String(team.id);
+    const isByeLocked =
+      Boolean(team.clinchedBye) ||
+      (team.seed === 1 && rivalsCanWinSeed1OverMe.length === 0);
+
+    // Can this team still realistically earn the #1 seed? Must be alive for division title AND able to catch seed1
+    const aliveForSeed1 =
+      !isByeLocked &&
+      !seed1.clinchedBye &&
+      canWinDiv &&
+      myMax >= effWins(seed1) &&
+      (team.seed === 1 || rem > 0);
 
     let html = '';
 
@@ -646,21 +788,19 @@
         '<div class="npp-callout npp-callout--gold">' +
           '<div class="npp-callout-title">🏆 #1 Seed Locked — First-Round Bye Clinched</div>' +
           '<p class="npp-callout-body">' +
-            '<strong>' + esc(team.name) + '</strong> (' + esc(formatRecord(team)) + ') has mathematically locked down the ' +
+            'The <strong>' + esc(team.name) + '</strong> (' + esc(formatRecord(team)) + ') have mathematically locked down the ' +
             esc(team.conference) + ' #1 seed, a First-Round Bye, and home-field advantage throughout the ' +
             esc(team.conference) + ' playoffs.' +
             (rem > 0
-              ? ' With ' + rem + ' ' + plural(rem, 'game') + ' remaining, they can rest key starters or tune up for the Divisional Round.'
+              ? ' With ' + rem + ' ' + plural(rem, 'game') + ' remaining, they can rest key starters or stay sharp for the Divisional Round.'
               : ' Ready for the Divisional Round!') +
           '</p>' +
         '</div>';
-    } else if (!seed1.clinchedBye && myMax >= effWins(seed1)) {
+    } else if (aliveForSeed1) {
       // --- CASE B: STILL ALIVE FOR #1 SEED ---
       if (team.seed === 1) {
-        // Currently #1, defending the bye
-        const threats = others.filter(function (o) { return maxEffWins(o) >= myEff; });
-        const topThreat = threats[0];
-        const maxThreatMax = topThreat ? Math.max.apply(null, threats.map(maxEffWins)) : 0;
+        const threats = rivalsCanWinSeed1OverMe;
+        const maxThreatMax = threats.length > 0 ? Math.max.apply(null, threats.map(maxEffWins)) : 0;
         const magicToLock = Math.max(1, Math.floor(maxThreatMax - myEff) + 1);
         const controlsDestiny = rem >= magicToLock || myMax > maxThreatMax;
 
@@ -668,17 +808,19 @@
           '<div class="npp-callout npp-callout--emerald">' +
             '<div class="npp-callout-title">🎯 Controlling the #1 Seed Race (Not Locked Yet)</div>' +
             '<p class="npp-callout-body">' +
-              (controlsDestiny
-                ? '<strong>' + esc(team.abbr) + ' controls its own destiny</strong> for the First-Round Bye. ' +
-                  (magicToLock <= rem
-                    ? 'Win ' + magicToLock + ' of their final ' + rem + ' ' + plural(rem, 'game') + ' — or combine for <strong>' + magicToLock + '</strong> ' + esc(team.abbr) + ' ' + plural(magicToLock, 'win') + ' / top-rival ' + plural(magicToLock, 'loss', 'losses') + ' — to lock down #1 outright.'
-                    : 'Win out (' + rem + '-0) to finish ' + esc(formatCeilingRecord(team)) + ' and hold off the field.')
-                : 'A tie at the top is still possible if challengers win out — ' + esc(team.abbr) + ' needs to win out and hold tiebreakers or get help.') +
+              (rem === 0
+                ? 'The <strong>' + esc(team.name) + '</strong> (' + esc(formatRecord(team)) + ') have finished the regular season and await remaining results to lock down the #1 seed.'
+                : controlsDestiny
+                  ? 'The <strong>' + esc(team.name) + '</strong> control their own destiny for the First-Round Bye. ' +
+                    (magicToLock <= rem
+                      ? 'Any combination of <strong>' + magicToLock + '</strong> ' + esc(label) + ' ' + plural(magicToLock, 'win') + ' or top-rival ' + plural(magicToLock, 'loss', 'losses') + ' locks down #1 outright.'
+                      : 'Win out (' + rem + '-0) to finish <strong>' + esc(formatCeilingRecord(team)) + '</strong> and clinch the bye.')
+                  : 'The <strong>' + esc(team.name) + '</strong> can still be caught if challengers win out — they need to finish strong and hold tiebreakers or get help below.') +
             '</p>' +
           '</div>';
 
         if (threats.length > 0) {
-          html += '<div class="npp-section-label">Rivals Still Chasing #1</div><ul class="npp-rival-list">';
+          html += '<div class="npp-section-label">Rivals Still Chasing the #1 Seed</div><ul class="npp-rival-list">';
           threats.slice(0, 4).forEach(function (r) {
             const rGames = getTeamGames(r, null, allRemainingGames);
             const h2h = findHeadToHead(teamGames, r);
@@ -691,43 +833,50 @@
                   (h2h ? ' <span class="npp-h2h-badge">H2H Wk ' + esc(h2h.week) + '</span>' : '') +
                 '</div>' +
                 '<div class="npp-rival-sub">' +
-                  'Ceiling: <strong>' + esc(formatCeilingRecord(r)) + '</strong> · Magic #: <strong>' + rMagic + '</strong> · Left: ' + esc(formatInlineSchedule(rGames)) +
+                  'Ceiling: <strong>' + esc(formatCeilingRecord(r)) + '</strong> · Magic #: <strong>' + rMagic + '</strong> · ' + esc(formatInlineSchedule(rGames)) +
                 '</div>' +
               '</li>';
           });
           html += '</ul>';
         }
       } else {
-        // Currently #2+ and chasing #1
-        const teamsAhead = others.filter(function (o) {
-          return o.seed < team.seed && maxEffWins(o) >= myEff;
-        });
-        const directBlockers = teamsAhead.filter(function (o) {
-          return maxEffWins(o) >= myMax;
+        // Currently #2+ (and still alive for their division crown) chasing #1
+        const directBlockers = others.filter(function (o) {
+          if (o.seed >= team.seed) return false;
+          const oDiv = getDivisionContext(o, seeds);
+          return oDiv.canWinDivision && maxEffWins(o) >= myMax;
         });
 
         html +=
           '<div class="npp-callout npp-callout--cyan">' +
-            '<div class="npp-callout-title">⚡ Alive for the #1 Seed & First-Round Bye</div>' +
+            '<div class="npp-callout-title">⚡ Alive for the #1 Seed &amp; First-Round Bye</div>' +
             '<p class="npp-callout-body">' +
-              '<strong>' + esc(team.abbr) + '</strong> can reach <strong>' + esc(formatCeilingRecord(team)) + '</strong> by winning out (' + rem + '-0).' +
+              'The <strong>' + esc(team.name) + '</strong> can reach <strong>' + esc(formatCeilingRecord(team)) + '</strong> by winning out (' + rem + '-0).' +
+              (!leadsDivision
+                ? ' Because they trail the <strong>' + esc(divLeader.name) + '</strong> in the ' + esc(divCtx.divLabel) + ', they must also claim the division title to earn the #1 seed.'
+                : '') +
               (directBlockers.length === 0
-                ? ' If they win out, they pass every team ahead!'
-                : ' To leapfrog to #1, they need help from the ' + plural(directBlockers.length, 'team') + ' ahead:') +
+                ? ' Winning out puts them in prime position to take #1!'
+                : ' To leapfrog to #1, they need help from the ' + plural(directBlockers.length, 'contender') + ' listed below:') +
             '</p>' +
           '</div>';
 
         const listToShow = directBlockers.length > 0 ? directBlockers : [seed1];
-        html += '<div class="npp-section-label">What Needs to Happen</div><ul class="npp-rival-list">';
+        html += '<div class="npp-section-label">What Needs to Happen for #1</div><ul class="npp-rival-list">';
         listToShow.slice(0, 4).forEach(function (r) {
           const rGames = getTeamGames(r, null, allRemainingGames);
           const h2h = findHeadToHead(teamGames, r);
           const rMax = maxEffWins(r);
           const lossesToPass = Math.max(0, Math.floor(rMax - myMax) + 1);
-          const needStr =
-            rMax === myMax
-              ? 'Needs <strong>1 loss</strong> (or win tiebreaker at ' + esc(formatCeilingRecord(team)) + ')'
-              : 'Needs at least <strong>' + lossesToPass + ' ' + plural(lossesToPass, 'loss', 'losses') + '</strong>';
+          const lossesToTie = Math.max(0, Math.ceil(rMax - myMax));
+          let needStr;
+          if (rMax === myMax) {
+            needStr = 'Needs <strong>1 loss</strong> (or tiebreaker at ' + esc(formatCeilingRecord(team)) + ')';
+          } else if (lossesToTie > 0 && lossesToPass <= (Number(r.gamesRemaining) || 0)) {
+            needStr = 'Needs <strong>' + lossesToTie + ' ' + plural(lossesToTie, 'loss', 'losses') + '</strong> (tiebreaker) or <strong>' + lossesToPass + '</strong> (outright)';
+          } else {
+            needStr = 'Needs <strong>' + lossesToTie + ' ' + plural(lossesToTie, 'loss', 'losses') + '</strong> + tiebreaker';
+          }
           html +=
             '<li class="npp-rival-item">' +
               '<div class="npp-rival-top">' +
@@ -736,19 +885,14 @@
                 (h2h ? ' <span class="npp-h2h-badge">H2H Wk ' + esc(h2h.week) + '</span>' : '') +
               '</div>' +
               '<div class="npp-rival-sub">' +
-                needStr + ' · Left: ' + esc(formatInlineSchedule(rGames)) +
+                needStr + ' · ' + esc(formatInlineSchedule(rGames)) +
               '</div>' +
             '</li>';
         });
         html += '</ul>';
       }
     } else {
-      // --- CASE C: ELIMINATED FROM #1 SEED ---
-      const canWinDiv =
-        !!team.clinchedDivision ||
-        leadsDivision ||
-        (!divLeader.clinchedDivision && myMax >= effWins(divLeader));
-      // Compute highest realistic seed
+      // --- CASE C: CLINCHED BERTH, OUT OF #1 SEED CONTENTION ---
       const unreachableAhead = others.filter(function (o) {
         return effWins(o) > myMax;
       }).length;
@@ -756,35 +900,49 @@
         ? Math.max(2, Math.min(team.seed, unreachableAhead + 1))
         : Math.max(5, Math.min(team.seed, unreachableAhead + 1));
 
+      let reasonStr;
+      if (seed1.clinchedBye) {
+        reasonStr = 'The #1 <strong>' + esc(seed1.name) + '</strong> (' + esc(formatRecord(seed1)) + ') have already clinched the ' + esc(team.conference) + ' First-Round Bye.';
+      } else if (!canWinDiv) {
+        reasonStr = 'The <strong>' + esc(divLeader.name) + '</strong> (' + esc(formatRecord(divLeader)) + ') have locked up the ' + esc(divCtx.divLabel) + ', capping <strong>' + esc(label) + '</strong> to a Wild Card berth (#5–#7).';
+      } else {
+        reasonStr = 'The <strong>' + esc(team.name) + '</strong> cannot catch the #1 <strong>' + esc(seed1.name) + '</strong> (' + esc(formatRecord(seed1)) + '), putting the First-Round Bye out of reach.';
+      }
+
       html +=
         '<div class="npp-callout npp-callout--muted">' +
-          '<div class="npp-callout-title">🔒 Clinched Berth — Out of #1 Seed Contention</div>' +
+          '<div class="npp-callout-title">🔒 Playoff Spot Clinched — Out of #1 Seed Race</div>' +
           '<p class="npp-callout-body">' +
-            '<strong>' + esc(team.abbr) + '</strong> cannot catch #1 <strong>' + esc(seed1.name) + '</strong> (' + esc(formatRecord(seed1)) + '), ' +
-            'so the First-Round Bye is out of reach. Highest attainable seed: <strong>#' + highestSeed + '</strong>.' +
+            reasonStr + ' Highest attainable seed: <strong>#' + highestSeed + '</strong>.' +
           '</p>' +
         '</div>';
 
-      if (!team.clinchedDivision && canWinDiv && !leadsDivision) {
-        const divGap = Math.max(0, Math.floor(maxEffWins(divLeader) - myMax) + 1);
+      if (team.clinchedDivision) {
         html +=
-          '<div class="npp-subcard">' +
-            '<strong>👑 Division Title Still in Play (' + esc(team.division) + '):</strong> ' +
-            'Win out to ' + esc(formatCeilingRecord(team)) + ' and get ' +
-            (divGap > 0
-              ? '<strong>' + divGap + ' ' + plural(divGap, 'loss', 'losses') + '</strong> by ' + esc(divLeader.name) + ' (' + esc(formatRecord(divLeader)) + ')'
-              : 'the tiebreaker over ' + esc(divLeader.name)) +
+          '<div class="npp-subcard npp-subcard--gold">' +
+            '<strong>👑 ' + esc(divCtx.divLabel) + ' Champions:</strong> Guaranteed at least one home playoff game — playing for optimal #2–#4 seeding.' +
+          '</div>';
+      } else if (canWinDiv && !leadsDivision && rem > 0) {
+        const divTie = Math.max(0, Math.ceil(maxEffWins(divLeader) - myMax));
+        const divOutright = Math.max(0, Math.floor(maxEffWins(divLeader) - myMax) + 1);
+        html +=
+          '<div class="npp-subcard npp-subcard--gold">' +
+            '<strong>👑 ' + esc(divCtx.divLabel) + ' Title Still in Play:</strong> ' +
+            'Win out to <strong>' + esc(formatCeilingRecord(team)) + '</strong> and get ' +
+            (maxEffWins(divLeader) === myMax
+              ? '<strong>1 loss</strong> by the ' + esc(divLeader.name) + ' (' + esc(formatRecord(divLeader)) + ') or the tiebreaker'
+              : '<strong>' + divTie + ' ' + plural(divTie, 'loss', 'losses') + '</strong> (tiebreaker) or <strong>' + divOutright + '</strong> (outright) by the ' + esc(divLeader.name) + ' (' + esc(formatRecord(divLeader)) + ')') +
             ' to host a Wild Card game.' +
           '</div>';
-      } else if (team.clinchedDivision) {
+      } else if (leadsDivision) {
         html +=
-          '<div class="npp-subcard">' +
-            '<strong>👑 ' + esc(team.division) + ' Champions:</strong> Guaranteed at least one home playoff game — playing for optimal seeding.' +
+          '<div class="npp-subcard npp-subcard--gold">' +
+            '<strong>👑 Leading the ' + esc(divCtx.divLabel) + ':</strong> Currently in line for a home Wild Card game (seed #' + esc(team.seed) + ').' +
           '</div>';
       } else {
         html +=
           '<div class="npp-subcard">' +
-            '<strong>🎟️ Wild Card Seed Battle:</strong> Division crown belongs to ' + esc(divLeader.name) + ' (' + esc(formatRecord(divLeader)) + '). Playing for the #5–#7 Wild Card seeding.' +
+            '<strong>🎟️ Wild Card Seed Battle:</strong> The ' + esc(divCtx.divLabel) + ' crown belongs to the <strong>' + esc(divLeader.name) + '</strong> (' + esc(formatRecord(divLeader)) + '). Playing for the highest #5–#7 Wild Card seed.' +
           '</div>';
       }
     }
@@ -802,38 +960,39 @@
   /**
    * Scenario builder for IN_THE_HUNT and ON_THE_BUBBLE teams
    */
-  function buildContenderContent(team, confData, teamGames, allRemainingGames) {
-    const seeds = (confData && Array.isArray(confData.seeds)) ? confData.seeds : [team];
+  function buildContenderContent(team, seeds, teamGames, allRemainingGames) {
     const myEff = effWins(team);
     const myMax = maxEffWins(team);
     const rem = Number(team.gamesRemaining) || 0;
     const ceilingStr = formatCeilingRecord(team);
+    const label = shortLabel(team);
 
-    const divTeams = seeds.filter(function (t) { return t.division && t.division === team.division; });
-    const divLeader = divTeams[0] || team;
-    const leadsDivision = String(divLeader.id) === String(team.id);
-    const aliveForDiv =
-      leadsDivision ||
-      (!divLeader.clinchedDivision && myMax >= effWins(divLeader));
+    const divCtx = getDivisionContext(team, seeds);
+    const divTeams = divCtx.divTeams;
+    const divLeader = divCtx.divLeader;
+    const leadsDivision = divCtx.leadsDivision;
+    const aliveForDiv = divCtx.canWinDivision;
 
     let html = '';
 
     // 1. Best-Case Win-Out Banner
     html +=
-      '<div class="npp-callout ' + (team.category === 'IN_THE_HUNT' ? 'npp-callout--cyan' : 'npp-callout--amber') + '">' +
+      '<div class="npp-callout ' + (team.categoryKey === 'IN_THE_HUNT' ? 'npp-callout--cyan' : 'npp-callout--amber') + '">' +
         '<div class="npp-callout-title">' +
-          (team.category === 'IN_THE_HUNT' ? '🔥 Best-Case Path to the Playoffs' : '⚠️ On the Bubble — Win-Out Scenario') +
+          (team.categoryKey === 'IN_THE_HUNT' ? '🔥 Best-Case Path to the Playoffs' : '⚠️ On the Bubble — Win-Out Scenario') +
         '</div>' +
         '<p class="npp-callout-body">' +
-          'Win-out ceiling: <strong>' + esc(ceilingStr) + '</strong> (' + rem + ' ' + plural(rem, 'game') + ' left). ' +
+          (rem > 0
+            ? 'Win-out ceiling: <strong>' + esc(ceilingStr) + '</strong> (' + rem + ' ' + plural(rem, 'game') + ' left). '
+            : 'Regular season finished at <strong>' + esc(formatRecord(team)) + '</strong>. ') +
           (team.seed <= 7
-            ? 'Currently holding the <strong>#' + esc(team.seed) + ' seed</strong> — inside the ' + esc(team.conference) + ' playoff bracket.'
-            : 'Currently <strong>#' + esc(team.seed) + '</strong> in the ' + esc(team.conference) + ' — chasing a top-7 spot.') +
+            ? 'Currently holding the <strong>#' + esc(team.seed) + ' seed</strong> inside the ' + esc(team.conference) + ' playoff bracket.'
+            : 'Currently <strong>#' + esc(team.seed) + '</strong> in the ' + esc(team.conference) + ' — chasing a top-7 postseason spot.') +
         '</p>' +
       '</div>';
 
-    // 2. Division Title Scenario (if mathematically alive)
-    if (aliveForDiv && team.division) {
+    // 2. Division Title Scenario (ONLY accurate leader vs challenger vs locked out)
+    if (divCtx.divLabel && divTeams.length > 1) {
       if (leadsDivision) {
         const divChasers = divTeams.filter(function (t) {
           return String(t.id) !== String(team.id) && maxEffWins(t) >= myEff;
@@ -842,30 +1001,41 @@
         const divMagic = topDivChaser ? Math.max(1, Math.floor(maxEffWins(topDivChaser) - myEff) + 1) : 0;
         html +=
           '<div class="npp-subcard npp-subcard--gold">' +
-            '<strong>👑 ' + esc(team.division) + ' Leader:</strong> ' +
+            '<strong>👑 ' + esc(divCtx.divLabel) + ' Leader:</strong> ' +
             (topDivChaser
-              ? 'Any combination of <strong>' + divMagic + '</strong> ' + esc(team.abbr) + ' ' + plural(divMagic, 'win') + ' / ' + esc(topDivChaser.abbr) + ' (' + esc(formatRecord(topDivChaser)) + ') ' + plural(divMagic, 'loss', 'losses') + ' clinches the division & a top-4 seed.'
-              : 'Controls the ' + esc(team.division) + ' race outright.') +
+              ? 'Any combination of <strong>' + divMagic + '</strong> ' + esc(label) + ' ' + plural(divMagic, 'win') + ' or <strong>' + esc(shortLabel(topDivChaser)) + '</strong> (' + esc(formatRecord(topDivChaser)) + ') ' + plural(divMagic, 'loss', 'losses') + ' clinches the ' + esc(divCtx.divLabel) + ' and a top-4 seed.'
+              : 'In the driver\'s seat for the ' + esc(divCtx.divLabel) + ' title.') +
           '</div>';
-      } else {
+      } else if (aliveForDiv && rem > 0) {
         const leaderGames = getTeamGames(divLeader, null, allRemainingGames);
         const h2hDiv = findHeadToHead(teamGames, divLeader);
-        const lossesNeeded = Math.max(0, Math.floor(maxEffWins(divLeader) - myMax) + 1);
+        const lossesTie = Math.max(0, Math.ceil(maxEffWins(divLeader) - myMax));
+        const lossesOutright = Math.max(0, Math.floor(maxEffWins(divLeader) - myMax) + 1);
+        const divLeaderRem = Number(divLeader.gamesRemaining) || 0;
+        let divNeedClause;
+        if (maxEffWins(divLeader) === myMax) {
+          divNeedClause = '<strong>1 loss</strong> by the ' + esc(divLeader.name) + ' (' + esc(formatRecord(divLeader)) + ') or the tiebreaker';
+        } else if (lossesOutright <= divLeaderRem) {
+          divNeedClause = '<strong>' + lossesTie + ' ' + plural(lossesTie, 'loss', 'losses') + '</strong> (for tiebreaker) or <strong>' + lossesOutright + '</strong> (outright) by the ' + esc(divLeader.name) + ' (' + esc(formatRecord(divLeader)) + ')';
+        } else {
+          divNeedClause = '<strong>' + lossesTie + ' ' + plural(lossesTie, 'loss', 'losses') + '</strong> by the ' + esc(divLeader.name) + ' (' + esc(formatRecord(divLeader)) + ') plus the tiebreaker';
+        }
         html +=
           '<div class="npp-subcard npp-subcard--gold">' +
-            '<strong>👑 Division Crown Still Alive (' + esc(team.division) + '):</strong> ' +
-            'Win out to <strong>' + esc(ceilingStr) + '</strong> + ' +
-            (maxEffWins(divLeader) === myMax
-              ? '<strong>1 loss</strong> by ' + esc(divLeader.name) + ' (' + esc(formatRecord(divLeader)) + ') or tiebreaker edge'
-              : '<strong>' + lossesNeeded + ' ' + plural(lossesNeeded, 'loss', 'losses') + '</strong> by ' + esc(divLeader.name) + ' (' + esc(formatRecord(divLeader)) + ')') +
-            (h2hDiv ? ' — includes a huge <strong>Wk ' + esc(h2hDiv.week) + ' head-to-head</strong>!' : ' (left: ' + esc(formatInlineSchedule(leaderGames)) + ').') +
+            '<strong>👑 ' + esc(divCtx.divLabel) + ' Crown Still Alive:</strong> ' +
+            'Win out to <strong>' + esc(ceilingStr) + '</strong> and get ' + divNeedClause +
+            (h2hDiv ? ' — featuring a decisive <strong>Wk ' + esc(h2hDiv.week) + ' head-to-head</strong>!' : ' (' + esc(formatInlineSchedule(leaderGames)) + ').') +
+          '</div>';
+      } else {
+        html +=
+          '<div class="npp-subcard">' +
+            '<strong>🎟️ Wild Card Path Only:</strong> Trailing the <strong>' + esc(divLeader.name) + '</strong> (' + esc(formatRecord(divLeader)) + ') in the ' + esc(divCtx.divLabel) + ' — must qualify via a #5–#7 Wild Card berth.' +
           '</div>';
       }
     }
 
     // 3. Playoff Berth / Wild Card Picture
     if (team.seed <= 7) {
-      // Currently IN — show chasers behind them (#8+)
       const chasers = seeds.filter(function (t) {
         return t.seed > 7 && maxEffWins(t) >= myEff;
       });
@@ -874,11 +1044,13 @@
         const clinchMagic = Math.max(1, Math.floor(maxEffWins(topChaser) - myEff) + 1);
         const controls = rem >= clinchMagic || myMax > maxEffWins(topChaser);
         html +=
-          '<div class="npp-section-label">Clinching Path & Closest Chasers</div>' +
+          '<div class="npp-section-label">Clinching Path &amp; Closest Chasers</div>' +
           '<p class="npp-inline-note">' +
-            (controls
-              ? '<strong>Controls own destiny:</strong> ' + (clinchMagic <= rem ? 'Win ' + clinchMagic + ' of ' + rem + ' (or magic # ' + clinchMagic + ' with #' + topChaser.seed + ' ' + esc(topChaser.abbr) + ')' : 'Win out to ' + esc(ceilingStr)) + ' to lock in a playoff berth.'
-              : 'Needs to finish strong and stay ahead of the chasers below.') +
+            (rem === 0
+              ? 'Awaiting final outcomes from the chasers below to secure their spot.'
+              : controls
+                ? '<strong>Controls own destiny:</strong> ' + (clinchMagic <= rem ? 'Win ' + clinchMagic + ' of ' + rem + ' (magic # ' + clinchMagic + ' over #' + topChaser.seed + ' ' + esc(shortLabel(topChaser)) + ')' : 'Win out to ' + esc(ceilingStr)) + ' to lock in a playoff berth.'
+                : 'Needs to finish strong and stay ahead of the chasers listed below.') +
           '</p>' +
           '<ul class="npp-rival-list">';
         chasers.slice(0, 3).forEach(function (c) {
@@ -891,37 +1063,41 @@
                 '<strong>' + esc(c.name) + '</strong> <span class="npp-mono">(' + esc(formatRecord(c)) + ')</span>' +
                 (h2h ? ' <span class="npp-h2h-badge">H2H Wk ' + esc(h2h.week) + '</span>' : '') +
               '</div>' +
-              '<div class="npp-rival-sub">Ceiling: <strong>' + esc(formatCeilingRecord(c)) + '</strong> · Left: ' + esc(formatInlineSchedule(cGames)) + '</div>' +
+              '<div class="npp-rival-sub">Ceiling: <strong>' + esc(formatCeilingRecord(c)) + '</strong> · ' + esc(formatInlineSchedule(cGames)) + '</div>' +
             '</li>';
         });
         html += '</ul>';
       }
     } else {
       // Currently OUTSIDE (#8+) — show Wild Card targets (#5, #6, #7)
-      const wildCards = seeds.slice(4, 7); // #5, #6, #7
+      const wildCards = seeds.slice(4, 7);
       const catchableWC = wildCards.filter(function (wc) {
         return effWins(wc) <= myMax;
       });
       const targetList = catchableWC.length > 0 ? catchableWC : wildCards;
 
-      // Build concise summary line
       const summaryParts = targetList.map(function (wc) {
         const wcMax = maxEffWins(wc);
+        const wcLabel = shortLabel(wc);
         const lossesNeeded = Math.max(0, Math.floor(wcMax - myMax) + 1);
+        if (effWins(wc) > myMax) {
+          return esc(wcLabel) + ' (out of reach)';
+        }
         if (wcMax < myMax) {
-          return esc(wc.abbr) + ' (passed outright with win-out)';
+          return esc(wcLabel) + ' (passed outright with win-out)';
         }
         if (wcMax === myMax) {
-          return '1 loss by ' + esc(wc.abbr) + ' (or tiebreaker)';
+          return '1 loss by ' + esc(wcLabel) + ' (or tiebreaker)';
         }
-        return lossesNeeded + ' ' + plural(lossesNeeded, 'loss', 'losses') + ' by ' + esc(wc.abbr);
+        return lossesNeeded + ' ' + plural(lossesNeeded, 'loss', 'losses') + ' by ' + esc(wcLabel);
       });
 
       html +=
         '<div class="npp-section-label">Wild Card Targets (#5–#7 Ahead)</div>' +
         '<p class="npp-inline-note">' +
-          'If <strong>' + esc(team.abbr) + '</strong> wins out to <strong>' + esc(ceilingStr) + '</strong>, look for: ' +
-          summaryParts.join(' · ') + '.' +
+          (rem > 0
+            ? 'If <strong>' + esc(label) + '</strong> wins out to <strong>' + esc(ceilingStr) + '</strong>, look for: ' + summaryParts.join(' · ') + '.'
+            : 'Standing at <strong>' + esc(formatRecord(team)) + '</strong> against the #5–#7 Wild Card field:') +
         '</p>' +
         '<ul class="npp-rival-list">';
 
@@ -948,22 +1124,21 @@
               '<strong>' + esc(wc.name) + '</strong> <span class="npp-mono">(' + esc(formatRecord(wc)) + ')</span>' +
               (h2h ? ' <span class="npp-h2h-badge">H2H Wk ' + esc(h2h.week) + '</span>' : '') +
             '</div>' +
-            '<div class="npp-rival-sub">' + needBadge + ' · Left: ' + esc(formatInlineSchedule(wcGames)) + '</div>' +
+            '<div class="npp-rival-sub">' + needBadge + ' · ' + esc(formatInlineSchedule(wcGames)) + '</div>' +
           '</li>';
       });
       html += '</ul>';
 
-      // Mention fellow hunters ranked between #7 and this team
       const aheadOutside = seeds.filter(function (t) {
         return t.seed > 7 && t.seed < team.seed;
       });
       if (aheadOutside.length > 0) {
         html +=
-          '<div class="npp-tiny-note">Also stay ahead of: ' +
+          '<div class="npp-tiny-note">Also must jump ahead of: ' +
           aheadOutside
             .slice(0, 3)
             .map(function (t) {
-              return '#' + t.seed + ' ' + esc(t.abbr) + ' (' + esc(formatRecord(t)) + ')';
+              return '#' + t.seed + ' ' + esc(shortLabel(t)) + ' (' + esc(formatRecord(t)) + ')';
             })
             .join(', ') +
           '.</div>';
@@ -984,7 +1159,7 @@
    * Scenario builder for ELIMINATED teams (Historical Bounce-Back Fun Fact)
    */
   function buildEliminatedContent(team, payload, teamGames) {
-    const abbr = normalizeAbbr(team.abbr);
+    const abbr = resolveTeamAbbr(team);
     const hist = FRANCHISE_HISTORY[abbr];
     const gp = Number(team.gp) || ((Number(team.wins) || 0) + (Number(team.losses) || 0) + (Number(team.ties) || 0));
     const curPct = typeof team.winPct === 'number'
@@ -997,7 +1172,7 @@
         '<div class="npp-callout npp-callout--muted">' +
           '<div class="npp-callout-title">📉 Eliminated from Playoff Contention</div>' +
           '<p class="npp-callout-body">' +
-            '<strong>' + esc(team.name) + '</strong> (' + esc(formatRecord(team)) + ') has been mathematically eliminated from the postseason.' +
+            'The <strong>' + esc(team.name) + '</strong> (' + esc(formatRecord(team)) + ') have been mathematically eliminated from the postseason.' +
           '</p>' +
         '</div>'
       );
@@ -1018,7 +1193,6 @@
       }
     }
     if (!matchedSeason && pastBad.length > 0) {
-      // Current pace is worse than any listed season — pick franchise worst in list
       isHistoricLow = true;
       matchedSeason = pastBad.reduce(function (worst, cur) {
         return cur.pct < worst.pct ? cur : worst;
@@ -1037,13 +1211,12 @@
       }
     }
 
-    // Also find the franchise's most recent classic bounce-back (bad season -> next SB) if matchedSeason is too recent
+    // Find classic bounce-back if matchedSeason is more recent than their last SB
     let classicBounce = null;
     if (!nextSB && sbs.length > 0) {
       const latestSB = sbs[sbs.length - 1];
       for (let k = 0; k < pastBad.length; k++) {
         if (pastBad[k].year < latestSB.seasonYear) {
-          // Find the first SB after pastBad[k]
           for (let m = 0; m < sbs.length; m++) {
             if (sbs[m].seasonYear > pastBad[k].year) {
               classicBounce = { bad: pastBad[k], sb: sbs[m] };
@@ -1067,15 +1240,15 @@
       if (isHistoricLow) {
         html +=
           'At <strong>' + esc(formatRecord(team)) + '</strong> (' + (curPct * 100).toFixed(1) + '%), ' +
-          '<strong>' + esc(team.name) + '</strong> is pacing near or below their lowest modern mark — ' +
+          'the <strong>' + esc(team.name) + '</strong> are pacing near or below their lowest modern mark — ' +
           'their rock-bottom benchmark was <strong>' + matchedSeason.year + ' (' + esc(matchedSeason.rec) + ')</strong>.';
       } else {
         html +=
-          'The last time <strong>' + esc(team.name) + '</strong> finished with a record this bad or worse was ' +
+          'The last time the <strong>' + esc(team.name) + '</strong> finished with a record this bad or worse was ' +
           '<strong>' + matchedSeason.year + ' (' + esc(matchedSeason.rec) + ')</strong>.';
       }
     } else {
-      html += '<strong>' + esc(team.name) + '</strong> (' + esc(formatRecord(team)) + ') is mathematically eliminated from the playoffs.';
+      html += 'The <strong>' + esc(team.name) + '</strong> (' + esc(formatRecord(team)) + ') are mathematically eliminated from the playoffs.';
     }
     html += '</p></div>';
 
@@ -1568,7 +1741,8 @@
     if (!payload || !payload.teamEntry) return;
     injectStyles();
 
-    const team = payload.teamEntry;
+    const confFallback = (payload.confData && payload.confData.conference) || payload.teamEntry.conference || payload.teamEntry.leagueId || '';
+    const team = normalizeTeam(payload.teamEntry, confFallback);
     const teamIdStr = String(team.id);
 
     // Clicking the same anchor while already open toggles it closed
@@ -1583,22 +1757,27 @@
     activeTeamId = teamIdStr;
     openTimestamp = Date.now();
 
+    const rawSeeds = (payload.confData && Array.isArray(payload.confData.seeds)) ? payload.confData.seeds : [payload.teamEntry];
+    const normalizedSeeds = rawSeeds.map(function (s) {
+      return normalizeTeam(s, confFallback);
+    });
+
     const teamGames = getTeamGames(team, payload.remainingGames, payload.allRemainingGames);
-    const cat = String(team.category || '').toUpperCase();
+    const catKey = team.categoryKey;
 
     let bodyHtml = '';
-    if (cat === 'CLINCHED') {
-      bodyHtml = buildClinchedContent(team, payload.confData, teamGames, payload.allRemainingGames);
-    } else if (cat === 'ELIMINATED') {
+    if (catKey === 'CLINCHED') {
+      bodyHtml = buildClinchedContent(team, normalizedSeeds, teamGames, payload.allRemainingGames);
+    } else if (catKey === 'ELIMINATED') {
       bodyHtml = buildEliminatedContent(team, payload, teamGames);
     } else {
-      // IN_THE_HUNT or ON_THE_BUBBLE (or fallback)
-      bodyHtml = buildContenderContent(team, payload.confData, teamGames, payload.allRemainingGames);
+      // IN_THE_HUNT or ON_THE_BUBBLE
+      bodyHtml = buildContenderContent(team, normalizedSeeds, teamGames, payload.allRemainingGames);
     }
 
     const metaParts = [];
     metaParts.push('<strong>' + esc(formatRecord(team)) + '</strong>');
-    if (team.division) metaParts.push(esc(team.division));
+    if (team.divisionLabel) metaParts.push(esc(team.divisionLabel));
     if (team.confRecordStr) metaParts.push('Conf ' + esc(team.confRecordStr));
     if (team.divRecordStr) metaParts.push('Div ' + esc(team.divRecordStr));
     if (typeof team.netPoints === 'number') {
