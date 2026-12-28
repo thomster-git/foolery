@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const windowSelectContainer = document.getElementById('window-select-container');
     const windowSelect = document.getElementById('window-select');
     const divisionSelect = document.getElementById('division-select');
+    const momentumSelect = document.getElementById('momentum-select');
+    const momentumSummaryBar = document.getElementById('momentum-summary-bar');
     const teamSelect = document.getElementById('team-select');
     const teamSelect2 = document.getElementById('team-select-2');
     const matchupTeam1Select = document.getElementById('matchup-team-1');
@@ -20,10 +22,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     const copyPlayoffBtn = document.getElementById('copy-playoff-btn');
     const playoffPictureSummary = document.getElementById('playoff-picture-summary');
     const playoffPictureGrid = document.getElementById('playoff-picture-grid');
+    const prWeekSelect = document.getElementById('pr-week-select');
+    const prWeekSlider = document.getElementById('pr-week-slider');
+    const prWeekBadge = document.getElementById('pr-week-badge');
+    const prPrevWeekBtn = document.getElementById('pr-prev-week-btn');
+    const prNextWeekBtn = document.getElementById('pr-next-week-btn');
+    const prConfFilter = document.getElementById('pr-conf-filter');
+    const prTableWrap = document.getElementById('power-rankings-table-wrap');
     
     let chartInstance = null;
     let allTeamsData = [];
     let latestPlayoffPicture = null;
+    let selectedPowerRankWeek = null;
     const rawScheduleByTeam = new Map();
     const summaryBoxscoreCache = new Map();
     const enrichedTeams = new Set();
@@ -588,6 +598,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             rawGamesList.push({
                 gameId,
+                week: (game.week && Number(game.week.number)) || gamesPlayed,
                 date: game.date || '',
                 oppId: oppIdStr,
                 homeAway: teamData.homeAway || 'home',
@@ -809,6 +820,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderChart();
         renderPlayoffPicture();
         renderMatchupPredictor();
+        renderPowerRankings();
     }
 
     async function fetchRealData() {
@@ -991,6 +1003,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             renderChart();
             renderPlayoffPicture();
             renderMatchupPredictor();
+            renderPowerRankings();
             syncUrlParams();
 
             // Enrich initially highlighted teams with exact game summaries in the background
@@ -1014,6 +1027,68 @@ document.addEventListener('DOMContentLoaded', async () => {
     const PCT_METRICS = new Set(['winPct', 'pythagorean', 'thirdDownPct', 'fourthDownPct', 'redZonePct']);
     const INT_DIFF_METRICS = new Set(['pointDiff', 'firstDownDiff', 'turnoverDiff', 'streak']);
     const TWO_DEC_METRICS = new Set(['yardsPerPlay', 'sacksMade', 'sacksAllowed', 'takeaways', 'giveaways', 'possessionMins', 'penalties']);
+    const INVERSE_TREND_METRICS = new Set(['pointsAllowed', 'firstDownsAllowed', 'yardsAllowed', 'sacksAllowed', 'giveaways', 'penalties', 'penaltyYards']);
+    const CUMULATIVE_TREND_METRICS = new Set(['pointDiff', 'firstDownDiff', 'turnoverDiff']);
+
+    function classifyTeamsByMomentum(teams, metricVal, isRolling, windowSize) {
+        const map = new Map();
+        const shifts = [];
+        const isInverse = INVERSE_TREND_METRICS.has(metricVal);
+        const isCumulative = !isRolling && CUMULATIVE_TREND_METRICS.has(metricVal);
+
+        teams.forEach(team => {
+            const rawSeries = isRolling
+                ? computeNflRollingMetric(team, metricVal, windowSize)
+                : (team[metricVal] || []);
+            const pts = rawSeries.filter(p => p && p.x > 0);
+            if (pts.length < 4) {
+                map.set(String(team.id), { category: 'maintaining', delta: 0, z: 0 });
+                return;
+            }
+            const lastIdx = pts.length - 1;
+            const prevIdx = lastIdx - 3;
+            let rawDelta = 0;
+
+            if (isCumulative) {
+                // Compare per-game slope over last 3 games vs prior season per-game slope
+                const recentPerGame = (pts[lastIdx].y - pts[prevIdx].y) / 3;
+                const priorGames = Math.max(1, prevIdx + 1);
+                const priorPerGame = pts[prevIdx].y / priorGames;
+                rawDelta = recentPerGame - priorPerGame;
+            } else {
+                // Compare latest value vs 3 games ago (captures upward/downward trend over last 3 games)
+                rawDelta = pts[lastIdx].y - pts[prevIdx].y;
+            }
+
+            const orientedDelta = isInverse ? -rawDelta : rawDelta;
+            shifts.push({ id: String(team.id), delta: orientedDelta });
+        });
+
+        const mean = shifts.length > 0
+            ? shifts.reduce((s, r) => s + r.delta, 0) / shifts.length
+            : 0;
+        const variance = shifts.length > 1
+            ? shifts.reduce((s, r) => s + Math.pow(r.delta - mean, 2), 0) / shifts.length
+            : 0;
+        const sigma = Math.sqrt(variance);
+
+        shifts.forEach(item => {
+            let category = 'maintaining';
+            let z = 0;
+            if (sigma > 1e-6) {
+                z = (item.delta - mean) / sigma;
+                if (z >= 0.45 && item.delta > 0) category = 'heating_up';
+                else if (z <= -0.45 && item.delta < 0) category = 'falling_off';
+            } else if (item.delta > 0.01) {
+                category = 'heating_up';
+            } else if (item.delta < -0.01) {
+                category = 'falling_off';
+            }
+            map.set(item.id, { category, delta: item.delta, z });
+        });
+
+        return map;
+    }
 
     function renderChart() {
         if (typeof Chart === 'undefined') {
@@ -1026,6 +1101,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const isRolling = isSupportedMetric && windowVal !== 'cumulative';
         const windowSize = isRolling ? parseInt(windowVal, 10) : 0;
         const filterVal = divisionSelect.value;
+        const momentumVal = momentumSelect ? momentumSelect.value : 'all';
         const highlightId = teamSelect.value;
         const highlightId2 = teamSelect2.value;
 
@@ -1061,6 +1137,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         const chartTheme = getChartThemeTokens();
+        const momentumMap = classifyTeamsByMomentum(allTeamsData, metricVal, isRolling, windowSize);
+        const matchedMomentumTeams = [];
 
         let datasets = [];
         allTeamsData.forEach(team => {
@@ -1071,7 +1149,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             else if (team.divisionId === filterVal) include = true;
 
             if (include) {
-                let isHighlighted = (highlightId === 'none' && highlightId2 === 'none') || highlightId == team.id || highlightId2 == team.id;
+                const mInfo = momentumMap.get(String(team.id)) || { category: 'maintaining', delta: 0, z: 0 };
+                const hasManualHighlight = highlightId !== 'none' || highlightId2 !== 'none';
+                let isHighlighted = false;
+
+                if (momentumVal !== 'all') {
+                    const matchesMomentum = mInfo.category === momentumVal;
+                    if (matchesMomentum) matchedMomentumTeams.push(team);
+                    isHighlighted = matchesMomentum || (hasManualHighlight && (highlightId == team.id || highlightId2 == team.id));
+                } else {
+                    isHighlighted = !hasManualHighlight || highlightId == team.id || highlightId2 == team.id;
+                }
+
                 let color = isHighlighted ? team.color : chartTheme.dimLineColor;
                 let borderWidth = isHighlighted ? 3 : 1;
                 let zIndex = isHighlighted ? 10 : 1;
@@ -1095,6 +1184,28 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
             }
         });
+
+        if (momentumSummaryBar) {
+            if (momentumVal === 'all') {
+                momentumSummaryBar.style.display = 'none';
+                momentumSummaryBar.innerHTML = '';
+            } else {
+                const labels = {
+                    heating_up: '🔥 Heating Up (Last 3 Games Trending Up)',
+                    falling_off: '❄️ Falling Off (Last 3 Games Trending Down)',
+                    maintaining: '⚖️ Maintaining (Steady Trend Over Last 3 Games)'
+                };
+                const chipsHtml = matchedMomentumTeams.length > 0
+                    ? matchedMomentumTeams.map(t => `<span style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.15rem 0.45rem;border-radius:4px;border:1px solid var(--border-color);background:var(--bg-card);font-family:var(--font-mono);font-size:0.75rem;color:var(--text-main);"><span style="width:8px;height:8px;border-radius:50%;background:${escapeHtmlText(t.color)};display:inline-block;"></span>${escapeHtmlText(t.abbr || t.name)}</span>`).join(' ')
+                    : '<span style="color:var(--text-dim);">No teams in this conference/division currently match (requires 4+ completed games).</span>';
+                momentumSummaryBar.style.display = 'block';
+                momentumSummaryBar.innerHTML = `
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
+                        <strong style="color:var(--text-bright);">${labels[momentumVal] || momentumVal} (${matchedMomentumTeams.length}):</strong>
+                        ${chipsHtml}
+                    </div>`;
+            }
+        }
 
         const canvasEl = document.getElementById('trendChart');
         if (!canvasEl) return;
@@ -3609,7 +3720,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         playoffPictureSummary.innerHTML = `
             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.7rem; font-size: 0.81rem; color: var(--text-muted);">
                 <span><strong>Scope:</strong> ${escapeHtmlText(scopeLabel)} &bull; ${escapeHtmlText(progressNote)}</span>
-                <span>Click any franchise to highlight its season trajectory on the chart above</span>
+                <span>Click any franchise for #1 seed paths, playoff scenarios, or eliminated history fun facts</span>
             </div>
             <div class="nfl-playoff-summary-strip">
                 <div class="nfl-playoff-stat-pill" data-tier="CLINCHED">
@@ -3775,31 +3886,136 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    function extractRemainingGamesForTeam(teamId) {
+        const entry = rawScheduleByTeam.get(String(teamId));
+        if (!entry || !Array.isArray(entry.events)) return [];
+        const teamMap = new Map(allTeamsData.map(t => [String(t.id), t]));
+        const out = [];
+        entry.events.forEach(ev => {
+            const isReg = ev.seasonType && (ev.seasonType.id === '2' || ev.seasonType.type === 2);
+            const comp = ev.competitions && ev.competitions[0];
+            if (!isReg || !comp) return;
+            const completed = comp.status && comp.status.type && comp.status.type.completed;
+            if (completed) return;
+            const competitors = Array.isArray(comp.competitors) ? comp.competitors : [];
+            const me = competitors.find(c => String(c.id || (c.team && c.team.id)) === String(teamId));
+            const opp = competitors.find(c => String(c.id || (c.team && c.team.id)) !== String(teamId));
+            if (!me || !opp) return;
+            const oppId = String(opp.id || (opp.team && opp.team.id) || '');
+            const oppMeta = teamMap.get(oppId);
+            out.push({
+                week: (ev.week && Number(ev.week.number)) || 18,
+                opponentId: oppId,
+                opponentAbbr: (oppMeta && oppMeta.abbr) || (opp.team && opp.team.abbreviation) || oppId,
+                opponentName: (oppMeta && oppMeta.name) || (opp.team && opp.team.displayName) || 'Opponent',
+                isHome: me.homeAway === 'home'
+            });
+        });
+        out.sort((a, b) => a.week - b.week);
+        return out;
+    }
+
+    function extractAllRemainingConferenceGames(confName) {
+        const teamMap = new Map(allTeamsData.map(t => [String(t.id), t]));
+        const seen = new Set();
+        const games = [];
+        allTeamsData.filter(t => t.leagueId === confName).forEach(t => {
+            const entry = rawScheduleByTeam.get(String(t.id));
+            if (!entry || !Array.isArray(entry.events)) return;
+            entry.events.forEach(ev => {
+                const isReg = ev.seasonType && (ev.seasonType.id === '2' || ev.seasonType.type === 2);
+                const comp = ev.competitions && ev.competitions[0];
+                if (!isReg || !comp) return;
+                const completed = comp.status && comp.status.type && comp.status.type.completed;
+                if (completed) return;
+                const gameId = String(ev.id || '');
+                if (gameId && seen.has(gameId)) return;
+                if (gameId) seen.add(gameId);
+                const competitors = Array.isArray(comp.competitors) ? comp.competitors : [];
+                const home = competitors.find(c => c.homeAway === 'home');
+                const away = competitors.find(c => c.homeAway === 'away');
+                if (!home || !away) return;
+                const homeId = String(home.id || (home.team && home.team.id) || '');
+                const awayId = String(away.id || (away.team && away.team.id) || '');
+                const hMeta = teamMap.get(homeId);
+                const aMeta = teamMap.get(awayId);
+                games.push({
+                    week: (ev.week && Number(ev.week.number)) || 18,
+                    homeId,
+                    awayId,
+                    homeAbbr: (hMeta && hMeta.abbr) || (home.team && home.team.abbreviation) || homeId,
+                    awayAbbr: (aMeta && aMeta.abbr) || (away.team && away.team.abbreviation) || awayId,
+                    homeName: (hMeta && hMeta.name) || (home.team && home.team.displayName) || 'Home',
+                    awayName: (aMeta && aMeta.name) || (away.team && away.team.displayName) || 'Away'
+                });
+            });
+        });
+        games.sort((a, b) => a.week - b.week);
+        return games;
+    }
+
+    function highlightTeamOnTrendChart(teamId) {
+        if (!teamId || !teamSelect) return;
+        teamSelect.value = String(teamId);
+        localStorage.setItem(STORAGE_KEY_TEAM, String(teamId));
+        syncUrlParams();
+        renderChart();
+        enrichTeamWithBoxscores(teamId);
+        const chartEl = document.getElementById('trendChart');
+        if (chartEl && typeof chartEl.scrollIntoView === 'function') {
+            chartEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
     if (playoffPictureGrid) {
         playoffPictureGrid.addEventListener('click', (evt) => {
             let node = evt && evt.target ? evt.target : null;
             let chosenTeamId = null;
+            let anchorBtn = null;
             while (node && node !== playoffPictureGrid) {
                 if (typeof node.getAttribute === 'function') {
                     const attr = node.getAttribute('data-playoff-team-id');
                     if (attr) {
                         chosenTeamId = attr;
+                        anchorBtn = node;
                         break;
                     }
                 }
                 node = node.parentNode;
             }
-            if (!chosenTeamId || !teamSelect) return;
+            if (!chosenTeamId) return;
 
-            teamSelect.value = String(chosenTeamId);
-            localStorage.setItem(STORAGE_KEY_TEAM, String(chosenTeamId));
-            syncUrlParams();
-            renderChart();
-            enrichTeamWithBoxscores(chosenTeamId);
-            const chartEl = document.getElementById('trendChart');
-            if (chartEl && typeof chartEl.scrollIntoView === 'function') {
-                chartEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (window.NFLPlayoffPopover && typeof window.NFLPlayoffPopover.open === 'function' && latestPlayoffPicture) {
+                let foundEntry = null;
+                let foundConfData = null;
+                ['AFC', 'NFC'].forEach(cName => {
+                    const cData = latestPlayoffPicture.conferences[cName];
+                    if (!cData || !Array.isArray(cData.seeds)) return;
+                    const match = cData.seeds.find(s => String(s.id) === String(chosenTeamId));
+                    if (match) {
+                        foundEntry = Object.assign({}, match, {
+                            conference: cName,
+                            division: match.divisionId || match.division,
+                            clinchedBye: Boolean(match.clinchedTopSeed || match.clinchedBye)
+                        });
+                        foundConfData = cData;
+                    }
+                });
+                if (foundEntry && foundConfData) {
+                    const teamObj = allTeamsData.find(t => String(t.id) === String(chosenTeamId));
+                    if (teamObj && !foundEntry.abbr) foundEntry.abbr = teamObj.abbr;
+                    window.NFLPlayoffPopover.open({
+                        teamEntry: foundEntry,
+                        confData: foundConfData,
+                        remainingGames: extractRemainingGamesForTeam(chosenTeamId),
+                        allRemainingGames: extractAllRemainingConferenceGames(foundEntry.conference),
+                        onHighlightOnChart: highlightTeamOnTrendChart
+                    }, anchorBtn);
+                    return;
+                }
             }
+
+            highlightTeamOnTrendChart(chosenTeamId);
         });
     }
 
@@ -3953,6 +4169,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (chartInstance) chartInstance.resetZoom();
     });
 
+    if (momentumSelect) {
+        momentumSelect.addEventListener('change', () => {
+            renderChart();
+        });
+    }
+
     const clearFiltersBtn = document.getElementById('clear-filters');
     if (clearFiltersBtn) {
         clearFiltersBtn.addEventListener('click', () => {
@@ -3960,6 +4182,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (windowSelect) windowSelect.value = 'cumulative';
             updateRollingWindowVisibility();
             divisionSelect.value = 'all';
+            if (momentumSelect) momentumSelect.value = 'all';
             teamSelect.value = 'none';
             teamSelect2.value = 'none';
             localStorage.removeItem(STORAGE_KEY_METRIC);
@@ -3970,6 +4193,284 @@ document.addEventListener('DOMContentLoaded', async () => {
             syncUrlParams();
             if (chartInstance) chartInstance.resetZoom();
             renderChart();
+        });
+    }
+
+    // =========================================================================
+    // Custom Weekly Power Rankings Engine (Week 1 – Week 18)
+    // =========================================================================
+    function computePowerRankingsForWeek(teams, maxWeek) {
+        const snapshots = teams.map(team => {
+            const games = (team.rawGames || []).filter(g => (g.week || g.gameNum || 1) <= maxWeek);
+            const gp = games.length;
+            let wins = 0, losses = 0, ties = 0;
+            let pf = 0, pa = 0;
+            let ydsFor = 0, ydsAg = 0, plays = 0;
+            let sacksMade = 0, sacksAllowed = 0;
+            let takeaways = 0, giveaways = 0;
+            let thirdMade = 0, thirdAtt = 0, rzMade = 0, rzAtt = 0;
+
+            games.forEach(g => {
+                pf += (g.pf || 0);
+                pa += (g.pa || 0);
+                if ((g.pf || 0) > (g.pa || 0)) wins += 1;
+                else if ((g.pf || 0) < (g.pa || 0)) losses += 1;
+                else ties += 1;
+                ydsFor += (g.totalYards || 0);
+                ydsAg += (g.yardsAllowed || 0);
+                plays += (g.plays || 0);
+                sacksMade += (g.sacksMade || 0);
+                sacksAllowed += (g.sacksAllowed || 0);
+                takeaways += (g.takeaways || 0);
+                giveaways += (g.giveaways || 0);
+                thirdMade += (g.thirdMade || 0);
+                thirdAtt += (g.thirdAtt || 0);
+                rzMade += (g.rzMade || 0);
+                rzAtt += (g.rzAtt || 0);
+            });
+
+            const winPct = gp > 0 ? (wins + 0.5 * ties) / gp : 0.5;
+            const netPtPG = gp > 0 ? (pf - pa) / gp : 0;
+            const pfExp = Math.pow(Math.max(0, pf), 2.37);
+            const paExp = Math.pow(Math.max(0, pa), 2.37);
+            const pythPct = (pfExp + paExp) > 0 ? (pfExp / (pfExp + paExp)) : 0.5;
+            const netYdsPG = gp > 0 ? (ydsFor - ydsAg) / gp : 0;
+            const ypp = plays > 0 ? (ydsFor / plays) : 5.4;
+            const efficiencyBlend = netYdsPG + (ypp - 5.4) * 35;
+
+            const recentSlice = games.slice(-3);
+            const rGP = recentSlice.length;
+            const recentMargin = rGP > 0 ? recentSlice.reduce((s, g) => s + ((g.pf || 0) - (g.pa || 0)), 0) / rGP : 0;
+            const recentWinRate = rGP > 0 ? recentSlice.reduce((s, g) => s + (g.wins || 0), 0) / rGP : 0.5;
+            const momentumScore = recentMargin + (recentWinRate - 0.5) * 14;
+
+            const toDiffPG = gp > 0 ? (takeaways - giveaways) / gp : 0;
+            const sackDiffPG = gp > 0 ? (sacksMade - sacksAllowed) / gp : 0;
+            const thirdPct = thirdAtt > 0 ? (thirdMade / thirdAtt) : 0.39;
+            const rzPct = rzAtt > 0 ? (rzMade / rzAtt) : 0.55;
+            const trenchSitBlend = sackDiffPG * 2.5 + (thirdPct - 0.39) * 15 + (rzPct - 0.55) * 10;
+
+            return {
+                id: team.id,
+                name: team.name,
+                abbr: team.abbr || team.name,
+                color: team.color,
+                leagueId: team.leagueId,
+                divisionId: team.divisionId,
+                gp,
+                wins,
+                losses,
+                ties,
+                recordStr: ties > 0 ? `${wins}-${losses}-${ties}` : `${wins}-${losses}`,
+                netPtDiff: Math.round(pf - pa),
+                netPtPG,
+                winPct,
+                pythPct,
+                efficiencyBlend,
+                momentumScore,
+                toDiffPG,
+                trenchSitBlend
+            };
+        });
+
+        const zScore = (vals) => {
+            const n = vals.length;
+            if (n === 0) return [];
+            const mean = vals.reduce((a, b) => a + b, 0) / n;
+            const variance = vals.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / n;
+            const sd = Math.sqrt(variance);
+            return vals.map(v => (sd > 1e-6 ? (v - mean) / sd : 0));
+        };
+
+        const zNetPt = zScore(snapshots.map(s => s.netPtPG));
+        const zWinPct = zScore(snapshots.map(s => s.winPct));
+        const zPyth = zScore(snapshots.map(s => s.pythPct));
+        const zEff = zScore(snapshots.map(s => s.efficiencyBlend));
+        const zMom = zScore(snapshots.map(s => s.momentumScore));
+        const zTO = zScore(snapshots.map(s => s.toDiffPG));
+        const zTrench = zScore(snapshots.map(s => s.trenchSitBlend));
+
+        snapshots.forEach((s, idx) => {
+            const compositeZ =
+                0.28 * zNetPt[idx] +
+                0.20 * zWinPct[idx] +
+                0.14 * zPyth[idx] +
+                0.12 * zEff[idx] +
+                0.10 * zMom[idx] +
+                0.08 * zTO[idx] +
+                0.08 * zTrench[idx];
+            s.compositeZ = compositeZ;
+            s.powerIndex = Math.max(1, Math.min(99.9, 50 + compositeZ * 16));
+        });
+
+        snapshots.sort((a, b) => {
+            if (b.compositeZ !== a.compositeZ) return b.compositeZ - a.compositeZ;
+            if (b.winPct !== a.winPct) return b.winPct - a.winPct;
+            return b.netPtDiff - a.netPtDiff;
+        });
+
+        snapshots.forEach((s, idx) => {
+            s.rank = idx + 1;
+        });
+
+        return snapshots;
+    }
+
+    function renderPowerRankings() {
+        if (!prTableWrap || !allTeamsData || allTeamsData.length === 0) return;
+
+        let maxAvailableWeek = 1;
+        allTeamsData.forEach(t => {
+            (t.rawGames || []).forEach(g => {
+                const w = Number(g.week || g.gameNum || 0);
+                if (w > maxAvailableWeek && w <= 18) maxAvailableWeek = w;
+            });
+        });
+
+        if (selectedPowerRankWeek === null || selectedPowerRankWeek > maxAvailableWeek) {
+            selectedPowerRankWeek = maxAvailableWeek;
+        }
+        selectedPowerRankWeek = Math.max(1, Math.min(18, selectedPowerRankWeek));
+
+        if (prWeekSelect) {
+            const currentOpts = prWeekSelect.options.length;
+            if (currentOpts !== maxAvailableWeek) {
+                prWeekSelect.innerHTML = '';
+                for (let w = 1; w <= maxAvailableWeek; w++) {
+                    const opt = document.createElement('option');
+                    opt.value = String(w);
+                    opt.textContent = `Week ${w}`;
+                    prWeekSelect.appendChild(opt);
+                }
+            }
+            prWeekSelect.value = String(selectedPowerRankWeek);
+        }
+        if (prWeekSlider) {
+            prWeekSlider.min = '1';
+            prWeekSlider.max = String(maxAvailableWeek);
+            prWeekSlider.value = String(selectedPowerRankWeek);
+        }
+        if (prWeekBadge) {
+            prWeekBadge.textContent = `Week ${selectedPowerRankWeek} of ${maxAvailableWeek}`;
+        }
+        if (prPrevWeekBtn) prPrevWeekBtn.disabled = selectedPowerRankWeek <= 1;
+        if (prNextWeekBtn) prNextWeekBtn.disabled = selectedPowerRankWeek >= maxAvailableWeek;
+
+        const currentRanks = computePowerRankingsForWeek(allTeamsData, selectedPowerRankWeek);
+        const prevRankMap = new Map();
+        if (selectedPowerRankWeek > 1) {
+            const prevRanks = computePowerRankingsForWeek(allTeamsData, selectedPowerRankWeek - 1);
+            prevRanks.forEach(r => prevRankMap.set(String(r.id), r.rank));
+        }
+
+        const confFilter = prConfFilter ? prConfFilter.value : 'all';
+        const filtered = confFilter === 'all'
+            ? currentRanks
+            : currentRanks.filter(r => r.leagueId === confFilter);
+
+        const rowsHtml = filtered.map(r => {
+            let deltaHtml = '<span style="color: var(--text-dim); font-family: var(--font-mono); font-size: 0.78rem;">&mdash;</span>';
+            if (selectedPowerRankWeek > 1 && prevRankMap.has(String(r.id))) {
+                const diff = prevRankMap.get(String(r.id)) - r.rank;
+                if (diff > 0) {
+                    deltaHtml = `<span style="color: #10b981; font-family: var(--font-mono); font-weight: 800; font-size: 0.82rem;" title="Up ${diff} from Week ${selectedPowerRankWeek - 1}">&#9650; ${diff}</span>`;
+                } else if (diff < 0) {
+                    deltaHtml = `<span style="color: #ef4444; font-family: var(--font-mono); font-weight: 800; font-size: 0.82rem;" title="Down ${Math.abs(diff)} from Week ${selectedPowerRankWeek - 1}">&#9660; ${Math.abs(diff)}</span>`;
+                }
+            }
+            const ptSign = r.netPtDiff > 0 ? '+' : '';
+            const ptColor = r.netPtDiff > 0 ? '#10b981' : (r.netPtDiff < 0 ? '#ef4444' : 'var(--text-muted)');
+            const barWidth = Math.max(4, Math.min(100, Math.round(r.powerIndex)));
+
+            return `
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 0.55rem 0.6rem; font-family: var(--font-mono); font-weight: 800; color: var(--text-bright); white-space: nowrap;">#${r.rank}</td>
+                    <td style="padding: 0.55rem 0.5rem; text-align: center; white-space: nowrap;">${deltaHtml}</td>
+                    <th scope="row" style="padding: 0.55rem 0.65rem; text-align: left; font-weight: 600;">
+                        <button type="button" class="pr-team-btn" data-pr-team-id="${escapeHtmlText(r.id)}" style="background: none; border: none; padding: 0; color: var(--text-bright); font: inherit; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; text-align: left;" title="Highlight ${escapeHtmlText(r.name)} on the trend chart">
+                            <span style="width: 10px; height: 10px; border-radius: 50%; background: ${escapeHtmlText(r.color)}; flex-shrink: 0;"></span>
+                            <span>${escapeHtmlText(r.name)}</span>
+                        </button>
+                    </th>
+                    <td style="padding: 0.55rem 0.6rem; font-family: var(--font-mono); font-size: 0.84rem; color: var(--text-main); white-space: nowrap;">${escapeHtmlText(r.recordStr)}</td>
+                    <td style="padding: 0.55rem 0.6rem; font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: ${ptColor}; white-space: nowrap;">${ptSign}${r.netPtDiff}</td>
+                    <td style="padding: 0.55rem 0.6rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); white-space: nowrap;">${(r.pythPct * 100).toFixed(1)}%</td>
+                    <td style="padding: 0.55rem 0.65rem; min-width: 130px;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="flex: 1; height: 7px; background: var(--bg-main); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-color);">
+                                <div style="width: ${barWidth}%; height: 100%; background: ${escapeHtmlText(r.color)};"></div>
+                            </div>
+                            <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--text-bright); min-width: 34px; text-align: right;">${r.powerIndex.toFixed(1)}</span>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+
+        prTableWrap.innerHTML = `
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                <thead>
+                    <tr style="border-bottom: 2px solid var(--border-color); font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim);">
+                        <th style="padding: 0.55rem 0.6rem; text-align: left;">Rank</th>
+                        <th style="padding: 0.55rem 0.5rem; text-align: center;">vs W${Math.max(1, selectedPowerRankWeek - 1)}</th>
+                        <th style="padding: 0.55rem 0.65rem; text-align: left;">Team</th>
+                        <th style="padding: 0.55rem 0.6rem; text-align: left;">Record</th>
+                        <th style="padding: 0.55rem 0.6rem; text-align: left;">Pt Diff</th>
+                        <th style="padding: 0.55rem 0.6rem; text-align: left;">Pyth %</th>
+                        <th style="padding: 0.55rem 0.65rem; text-align: left;">Power Index</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rowsHtml}
+                </tbody>
+            </table>
+        `;
+    }
+
+    if (prWeekSelect) {
+        prWeekSelect.addEventListener('change', () => {
+            selectedPowerRankWeek = parseInt(prWeekSelect.value, 10) || 1;
+            renderPowerRankings();
+        });
+    }
+    if (prWeekSlider) {
+        prWeekSlider.addEventListener('input', () => {
+            selectedPowerRankWeek = parseInt(prWeekSlider.value, 10) || 1;
+            renderPowerRankings();
+        });
+    }
+    if (prPrevWeekBtn) {
+        prPrevWeekBtn.addEventListener('click', () => {
+            if (selectedPowerRankWeek > 1) {
+                selectedPowerRankWeek -= 1;
+                renderPowerRankings();
+            }
+        });
+    }
+    if (prNextWeekBtn) {
+        prNextWeekBtn.addEventListener('click', () => {
+            selectedPowerRankWeek = (selectedPowerRankWeek || 1) + 1;
+            renderPowerRankings();
+        });
+    }
+    if (prConfFilter) {
+        prConfFilter.addEventListener('change', () => {
+            renderPowerRankings();
+        });
+    }
+    if (prTableWrap) {
+        prTableWrap.addEventListener('click', (evt) => {
+            let node = evt && evt.target ? evt.target : null;
+            while (node && node !== prTableWrap) {
+                if (typeof node.getAttribute === 'function') {
+                    const tid = node.getAttribute('data-pr-team-id');
+                    if (tid) {
+                        highlightTeamOnTrendChart(tid);
+                        return;
+                    }
+                }
+                node = node.parentNode;
+            }
         });
     }
 

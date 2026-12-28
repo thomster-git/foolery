@@ -86,21 +86,25 @@
             Track live AFC &amp; NFC playoff seeding, late-season clinching and elimination math, 26 rolling team efficiency metrics, and head-to-head matchup win probabilities.
         </p>
 
-        <div style="background: rgba(168, 85, 247, 0.05); border-left: 4px solid var(--accent-purple); padding: 1.5rem; margin-bottom: 2rem; text-align: left; font-size: 0.95rem; line-height: 1.6; border-radius: 0 var(--radius-md) var(--radius-md) 0;">
-            <strong style="color: var(--accent-purple); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; display: block; margin-bottom: 0.5rem;">The Atlas Connection</strong>
-            Tracking sports statistics is a fun way to practice data visualization and pattern recognition. These charts and the schedule-aware playoff solver help separate true January contenders from teams riding one-score luck.
-        </div>
+        <!-- Quick Directory / Table of Contents -->
+        <nav aria-label="Page contents directory" style="background: var(--bg-card); border: 1px solid var(--border-color); border-left: 4px solid var(--accent-cyan); padding: 1.15rem 1.35rem; margin-bottom: 2rem; text-align: left; border-radius: 0 var(--radius-md) var(--radius-md) 0;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <strong style="color: var(--accent-cyan); text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.08em; font-family: var(--font-mono);">Quick Directory · Jump to Section</strong>
+                <button class="share-btn" data-title="NFL Playoff Picture &amp; Trend Analyzer" data-text="Check out this live NFL Playoff Picture, Power Rankings, clinching solver &amp; Trend Analyzer at Thoms Foolery. 🏈📈" data-url="https://thomsfoolery.com/tools/nfl-trend-analyzer/" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.75rem; font-size: 0.8rem; font-family: monospace; background: rgba(168, 85, 247, 0.1); color: var(--accent-purple); border: 1px solid var(--accent-purple); border-radius: 4px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--accent-purple)'; this.style.color='white';" onmouseout="this.style.background='rgba(168, 85, 247, 0.1)'; this.style.color='var(--accent-purple)';"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Share Tool</button>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+                <a href="#trend-chart-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 4px; text-decoration: none; font-weight: 600;">📈 Season Trend Charts</a>
+                <a href="#playoff-picture-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: rgba(6, 182, 212, 0.12); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); border-radius: 4px; text-decoration: none; font-weight: 600;">🏆 Playoff Picture (AFC &amp; NFC)</a>
+                <a href="#matchup-predictor-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid #10b981; border-radius: 4px; text-decoration: none; font-weight: 600;">🏈 Matchup Predictor</a>
+                <a href="#power-rankings-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: rgba(245, 158, 11, 0.12); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 4px; text-decoration: none; font-weight: 600;">📊 Weekly Power Rankings (W1–W18)</a>
+                <a href="#methodology-section" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: var(--bg-main); color: var(--text-muted); border: 1px solid var(--border-color); border-radius: 4px; text-decoration: none; font-weight: 500;">📐 Methodology &amp; FAQ</a>
+            </div>
+        </nav>
 
-        <div style="margin-bottom: 2rem; display: flex; justify-content: center; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-            <a href="#playoff-picture-card" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.85rem; font-size: 0.85rem; font-family: monospace; background: rgba(6, 182, 212, 0.12); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); border-radius: 4px; text-decoration: none; font-weight: 600;">🏆 Jump to Playoff Picture</a>
-            <a href="#matchup-predictor-card" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.85rem; font-size: 0.85rem; font-family: monospace; background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid #10b981; border-radius: 4px; text-decoration: none; font-weight: 600;">🏈 Matchup Predictor</a>
-            <button class="share-btn" data-title="NFL Playoff Picture &amp; Trend Analyzer" data-text="Check out this live NFL Playoff Picture, clinching solver &amp; Trend Analyzer at Thoms Foolery. 🏈📈" data-url="https://thomsfoolery.com/tools/nfl-trend-analyzer/" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.85rem; font-family: monospace; background: rgba(168, 85, 247, 0.1); color: var(--accent-purple); border: 1px solid var(--accent-purple); border-radius: 4px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--accent-purple)'; this.style.color='white';" onmouseout="this.style.background='rgba(168, 85, 247, 0.1)'; this.style.color='var(--accent-purple)';"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Share Tool</button>
-        </div>
-
-        <div style="background: var(--bg-card); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); position: relative; overflow: hidden; margin-bottom: 3rem; text-align: left;">
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">Analyze NFL team performance over the season. Select a team to highlight their specific trendline against the rest of the league.</p>
+        <div id="trend-chart-card" style="background: var(--bg-card); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); position: relative; overflow: hidden; margin-bottom: 3rem; text-align: left;">
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Analyze NFL team performance over the season. Select a team—or a 3-game momentum trend category—to highlight matching trendlines against the rest of the league.</p>
             
-            <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
                 <div>
                     <label for="metric-select" style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">Select Metric</label>
                     <select id="metric-select" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-md);">
@@ -170,6 +174,15 @@
                     </select>
                 </div>
                 <div>
+                    <label for="momentum-select" style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">3-Game Trend Filter</label>
+                    <select id="momentum-select" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-md);">
+                        <option value="all" selected>All Trends (Default)</option>
+                        <option value="heating_up">🔥 Heating Up (Last 3G)</option>
+                        <option value="falling_off">❄️ Falling Off (Last 3G)</option>
+                        <option value="maintaining">⚖️ Maintaining (Steady)</option>
+                    </select>
+                </div>
+                <div>
                     <label for="team-select" style="display: block; font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase;">Highlight Team 1</label>
                     <select id="team-select" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-md);">
                         <option value="none">None</option>
@@ -184,7 +197,7 @@
                     </select>
                 </div>
                 <div style="margin-left: auto; align-self: flex-end; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                    <button id="clear-filters" type="button" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 0.6rem 0.9rem; border-radius: var(--radius-md); font-weight: bold; cursor: pointer; transition: all 0.2s;" title="Reset metric, division, and team highlight filters">Clear Filters</button>
+                    <button id="clear-filters" type="button" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 0.6rem 0.9rem; border-radius: var(--radius-md); font-weight: bold; cursor: pointer; transition: all 0.2s;" title="Reset metric, division, trend, and team highlight filters">Clear Filters</button>
                     <button id="reset-zoom" type="button" style="background: rgba(255, 255, 255, 0.08); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.6rem 0.9rem; border-radius: var(--radius-md); font-weight: bold; cursor: pointer;">Reset Zoom</button>
                     <button id="copy-chart-btn" type="button" style="background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); padding: 0.6rem 0.9rem; border-radius: var(--radius-md); font-weight: bold; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.4rem;" title="Copy shareable link with active metric &amp; highlighted teams to clipboard">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
@@ -200,6 +213,8 @@
                     </button>
                 </div>
             </div>
+
+            <div id="momentum-summary-bar" style="display: none; margin-bottom: 1.25rem; padding: 0.7rem 0.95rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.84rem; color: var(--text-muted);"></div>
 
             <div id="chart-container" style="position: relative; height: 500px; width: 100%;">
                 <div id="chart-loading" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.78); color: #f8fafc; border-radius: var(--radius-md); z-index: 10;">
@@ -322,7 +337,65 @@
             </div>
         </div>
 
-        <div style="text-align: left; max-width: 800px; margin: 0 auto 4rem auto; line-height: 1.7; color: var(--text-main);">
+        <!-- Custom Weekly Power Rankings Card (Week 1 – Week 18) -->
+        <section id="power-rankings-card" aria-labelledby="power-rankings-heading" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 3rem; text-align: left;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+                <div>
+                    <h2 id="power-rankings-heading" style="font-size: 1.55rem; margin: 0 0 0.35rem 0; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem;">
+                        <span>📊 NFL Weekly Power Rankings (Week 1–18)</span>
+                    </h2>
+                    <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted); max-width: 720px;">
+                        Data-driven composite rankings built directly from our weighted season efficiency metrics. Travel back to any week from <strong>Week 1 through Week 18</strong> to see who climbed (<span style="color: #10b981; font-weight: 700;">▲</span>) and who tumbled (<span style="color: #ef4444; font-weight: 700;">▼</span>) week over week.
+                    </p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                    <button id="pr-prev-week-btn" type="button" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.45rem 0.75rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer;" title="Previous Week">&larr; Prev</button>
+                    <select id="pr-week-select" aria-label="Select Power Rankings Week" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--accent-cyan); padding: 0.45rem 0.75rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.86rem; font-family: var(--font-mono);">
+                        <option value="1">Week 1</option>
+                    </select>
+                    <button id="pr-next-week-btn" type="button" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.45rem 0.75rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer;" title="Next Week">Next &rarr;</button>
+                </div>
+            </div>
+
+            <!-- Week Time-Machine Slider + Conference Filter -->
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; padding: 0.85rem 1rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                <div style="display: flex; align-items: center; gap: 0.75rem; flex: 1 1 280px;">
+                    <label for="pr-week-slider" style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; white-space: nowrap;">Time Machine</label>
+                    <input id="pr-week-slider" type="range" min="1" max="18" value="1" style="flex: 1; accent-color: var(--accent-cyan); cursor: pointer;">
+                    <span id="pr-week-badge" style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--accent-cyan); white-space: nowrap;">Week 1</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <label for="pr-conf-filter" style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-dim); text-transform: uppercase;">Filter:</label>
+                    <select id="pr-conf-filter" style="background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.35rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600;">
+                        <option value="all" selected>All 32 Teams</option>
+                        <option value="AFC">AFC Only</option>
+                        <option value="NFC">NFC Only</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="power-rankings-table-wrap" style="overflow-x: auto;">
+                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Calculating weighted weekly power rankings...</p>
+            </div>
+
+            <details style="margin-top: 1.15rem; padding: 0.85rem 1rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.84rem; color: var(--text-muted);">
+                <summary style="cursor: pointer; font-weight: 700; color: var(--text-main);">Power Rankings Composite Equation &amp; Stat Weights</summary>
+                <p style="margin: 0.65rem 0 0.5rem 0; line-height: 1.55;">
+                    For each week <em>W</em> (1–18), every team's cumulative stats through Week <em>W</em> are standardized (z-scored) across all 32 NFL clubs so high-signal metrics carry proportionally greater weight in the <strong>Power Index (0–100, league avg = 50.0)</strong>:
+                </p>
+                <ul style="margin: 0; padding-left: 1.25rem; line-height: 1.65;">
+                    <li><strong>28% Net Point Differential / Game</strong> — highest-signal indicator of true scoring dominance</li>
+                    <li><strong>20% Win Percentage</strong> — actual results earned on the scoreboard</li>
+                    <li><strong>14% Pythagorean Expected Win %</strong> — filters out one-score game luck (exponent 2.37)</li>
+                    <li><strong>12% Net Yardage &amp; Yards/Play Efficiency</strong> — sustainable drive-level offensive/defensive edge</li>
+                    <li><strong>10% Recent 3-Game Momentum</strong> — rolling 3-game scoring margin and win rate</li>
+                    <li><strong>8% Turnover Differential / Game</strong> — takeaways minus giveaways per game</li>
+                    <li><strong>8% Trench &amp; Situational Blend</strong> — net sack differential plus 3rd-down &amp; red-zone execution</li>
+                </ul>
+            </details>
+        </section>
+
+        <div id="methodology-section" style="text-align: left; max-width: 800px; margin: 0 auto 4rem auto; line-height: 1.7; color: var(--text-main);">
             <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--accent-cyan);">Methodology: Tracking NFL True Performance</h2>
             
             <p style="margin-bottom: 1.5rem;">
@@ -474,7 +547,8 @@
 <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1"></script>
 <script src="/js/espn-client.js"></script>
-<script src="/js/nfl-trend-analyzer.js?v=1.12.2"></script>
+<script src="/js/nfl-playoff-scenarios.js?v=1.13.0"></script>
+<script src="/js/nfl-trend-analyzer.js?v=1.13.0"></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {

@@ -77,21 +77,55 @@ export default class IndexBuilder {
 
         let cardsHtml = "";
 
+        const flagshipIds = [
+            "my-story-with-the-akira-ransomware-attack",
+            "built-for-one-brain-at-a-time",
+            "stop-putting-your-gmail-in-your-bio"
+        ];
+        const featuredArticles = flagshipIds
+            .map(id => articles.find(a => a.metadata.id === id))
+            .filter(Boolean);
+
+        if (featuredArticles.length > 0) {
+            cardsHtml += `
+            <section class="articles-featured-shelf" aria-label="Recommended starting essays">
+                <h2>Start With These ${featuredArticles.length}</h2>
+                <div class="card-grid">
+                    ${featuredArticles.map(a => this.components.articleCard(a)).join("\n")}
+                </div>
+            </section>`;
+        }
+
+        const activeTopics = topics.filter(t => (buckets.get(t.metadata.id) || []).length > 0);
+        const filterButtons = [
+            `<button type="button" class="articles-filter-pill is-active" data-topic-filter="all">All (${articles.length})</button>`,
+            ...activeTopics.map(t => `<button type="button" class="articles-filter-pill" data-topic-filter="${t.metadata.id}">${t.metadata.title} (${(buckets.get(t.metadata.id) || []).length})</button>`),
+            ...(fieldNotes.length > 0 ? [`<button type="button" class="articles-filter-pill" data-topic-filter="field-notes">Field Notes (${fieldNotes.length})</button>`] : [])
+        ].join("\n");
+
+        cardsHtml += `
+        <div class="articles-filter-bar" role="region" aria-label="Filter articles by topic or keyword">
+            <div class="articles-filter-pills" id="articles-filter-pills">
+                ${filterButtons}
+            </div>
+            <input type="search" id="articles-filter-search" class="articles-filter-search" placeholder="Filter by title or topic..." aria-label="Filter articles by title or topic">
+        </div>`;
+
         for (const topic of topics) {
             const relatedArticles = (buckets.get(topic.metadata.id) || [])
                 .sort((a, b) => new Date(b.metadata.created || 0) - new Date(a.metadata.created || 0));
             if (relatedArticles.length > 0) {
-                cardsHtml += `<h3><a href="/topics/${topic.metadata.id}" class="index-category-link">${topic.metadata.title}</a></h3><div class="card-grid" style="margin-bottom: 2rem;">${relatedArticles.map(a => this.components.articleCard(a)).join("\n")}</div>`;
+                cardsHtml += `<div class="articles-topic-group" data-topic-group="${topic.metadata.id}"><h3><a href="/topics/${topic.metadata.id}" class="index-category-link">${topic.metadata.title}</a></h3><div class="card-grid" style="margin-bottom: 2rem;">${relatedArticles.map(a => this.components.articleCard(a)).join("\n")}</div></div>`;
             }
         }
 
         if (uncategorized.length > 0) {
-            cardsHtml += `<h3>Other Articles</h3><div class="card-grid" style="margin-bottom: 2rem;">${uncategorized.map(a => this.components.articleCard(a)).join("\n")}</div>`;
+            cardsHtml += `<div class="articles-topic-group" data-topic-group="other"><h3>Other Articles</h3><div class="card-grid" style="margin-bottom: 2rem;">${uncategorized.map(a => this.components.articleCard(a)).join("\n")}</div></div>`;
         }
 
         if (fieldNotes.length > 0) {
             cardsHtml += `
-            <div class="field-notes-shelf">
+            <div class="field-notes-shelf articles-topic-group" data-topic-group="field-notes">
                 <div class="field-notes-shelf-header">
                     <div>
                         <h3>Field Notes</h3>
@@ -104,6 +138,51 @@ export default class IndexBuilder {
                 </div>
             </div>`;
         }
+
+        cardsHtml += `
+        <script>
+        (function () {
+            var pills = document.querySelectorAll('#articles-filter-pills [data-topic-filter]');
+            var searchInput = document.getElementById('articles-filter-search');
+            var groups = document.querySelectorAll('.articles-topic-group');
+            if (!pills.length || !groups.length) return;
+            var activeTopic = 'all';
+
+            function applyFilter() {
+                var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+                groups.forEach(function (group) {
+                    var groupKey = group.getAttribute('data-topic-group');
+                    var topicMatch = activeTopic === 'all' || groupKey === activeTopic;
+                    if (!topicMatch) {
+                        group.hidden = true;
+                        return;
+                    }
+                    var cards = group.querySelectorAll('.card');
+                    var visibleCount = 0;
+                    cards.forEach(function (card) {
+                        var text = (card.textContent || '').toLowerCase();
+                        var match = !q || text.indexOf(q) !== -1;
+                        card.hidden = !match;
+                        if (match) visibleCount++;
+                    });
+                    group.hidden = cards.length > 0 && visibleCount === 0;
+                });
+            }
+
+            pills.forEach(function (pill) {
+                pill.addEventListener('click', function () {
+                    pills.forEach(function (p) { p.classList.remove('is-active'); });
+                    pill.classList.add('is-active');
+                    activeTopic = pill.getAttribute('data-topic-filter') || 'all';
+                    applyFilter();
+                });
+            });
+
+            if (searchInput) {
+                searchInput.addEventListener('input', applyFilter);
+            }
+        })();
+        </script>`;
 
         await this.writeIndex(
             "articles",

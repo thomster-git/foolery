@@ -15,10 +15,20 @@
             <div style="font-family: var(--font-mono); font-size: 0.84rem; color: var(--accent-cyan);">
                 Project Management · Technical Writing · Systems &amp; Mechanical Design · QA/QC · Infrastructure Operations
             </div>
+            <div class="page-cta-row page-cta-row--left">
+                <a href="/hire/" class="page-cta-btn page-cta-btn--primary">Work With Me &rarr;</a>
+                <button type="button" class="page-cta-btn" onclick="openResumeBuilder()">Generate Tailored PDF</button>
+            </div>
+            <nav class="quick-jump-bar" aria-label="Resume sections">
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#proof-of-work">Proof of Work</a>
+                <a href="#experience">Experience Timeline</a>
+            </nav>
         </header>
 
         <!-- About Section (Plain Editorial Prose) -->
-        <section style="margin-bottom: 3.5rem; max-width: 68ch;">
+        <section id="about" style="margin-bottom: 3.5rem; max-width: 68ch;">
             <h2 style="font-size: 1.5rem; color: var(--text-bright); margin-bottom: 0.85rem;">About</h2>
             <div style="color: var(--text-muted); line-height: 1.75; font-size: 1.02rem;">
                 <p style="margin-bottom: 1rem;">I’m an IT consultant and workflow designer who likes to start where things “kind of work” but nobody can explain how.</p>
@@ -32,7 +42,7 @@
         </section>
 
         <!-- Education Section -->
-        <section style="margin-bottom: 3.5rem;">
+        <section id="education" style="margin-bottom: 2.75rem;">
             <h2 style="font-size: 1.5rem; color: var(--text-bright); margin-bottom: 0.75rem;">Education</h2>
             <div style="border-left: 3px solid var(--accent-cyan); padding-left: 1.25rem;">
                 <h3 style="font-size: 1.15rem; margin: 0 0 0.25rem 0; color: var(--text-bright);">Memorial University of Newfoundland</h3>
@@ -40,8 +50,30 @@
             </div>
         </section>
 
+        <!-- Live Proof of Work -->
+        <section id="proof-of-work" style="margin-bottom: 3rem;" aria-label="Live proof of work">
+            <h2 style="font-size: 1.35rem; color: var(--text-bright); margin-bottom: 0.85rem;">Live Proof of Work</h2>
+            <div class="keep-exploring-grid">
+                <a href="/articles/my-story-with-the-akira-ransomware-attack" class="keep-exploring-card">
+                    <span class="keep-exploring-kicker">Incident Response</span>
+                    <span class="keep-exploring-title">Akira Ransomware Case Study &rarr;</span>
+                    <span class="keep-exploring-desc">Leading full infrastructure recovery and vendor rebuilds at a remote mining operation.</span>
+                </a>
+                <a href="/tools/" class="keep-exploring-card">
+                    <span class="keep-exploring-kicker">Software &amp; Systems</span>
+                    <span class="keep-exploring-title">Interactive Browser-Native Tools &rarr;</span>
+                    <span class="keep-exploring-desc">Zero-framework calculators, 3D canvas simulations, and live sports/game trackers.</span>
+                </a>
+                <a href="/store/" class="keep-exploring-card">
+                    <span class="keep-exploring-kicker">Physical Fabrication</span>
+                    <span class="keep-exploring-title">EtchCentric Laser Workshop &rarr;</span>
+                    <span class="keep-exploring-desc">End-to-end CAD prep, material SOP calibration, and custom slate &amp; hardwood production.</span>
+                </a>
+            </div>
+        </section>
+
         <!-- Experience Timeline + Resume Builder -->
-        <div style="margin-bottom: 2rem;">
+        <div id="experience" style="margin-bottom: 2rem;">
             <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
                 <h2 style="font-size: 1.5rem; color: var(--text-bright); margin: 0;">Experience Timeline</h2>
             </div>

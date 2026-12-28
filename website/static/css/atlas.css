@@ -5760,4 +5760,258 @@ header nav a.nav-live-link.is-live .nav-live-dot {
   text-decoration: underline;
 }
 
+/* ==========================================================================
+   Header Active Nav & Reusable Page Engagement Components
+   ========================================================================== */
+
+header nav a[aria-current="page"] {
+  color: var(--accent-cyan);
+  background: color-mix(in oklab, var(--accent-cyan) 10%, transparent);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--accent-cyan);
+}
+
+.page-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  justify-content: center;
+  margin: 1.15rem 0 1rem;
+}
+
+.page-cta-row--left {
+  justify-content: flex-start;
+}
+
+.page-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-bright);
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--transition-fast);
+}
+
+.page-cta-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: var(--bg-card-hover);
+}
+
+.page-cta-btn--primary {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  color: #ffffff;
+}
+
+.page-cta-btn--primary:hover {
+  background: var(--accent-cyan);
+  color: #ffffff;
+  opacity: 0.92;
+}
+
+.quick-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.15rem;
+}
+
+.quick-jump-bar a,
+.quick-jump-bar button {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.34rem 0.68rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.quick-jump-bar a:hover,
+.quick-jump-bar button:hover,
+.quick-jump-bar button.is-active {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  background: color-mix(in oklab, var(--accent-cyan) 8%, var(--bg-card));
+}
+
+.keep-exploring {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.keep-exploring-head {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 0 0 0.85rem 0;
+}
+
+.keep-exploring-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.keep-exploring-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.95rem 1.1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.keep-exploring-card:hover {
+  border-color: var(--accent-cyan);
+  background: var(--bg-card-hover);
+}
+
+.keep-exploring-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.keep-exploring-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.keep-exploring-desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Articles Filter Bar */
+.articles-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1.5rem 0 1.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.articles-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.articles-filter-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.32rem 0.68rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-main);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.articles-filter-pill:hover,
+.articles-filter-pill.is-active {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  background: color-mix(in oklab, var(--accent-cyan) 10%, var(--bg-card));
+}
+
+.articles-filter-search {
+  padding: 0.42rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-main);
+  color: var(--text-bright);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  min-width: 210px;
+}
+
+.articles-featured-shelf {
+  margin-bottom: 2.25rem;
+}
+
+.articles-featured-shelf h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem 0;
+  color: var(--text-bright);
+}
+
+/* Q1 3D-Printer Stage Tracker on /now/ */
+.now-stage-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.now-stage-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.now-stage-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.16rem 0.45rem;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+  color: var(--text-dim);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.now-stage-item--active .now-stage-badge {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  background: color-mix(in oklab, var(--accent-cyan) 12%, transparent);
+}
+
+.now-stage-item--active {
+  color: var(--text-main);
+}
+
+
 

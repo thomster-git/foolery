@@ -548,7 +548,7 @@
     <a href="/articles/">Articles</a>
     <a href="/tools/">Tools</a>
     <a href="/live/" class="nav-live-link" id="nav-live-link"><span class="nav-live-dot" aria-hidden="true"></span>Live</a>
-    <a href="/store/" style="color: var(--accent-cyan); font-weight: 700;">Store</a>
+    <a href="/store/" aria-current="page">Store</a>
     <a href="/resume/">Resume</a>
     <a href="/interests/">Interests</a>
     <a href="/now/">Now</a>
@@ -603,6 +603,22 @@
     </div>
   </div>
 
+  <!-- 3-Step Order Clarity Strip -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem;">
+    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
+      <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--accent-cyan); margin-bottom: 0.25rem;">01 · PICK OR UPLOAD</div>
+      <div style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.45;">Choose natural slate or marble + acacia, and add your vector theme or custom photo.</div>
+    </div>
+    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
+      <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--accent-cyan); margin-bottom: 0.25rem;">02 · APPROVE PROOF</div>
+      <div style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.45;">Review a clean digital layout proof before the laser ever fires—no payment until approved.</div>
+    </div>
+    <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
+      <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--accent-cyan); margin-bottom: 0.25rem;">03 · ENGRAVED IN NL</div>
+      <div style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.45;">Engraved on our xTool S1 40W studio rig in Carbonear, inspected, and packed to ship.</div>
+    </div>
+  </div>
+
   <!-- Personalization & Pricing Tiers Guide -->
   <div class="pricing-guide-card">
     <button type="button" class="guide-header" onclick="togglePricingGuide()">
@@ -645,6 +661,28 @@
       <a href="mailto:social@thomsfoolery.com?subject=Custom%20Laser%20Engraving%20Inquiry" class="custom-note-btn">Inquire About Custom Projects &rarr;</a>
     </div>
   </div>
+
+  <!-- Behind the Workshop Cross-Links -->
+  <section class="keep-exploring" aria-label="Behind the workshop">
+    <h2 class="keep-exploring-head">Behind the Workshop</h2>
+    <div class="keep-exploring-grid">
+      <a href="/articles/diy-product-photography-sony-a6400-darktable" class="keep-exploring-card">
+        <span class="keep-exploring-kicker">Build Log</span>
+        <span class="keep-exploring-title">DIY Product Photography Setup &rarr;</span>
+        <span class="keep-exploring-desc">How these slate and hardwood pieces are shot on a tabletop sweep with a Sony a6400 and Darktable.</span>
+      </a>
+      <a href="/uses/" class="keep-exploring-card">
+        <span class="keep-exploring-kicker">Bench Stack</span>
+        <span class="keep-exploring-title">Workshop Gear &amp; Tools (/uses) &rarr;</span>
+        <span class="keep-exploring-desc">The xTool S1 laser rig, cameras, software, and bench hardware behind the studio.</span>
+      </a>
+      <a href="/now/" class="keep-exploring-card">
+        <span class="keep-exploring-kicker">Status</span>
+        <span class="keep-exploring-title">What's Active on the Bench &rarr;</span>
+        <span class="keep-exploring-desc">Current workshop updates, SOP calibration work, and upcoming studio projects.</span>
+      </a>
+    </div>
+  </section>
 
 </main>
 

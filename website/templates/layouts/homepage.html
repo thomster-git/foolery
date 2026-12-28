@@ -3,9 +3,13 @@
   <!-- Hero (Centered Intro) -->
   <section class="hero" style="max-width: 820px; padding: 2.25rem 0 1.75rem; margin: 0 auto 2rem auto; text-align: center;">
     <h1>Jonathan Thoms — Systems, Essays &amp; Tools</h1>
-    <p style="font-size: 1.15rem; color: var(--text-muted); line-height: 1.7; max-width: 720px; margin: 0 auto 1rem auto;">
-      I build resilient white-box infrastructure in Newfoundland, engrave slate and hardwood in the workshop, score Blue Jays games in pencil, and write browser-native tools without framework bloat. Explore the connected knowledge graph below or jump directly via the top navigation bar.
+    <p style="font-size: 1.15rem; color: var(--text-muted); line-height: 1.7; max-width: 720px; margin: 0 auto 0.5rem auto;">
+      I build resilient white-box infrastructure in Newfoundland, engrave slate and hardwood in the workshop, score Blue Jays games in pencil, and write browser-native tools without framework bloat. Explore the connected knowledge graph below or pick a path directly.
     </p>
+    <div class="page-cta-row">
+      <a href="/start/" class="page-cta-btn page-cta-btn--primary">Start Here — Pick a Path &rarr;</a>
+      <a href="/tools/" class="page-cta-btn">Explore Interactive Tools</a>
+    </div>
     <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-dim);">
       Browse <a href="/articles/" class="inline-tool-link">essays &amp; case studies</a> · <a href="/field-notes/" class="inline-tool-link">field notes</a> · <a href="/tools/" class="inline-tool-link">interactive tools</a> · <a href="/live/" class="inline-tool-link">live stream</a> · <a href="/now/" class="inline-tool-link">what I'm doing now (/now)</a> · <a href="/interests/" class="inline-tool-link">interests</a> · <a href="/resume/" class="inline-tool-link">resume</a> · <a href="/uses/" class="inline-tool-link">uses</a> · <a href="/wishlist/" class="inline-tool-link">wishlist</a>
     </div>
@@ -39,6 +43,14 @@
       <div>
         <h2 style="margin: 0; color: var(--text-bright); font-size: 1.3rem; font-weight: 600;">Interactive Knowledge Graph</h2>
         <div style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0.15rem;">Click any pillar node (Articles, Tools, Interests, Professional Resume, or Workbench) to expand its connected branches and open pages directly.</div>
+        <div class="quick-jump-bar" id="graph-quick-filters" role="group" aria-label="Quick graph lens filters" style="margin-top: 0.65rem;">
+          <button type="button" class="is-active" data-graph-filter="">All Pillars</button>
+          <button type="button" data-graph-filter="Articles">Articles</button>
+          <button type="button" data-graph-filter="Tools">Tools</button>
+          <button type="button" data-graph-filter="Interests">Interests</button>
+          <button type="button" data-graph-filter="Resume">Resume</button>
+          <button type="button" data-graph-filter="Workbench">Workbench</button>
+        </div>
       </div>
       <a href="/graph/" class="inline-tool-link" style="font-family: var(--font-mono); font-size: 0.8rem;">Full-Screen Graph View &rarr;</a>
     </div>
@@ -50,6 +62,29 @@
         </button>
       </div>
     </div>
+    <script>
+      (function () {
+        var bar = document.getElementById('graph-quick-filters');
+        var input = document.getElementById('graph-search');
+        var resetBtn = document.getElementById('graph-reset-btn');
+        if (!bar || !input) return;
+        var btns = bar.querySelectorAll('button[data-graph-filter]');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            btns.forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            var q = btn.getAttribute('data-graph-filter') || '';
+            input.value = q;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+          });
+        });
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            btns.forEach(function (b) { b.classList.toggle('is-active', !b.getAttribute('data-graph-filter')); });
+          });
+        }
+      })();
+    </script>
   </section>
 
   <!-- Popular Interactive Tools -->

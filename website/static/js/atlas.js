@@ -1951,4 +1951,31 @@ function initLiveNavIndicator() {
     .catch(() => {});
 }
 
+// =========================================================================
+// Active Header Navigation Highlighting
+// =========================================================================
+function initActiveNavLink() {
+  const navLinks = document.querySelectorAll('header nav a[href]');
+  if (!navLinks.length) return;
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+
+  navLinks.forEach((link) => {
+    const href = (link.getAttribute('href') || '').replace(/\/+$/, '') || '/';
+    if (href === '/') return;
+    const isMatch = path === href || path.startsWith(href + '/');
+    if (isMatch) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initActiveNavLink);
+} else {
+  initActiveNavLink();
+}
+
+
 
