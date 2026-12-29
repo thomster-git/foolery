@@ -4456,6 +4456,136 @@ document.addEventListener('DOMContentLoaded', async () => {
         `;
     }
 
+    // Actual Thoms Foolery cartographic TF logo (/images/logo.svg) with exact inline SVG data-URI fallback
+    const TF_BRAND_LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><defs><linearGradient id="tf-teal-copper" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2B697A"/><stop offset="100%" stop-color="#B84314"/></linearGradient><linearGradient id="tf-copper-brass" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#B84314"/><stop offset="100%" stop-color="#C8871E"/></linearGradient><linearGradient id="tf-stem-grad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2B697A"/><stop offset="50%" stop-color="#B84314"/><stop offset="100%" stop-color="#286448"/></linearGradient></defs><g opacity="0.4"><circle cx="16" cy="20" r="1.1" fill="#2B697A"/><circle cx="36" cy="14" r="1.2" fill="#2B697A"/><circle cx="88" cy="16" r="1.1" fill="#C8871E"/><circle cx="106" cy="34" r="1.2" fill="#C8871E"/><circle cx="104" cy="62" r="1.1" fill="#B84314"/><circle cx="94" cy="84" r="1.2" fill="#C8871E"/><circle cx="76" cy="104" r="1.1" fill="#286448"/><circle cx="42" cy="108" r="1.2" fill="#2B697A"/><circle cx="18" cy="74" r="1.1" fill="#2B697A"/></g><g stroke="#635D52" stroke-width="0.85" opacity="0.32"><line x1="22" y1="28" x2="54" y2="48"/><line x1="54" y1="48" x2="98" y2="28"/><line x1="54" y1="48" x2="88" y2="58"/><line x1="60" y1="74" x2="82" y2="70"/><line x1="48" y1="92" x2="60" y2="74"/></g><g stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="28" x2="42" y2="28" stroke="#2B697A" stroke-width="3.2"/><line x1="42" y1="28" x2="60" y2="28" stroke="#2B697A" stroke-width="3.2"/><line x1="22" y1="28" x2="22" y2="40" stroke="#2B697A" stroke-width="2.3"/><line x1="22" y1="40" x2="42" y2="28" stroke="#3B7E91" stroke-width="1.8"/><line x1="22" y1="40" x2="48" y2="44" stroke="#2B697A" stroke-width="2.1"/><line x1="42" y1="28" x2="48" y2="44" stroke="#3B7E91" stroke-width="2"/><line x1="60" y1="28" x2="78" y2="28" stroke="url(#tf-copper-brass)" stroke-width="3.2"/><line x1="78" y1="28" x2="98" y2="28" stroke="#C8871E" stroke-width="3.2"/><line x1="98" y1="28" x2="98" y2="40" stroke="#C8871E" stroke-width="2.3"/><line x1="98" y1="40" x2="78" y2="28" stroke="#C8871E" stroke-width="2"/><line x1="78" y1="28" x2="74" y2="42" stroke="url(#tf-copper-brass)" stroke-width="1.8"/><line x1="98" y1="40" x2="74" y2="42" stroke="#C8871E" stroke-width="1.8"/><line x1="60" y1="28" x2="48" y2="44" stroke="#2B697A" stroke-width="2.4"/><line x1="60" y1="28" x2="60" y2="48" stroke="#B84314" stroke-width="3.2"/><line x1="48" y1="44" x2="60" y2="48" stroke="#B84314" stroke-width="2"/><line x1="60" y1="28" x2="74" y2="42" stroke="#B84314" stroke-width="2"/><line x1="60" y1="48" x2="74" y2="42" stroke="#B84314" stroke-width="2"/><line x1="48" y1="44" x2="48" y2="68" stroke="#2B697A" stroke-width="2.6"/><line x1="60" y1="48" x2="60" y2="74" stroke="#B84314" stroke-width="3.2"/><line x1="48" y1="68" x2="60" y2="74" stroke="#B84314" stroke-width="2"/><line x1="48" y1="44" x2="60" y2="74" stroke="#B84314" stroke-width="1.6"/><line x1="60" y1="48" x2="76" y2="58" stroke="url(#tf-copper-brass)" stroke-width="2.4"/><line x1="76" y1="58" x2="92" y2="58" stroke="#C8871E" stroke-width="3.2"/><line x1="74" y1="42" x2="76" y2="58" stroke="url(#tf-copper-brass)" stroke-width="1.8"/><line x1="92" y1="58" x2="84" y2="70" stroke="#C8871E" stroke-width="2.2"/><line x1="76" y1="58" x2="84" y2="70" stroke="#B84314" stroke-width="2"/><line x1="60" y1="74" x2="76" y2="58" stroke="url(#tf-copper-brass)" stroke-width="1.8"/><line x1="60" y1="74" x2="84" y2="70" stroke="url(#tf-copper-brass)" stroke-width="1.8"/><line x1="48" y1="68" x2="48" y2="92" stroke="#286448" stroke-width="2.4"/><line x1="60" y1="74" x2="60" y2="98" stroke="#2B697A" stroke-width="3.2"/><line x1="48" y1="92" x2="60" y2="98" stroke="#286448" stroke-width="2.2"/><line x1="48" y1="68" x2="60" y2="98" stroke="#2B697A" stroke-width="1.6"/></g><g><circle cx="22" cy="28" r="3.8" fill="#2B697A"/><circle cx="22" cy="28" r="1.7" fill="#FAF8F3"/><circle cx="42" cy="28" r="3.1" fill="#2B697A"/><circle cx="42" cy="28" r="1.4" fill="#FAF8F3"/><circle cx="22" cy="40" r="2.8" fill="#2B697A"/><circle cx="48" cy="44" r="3.2" fill="#2B697A"/><circle cx="60" cy="28" r="4.4" fill="#B84314"/><circle cx="60" cy="28" r="1.9" fill="#FAF8F3"/><circle cx="60" cy="48" r="3.8" fill="#B84314"/><circle cx="60" cy="48" r="1.6" fill="#FAF8F3"/><circle cx="48" cy="68" r="3.1" fill="#286448"/><circle cx="60" cy="74" r="4" fill="#B84314"/><circle cx="60" cy="74" r="1.8" fill="#FAF8F3"/><circle cx="78" cy="28" r="3.4" fill="#B84314"/><circle cx="74" cy="42" r="2.6" fill="#B84314"/><circle cx="98" cy="28" r="4" fill="#C8871E"/><circle cx="98" cy="28" r="1.8" fill="#FAF8F3"/><circle cx="98" cy="40" r="2.8" fill="#C8871E"/><circle cx="76" cy="58" r="3.4" fill="#B84314"/><circle cx="92" cy="58" r="4" fill="#C8871E"/><circle cx="92" cy="58" r="1.8" fill="#FAF8F3"/><circle cx="84" cy="70" r="3" fill="#C8871E"/><circle cx="48" cy="92" r="3.1" fill="#286448"/><circle cx="60" cy="98" r="4.3" fill="#2B697A"/><circle cx="60" cy="98" r="1.9" fill="#FAF8F3"/></g></svg>';
+
+    let tfBrandLogoImg = null;
+    let tfBrandLogoPromise = null;
+
+    function loadSvgImage(src) {
+        if (typeof Image === 'undefined') return Promise.resolve(null);
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = src;
+        });
+    }
+
+    function ensureBrandLogoLoaded() {
+        if (tfBrandLogoImg && tfBrandLogoImg.complete && tfBrandLogoImg.naturalWidth > 0) {
+            return Promise.resolve(tfBrandLogoImg);
+        }
+        if (!tfBrandLogoPromise) {
+            const inlineDataUri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(TF_BRAND_LOGO_SVG)}`;
+            tfBrandLogoPromise = loadSvgImage('/images/logo.svg')
+                .then((img) => {
+                    if (img && img.naturalWidth > 0) return img;
+                    return loadSvgImage(inlineDataUri);
+                })
+                .catch(() => loadSvgImage(inlineDataUri))
+                .then((img) => {
+                    if (img) tfBrandLogoImg = img;
+                    return img || null;
+                })
+                .catch(() => null);
+        }
+        return tfBrandLogoPromise;
+    }
+
+    async function ensureExportAssetsReady() {
+        const tasks = [ensureBrandLogoLoaded()];
+        if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
+            tasks.push(Promise.race([
+                document.fonts.ready.catch(() => null),
+                new Promise(resolve => setTimeout(resolve, 500))
+            ]));
+        }
+        await Promise.all(tasks);
+    }
+
+    // Warm-preload logo on init so canvas exports render immediately
+    try { ensureBrandLogoLoaded(); } catch (_) {}
+
+    function drawBrandLogoVector(ctx, x, y, size) {
+        // Exact vector rendering of logo.svg if called synchronously before Image decode completes
+        const s = size / 120;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(s, s);
+        const line = (x1, y1, x2, y2, color, w) => {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = w;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+        };
+        const dot = (cx, cy, r, fill) => {
+            ctx.fillStyle = fill;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fill();
+        };
+        line(22, 28, 60, 28, '#2B697A', 3.2);
+        line(22, 28, 22, 40, '#2B697A', 2.3);
+        line(22, 40, 48, 44, '#2B697A', 2.1);
+        line(42, 28, 48, 44, '#3B7E91', 2);
+        line(60, 28, 98, 28, '#C8871E', 3.2);
+        line(98, 28, 98, 40, '#C8871E', 2.3);
+        line(98, 40, 74, 42, '#C8871E', 1.8);
+        line(60, 28, 60, 74, '#B84314', 3.2);
+        line(48, 44, 48, 68, '#2B697A', 2.6);
+        line(48, 68, 48, 92, '#286448', 2.4);
+        line(60, 74, 60, 98, '#2B697A', 3.2);
+        line(48, 92, 60, 98, '#286448', 2.2);
+        line(60, 48, 76, 58, '#B84314', 2.4);
+        line(76, 58, 92, 58, '#C8871E', 3.2);
+        line(92, 58, 84, 70, '#C8871E', 2.2);
+        line(60, 74, 84, 70, '#B84314', 1.8);
+        [[22, 28, 3.8, '#2B697A', 1.7], [60, 28, 4.4, '#B84314', 1.9], [98, 28, 4, '#C8871E', 1.8],
+         [60, 48, 3.8, '#B84314', 1.6], [92, 58, 4, '#C8871E', 1.8], [60, 74, 4, '#B84314', 1.8],
+         [60, 98, 4.3, '#2B697A', 1.9]].forEach(([cx, cy, r, c, ir]) => {
+            dot(cx, cy, r, c);
+            dot(cx, cy, ir, '#FAF8F3');
+        });
+        ctx.restore();
+    }
+
+    function getHexLuminance(hexColor) {
+        const hex = String(hexColor || '#292621').replace('#', '');
+        if (hex.length !== 6) return 0.25;
+        const r = parseInt(hex.slice(0, 2), 16);
+        const g = parseInt(hex.slice(2, 4), 16);
+        const b = parseInt(hex.slice(4, 6), 16);
+        return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    }
+
+    function hexToRgba(hexColor, alpha) {
+        const hex = String(hexColor || '#292621').replace('#', '');
+        if (hex.length !== 6) return `rgba(41, 38, 33, ${alpha})`;
+        const r = parseInt(hex.slice(0, 2), 16);
+        const g = parseInt(hex.slice(2, 4), 16);
+        const b = parseInt(hex.slice(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function getContrastTextColor(hexColor) {
+        return getHexLuminance(hexColor) > 0.55 ? '#181613' : '#FFFFFF';
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+    }
+
     function generatePowerRankingsCanvas() {
         if (!latestPowerRankingsRender || !latestPowerRankingsRender.rows.length) {
             renderPowerRankings();
@@ -4463,185 +4593,446 @@ document.addEventListener('DOMContentLoaded', async () => {
         const data = latestPowerRankingsRender;
         if (!data || !data.rows.length) return null;
 
+        // Build display items with subtle color-keyed tier dividers
+        const isAll = data.confFilter === 'all';
+        const tierBreaks = isAll
+            ? [
+                { beforeIdx: 0, label: 'ELITE TIER · TOP 5', accent: '#A63A0E', hint: 'ROW FILL = POWER (0–10)' },
+                { beforeIdx: 5, label: 'PLAYOFF CONTENDERS · #6–#14', accent: '#2B697A' },
+                { beforeIdx: 14, label: 'PLAYOFF BUBBLE · #15–#22', accent: '#C8871E' },
+                { beforeIdx: 22, label: 'BOTTOM TIER · #23–#32', accent: '#8C8577' }
+            ]
+            : [
+                { beforeIdx: 0, label: `${data.confFilter} ELITE · TOP 4`, accent: '#A63A0E', hint: 'ROW FILL = POWER (0–10)' },
+                { beforeIdx: 4, label: 'PLAYOFF CONTENDERS · #5–#8', accent: '#2B697A' },
+                { beforeIdx: 8, label: 'CHASING THE FIELD · #9–#16', accent: '#8C8577' }
+            ];
+        const tierMap = new Map(tierBreaks.map(t => [t.beforeIdx, t]));
+
+        const layoutItems = [];
+        data.rows.forEach((row, idx) => {
+            if (tierMap.has(idx)) {
+                layoutItems.push({ type: 'tier', ...tierMap.get(idx) });
+            }
+            layoutItems.push({ type: 'row', row, idx });
+        });
+
+        // Sleek mobile & social-feed-friendly width (740px logical -> 1480px at 2x Retina)
         const dpr = 2;
-        const width = 940;
-        const padX = 34;
-        const headerH = 92;
-        const tableHeadH = 34;
-        const rowH = 34;
-        const footerH = 48;
-        const height = headerH + tableHeadH + data.rows.length * rowH + footerH + 16;
+        const outerPad = 20;
+        const width = 740;
+        const cardX = outerPad;
+        const cardY = outerPad;
+        const cardW = width - outerPad * 2;
+        const innerPadX = 24;
+        const contentLeft = cardX + innerPadX;
+        const contentRight = cardX + cardW - innerPadX;
+        const contentW = contentRight - contentLeft;
+
+        const mastheadH = 112;
+        const tableHeadH = 38;
+        const rowH = 38;
+        const tierH = 26;
+        const footerH = 86;
+
+        let bodyH = 0;
+        layoutItems.forEach(item => {
+            bodyH += item.type === 'tier' ? tierH : rowH;
+        });
+
+        const cardH = mastheadH + tableHeadH + bodyH + footerH;
+        const height = outerPad * 2 + cardH;
 
         const canvas = document.createElement('canvas');
         canvas.width = width * dpr;
         canvas.height = height * dpr;
         const ctx = canvas.getContext('2d');
-        ctx.scale(dpr, dpr);
+        if (typeof ctx.scale === 'function') ctx.scale(dpr, dpr);
 
-        // Solid warm editorial background (opaque for crisp JPEG)
-        ctx.fillStyle = '#FAF8F3';
+        // 1. Outer Warm Paper Canvas (#F5F1E8 — --bg-dark)
+        ctx.fillStyle = '#F5F1E8';
         ctx.fillRect(0, 0, width, height);
 
-        // Top accent bar
-        ctx.fillStyle = '#0891B2';
-        ctx.fillRect(0, 0, width, 6);
+        // 2. Inner Editorial Card (#FAF8F3 — --bg-card) with crisp border
+        ctx.save();
+        ctx.shadowColor = 'rgba(24, 22, 19, 0.06)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 2;
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 8);
+        ctx.fillStyle = '#FAF8F3';
+        ctx.fill();
+        ctx.restore();
 
-        // Header title & metadata
-        const scopeText = data.confFilter === 'all' ? 'ALL 32 TEAMS' : `${data.confFilter} CONFERENCE`;
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 8);
+        ctx.strokeStyle = '#DCD4C4';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Clip interior to rounded card corners
+        ctx.save();
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 8);
+        if (typeof ctx.clip === 'function') ctx.clip();
+
+        // Top Brand Accent Rule (Kiln Copper #A63A0E + Atlantic Teal #2B697A)
+        ctx.fillStyle = '#A63A0E';
+        ctx.fillRect(cardX, cardY, cardW * 0.72, 5);
+        ctx.fillStyle = '#2B697A';
+        ctx.fillRect(cardX + cardW * 0.72, cardY, cardW * 0.28, 5);
+
+        // 3. Elevated Branded Masthead with Actual logo.svg Artwork
+        const mastTop = cardY + 5;
+        const logoSize = 48;
+        const logoX = contentLeft - 4; // Optical alignment of cartographic network to left column rail
+        const logoY = mastTop + 12;
+
+        if (tfBrandLogoImg && tfBrandLogoImg.complete && tfBrandLogoImg.naturalWidth > 0) {
+            ctx.drawImage(tfBrandLogoImg, logoX, logoY, logoSize, logoSize);
+        } else {
+            drawBrandLogoVector(ctx, logoX, logoY, logoSize);
+        }
+
+        // Brand Eyebrow Wordmark
+        const titleLeft = contentLeft + 52;
+        ctx.fillStyle = '#A63A0E';
+        ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.fillText('THOMS FOOLERY  ·  SCOREBOOK', titleLeft, mastTop + 30);
+
+        // Main Editorial Serif Title
         ctx.fillStyle = '#181613';
-        ctx.font = '700 24px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        ctx.fillText(`NFL Weekly Power Rankings — Week ${data.week}`, padX, 42);
+        ctx.font = '700 25px "Newsreader", Georgia, serif';
+        ctx.fillText('NFL Weekly Power Rankings', titleLeft, mastTop + 57);
 
+        // Clean Subtitle
         ctx.fillStyle = '#4E4940';
-        ctx.font = '500 13px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        ctx.fillText(`Weighted Composite Model (0–10 Scale, Avg = 5.0)  •  Movement vs Week ${Math.max(1, data.week - 1)}`, padX, 66);
+        ctx.font = '500 12.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const subMoveText = data.week > 1
+            ? `Weekly Movement vs Week ${data.week - 1}`
+            : 'Opening Week Baseline';
+        ctx.fillText(
+            `7-Factor Weighted Composite (0–10 Scale, League Avg = 5.0)  ·  ${subMoveText}`,
+            contentLeft,
+            mastTop + 87
+        );
 
-        // Scope badge top-right
-        ctx.font = '700 12px "IBM Plex Mono", ui-monospace, monospace';
-        const badgeW = ctx.measureText(scopeText).width + 22;
-        ctx.fillStyle = '#E0F2FE';
-        ctx.fillRect(width - padX - badgeW, 24, badgeW, 26);
-        ctx.strokeStyle = '#0891B2';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(width - padX - badgeW, 24, badgeW, 26);
-        ctx.fillStyle = '#0E7490';
+        // Refined Metadata Pill (Top-Right)
+        const scopeLabel = isAll ? 'ALL 32 TEAMS' : `${data.confFilter} ONLY`;
+        const pillText = `WEEK ${data.week}  ·  ${scopeLabel}  ·  v1.13`;
+        ctx.font = '600 10.5px "IBM Plex Mono", ui-monospace, monospace';
+        const pillW = ctx.measureText(pillText).width + 24;
+        const pillH = 26;
+        const pillX = contentRight - pillW;
+        const pillY = mastTop + 26;
+        drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 13);
+        ctx.fillStyle = '#F5F1E8';
+        ctx.fill();
+        ctx.strokeStyle = '#A63A0E';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.fillStyle = '#A63A0E';
         ctx.textAlign = 'center';
-        ctx.fillText(scopeText, width - padX - badgeW / 2, 41);
+        ctx.fillText(pillText, pillX + pillW / 2, pillY + 16.5);
         ctx.textAlign = 'left';
 
-        // Header divider
+        // Masthead divider
+        const tableTopY = cardY + mastheadH;
         ctx.strokeStyle = '#DCD4C4';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(padX, headerH - 8);
-        ctx.lineTo(width - padX, headerH - 8);
+        ctx.moveTo(contentLeft, tableTopY);
+        ctx.lineTo(contentRight, tableTopY);
         ctx.stroke();
 
-        // Column x-positions
-        const colRank = padX + 4;
-        const colDelta = padX + 78;
-        const colTeam = padX + 132;
-        const colRec = padX + 448;
-        const colDiff = padX + 542;
-        const colPyth = padX + 626;
-        const colBar = padX + 706;
-        const barMaxW = 128;
-        const colScoreRight = width - padX - 4;
+        // 4. Streamlined High-Signal Column Coordinates & Exact 5.0 AVG Axis
+        const colRankCenter = contentLeft + 20;
+        const colDeltaCenter = contentLeft + 65;
+        const colBadgeX = contentLeft + 96;
+        const colTeamX = contentLeft + 144;
+        const colRecRight = contentRight - 74;
+        const colScoreRight = contentRight - 8;
+        const avgLineX = contentLeft + contentW * 0.5; // Exact 50% (5.0 / 10.0) across full row
 
         // Table Header Row
-        const thY = headerH + 16;
+        const thY = tableTopY + 23;
         ctx.fillStyle = '#635D52';
-        ctx.font = '700 11px "IBM Plex Mono", ui-monospace, monospace';
-        ctx.fillText('RANK', colRank, thY);
+        ctx.font = '600 10.5px "IBM Plex Mono", ui-monospace, monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`VS W${Math.max(1, data.week - 1)}`, colDelta, thY);
+        ctx.fillText('RNK', colRankCenter, thY);
+        ctx.fillText(data.week > 1 ? `VS W${data.week - 1}` : 'MOVE', colDeltaCenter, thY);
         ctx.textAlign = 'left';
-        ctx.fillText('TEAM', colTeam, thY);
-        ctx.fillText('RECORD', colRec, thY);
-        ctx.fillText('PT DIFF', colDiff, thY);
-        ctx.fillText('PYTH %', colPyth, thY);
-        ctx.fillText('POWER (/10)', colBar, thY);
+        ctx.fillText('TEAM', colBadgeX, thY);
+        ctx.textAlign = 'right';
+        ctx.fillText('RECORD', colRecRight, thY);
+        ctx.fillText('PWR /10', colScoreRight, thY);
+
+        // Understated 5.0 AVG Micro-Label + Downward Pointer Tick on Header Axis
+        const bodyStartY = tableTopY + tableHeadH;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#A63A0E';
+        ctx.font = '600 10px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.fillText('5.0 AVG', avgLineX, tableTopY + 21);
+        ctx.beginPath();
+        ctx.moveTo(avgLineX - 3.5, bodyStartY - 8.5);
+        ctx.lineTo(avgLineX + 3.5, bodyStartY - 8.5);
+        ctx.lineTo(avgLineX, bodyStartY - 3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.textAlign = 'left';
 
         ctx.strokeStyle = '#C7BFA9';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(padX, headerH + tableHeadH - 4);
-        ctx.lineTo(width - padX, headerH + tableHeadH - 4);
+        ctx.moveTo(contentLeft, bodyStartY);
+        ctx.lineTo(contentRight, bodyStartY);
         ctx.stroke();
 
-        // Rows
-        data.rows.forEach((r, idx) => {
-            const topY = headerH + tableHeadH + idx * rowH;
-            const midY = topY + rowH / 2;
-            const textY = midY + 5;
+        // Precompute vertical positions so Pass 1 (backgrounds & bars), Pass 1.5 (5.0 AVG axis),
+        // and Pass 2 (crisp foreground typography & badges) never overlap or muddle text
+        let cursorY = bodyStartY;
+        const positioned = layoutItems.map(item => {
+            const topY = cursorY;
+            const h = item.type === 'tier' ? tierH : rowH;
+            cursorY += h;
+            return { ...item, topY, h };
+        });
+        const bodyEndY = cursorY;
 
-            if (idx % 2 === 1) {
-                ctx.fillStyle = '#F3EFE4';
-                ctx.fillRect(padX, topY, width - padX * 2, rowH);
+        // 5A. PASS 1 — Tier Bands, Row Base Surfaces, Full-Row Translucent Power Bars & Bottom Precision Rails
+        positioned.forEach(item => {
+            if (item.type === 'tier') {
+                ctx.fillStyle = '#F3EEE2';
+                ctx.fillRect(contentLeft, item.topY, contentW, item.h);
+                ctx.fillStyle = item.accent || '#635D52';
+                ctx.fillRect(contentLeft, item.topY + 6, 3, item.h - 12);
+                ctx.strokeStyle = '#E2DAC6';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(contentLeft, item.topY + item.h - 0.5);
+                ctx.lineTo(contentRight, item.topY + item.h - 0.5);
+                ctx.stroke();
+                return;
             }
 
-            // Bottom subtle line
-            ctx.strokeStyle = '#E5DEC9';
+            const r = item.row;
+            const topY = item.topY;
+            const isElite = r.rank <= 5;
+            const teamColor = r.color || '#2B697A';
+            const lum = getHexLuminance(teamColor);
+
+            // Clean unstriped base surface so quantitative power bar fill reads effortlessly
+            ctx.fillStyle = isElite ? '#FDF9F1' : '#FAF8F3';
+            ctx.fillRect(contentLeft, topY, contentW, rowH);
+
+            // Luminance-calibrated subtle full-row power bar (0.0 -> 10.0 across full row width)
+            const barRatio = Math.max(0.02, Math.min(1.0, (Number(r.powerIndex) || 0) / 10));
+            const barW = Math.max(8, Math.min(contentW, Math.round(barRatio * contentW)));
+            const washAlpha = lum < 0.14 ? 0.09 : (lum > 0.50 ? 0.17 : 0.11);
+            const capAlpha = lum < 0.14 ? 0.20 : (lum > 0.50 ? 0.42 : 0.26);
+            const railAlpha = lum < 0.14 ? 0.72 : (lum > 0.50 ? 0.94 : 0.82);
+
+            // Soft full-row wash
+            ctx.fillStyle = hexToRgba(teamColor, washAlpha);
+            ctx.fillRect(contentLeft, topY, barW, rowH - 1);
+
+            // Whisper-crisp 1px vertical edge hairline (clean endpoint without fighting dark text on low-score rows)
+            ctx.fillStyle = hexToRgba(teamColor, capAlpha);
+            ctx.fillRect(contentLeft + barW - 1, topY, 1, rowH - 6);
+
+            // Subtle full-width row divider hairline
+            ctx.strokeStyle = '#E6DFCE';
             ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(padX, topY + rowH);
-            ctx.lineTo(width - padX, topY + rowH);
+            ctx.moveTo(contentLeft, topY + rowH - 0.5);
+            ctx.lineTo(contentRight, topY + rowH - 0.5);
             ctx.stroke();
 
-            // Rank
-            ctx.fillStyle = '#181613';
-            ctx.font = '700 13px "IBM Plex Mono", ui-monospace, monospace';
-            ctx.fillText(`#${r.rank}`, colRank, textY);
+            // Crisp 2px bottom-edge precision bar ruler + 2x4px architectural right end-tick (safely below text)
+            ctx.fillStyle = hexToRgba(teamColor, railAlpha);
+            ctx.fillRect(contentLeft, topY + rowH - 2.5, barW, 2);
+            ctx.fillRect(contentLeft + barW - 2, topY + rowH - 6, 2, 3.5);
+        });
 
-            // Delta
-            ctx.textAlign = 'center';
-            if (data.week > 1 && r.delta > 0) {
-                ctx.fillStyle = '#059669';
-                ctx.font = '700 12px "IBM Plex Mono", ui-monospace, monospace';
-                ctx.fillText(`▲ ${r.delta}`, colDelta, textY);
-            } else if (data.week > 1 && r.delta < 0) {
-                ctx.fillStyle = '#DC2626';
-                ctx.font = '700 12px "IBM Plex Mono", ui-monospace, monospace';
-                ctx.fillText(`▼ ${Math.abs(r.delta)}`, colDelta, textY);
+        // 5B. PASS 1.5 — Continuous Vertical Dashed 5.0 League Average Reference Line (behind foreground text)
+        ctx.save();
+        ctx.strokeStyle = 'rgba(166, 58, 14, 0.46)';
+        ctx.lineWidth = 1.25;
+        if (typeof ctx.setLineDash === 'function') ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(avgLineX, bodyStartY + 1);
+        ctx.lineTo(avgLineX, bodyEndY - 1);
+        ctx.stroke();
+        ctx.restore();
+
+        // 5C. PASS 2 — Crisp Foreground Labels, Rank Pills, Mover Badges, Team Badges & Tabular Numerals
+        positioned.forEach(item => {
+            if (item.type === 'tier') {
+                ctx.fillStyle = '#635D52';
+                ctx.font = '600 9.5px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.fillText(item.label, contentLeft + 10, item.topY + 16.5);
+                if (item.hint) {
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = '#8C8577';
+                    ctx.font = '500 9px "IBM Plex Mono", ui-monospace, monospace';
+                    ctx.fillText(item.hint, contentRight - 6, item.topY + 16.5);
+                    ctx.textAlign = 'left';
+                }
+                return;
+            }
+
+            const r = item.row;
+            const topY = item.topY;
+            const midY = topY + 18.5; // Optically centered above the 2px bottom progress rail
+            const textY = midY + 4.5;
+            const isElite = r.rank <= 5;
+            const teamColor = r.color || '#2B697A';
+
+            // Rank (filled Kiln Copper for #1, Deep Slate Ink for #2-#5, crisp dark mono for #6-#32)
+            if (isElite) {
+                const pillW2 = 32;
+                const pillH2 = 22;
+                drawRoundedRect(ctx, colRankCenter - pillW2 / 2, midY - pillH2 / 2, pillW2, pillH2, 5);
+                ctx.fillStyle = r.rank === 1 ? '#A63A0E' : '#292621';
+                ctx.fill();
+                ctx.fillStyle = '#FAF8F3';
+                ctx.font = '600 12px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(`#${r.rank}`, colRankCenter, midY + 4.2);
             } else {
-                ctx.fillStyle = '#7C7568';
-                ctx.font = '500 12px "IBM Plex Mono", ui-monospace, monospace';
-                ctx.fillText('—', colDelta, textY);
+                ctx.fillStyle = '#292621';
+                ctx.font = '600 12.5px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(`#${r.rank}`, colRankCenter, textY);
+            }
+
+            // Weekly Movement Delta (opaque pastel pill badges for big movers >= +3 or <= -3)
+            if (data.week > 1 && r.delta >= 3) {
+                drawRoundedRect(ctx, colDeltaCenter - 22, midY - 10, 44, 20, 10);
+                ctx.fillStyle = '#E4F3EB';
+                ctx.fill();
+                ctx.strokeStyle = '#95CEB0';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.fillStyle = '#1E6040';
+                ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.fillText(`▲ ${r.delta}`, colDeltaCenter, midY + 3.8);
+            } else if (data.week > 1 && r.delta <= -3) {
+                drawRoundedRect(ctx, colDeltaCenter - 22, midY - 10, 44, 20, 10);
+                ctx.fillStyle = '#FDECEC';
+                ctx.fill();
+                ctx.strokeStyle = '#E9AFAF';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.fillStyle = '#A61B1B';
+                ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.fillText(`▼ ${Math.abs(r.delta)}`, colDeltaCenter, midY + 3.8);
+            } else if (data.week > 1 && r.delta > 0) {
+                ctx.fillStyle = '#236143';
+                ctx.font = '600 11.5px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.fillText(`▲ ${r.delta}`, colDeltaCenter, textY);
+            } else if (data.week > 1 && r.delta < 0) {
+                ctx.fillStyle = '#A61B1B';
+                ctx.font = '600 11.5px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.fillText(`▼ ${Math.abs(r.delta)}`, colDeltaCenter, textY);
+            } else {
+                ctx.fillStyle = '#8C8577';
+                ctx.font = '500 11.5px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.fillText('—', colDeltaCenter, textY);
             }
             ctx.textAlign = 'left';
 
-            // Team color dot + name
-            ctx.fillStyle = r.color || '#0891B2';
-            ctx.beginPath();
-            ctx.arc(colTeam + 6, midY, 5.5, 0, Math.PI * 2);
+            // Styled Team-Color Abbreviation Badge with auto-WCAG text contrast & crisp hairline edge
+            const badgeW2 = 38;
+            const badgeH2 = 22;
+            drawRoundedRect(ctx, colBadgeX, midY - badgeH2 / 2, badgeW2, badgeH2, 4);
+            ctx.fillStyle = teamColor;
             ctx.fill();
+            ctx.strokeStyle = 'rgba(24, 22, 19, 0.14)';
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
+            ctx.fillStyle = getContrastTextColor(teamColor);
+            ctx.font = '600 10.5px "IBM Plex Mono", ui-monospace, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(String(r.abbr || '').toUpperCase().slice(0, 3), colBadgeX + badgeW2 / 2, midY + 3.8);
+            ctx.textAlign = 'left';
 
+            // Full Team Name
             ctx.fillStyle = '#181613';
-            ctx.font = '700 13.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-            ctx.fillText(r.name, colTeam + 20, textY);
+            ctx.font = `${isElite ? '700' : '600'} 13.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+            ctx.fillText(r.name, colTeamX, textY);
 
-            // Record
-            ctx.fillStyle = '#292621';
-            ctx.font = '600 13px "IBM Plex Mono", ui-monospace, monospace';
-            ctx.fillText(r.recordStr, colRec, textY);
-
-            // Point Diff
-            const ptSign = r.netPtDiff > 0 ? '+' : '';
-            ctx.fillStyle = r.netPtDiff > 0 ? '#059669' : (r.netPtDiff < 0 ? '#DC2626' : '#635D52');
-            ctx.font = '700 13px "IBM Plex Mono", ui-monospace, monospace';
-            ctx.fillText(`${ptSign}${r.netPtDiff}`, colDiff, textY);
-
-            // Pyth %
-            ctx.fillStyle = '#4E4940';
-            ctx.font = '500 12.5px "IBM Plex Mono", ui-monospace, monospace';
-            ctx.fillText(`${(r.pythPct * 100).toFixed(1)}%`, colPyth, textY);
-
-            // Power Bar
-            const barY = midY - 4;
-            ctx.fillStyle = '#E7E1D3';
-            ctx.fillRect(colBar, barY, barMaxW, 8);
-            const fillW = Math.max(4, Math.min(barMaxW, Math.round((r.powerIndex / 10) * barMaxW)));
-            ctx.fillStyle = r.color || '#0891B2';
-            ctx.fillRect(colBar, barY, fillW, 8);
-
-            // Score (/10)
+            // Right-Aligned Tabular Record & Power Score (/10)
             ctx.textAlign = 'right';
-            ctx.fillStyle = '#181613';
-            ctx.font = '700 13.5px "IBM Plex Mono", ui-monospace, monospace';
+            ctx.fillStyle = isElite ? '#181613' : '#292621';
+            ctx.font = `${isElite ? '600' : '500'} 13px "IBM Plex Mono", ui-monospace, monospace`;
+            ctx.fillText(r.recordStr, colRecRight, textY);
+
+            const isAboveAvg = (Number(r.powerIndex) || 0) >= 5.0;
+            ctx.fillStyle = isElite ? '#A63A0E' : (isAboveAvg ? '#181613' : '#4E4940');
+            ctx.font = `${isElite || isAboveAvg ? '600' : '500'} ${isElite ? '14.5px' : '14px'} "IBM Plex Mono", ui-monospace, monospace`;
             ctx.fillText(r.powerIndex.toFixed(1), colScoreRight, textY);
             ctx.textAlign = 'left';
         });
 
-        // Footer
-        const footY = height - 20;
+        // 6. Two-Section Zero-Collision Footer Band (#EBE4D6 — --bg-footer)
+        const footerTopY = bodyEndY;
+        ctx.fillStyle = '#EBE4D6';
+        ctx.fillRect(cardX, footerTopY, cardW, footerH);
+        ctx.strokeStyle = '#DCD4C4';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(cardX, footerTopY);
+        ctx.lineTo(cardX + cardW, footerTopY);
+        ctx.stroke();
+
+        // Footer Section 1: Wrapped 7-Factor Model Weights (2 clean balanced lines, zero overflow)
         ctx.fillStyle = '#635D52';
-        ctx.font = '500 11px "IBM Plex Mono", ui-monospace, monospace';
-        ctx.fillText('Weights: 28% PtDiff/G · 20% Win% · 14% Pyth% · 12% Yds/YPP · 10% L3G · 8% TO · 8% Trench/Sit', padX, footY);
+        ctx.font = '600 10px "IBM Plex Mono", ui-monospace, monospace';
+        const weightsPrefix = 'WEIGHTS:';
+        ctx.fillText(weightsPrefix, contentLeft, footerTopY + 21);
+        const prefixW = ctx.measureText(weightsPrefix).width + 8;
+        ctx.fillStyle = '#4E4940';
+        ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.fillText(
+            '28% Net Pt Diff/G · 20% Win % · 14% Pyth % · 12% Net Yds & YPP',
+            contentLeft + prefixW,
+            footerTopY + 21
+        );
+        ctx.fillText(
+            '10% Last-3G Form · 8% Turnover Diff · 8% Trench & Situational',
+            contentLeft,
+            footerTopY + 37
+        );
+
+        // Internal colophon hairline separator
+        ctx.strokeStyle = '#DCD4C4';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(contentLeft, footerTopY + 49);
+        ctx.lineTo(contentRight, footerTopY + 49);
+        ctx.stroke();
+
+        // Footer Section 2: Editorial Wordmark Left + Brand URL Right
+        ctx.fillStyle = '#181613';
+        ctx.font = '600 13px "Newsreader", Georgia, serif';
+        const brandTitle = 'Thoms Foolery';
+        ctx.fillText(brandTitle, contentLeft, footerTopY + 70);
+        const brandTitleW = ctx.measureText(brandTitle).width;
+
+        ctx.fillStyle = '#8C8577';
+        ctx.font = '500 12.5px "Newsreader", Georgia, serif';
+        ctx.fillText('·', contentLeft + brandTitleW + 7, footerTopY + 70);
+
+        ctx.fillStyle = '#4E4940';
+        ctx.font = 'italic 400 12.5px "Newsreader", Georgia, serif';
+        ctx.fillText('Everything is Connected.', contentLeft + brandTitleW + 17, footerTopY + 70);
+
         ctx.textAlign = 'right';
-        ctx.fillStyle = '#0E7490';
+        ctx.fillStyle = '#A63A0E';
         ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
-        ctx.fillText('thomsfoolery.com/tools/nfl-trend-analyzer', width - padX, footY);
+        ctx.fillText('thomsfoolery.com/tools/nfl-trend-analyzer', contentRight, footerTopY + 70);
         ctx.textAlign = 'left';
+
+        ctx.restore();
 
         const confSuffix = data.confFilter === 'all' ? 'nfl' : data.confFilter.toLowerCase();
         return {
@@ -4650,7 +5041,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
     }
 
-    function downloadPowerRankingsJpg(btn) {
+    async function downloadPowerRankingsJpg(btn) {
+        await ensureExportAssetsReady();
         const result = generatePowerRankingsCanvas();
         if (!result) return;
         const { canvas, filename } = result;
@@ -4669,6 +5061,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     async function copyPowerRankingsJpg(btn) {
+        await ensureExportAssetsReady();
         const result = generatePowerRankingsCanvas();
         if (!result) return;
         const { canvas, filename } = result;
