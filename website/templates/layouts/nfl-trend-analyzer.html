@@ -473,6 +473,12 @@
                     </p>
                 </details>
                 <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">Why do Power Ranking scores cluster around 5.0–7.5 instead of reaching 9.0 or 10.0?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        Each of the 7 ranking factors is standardized (z-scored) across all 32 teams every week so the league average is always anchored at 5.0, keeping scores directly comparable from Week 1 through Week 18. Because no team dominates all 7 imperfectly correlated categories at once—and the composite z-score is scaled conservatively (5.0 + compositeZ &times; 1.6)—even a 13-2 #1 team typically lands in the low-to-mid 7s. Scores of 8.0+ are intentionally left as headroom for truly historic outlier seasons rather than curving each week's leader up to a 9.5.
+                    </p>
+                </details>
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
                     <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">Where does the live NFL game and stats data come from?</summary>
                     <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
                         Game results, team box scores, yardage, turnovers, sacks, and conversion rates are fetched directly from the public ESPN NFL scoreboard and team game-log endpoints in your browser. As soon as a weekly slate finishes, the charts, matchup predictor, and playoff standings update automatically without requiring a manual page rebuild.
@@ -516,6 +522,14 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "The Full Season (Cumulative) window tracks every team's running total or season-to-date average from Week 1 through the latest completed game. Switching to a rolling 3-game or 5-game window recalculates each data point using only the most recent 3 or 5 games played, isolating late-season playoff pushes, coordinator adjustments, and injury-driven slumps that cumulative season averages hide."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why do Power Ranking scores cluster around 5.0–7.5 instead of reaching 9.0 or 10.0?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Each of the 7 ranking factors is standardized (z-scored) across all 32 teams every week so the league average is always anchored at 5.0, keeping scores directly comparable from Week 1 through Week 18. Because no team dominates all 7 imperfectly correlated categories at once—and the composite z-score is scaled conservatively (5.0 + compositeZ * 1.6)—even a 13-2 #1 team typically lands in the low-to-mid 7s. Scores of 8.0+ are intentionally left as headroom for truly historic outlier seasons rather than curving each week's leader up to a 9.5."
               }
             },
             {

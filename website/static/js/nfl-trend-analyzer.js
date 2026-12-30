@@ -4617,10 +4617,234 @@ document.addEventListener('DOMContentLoaded', async () => {
             layoutItems.push({ type: 'row', row, idx });
         });
 
-        // Sleek mobile & social-feed-friendly width (740px logical -> 1480px at 2x Retina)
+        // Tour-poster / festival-bill visual weight scale:
+        // Headliners (#1-#5) command big typography and vertical real estate,
+        // falling off steeply into compact fine print for the bottom tier.
+        // Keeps the full 32-team graphic near a 3:4 portrait ratio (~880x1182) for uncropped X posts.
+        const totalRows = data.rows.length;
+        const getRowStyle = (idx) => {
+            if (totalRows > 20) {
+                if (idx === 0) {
+                    return {
+                        tier: 'headliner',
+                        rowH: 58,
+                        nameFont: '700 24px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                        nameColor: '#14120F',
+                        nameBaselineOffset: 8,
+                        recFont: '600 15.5px "IBM Plex Mono", ui-monospace, monospace',
+                        recColor: '#181613',
+                        scoreFont: '700 20px "IBM Plex Mono", ui-monospace, monospace',
+                        scoreColor: '#A63A0E',
+                        rankPill: { w: 40, h: 28, r: 6, bg: '#A63A0E', font: '700 14.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 5 },
+                        badge: { w: 46, h: 28, r: 5, font: '700 12.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4.5 },
+                        delta: { pillW: 48, pillH: 22, font: '600 11.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4, allowPill: true },
+                        railH: 3,
+                        tickH: 5,
+                        washBoost: 0.035,
+                        isElite: true
+                    };
+                }
+                if (idx <= 2) {
+                    return {
+                        tier: 'coheadliner',
+                        rowH: 47,
+                        nameFont: '700 19.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                        nameColor: '#181613',
+                        nameBaselineOffset: 6.5,
+                        recFont: '600 14px "IBM Plex Mono", ui-monospace, monospace',
+                        recColor: '#181613',
+                        scoreFont: '700 17px "IBM Plex Mono", ui-monospace, monospace',
+                        scoreColor: '#A63A0E',
+                        rankPill: { w: 36, h: 24, r: 5, bg: '#292621', font: '600 13px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4.5 },
+                        badge: { w: 42, h: 24, r: 4.5, font: '600 11.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4 },
+                        delta: { pillW: 46, pillH: 20, font: '600 11px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.8, allowPill: true },
+                        railH: 2.5,
+                        tickH: 4.5,
+                        washBoost: 0.015,
+                        isElite: true
+                    };
+                }
+                if (idx <= 4) {
+                    return {
+                        tier: 'elite',
+                        rowH: 41,
+                        nameFont: '700 16.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                        nameColor: '#181613',
+                        nameBaselineOffset: 5.5,
+                        recFont: '600 13px "IBM Plex Mono", ui-monospace, monospace',
+                        recColor: '#181613',
+                        scoreFont: '600 15.5px "IBM Plex Mono", ui-monospace, monospace',
+                        scoreColor: '#A63A0E',
+                        rankPill: { w: 34, h: 22, r: 5, bg: '#292621', font: '600 12px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4.2 },
+                        badge: { w: 38, h: 22, r: 4, font: '600 10.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.8 },
+                        delta: { pillW: 44, pillH: 19, font: '600 10.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.6, allowPill: true },
+                        railH: 2.25,
+                        tickH: 4,
+                        washBoost: 0.008,
+                        isElite: true
+                    };
+                }
+                if (idx <= 13) {
+                    return {
+                        tier: 'contender',
+                        rowH: 29,
+                        nameFont: '600 13px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                        nameColor: '#1E1B17',
+                        nameBaselineOffset: 4.5,
+                        recFont: '500 11.5px "IBM Plex Mono", ui-monospace, monospace',
+                        recColor: '#292621',
+                        scoreFont: '600 13px "IBM Plex Mono", ui-monospace, monospace',
+                        scoreColor: null,
+                        rankPill: null,
+                        rankFont: '600 11.5px "IBM Plex Mono", ui-monospace, monospace',
+                        rankColor: '#292621',
+                        badge: { w: 34, h: 18, r: 3.5, font: '600 9.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.3 },
+                        delta: { pillW: 40, pillH: 16, font: '600 9.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.2, allowPill: true },
+                        railH: 1.75,
+                        tickH: 3.2,
+                        washBoost: 0,
+                        isElite: false
+                    };
+                }
+                if (idx <= 21) {
+                    return {
+                        tier: 'bubble',
+                        rowH: 22.5,
+                        nameFont: '500 11px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                        nameColor: '#36322B',
+                        nameBaselineOffset: 3.8,
+                        recFont: '500 10px "IBM Plex Mono", ui-monospace, monospace',
+                        recColor: '#4E4940',
+                        scoreFont: '500 11px "IBM Plex Mono", ui-monospace, monospace',
+                        scoreColor: null,
+                        rankPill: null,
+                        rankFont: '600 10px "IBM Plex Mono", ui-monospace, monospace',
+                        rankColor: '#4E4940',
+                        badge: { w: 30, h: 15, r: 3, font: '600 8.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3 },
+                        delta: { pillW: 36, pillH: 14, font: '600 8.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 2.9, allowPill: true },
+                        railH: 1.5,
+                        tickH: 2.8,
+                        washBoost: -0.01,
+                        isElite: false
+                    };
+                }
+                return {
+                    tier: 'bottom',
+                    rowH: 17.5,
+                    nameFont: '500 9.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                    nameColor: '#544F46',
+                    nameBaselineOffset: 3.2,
+                    recFont: '500 9px "IBM Plex Mono", ui-monospace, monospace',
+                    recColor: '#635D52',
+                    scoreFont: '500 9.5px "IBM Plex Mono", ui-monospace, monospace',
+                    scoreColor: '#635D52',
+                    rankPill: null,
+                    rankFont: '500 9px "IBM Plex Mono", ui-monospace, monospace',
+                    rankColor: '#635D52',
+                    badge: { w: 26, h: 12.5, r: 2.5, font: '600 7.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 2.6 },
+                    delta: { pillW: 32, pillH: 12, font: '600 8px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 2.7, allowPill: false },
+                    railH: 1.25,
+                    tickH: 2.2,
+                    washBoost: -0.02,
+                    isElite: false
+                };
+            }
+            // Conference-only (16-team) tour-poster hierarchy
+            if (idx === 0) {
+                return {
+                    tier: 'headliner',
+                    rowH: 58,
+                    nameFont: '700 24px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                    nameColor: '#14120F',
+                    nameBaselineOffset: 8,
+                    recFont: '600 15.5px "IBM Plex Mono", ui-monospace, monospace',
+                    recColor: '#181613',
+                    scoreFont: '700 20px "IBM Plex Mono", ui-monospace, monospace',
+                    scoreColor: '#A63A0E',
+                    rankPill: { w: 40, h: 28, r: 6, bg: '#A63A0E', font: '700 14.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 5 },
+                    badge: { w: 46, h: 28, r: 5, font: '700 12.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4.5 },
+                    delta: { pillW: 48, pillH: 22, font: '600 11.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4, allowPill: true },
+                    railH: 3,
+                    tickH: 5,
+                    washBoost: 0.035,
+                    isElite: true
+                };
+            }
+            if (idx <= 3) {
+                return {
+                    tier: 'coheadliner',
+                    rowH: 45,
+                    nameFont: '700 18.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                    nameColor: '#181613',
+                    nameBaselineOffset: 6,
+                    recFont: '600 13.5px "IBM Plex Mono", ui-monospace, monospace',
+                    recColor: '#181613',
+                    scoreFont: '700 16.5px "IBM Plex Mono", ui-monospace, monospace',
+                    scoreColor: '#A63A0E',
+                    rankPill: { w: 35, h: 23, r: 5, bg: '#292621', font: '600 12.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4.3 },
+                    badge: { w: 40, h: 23, r: 4, font: '600 11px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.9 },
+                    delta: { pillW: 45, pillH: 19, font: '600 10.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.7, allowPill: true },
+                    railH: 2.4,
+                    tickH: 4.2,
+                    washBoost: 0.012,
+                    isElite: true
+                };
+            }
+            if (idx <= 7) {
+                return {
+                    tier: 'contender',
+                    rowH: 31,
+                    nameFont: '600 13.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                    nameColor: '#1E1B17',
+                    nameBaselineOffset: 4.5,
+                    recFont: '500 12px "IBM Plex Mono", ui-monospace, monospace',
+                    recColor: '#292621',
+                    scoreFont: '600 13.5px "IBM Plex Mono", ui-monospace, monospace',
+                    scoreColor: null,
+                    rankPill: null,
+                    rankFont: '600 12px "IBM Plex Mono", ui-monospace, monospace',
+                    rankColor: '#292621',
+                    badge: { w: 35, h: 19, r: 3.5, font: '600 9.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.4 },
+                    delta: { pillW: 40, pillH: 16, font: '600 9.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.2, allowPill: true },
+                    railH: 1.8,
+                    tickH: 3.2,
+                    washBoost: 0,
+                    isElite: false
+                };
+            }
+            return {
+                tier: 'bubble',
+                rowH: 22,
+                nameFont: '500 10.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                nameColor: '#4E4940',
+                nameBaselineOffset: 3.6,
+                recFont: '500 9.5px "IBM Plex Mono", ui-monospace, monospace',
+                recColor: '#544F46',
+                scoreFont: '500 10.5px "IBM Plex Mono", ui-monospace, monospace',
+                scoreColor: null,
+                rankPill: null,
+                rankFont: '500 9.5px "IBM Plex Mono", ui-monospace, monospace',
+                rankColor: '#544F46',
+                badge: { w: 28, h: 14, r: 2.5, font: '600 8px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 2.8 },
+                delta: { pillW: 34, pillH: 13, font: '600 8.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 2.8, allowPill: false },
+                railH: 1.4,
+                tickH: 2.5,
+                washBoost: -0.015,
+                isElite: false
+            };
+        };
+
+        const getTierHeaderH = (beforeIdx) => {
+            if (beforeIdx === 0) return 24;
+            if (beforeIdx <= 5) return 22;
+            if (beforeIdx <= 14) return 20;
+            return 18;
+        };
+
+        // X/Twitter-friendly ~3:4 portrait width (880px logical -> 1760px at 2x Retina)
         const dpr = 2;
-        const outerPad = 20;
-        const width = 740;
+        const outerPad = 18;
+        const width = 880;
         const cardX = outerPad;
         const cardY = outerPad;
         const cardW = width - outerPad * 2;
@@ -4629,15 +4853,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         const contentRight = cardX + cardW - innerPadX;
         const contentW = contentRight - contentLeft;
 
-        const mastheadH = 112;
-        const tableHeadH = 38;
-        const rowH = 38;
-        const tierH = 26;
-        const footerH = 86;
+        const mastheadH = 104;
+        const tableHeadH = 34;
+        const footerH = 74;
 
         let bodyH = 0;
         layoutItems.forEach(item => {
-            bodyH += item.type === 'tier' ? tierH : rowH;
+            bodyH += item.type === 'tier' ? getTierHeaderH(item.beforeIdx) : getRowStyle(item.idx).rowH;
         });
 
         const cardH = mastheadH + tableHeadH + bodyH + footerH;
@@ -4682,9 +4904,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // 3. Elevated Branded Masthead with Actual logo.svg Artwork
         const mastTop = cardY + 5;
-        const logoSize = 48;
+        const logoSize = 46;
         const logoX = contentLeft - 4; // Optical alignment of cartographic network to left column rail
-        const logoY = mastTop + 12;
+        const logoY = mastTop + 11;
 
         if (tfBrandLogoImg && tfBrandLogoImg.complete && tfBrandLogoImg.naturalWidth > 0) {
             ctx.drawImage(tfBrandLogoImg, logoX, logoY, logoSize, logoSize);
@@ -4693,15 +4915,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         // Brand Eyebrow Wordmark
-        const titleLeft = contentLeft + 52;
+        const titleLeft = contentLeft + 50;
         ctx.fillStyle = '#A63A0E';
         ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
-        ctx.fillText('THOMS FOOLERY  ·  SCOREBOOK', titleLeft, mastTop + 30);
+        ctx.fillText('THOMS FOOLERY  ·  SCOREBOOK', titleLeft, mastTop + 28);
 
         // Main Editorial Serif Title
         ctx.fillStyle = '#181613';
-        ctx.font = '700 25px "Newsreader", Georgia, serif';
-        ctx.fillText('NFL Weekly Power Rankings', titleLeft, mastTop + 57);
+        ctx.font = '700 26px "Newsreader", Georgia, serif';
+        ctx.fillText('NFL Weekly Power Rankings', titleLeft, mastTop + 55);
 
         // Clean Subtitle
         ctx.fillStyle = '#4E4940';
@@ -4712,17 +4934,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         ctx.fillText(
             `7-Factor Weighted Composite (0–10 Scale, League Avg = 5.0)  ·  ${subMoveText}`,
             contentLeft,
-            mastTop + 87
+            mastTop + 82
         );
 
-        // Refined Metadata Pill (Top-Right)
+        // Refined Metadata Pill (Top-Right — generous clearance from title at 880px width)
         const scopeLabel = isAll ? 'ALL 32 TEAMS' : `${data.confFilter} ONLY`;
         const pillText = `WEEK ${data.week}  ·  ${scopeLabel}  ·  v1.13`;
         ctx.font = '600 10.5px "IBM Plex Mono", ui-monospace, monospace';
         const pillW = ctx.measureText(pillText).width + 24;
         const pillH = 26;
         const pillX = contentRight - pillW;
-        const pillY = mastTop + 26;
+        const pillY = mastTop + 22;
         drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 13);
         ctx.fillStyle = '#F5F1E8';
         ctx.fill();
@@ -4744,23 +4966,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         ctx.stroke();
 
         // 4. Streamlined High-Signal Column Coordinates & Exact 5.0 AVG Axis
-        const colRankCenter = contentLeft + 20;
-        const colDeltaCenter = contentLeft + 65;
-        const colBadgeX = contentLeft + 96;
-        const colTeamX = contentLeft + 144;
-        const colRecRight = contentRight - 74;
+        const colRankCenter = contentLeft + 24;
+        const colDeltaCenter = contentLeft + 74;
+        const colBadgeCenter = contentLeft + 129;
+        const colTeamX = contentLeft + 164;
+        const colRecRight = contentRight - 84;
         const colScoreRight = contentRight - 8;
         const avgLineX = contentLeft + contentW * 0.5; // Exact 50% (5.0 / 10.0) across full row
 
         // Table Header Row
-        const thY = tableTopY + 23;
+        const thY = tableTopY + 21;
         ctx.fillStyle = '#635D52';
         ctx.font = '600 10.5px "IBM Plex Mono", ui-monospace, monospace';
         ctx.textAlign = 'center';
         ctx.fillText('RNK', colRankCenter, thY);
         ctx.fillText(data.week > 1 ? `VS W${data.week - 1}` : 'MOVE', colDeltaCenter, thY);
         ctx.textAlign = 'left';
-        ctx.fillText('TEAM', colBadgeX, thY);
+        ctx.fillText('TEAM', colBadgeCenter - 20, thY);
         ctx.textAlign = 'right';
         ctx.fillText('RECORD', colRecRight, thY);
         ctx.fillText('PWR /10', colScoreRight, thY);
@@ -4770,11 +4992,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         ctx.textAlign = 'center';
         ctx.fillStyle = '#A63A0E';
         ctx.font = '600 10px "IBM Plex Mono", ui-monospace, monospace';
-        ctx.fillText('5.0 AVG', avgLineX, tableTopY + 21);
+        ctx.fillText('5.0 AVG', avgLineX, tableTopY + 19);
         ctx.beginPath();
-        ctx.moveTo(avgLineX - 3.5, bodyStartY - 8.5);
-        ctx.lineTo(avgLineX + 3.5, bodyStartY - 8.5);
-        ctx.lineTo(avgLineX, bodyStartY - 3);
+        ctx.moveTo(avgLineX - 3.5, bodyStartY - 8);
+        ctx.lineTo(avgLineX + 3.5, bodyStartY - 8);
+        ctx.lineTo(avgLineX, bodyStartY - 2.5);
         ctx.closePath();
         ctx.fill();
         ctx.textAlign = 'left';
@@ -4786,14 +5008,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         ctx.lineTo(contentRight, bodyStartY);
         ctx.stroke();
 
-        // Precompute vertical positions so Pass 1 (backgrounds & bars), Pass 1.5 (5.0 AVG axis),
-        // and Pass 2 (crisp foreground typography & badges) never overlap or muddle text
+        // Precompute vertical positions with variable tour-poster row heights so Pass 1, Pass 1.5,
+        // and Pass 2 never overlap or muddle text
         let cursorY = bodyStartY;
         const positioned = layoutItems.map(item => {
             const topY = cursorY;
-            const h = item.type === 'tier' ? tierH : rowH;
+            if (item.type === 'tier') {
+                const h = getTierHeaderH(item.beforeIdx);
+                cursorY += h;
+                return { ...item, topY, h };
+            }
+            const style = getRowStyle(item.idx);
+            const h = style.rowH;
             cursorY += h;
-            return { ...item, topY, h };
+            return { ...item, topY, h, style };
         });
         const bodyEndY = cursorY;
 
@@ -4803,7 +5031,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 ctx.fillStyle = '#F3EEE2';
                 ctx.fillRect(contentLeft, item.topY, contentW, item.h);
                 ctx.fillStyle = item.accent || '#635D52';
-                ctx.fillRect(contentLeft, item.topY + 6, 3, item.h - 12);
+                const barPad = Math.max(4, Math.round(item.h * 0.22));
+                ctx.fillRect(contentLeft, item.topY + barPad, 3, item.h - barPad * 2);
                 ctx.strokeStyle = '#E2DAC6';
                 ctx.lineWidth = 1;
                 ctx.beginPath();
@@ -4815,41 +5044,43 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const r = item.row;
             const topY = item.topY;
-            const isElite = r.rank <= 5;
+            const h = item.h;
+            const st = item.style;
             const teamColor = r.color || '#2B697A';
             const lum = getHexLuminance(teamColor);
 
-            // Clean unstriped base surface so quantitative power bar fill reads effortlessly
-            ctx.fillStyle = isElite ? '#FDF9F1' : '#FAF8F3';
-            ctx.fillRect(contentLeft, topY, contentW, rowH);
+            // Subtle warm lift for Elite / Headliner tier
+            ctx.fillStyle = st.tier === 'headliner' ? '#FEFBF4' : (st.isElite ? '#FDF9F1' : '#FAF8F3');
+            ctx.fillRect(contentLeft, topY, contentW, h);
 
             // Luminance-calibrated subtle full-row power bar (0.0 -> 10.0 across full row width)
             const barRatio = Math.max(0.02, Math.min(1.0, (Number(r.powerIndex) || 0) / 10));
             const barW = Math.max(8, Math.min(contentW, Math.round(barRatio * contentW)));
-            const washAlpha = lum < 0.14 ? 0.09 : (lum > 0.50 ? 0.17 : 0.11);
+            const baseWash = lum < 0.14 ? 0.09 : (lum > 0.50 ? 0.17 : 0.11);
+            const washAlpha = Math.max(0.05, Math.min(0.24, baseWash + (st.washBoost || 0)));
             const capAlpha = lum < 0.14 ? 0.20 : (lum > 0.50 ? 0.42 : 0.26);
             const railAlpha = lum < 0.14 ? 0.72 : (lum > 0.50 ? 0.94 : 0.82);
 
             // Soft full-row wash
             ctx.fillStyle = hexToRgba(teamColor, washAlpha);
-            ctx.fillRect(contentLeft, topY, barW, rowH - 1);
+            ctx.fillRect(contentLeft, topY, barW, h - 1);
 
-            // Whisper-crisp 1px vertical edge hairline (clean endpoint without fighting dark text on low-score rows)
+            // Whisper-crisp 1px vertical edge hairline
             ctx.fillStyle = hexToRgba(teamColor, capAlpha);
-            ctx.fillRect(contentLeft + barW - 1, topY, 1, rowH - 6);
+            ctx.fillRect(contentLeft + barW - 1, topY, 1, Math.max(4, h - st.railH - st.tickH));
 
             // Subtle full-width row divider hairline
             ctx.strokeStyle = '#E6DFCE';
             ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(contentLeft, topY + rowH - 0.5);
-            ctx.lineTo(contentRight, topY + rowH - 0.5);
+            ctx.moveTo(contentLeft, topY + h - 0.5);
+            ctx.lineTo(contentRight, topY + h - 0.5);
             ctx.stroke();
 
-            // Crisp 2px bottom-edge precision bar ruler + 2x4px architectural right end-tick (safely below text)
+            // Crisp bottom-edge precision bar ruler + architectural right end-tick
             ctx.fillStyle = hexToRgba(teamColor, railAlpha);
-            ctx.fillRect(contentLeft, topY + rowH - 2.5, barW, 2);
-            ctx.fillRect(contentLeft + barW - 2, topY + rowH - 6, 2, 3.5);
+            ctx.fillRect(contentLeft, topY + h - st.railH - 0.5, barW, st.railH);
+            ctx.fillRect(contentLeft + barW - 2, topY + h - st.railH - st.tickH - 0.5, 2, st.tickH);
         });
 
         // 5B. PASS 1.5 — Continuous Vertical Dashed 5.0 League Average Reference Line (behind foreground text)
@@ -4863,17 +5094,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         ctx.stroke();
         ctx.restore();
 
-        // 5C. PASS 2 — Crisp Foreground Labels, Rank Pills, Mover Badges, Team Badges & Tabular Numerals
+        // 5C. PASS 2 — Tour-Poster Foreground Typography, Rank Pills, Mover Badges, Team Badges & Tabular Numerals
         positioned.forEach(item => {
             if (item.type === 'tier') {
+                const fontSize = item.h >= 22 ? 9.5 : 8.5;
                 ctx.fillStyle = '#635D52';
-                ctx.font = '600 9.5px "IBM Plex Mono", ui-monospace, monospace';
-                ctx.fillText(item.label, contentLeft + 10, item.topY + 16.5);
+                ctx.font = `600 ${fontSize}px "IBM Plex Mono", ui-monospace, monospace`;
+                ctx.fillText(item.label, contentLeft + 10, item.topY + item.h * 0.65);
                 if (item.hint) {
                     ctx.textAlign = 'right';
                     ctx.fillStyle = '#8C8577';
                     ctx.font = '500 9px "IBM Plex Mono", ui-monospace, monospace';
-                    ctx.fillText(item.hint, contentRight - 6, item.topY + 16.5);
+                    ctx.fillText(item.hint, contentRight - 6, item.topY + item.h * 0.65);
                     ctx.textAlign = 'left';
                 }
                 return;
@@ -4881,95 +5113,96 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const r = item.row;
             const topY = item.topY;
-            const midY = topY + 18.5; // Optically centered above the 2px bottom progress rail
-            const textY = midY + 4.5;
-            const isElite = r.rank <= 5;
+            const h = item.h;
+            const st = item.style;
+            const midY = topY + (h - st.railH) / 2; // Optically centered above the bottom progress rail
+            const textY = midY + st.nameBaselineOffset;
             const teamColor = r.color || '#2B697A';
 
-            // Rank (filled Kiln Copper for #1, Deep Slate Ink for #2-#5, crisp dark mono for #6-#32)
-            if (isElite) {
-                const pillW2 = 32;
-                const pillH2 = 22;
-                drawRoundedRect(ctx, colRankCenter - pillW2 / 2, midY - pillH2 / 2, pillW2, pillH2, 5);
-                ctx.fillStyle = r.rank === 1 ? '#A63A0E' : '#292621';
+            // Rank (scaled Kiln Copper pill for #1, Deep Slate Ink pill for #2-#5, scaled mono for #6-#32)
+            if (st.rankPill) {
+                const rp = st.rankPill;
+                drawRoundedRect(ctx, colRankCenter - rp.w / 2, midY - rp.h / 2, rp.w, rp.h, rp.r);
+                ctx.fillStyle = rp.bg;
                 ctx.fill();
                 ctx.fillStyle = '#FAF8F3';
-                ctx.font = '600 12px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.font = rp.font;
                 ctx.textAlign = 'center';
-                ctx.fillText(`#${r.rank}`, colRankCenter, midY + 4.2);
+                ctx.fillText(`#${r.rank}`, colRankCenter, midY + rp.baselineOffset);
             } else {
-                ctx.fillStyle = '#292621';
-                ctx.font = '600 12.5px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.fillStyle = st.rankColor;
+                ctx.font = st.rankFont;
                 ctx.textAlign = 'center';
-                ctx.fillText(`#${r.rank}`, colRankCenter, textY);
+                ctx.fillText(`#${r.rank}`, colRankCenter, midY + st.delta.baselineOffset + 0.5);
             }
 
-            // Weekly Movement Delta (opaque pastel pill badges for big movers >= +3 or <= -3)
-            if (data.week > 1 && r.delta >= 3) {
-                drawRoundedRect(ctx, colDeltaCenter - 22, midY - 10, 44, 20, 10);
+            // Weekly Movement Delta (scaled pastel pills for big movers where row height allows, crisp compact text in bottom tier)
+            const dl = st.delta;
+            if (data.week > 1 && r.delta >= 3 && dl.allowPill) {
+                drawRoundedRect(ctx, colDeltaCenter - dl.pillW / 2, midY - dl.pillH / 2, dl.pillW, dl.pillH, dl.pillH / 2);
                 ctx.fillStyle = '#E4F3EB';
                 ctx.fill();
                 ctx.strokeStyle = '#95CEB0';
                 ctx.lineWidth = 1;
                 ctx.stroke();
                 ctx.fillStyle = '#1E6040';
-                ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
-                ctx.fillText(`▲ ${r.delta}`, colDeltaCenter, midY + 3.8);
-            } else if (data.week > 1 && r.delta <= -3) {
-                drawRoundedRect(ctx, colDeltaCenter - 22, midY - 10, 44, 20, 10);
+                ctx.font = dl.font;
+                ctx.fillText(`▲ ${r.delta}`, colDeltaCenter, midY + dl.baselineOffset);
+            } else if (data.week > 1 && r.delta <= -3 && dl.allowPill) {
+                drawRoundedRect(ctx, colDeltaCenter - dl.pillW / 2, midY - dl.pillH / 2, dl.pillW, dl.pillH, dl.pillH / 2);
                 ctx.fillStyle = '#FDECEC';
                 ctx.fill();
                 ctx.strokeStyle = '#E9AFAF';
                 ctx.lineWidth = 1;
                 ctx.stroke();
                 ctx.fillStyle = '#A61B1B';
-                ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
-                ctx.fillText(`▼ ${Math.abs(r.delta)}`, colDeltaCenter, midY + 3.8);
+                ctx.font = dl.font;
+                ctx.fillText(`▼ ${Math.abs(r.delta)}`, colDeltaCenter, midY + dl.baselineOffset);
             } else if (data.week > 1 && r.delta > 0) {
                 ctx.fillStyle = '#236143';
-                ctx.font = '600 11.5px "IBM Plex Mono", ui-monospace, monospace';
-                ctx.fillText(`▲ ${r.delta}`, colDeltaCenter, textY);
+                ctx.font = dl.font;
+                ctx.fillText(`▲ ${r.delta}`, colDeltaCenter, midY + dl.baselineOffset);
             } else if (data.week > 1 && r.delta < 0) {
                 ctx.fillStyle = '#A61B1B';
-                ctx.font = '600 11.5px "IBM Plex Mono", ui-monospace, monospace';
-                ctx.fillText(`▼ ${Math.abs(r.delta)}`, colDeltaCenter, textY);
+                ctx.font = dl.font;
+                ctx.fillText(`▼ ${Math.abs(r.delta)}`, colDeltaCenter, midY + dl.baselineOffset);
             } else {
                 ctx.fillStyle = '#8C8577';
-                ctx.font = '500 11.5px "IBM Plex Mono", ui-monospace, monospace';
-                ctx.fillText('—', colDeltaCenter, textY);
+                ctx.font = dl.font;
+                ctx.fillText('—', colDeltaCenter, midY + dl.baselineOffset);
             }
             ctx.textAlign = 'left';
 
-            // Styled Team-Color Abbreviation Badge with auto-WCAG text contrast & crisp hairline edge
-            const badgeW2 = 38;
-            const badgeH2 = 22;
-            drawRoundedRect(ctx, colBadgeX, midY - badgeH2 / 2, badgeW2, badgeH2, 4);
+            // Centered Scaled Team-Color Abbreviation Badge
+            const bd = st.badge;
+            const badgeLeft = colBadgeCenter - bd.w / 2;
+            drawRoundedRect(ctx, badgeLeft, midY - bd.h / 2, bd.w, bd.h, bd.r);
             ctx.fillStyle = teamColor;
             ctx.fill();
             ctx.strokeStyle = 'rgba(24, 22, 19, 0.14)';
             ctx.lineWidth = 0.75;
             ctx.stroke();
             ctx.fillStyle = getContrastTextColor(teamColor);
-            ctx.font = '600 10.5px "IBM Plex Mono", ui-monospace, monospace';
+            ctx.font = bd.font;
             ctx.textAlign = 'center';
-            ctx.fillText(String(r.abbr || '').toUpperCase().slice(0, 3), colBadgeX + badgeW2 / 2, midY + 3.8);
+            ctx.fillText(String(r.abbr || '').toUpperCase().slice(0, 3), colBadgeCenter, midY + bd.baselineOffset);
             ctx.textAlign = 'left';
 
-            // Full Team Name
-            ctx.fillStyle = '#181613';
-            ctx.font = `${isElite ? '700' : '600'} 13.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+            // Full Team Name (Tour-Poster Scaled)
+            ctx.fillStyle = st.nameColor;
+            ctx.font = st.nameFont;
             ctx.fillText(r.name, colTeamX, textY);
 
             // Right-Aligned Tabular Record & Power Score (/10)
             ctx.textAlign = 'right';
-            ctx.fillStyle = isElite ? '#181613' : '#292621';
-            ctx.font = `${isElite ? '600' : '500'} 13px "IBM Plex Mono", ui-monospace, monospace`;
-            ctx.fillText(r.recordStr, colRecRight, textY);
+            ctx.fillStyle = st.recColor;
+            ctx.font = st.recFont;
+            ctx.fillText(r.recordStr, colRecRight, midY + Math.round(st.nameBaselineOffset * 0.75));
 
             const isAboveAvg = (Number(r.powerIndex) || 0) >= 5.0;
-            ctx.fillStyle = isElite ? '#A63A0E' : (isAboveAvg ? '#181613' : '#4E4940');
-            ctx.font = `${isElite || isAboveAvg ? '600' : '500'} ${isElite ? '14.5px' : '14px'} "IBM Plex Mono", ui-monospace, monospace`;
-            ctx.fillText(r.powerIndex.toFixed(1), colScoreRight, textY);
+            ctx.fillStyle = st.scoreColor || (isAboveAvg ? '#181613' : '#4E4940');
+            ctx.font = st.scoreFont;
+            ctx.fillText(r.powerIndex.toFixed(1), colScoreRight, midY + Math.round(st.nameBaselineOffset * 0.85));
             ctx.textAlign = 'left';
         });
 
@@ -4986,50 +5219,50 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // Footer Section 1: Wrapped 7-Factor Model Weights (2 clean balanced lines, zero overflow)
         ctx.fillStyle = '#635D52';
-        ctx.font = '600 10px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.font = '600 9.5px "IBM Plex Mono", ui-monospace, monospace';
         const weightsPrefix = 'WEIGHTS:';
-        ctx.fillText(weightsPrefix, contentLeft, footerTopY + 21);
+        ctx.fillText(weightsPrefix, contentLeft, footerTopY + 18);
         const prefixW = ctx.measureText(weightsPrefix).width + 8;
         ctx.fillStyle = '#4E4940';
-        ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.font = '500 9.5px "IBM Plex Mono", ui-monospace, monospace';
         ctx.fillText(
             '28% Net Pt Diff/G · 20% Win % · 14% Pyth % · 12% Net Yds & YPP',
             contentLeft + prefixW,
-            footerTopY + 21
+            footerTopY + 18
         );
         ctx.fillText(
             '10% Last-3G Form · 8% Turnover Diff · 8% Trench & Situational',
             contentLeft,
-            footerTopY + 37
+            footerTopY + 32
         );
 
         // Internal colophon hairline separator
         ctx.strokeStyle = '#DCD4C4';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(contentLeft, footerTopY + 49);
-        ctx.lineTo(contentRight, footerTopY + 49);
+        ctx.moveTo(contentLeft, footerTopY + 42);
+        ctx.lineTo(contentRight, footerTopY + 42);
         ctx.stroke();
 
         // Footer Section 2: Editorial Wordmark Left + Brand URL Right
         ctx.fillStyle = '#181613';
         ctx.font = '600 13px "Newsreader", Georgia, serif';
         const brandTitle = 'Thoms Foolery';
-        ctx.fillText(brandTitle, contentLeft, footerTopY + 70);
+        ctx.fillText(brandTitle, contentLeft, footerTopY + 61);
         const brandTitleW = ctx.measureText(brandTitle).width;
 
         ctx.fillStyle = '#8C8577';
         ctx.font = '500 12.5px "Newsreader", Georgia, serif';
-        ctx.fillText('·', contentLeft + brandTitleW + 7, footerTopY + 70);
+        ctx.fillText('·', contentLeft + brandTitleW + 7, footerTopY + 61);
 
         ctx.fillStyle = '#4E4940';
         ctx.font = 'italic 400 12.5px "Newsreader", Georgia, serif';
-        ctx.fillText('Everything is Connected.', contentLeft + brandTitleW + 17, footerTopY + 70);
+        ctx.fillText('Everything is Connected.', contentLeft + brandTitleW + 17, footerTopY + 61);
 
         ctx.textAlign = 'right';
         ctx.fillStyle = '#A63A0E';
         ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
-        ctx.fillText('thomsfoolery.com/tools/nfl-trend-analyzer', contentRight, footerTopY + 70);
+        ctx.fillText('thomsfoolery.com/tools/nfl-trend-analyzer', contentRight, footerTopY + 61);
         ctx.textAlign = 'left';
 
         ctx.restore();
