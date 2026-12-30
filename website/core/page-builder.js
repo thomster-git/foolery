@@ -254,7 +254,7 @@ export default class PageBuilder {
 
             }),
 
-            "Thoms Foolery — Digital Garden, Systems Engineering & Interactive Tools",
+            "Thoms Foolery — Digital Garden, Systems & Interactive Tools",
             { description: config.site.description, path: "/", ogType: "website" }
 
         );
