@@ -54,6 +54,19 @@
   status = 301
   force = true
 
+# Short vanity link for NHL Trend Analyzer (printed on shareable social graphics)
+[[redirects]]
+  from = "/nhl"
+  to = "/tools/nhl-trend-analyzer/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nhl/*"
+  to = "/tools/nhl-trend-analyzer/"
+  status = 301
+  force = true
+
 # Unified Field Notes hub (combines /start/field-notes/ into /field-notes/)
 [[redirects]]
   from = "/start/field-notes"

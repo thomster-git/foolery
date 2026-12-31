@@ -1,12 +1,86 @@
+<style>
+.nhl-scoreboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1.35rem;
+}
+.nhl-scoreboard-team-card {
+    padding: 0.85rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    min-width: 0;
+}
+.nhl-scoreboard-team-card--t1 { text-align: left; }
+.nhl-scoreboard-team-card--t2 { text-align: right; }
+.nhl-scoreboard-team-card--t2 .nhl-scoreboard-score-row { justify-content: flex-end; }
+.nhl-scoreboard-prob-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+#power-rankings-table-wrap tbody tr {
+    position: relative;
+    will-change: transform;
+}
+#power-rankings-table-wrap tbody tr.pr-travel-up {
+    z-index: 3;
+    background-color: rgba(16, 185, 129, 0.14);
+}
+#power-rankings-table-wrap tbody tr.pr-travel-down {
+    z-index: 1;
+    background-color: rgba(239, 68, 68, 0.11);
+}
+.studio-tab-btn {
+    background: var(--bg-main);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+.studio-tab-btn.active {
+    background: rgba(166, 58, 14, 0.14);
+    color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+}
+[data-theme="dark"] .studio-tab-btn.active {
+    background: rgba(229, 122, 68, 0.18);
+}
+@media (max-width: 680px) {
+    #matchup-scoreboard { padding: 1rem !important; }
+    .nhl-scoreboard-grid { grid-template-columns: 1fr; gap: 0.85rem; }
+    .nhl-scoreboard-team-card--t2 {
+        text-align: left;
+        border-right: 1px solid var(--border-color) !important;
+        border-left: 4px solid var(--team-accent, var(--accent-cyan)) !important;
+    }
+    .nhl-scoreboard-team-card--t2 .nhl-scoreboard-score-row {
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+    }
+    #matchup-breakdown-grid { grid-template-columns: 1fr !important; }
+}
+</style>
 <div class="page-container">
-    <div class="content-wrapper article-layout" style="text-align: center; margin: 4rem auto;">
+    <div class="content-wrapper article-layout" style="text-align: center; margin: 1.75rem auto;">
         <div class="article-content">
         
         <script type="application/ld+json">
         {
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          "name": "NHL Momentum & Trend Analyzer",
+          "name": "NHL Playoff Picture, Power Rankings & Trend Analyzer",
           "url": "https://thomsfoolery.com/tools/nhl-trend-analyzer/",
           "applicationCategory": "SportsApplication",
           "operatingSystem": "Any",
@@ -15,29 +89,39 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Interactive data visualization tool for NHL hockey team performance tracking, momentum, and goal differentials."
+          "description": "Live NHL Playoff Picture (Eastern & Western Conferences), 25-metric team trend charts, head-to-head matchup predictor, animated season Power Rankings, and editorial chart studio."
         }
         </script>
 
         <div class="breadcrumbs">
             <a href="/">Home</a> &gt;
             <a href="/tools/">Tools</a> &gt;
-            <span>NHL Trend Analyzer</span>
+            <span>NHL Playoff Picture &amp; Trend Analyzer</span>
         </div>
 
-        <h1 style="font-size: clamp(1.85rem, 4.5vw, 2.75rem); margin-bottom: 1rem;">NHL Trend Analyzer</h1>
-        
-        <div style="background: rgba(168, 85, 247, 0.05); border-left: 4px solid var(--accent-purple); padding: 1.5rem; margin-bottom: 2.5rem; text-align: left; font-size: 0.95rem; line-height: 1.6; border-radius: 0 var(--radius-md) var(--radius-md) 0;">
-            <strong style="color: var(--accent-purple); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; display: block; margin-bottom: 0.5rem;">The Atlas Connection</strong>
-            Tracking sports statistics is a fun way to practice data visualization and pattern recognition. These charts help visualize when a team's actual performance differs from their win percentage.
-        </div>
+        <h1 style="font-size: clamp(1.85rem, 4.5vw, 2.75rem); margin-bottom: 0.75rem;">NHL Playoff Picture &amp; Trend Analyzer</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem; max-width: 720px; margin: 0 auto 1.5rem auto; line-height: 1.6;">
+            Track live Eastern &amp; Western Conference playoff seeding, 25 rolling hockey analytics metrics (goal diff, PDO, special teams, shot share), head-to-head matchup win probabilities, animated power rankings, and shareable editorial charts.
+        </p>
 
-        <div style="margin-bottom: 2rem;">
-            <button class="share-btn" data-title="NHL Trend Analyzer" data-text="Check out this interactive NHL Trend Analyzer at Thoms Foolery. 🏒📈" data-url="https://thomsfoolery.com/tools/nhl-trend-analyzer/" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.85rem; font-family: monospace; background: rgba(168, 85, 247, 0.1); color: var(--accent-purple); border: 1px solid var(--accent-purple); border-radius: 4px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--accent-purple)'; this.style.color='white';" onmouseout="this.style.background='rgba(168, 85, 247, 0.1)'; this.style.color='var(--accent-purple)';"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Share Tool</button>
-        </div>
+        <!-- Quick Directory / Table of Contents -->
+        <nav aria-label="Page contents directory" style="background: var(--bg-card); border: 1px solid var(--border-color); border-left: 4px solid var(--accent-cyan); padding: 1.15rem 1.35rem; margin-bottom: 2rem; text-align: left; border-radius: 0 var(--radius-md) var(--radius-md) 0;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <strong style="color: var(--accent-cyan); text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.08em; font-family: var(--font-mono);">Quick Directory · Jump to Section</strong>
+                <button class="share-btn" data-title="NHL Playoff Picture &amp; Trend Analyzer" data-text="Check out this live NHL Playoff Picture, Power Rankings, Matchup Predictor &amp; Trend Analyzer at Thoms Foolery. 🏒📈" data-url="https://thomsfoolery.com/nhl" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.75rem; font-size: 0.8rem; font-family: monospace; background: rgba(168, 85, 247, 0.1); color: var(--accent-purple); border: 1px solid var(--accent-purple); border-radius: 4px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--accent-purple)'; this.style.color='white';" onmouseout="this.style.background='rgba(168, 85, 247, 0.1)'; this.style.color='var(--accent-purple)';"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Share Tool</button>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+                <a href="#trend-chart-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 4px; text-decoration: none; font-weight: 600;">📈 Season Trend Charts</a>
+                <a href="#playoff-picture-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: rgba(6, 182, 212, 0.12); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); border-radius: 4px; text-decoration: none; font-weight: 600;">🏆 Playoff Picture (East &amp; West)</a>
+                <a href="#matchup-predictor-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid #10b981; border-radius: 4px; text-decoration: none; font-weight: 600;">🏒 Matchup Predictor</a>
+                <a href="#power-rankings-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: rgba(245, 158, 11, 0.12); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 4px; text-decoration: none; font-weight: 600;">📊 Power Rankings (G1–G82)</a>
+                <a href="#graphic-studio-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: rgba(168, 85, 247, 0.12); color: var(--accent-purple); border: 1px solid var(--accent-purple); border-radius: 4px; text-decoration: none; font-weight: 600;">🎨 Editorial Chart Studio</a>
+                <a href="#methodology-section" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: var(--bg-main); color: var(--text-muted); border: 1px solid var(--border-color); border-radius: 4px; text-decoration: none; font-weight: 500;">📐 Methodology &amp; FAQ</a>
+            </div>
+        </nav>
 
-        <div style="background: var(--bg-card); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); position: relative; overflow: hidden; margin-bottom: 3rem; text-align: left;">
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">Analyze NHL team momentum and performance over the season. Select a team to highlight their specific trendline against the rest of the league.</p>
+        <div id="trend-chart-card" style="background: var(--bg-card); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); position: relative; overflow: hidden; margin-bottom: 3rem; text-align: left;">
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Analyze NHL team momentum and performance over the 82-game season. Select a team to highlight their specific trendline against the rest of the league.</p>
             
             <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
                 <div>
@@ -148,32 +232,323 @@
                 <p>Failed to load data from NHL stats API.</p>
             </div>
         </div>
+
+        <!-- Eastern & Western Conference NHL Playoff Picture Card -->
+        <section id="playoff-picture-card" class="nfl-playoff-card" aria-labelledby="playoff-picture-heading">
+            <div class="nfl-playoff-header">
+                <div>
+                    <h2 id="playoff-picture-heading" style="font-size: 1.55rem; margin: 0 0 0.35rem 0; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem;">
+                        <span>🏆 NHL Playoff Picture (Eastern &amp; Western)</span>
+                    </h2>
+                    <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted); max-width: 720px;">
+                        Live 16-team Stanley Cup Playoff seeding (Top 3 in each Division + 2 Wild Cards per conference) using official NHL points, Regulation Wins (RW), and 82-game mathematical clinch &amp; elimination thresholds.
+                    </p>
+                </div>
+                <div class="nfl-playoff-controls">
+                    <div>
+                        <label for="playoff-conf-filter" style="display: block; font-size: 0.76rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.3rem;">Conference View</label>
+                        <select id="playoff-conf-filter" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem 0.7rem; border-radius: var(--radius-md); font-weight: 600; font-size: 0.85rem;">
+                            <option value="all" selected>East &amp; West (Side-by-Side)</option>
+                            <option value="E">Eastern Conference Only</option>
+                            <option value="W">Western Conference Only</option>
+                        </select>
+                    </div>
+                    <button id="copy-playoff-btn" type="button" style="background: rgba(6, 182, 212, 0.14); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); padding: 0.52rem 0.9rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;" title="Copy formatted Eastern and Western NHL Playoff Picture summary to clipboard">
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Copy Playoff Picture</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="playoff-picture-summary">
+                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Calculating NHL playoff seeding...</p>
+            </div>
+
+            <div id="playoff-picture-grid" class="nfl-playoff-conf-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Head-to-Head Matchup & Score Predictor Card -->
+        <section id="matchup-predictor-card" aria-labelledby="matchup-predictor-heading" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 3rem; text-align: left;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+                <div>
+                    <h2 id="matchup-predictor-heading" style="font-size: 1.55rem; margin: 0 0 0.35rem 0; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem;">
+                        <span>🏒 Head-to-Head Matchup &amp; Score Predictor</span>
+                    </h2>
+                    <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted); max-width: 720px;">
+                        Match up any two NHL clubs to project expected goals, win probability, and over/under total using weighted season vs. recent 10-game scoring form, direct season H2H meetings, common opponents, special teams (PP/PK), shot share, and goaltending.
+                    </p>
+                </div>
+                <button id="matchup-sync-chart-btn" type="button" style="background: rgba(6, 182, 212, 0.14); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); padding: 0.55rem 0.95rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; white-space: nowrap;" title="Highlight these two matchup teams on the trend chart above">
+                    📈 Highlight Matchup on Chart
+                </button>
+            </div>
+
+            <!-- Predictor Controls -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: end; margin-bottom: 1.5rem; background: var(--bg-main); padding: 1.1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <div>
+                    <label for="matchup-team-1" style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.45rem;">Team 1 (Visitor)</label>
+                    <select id="matchup-team-1" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.6rem; border-radius: var(--radius-md); font-weight: 600;"></select>
+                </div>
+                <div style="display: flex; justify-content: center; align-items: center;">
+                    <button id="matchup-swap-btn" type="button" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.6rem 0.85rem; border-radius: var(--radius-md); font-weight: 700; cursor: pointer; transition: all 0.2s;" title="Swap Team 1 and Team 2">
+                        ⇄ Swap Sides
+                    </button>
+                </div>
+                <div>
+                    <label for="matchup-team-2" style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.45rem;">Team 2 (Home)</label>
+                    <select id="matchup-team-2" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.6rem; border-radius: var(--radius-md); font-weight: 600;"></select>
+                </div>
+                <div>
+                    <label for="matchup-venue" style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.45rem;">Venue / Home Ice</label>
+                    <select id="matchup-venue" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.6rem; border-radius: var(--radius-md); font-size: 0.9rem;">
+                        <option value="home" selected>Team 2 Home Ice (+0.24G)</option>
+                        <option value="away">Team 1 Home Ice (+0.24G)</option>
+                        <option value="neutral">Neutral Ice (0.00G)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="matchup-weighting" style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.45rem;">Overall vs. Recent Weight</label>
+                    <select id="matchup-weighting" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.6rem; border-radius: var(--radius-md); font-size: 0.9rem;">
+                        <option value="balanced" selected>Balanced (55% Season / 45% Last 10)</option>
+                        <option value="recent">Momentum Heavy (30% Season / 70% Last 10)</option>
+                        <option value="season">Full-Season Baseline (80% Season / 20% Last 10)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="matchup-scoreboard" style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem;">
+                <p style="text-align: center; color: var(--text-muted); margin: 0;">Select two NHL teams above to generate a matchup score prediction.</p>
+            </div>
+
+            <div id="matchup-breakdown-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.15rem; margin-bottom: 1.25rem;"></div>
+
+            <div id="matchup-math-ledger" style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem 1.25rem; font-size: 0.86rem; color: var(--text-muted);"></div>
+        </section>
+
+        <!-- NHL Season Power Rankings Card (Game-by-Game Time Machine + FLIP Animation + X Export) -->
+        <section id="power-rankings-card" aria-labelledby="power-rankings-heading" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 3rem; text-align: left;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+                <div>
+                    <h2 id="power-rankings-heading" style="font-size: 1.55rem; margin: 0 0 0.35rem 0; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem;">
+                        <span>📊 NHL Power Rankings (Season Time Machine)</span>
+                    </h2>
+                    <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted); max-width: 720px;">
+                        Data-driven 7-factor NHL composite rankings anchored at 5.0. Scrub across the season—or press <strong>Play</strong>—to watch clubs travel up (<span style="color: #10b981; font-weight: 700;">▲</span>) and down (<span style="color: #ef4444; font-weight: 700;">▼</span>) the board, then export an X-ready tour-poster JPG in Dark or Light mode.
+                    </p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                    <button id="pr-prev-step-btn" type="button" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.45rem 0.75rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer;" title="Previous Checkpoint">&larr; Prev</button>
+                    <select id="pr-step-select" aria-label="Select Power Rankings Game Checkpoint" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--accent-cyan); padding: 0.45rem 0.75rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.86rem; font-family: var(--font-mono);">
+                        <option value="1">Game 1</option>
+                    </select>
+                    <button id="pr-next-step-btn" type="button" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.45rem 0.75rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer;" title="Next Checkpoint">Next &rarr;</button>
+                    <button id="pr-play-btn" type="button" style="background: rgba(245, 158, 11, 0.14); color: var(--accent-amber); border: 1px solid var(--accent-amber); padding: 0.45rem 0.75rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap;" title="Animate teams traveling through the season">&#9654; Play</button>
+                    <select id="pr-export-theme" aria-label="Power Rankings Export Theme" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.45rem 0.65rem; border-radius: var(--radius-md); font-weight: 600; font-size: 0.8rem;" title="Choose theme for copied/saved JPG (defaults to your current site theme)">
+                        <option value="auto" selected>Theme: Active</option>
+                        <option value="dark">Theme: Dark</option>
+                        <option value="light">Theme: Light</option>
+                    </select>
+                    <button id="pr-copy-jpg-btn" type="button" style="background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid #10b981; padding: 0.45rem 0.8rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;" title="Copy NHL Power Rankings JPG to clipboard">
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Copy JPG</span>
+                    </button>
+                    <button id="pr-download-jpg-btn" type="button" style="background: rgba(6, 182, 212, 0.14); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); padding: 0.45rem 0.8rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;" title="Download NHL Power Rankings as a .jpg image">
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>Save JPG</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Season Checkpoint Slider + Conference Filter -->
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; padding: 0.85rem 1rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                <div style="display: flex; align-items: center; gap: 0.75rem; flex: 1 1 280px;">
+                    <label for="pr-step-slider" style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; white-space: nowrap;">Time Machine</label>
+                    <input id="pr-step-slider" type="range" min="1" max="82" value="1" style="flex: 1; accent-color: var(--accent-cyan); cursor: pointer;">
+                    <span id="pr-step-badge" style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--accent-cyan); white-space: nowrap;">Game 1</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <label for="pr-conf-filter" style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-dim); text-transform: uppercase;">Filter:</label>
+                    <select id="pr-conf-filter" style="background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.35rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600;">
+                        <option value="all" selected>All 32 Teams</option>
+                        <option value="E">Eastern Conference</option>
+                        <option value="W">Western Conference</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="power-rankings-table-wrap" style="overflow-x: auto;">
+                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Calculating weighted NHL power rankings...</p>
+            </div>
+
+            <details style="margin-top: 1.15rem; padding: 0.85rem 1rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.84rem; color: var(--text-muted);">
+                <summary style="cursor: pointer; font-weight: 700; color: var(--text-main);">NHL Power Rankings Composite Equation &amp; Stat Weights</summary>
+                <p style="margin: 0.65rem 0 0.5rem 0; line-height: 1.55;">
+                    At each game checkpoint <em>G</em>, every club's cumulative stats through Game <em>G</em> are standardized (z-scored) across all 32 NHL teams and mapped onto the <strong>Power Rating (0–10 scale, league avg = 5.0)</strong>:
+                </p>
+                <ul style="margin: 0; padding-left: 1.25rem; line-height: 1.65;">
+                    <li><strong>26% Goal Differential / Game</strong> — strongest indicator of true 5v5 and all-situations dominance</li>
+                    <li><strong>22% Points Percentage (PTS %)</strong> — actual standings points banked per available point</li>
+                    <li><strong>14% Pythagorean Expected Points %</strong> — strips out shootout/OT coin-flip noise (exponent 2.15)</li>
+                    <li><strong>12% Shot Share &amp; Territorial Control</strong> — shots for vs. shots allowed share</li>
+                    <li><strong>10% Recent 10-Game Form</strong> — rolling 10-game goal differential &amp; points pace</li>
+                    <li><strong>8% Special Teams Index (PP% + PK%)</strong> — net power play &amp; penalty kill advantage</li>
+                    <li><strong>8% Regulation Win Rate &amp; Goaltending (SV%)</strong> — sustainable 60-minute wins &amp; save rate</li>
+                </ul>
+            </details>
+        </section>
+
+        <!-- Editorial Chart Studio (Grouped Team Comparisons & Ranked League Spotlights) -->
+        <section id="graphic-studio-card" aria-labelledby="graphic-studio-heading" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 3rem; text-align: left;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+                <div>
+                    <h2 id="graphic-studio-heading" style="font-size: 1.55rem; margin: 0 0 0.35rem 0; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem;">
+                        <span>🎨 Editorial Chart Studio</span>
+                    </h2>
+                    <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted); max-width: 720px;">
+                        Generate publication-ready NHL comparison graphics and ranked league spotlights directly from live season data. Customize teams, splits, and metrics, then copy or save straight for X in Dark or Light mode.
+                    </p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                    <select id="studio-export-theme" aria-label="Chart Studio Export Theme" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.45rem 0.65rem; border-radius: var(--radius-md); font-weight: 600; font-size: 0.8rem;" title="Choose theme for preview and JPG export">
+                        <option value="auto" selected>Theme: Active</option>
+                        <option value="dark">Theme: Dark</option>
+                        <option value="light">Theme: Light</option>
+                    </select>
+                    <button id="studio-copy-jpg-btn" type="button" style="background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid #10b981; padding: 0.45rem 0.8rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;" title="Copy Editorial Chart JPG to clipboard">
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Copy JPG</span>
+                    </button>
+                    <button id="studio-download-jpg-btn" type="button" style="background: rgba(6, 182, 212, 0.14); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); padding: 0.45rem 0.8rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;" title="Download Editorial Chart as JPG">
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>Save JPG</span>
+                    </button>
+                </div>
+            </div>
+
+            <div role="tablist" aria-label="Chart Studio Modes" style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1rem;">
+                <button id="studio-tab-grouped" type="button" role="tab" aria-selected="true" class="studio-tab-btn active">📊 Team Comparison Bars (Before / After &amp; Splits)</button>
+                <button id="studio-tab-spotlight" type="button" role="tab" aria-selected="false" class="studio-tab-btn">🏆 Ranked League Spotlight (Horizontal Bars)</button>
+            </div>
+
+            <!-- Grouped Comparison Controls -->
+            <div id="studio-controls-grouped" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem; padding: 1rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                <div>
+                    <label for="studio-group-team" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Focus Team</label>
+                    <select id="studio-group-team" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;"></select>
+                </div>
+                <div>
+                    <label for="studio-group-compare" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Compare Split</label>
+                    <select id="studio-group-compare" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;">
+                        <option value="recent_shift" selected>Full Season vs. Last 10 Games</option>
+                        <option value="vs_league">NHL Average vs. Team</option>
+                        <option value="home_away">Away vs. Home Split</option>
+                        <option value="vs_team">Head-to-Head vs. Another Team</option>
+                    </select>
+                </div>
+                <div id="studio-group-team2-wrap" style="display: none;">
+                    <label for="studio-group-team2" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Compare Against</label>
+                    <select id="studio-group-team2" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;"></select>
+                </div>
+                <div>
+                    <label for="studio-group-pack" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Stat Profile Pack</label>
+                    <select id="studio-group-pack" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;">
+                        <option value="rates" selected>Special Teams &amp; Win Rates (%)</option>
+                        <option value="percentiles">5-Pillar League Percentiles (0–100)</option>
+                        <option value="volume">Shot &amp; Discipline Volume (Per Game)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Ranked Spotlight Controls -->
+            <div id="studio-controls-spotlight" style="display: none; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem; padding: 1rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                <div>
+                    <label for="studio-spot-metric" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Ranked Metric</label>
+                    <select id="studio-spot-metric" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;">
+                        <option value="blowouts" selected>Biggest Single-Game Margins (Season)</option>
+                        <option value="powerRating">Power Rating (/10)</option>
+                        <option value="points">Standings Points</option>
+                        <option value="ptsPct">Points Percentage (PTS %)</option>
+                        <option value="goalDiff">Season Goal Differential</option>
+                        <option value="gfPG">Goals For / Game</option>
+                        <option value="gaPG">Goals Against / Game (Fewest Best)</option>
+                        <option value="shotShare">Shot Share % (SF %)</option>
+                        <option value="ppPct">Power Play %</option>
+                        <option value="pkPct">Penalty Kill %</option>
+                        <option value="stIndex">Special Teams Index (PP% + PK%)</option>
+                        <option value="pdo">PDO / Puck Luck Index</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="studio-spot-team" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Spotlight Team</label>
+                    <select id="studio-spot-team" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;">
+                        <option value="auto" selected>Auto (#1 Leader)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="studio-spot-scope" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Rows Shown</label>
+                    <select id="studio-spot-scope" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;">
+                        <option value="top12" selected>Top 12</option>
+                        <option value="bottom12">Bottom 12</option>
+                        <option value="E">Eastern Conference (16)</option>
+                        <option value="W">Western Conference (16)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem; text-align: center; overflow-x: auto;">
+                <canvas id="studio-preview-canvas" style="max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto;"></canvas>
+            </div>
+        </section>
         
-        <div style="text-align: left; max-width: 800px; margin: 0 auto 4rem auto; line-height: 1.7; color: var(--text-main);">
-            <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--accent-cyan);">Methodology: Tracking Hockey Momentum</h2>
+        <div id="methodology-section" style="text-align: left; max-width: 800px; margin: 0 auto 4rem auto; line-height: 1.7; color: var(--text-main);">
+            <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--accent-cyan);">Methodology: Tracking Hockey Momentum &amp; Playoff Math</h2>
             
             <p style="margin-bottom: 1.5rem;">
-                The NHL Trend Analyzer visualizes team performance over the course of the 82-game regular season. Unlike traditional standings that only show the current state of a team's points, this tool reveals the <strong>trajectory and momentum</strong> of how they got there.
+                The NHL Playoff Picture &amp; Trend Analyzer visualizes team performance over the full 82-game regular season. Unlike static standings tables that only show today's points, this suite tracks the <strong>trajectory, playoff cutlines, matchup projections, and composite power ratings</strong> behind every club's season.
             </p>
             
-            <h3 style="font-size: 1.4rem; margin-bottom: 1rem;">Cumulative Goal Differential</h3>
+            <h3 style="font-size: 1.4rem; margin-bottom: 1rem;">Cumulative Goal Differential &amp; Pythagorean Expectation</h3>
             <p style="margin-bottom: 1.5rem;">
-                A team's goal differential (goals scored minus goals allowed) is historically one of the strongest predictive indicators of future success. Teams that win many one-goal games but have a negative or flat goal differential are often statistical anomalies primed for regression. Conversely, teams that consistently outshoot and outscore opponents but suffer from poor luck in overtime shootouts will typically bounce back.
+                A team's goal differential (goals scored minus goals allowed) is historically one of the strongest predictive indicators of postseason contention. Pairing Goal Differential with <strong>Pythagorean Expected Points %</strong> (using a hockey exponent of <code>2.15</code>) separates genuine Cup contenders from teams riding shootout wins and one-goal coin flips.
             </p>
             
-            <h3 style="font-size: 1.4rem; margin-bottom: 1rem;">Points Percentage Trajectory &amp; PDO (Puck Luck)</h3>
+            <h3 style="font-size: 1.4rem; margin-bottom: 1rem;">Points Percentage Trajectory, PDO &amp; Special Teams</h3>
             <p style="margin-bottom: 1.5rem;">
-                The "Points Percentage" metric tracks the ratio of points earned versus total points available at any given game in the season. Pairing Points % with <strong>PDO (Team Save % + Team Shooting %)</strong>, <strong>Special Teams Index (PP% + PK%)</strong>, and <strong>Shot Share %</strong> reveals whether a team's surge is driven by sustainable territorial play or temporary goaltending and shooting variance.
+                Tracking <strong>Points Percentage (PTS %)</strong> alongside <strong>PDO (Team Save % + Team Shooting %)</strong>, <strong>Special Teams Index (PP% + PK%)</strong>, and <strong>Shot Share % (SF %)</strong> reveals whether a surge is driven by sustainable 5-on-5 territorial dominance or temporary finishing and goaltending variance.
+            </p>
+
+            <h3 style="font-size: 1.4rem; margin-bottom: 1rem;">Live NHL Playoff Picture &amp; Wild Card Seeding</h3>
+            <p style="margin-bottom: 1.5rem;">
+                The <strong>NHL Playoff Picture</strong> seeds all 16 Eastern Conference (Atlantic &amp; Metropolitan) and 16 Western Conference (Central &amp; Pacific) franchises across the 16-team Stanley Cup Playoff format: the top three clubs in each division lock division seeds, while the next two highest-point teams in each conference claim Wild Card spots (<code>WC1</code>–<code>WC2</code>). Tiebreakers follow official NHL ordering—Points, Points %, Regulation Wins (<code>RW</code>), Total Wins, Goal Differential, and Goals For—and 82-game maximum-point ceilings mark clubs as <strong>Clinched</strong>, <strong>In the Hunt</strong>, <strong>On the Bubble</strong>, or <strong>Eliminated</strong>.
+            </p>
+
+            <h3 style="font-size: 1.4rem; margin-bottom: 1rem;">Head-to-Head Matchup Predictor &amp; 7-Factor Power Rankings</h3>
+            <p style="margin-bottom: 1.5rem;">
+                The <strong>Head-to-Head Matchup &amp; Score Predictor</strong> synthesizes four layers of season data to project expected goals, a puck line, an Over/Under total, and logistic win probability: (1) weighted full-season vs. recent 10-game scoring baselines plus Home Ice Advantage (<code>+0.24</code> goals); (2) direct season head-to-head results; (3) transitive margin against shared opponents; and (4) Shot Share %, Special Teams Index, and Save % efficiency edges. Meanwhile, the <strong>NHL Power Rankings Time Machine</strong> z-scores 7 weighted metrics across all 32 teams at each game checkpoint—anchored at a league average of <code>5.0</code>—so you can animate movement across the season and export theme-matched graphics via the <strong>Editorial Chart Studio</strong>.
             </p>
         </div>
 
         <!-- Methodology & Metrics Guide + FAQ Accordion -->
         <section aria-label="Methodology and Frequently Asked Questions" style="text-align: left; max-width: 860px; margin: 0 auto 3rem auto; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem;">
-            <h2 style="font-size: 1.45rem; color: var(--accent-cyan); margin: 0 0 0.5rem 0;">Methodology &amp; Metrics Guide — FAQ</h2>
+            <h2 style="font-size: 1.45rem; color: var(--accent-cyan); margin: 0 0 0.5rem 0;">NHL Playoff Picture &amp; Metrics FAQ</h2>
             <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0 0 1.25rem 0; line-height: 1.6;">
-                Quick reference on how the NHL Trend Analyzer evaluates goal differential, Pythagorean win expectation, 5v5 PDO, special teams, and rolling form windows.
+                Quick reference on how the NHL Playoff Picture &amp; Trend Analyzer evaluates conference seeding, head-to-head projections, goal differential, 5v5 PDO, special teams, and composite power ratings.
             </p>
             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How does the NHL Playoff Picture seed Eastern and Western Conference teams?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        The Stanley Cup Playoffs qualify 8 teams per conference: the top 3 clubs from each division (Atlantic &amp; Metropolitan in the East; Central &amp; Pacific in the West) plus the next 2 highest-point Wild Card clubs regardless of division. Standings use official NHL points (2 for a win, 1 for an OT/SO loss) with tiebreakers ordered by Points %, Regulation Wins (RW), Total Wins, Goal Differential, and Goals For.
+                    </p>
+                </details>
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How does the NHL Head-to-Head Matchup Predictor estimate goals and win probability?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        The Matchup Predictor blends full-season Goals For and Goals Against averages with recent 10-game form, applies Home Ice Advantage (+0.24 goals, or neutral ice for playoff/tournament views), factors in direct regular-season head-to-head results and shared-opponent margins, and adjusts for Shot Share %, Special Teams Index (PP% + PK%), and Team Save % to project expected goals, a puck line, an Over/Under total, and logistic win probability.
+                    </p>
+                </details>
                 <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
                     <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How do Goal Differential and Pythagorean Expected Points % work in the NHL?</summary>
                     <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
@@ -193,9 +568,21 @@
                     </p>
                 </details>
                 <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">Why do Power Ranking ratings cluster around 5.0–7.5 instead of reaching 9.0 or 10.0?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        Each of the 7 hockey factors is standardized (z-scored) across all 32 NHL clubs so the league average is always anchored at 5.0, keeping ratings consistent from October through April. Because no team leads the NHL in all 7 imperfectly correlated categories at once—and the composite z-score is scaled conservatively (5.0 + compositeZ &times; 1.6)—even a Presidents' Trophy favorite typically lands in the low-to-mid 7s, reserving 8.0+ for truly historic seasons.
+                    </p>
+                </details>
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
                     <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">How should I use rolling form windows compared to full-season trends?</summary>
                     <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
                         The Full Season (Cumulative) view shows a team's overall trajectory from Game 1 to today, while rolling windows (Last 3, 5, 10, 14, or 20 games) isolate recent form. Comparing a 10-game rolling window against the full-season curve makes it easy to spot trade-deadline surges, coaching changes, or goaltending slumps before they show up in the standings.
+                    </p>
+                </details>
+                <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--text-main); font-size: 0.96rem;">Where does the live NHL schedule, standings, and stats data come from?</summary>
+                    <p style="margin: 0.75rem 0 0 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">
+                        Completed regular-season results, goals, shots on goal, power-play opportunities, and penalty minutes are fetched directly from the public ESPN NHL team schedule endpoints in your browser. As soon as each night's slate wraps up, the Playoff Picture, Power Rankings, Matchup Predictor, and Editorial Chart Studio update automatically without a manual page rebuild.
                     </p>
                 </details>
             </div>
@@ -206,6 +593,22 @@
           "@context": "https://schema.org",
           "@type": "FAQPage",
           "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does the NHL Playoff Picture seed Eastern and Western Conference teams?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Stanley Cup Playoffs qualify 8 teams per conference: the top 3 clubs from each division (Atlantic & Metropolitan in the East; Central & Pacific in the West) plus the next 2 highest-point Wild Card clubs regardless of division. Standings use official NHL points (2 for a win, 1 for an OT/SO loss) with tiebreakers ordered by Points %, Regulation Wins (RW), Total Wins, Goal Differential, and Goals For."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the NHL Head-to-Head Matchup Predictor estimate goals and win probability?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Matchup Predictor blends full-season Goals For and Goals Against averages with recent 10-game form, applies Home Ice Advantage (+0.24 goals, or neutral ice for playoff/tournament views), factors in direct regular-season head-to-head results and shared-opponent margins, and adjusts for Shot Share %, Special Teams Index (PP% + PK%), and Team Save % to project expected goals, a puck line, an Over/Under total, and logistic win probability."
+              }
+            },
             {
               "@type": "Question",
               "name": "How do Goal Differential and Pythagorean Expected Points % work in the NHL?",
@@ -232,10 +635,26 @@
             },
             {
               "@type": "Question",
+              "name": "Why do Power Ranking ratings cluster around 5.0–7.5 instead of reaching 9.0 or 10.0?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Each of the 7 hockey factors is standardized (z-scored) across all 32 NHL clubs so the league average is always anchored at 5.0, keeping ratings consistent from October through April. Because no team leads the NHL in all 7 imperfectly correlated categories at once—and the composite z-score is scaled conservatively (5.0 + compositeZ * 1.6)—even a Presidents' Trophy favorite typically lands in the low-to-mid 7s, reserving 8.0+ for truly historic seasons."
+              }
+            },
+            {
+              "@type": "Question",
               "name": "How should I use rolling form windows compared to full-season trends?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "The Full Season (Cumulative) view shows a team's overall trajectory from Game 1 to today, while rolling windows (Last 3, 5, 10, 14, or 20 games) isolate recent form. Comparing a 10-game rolling window against the full-season curve makes it easy to spot trade-deadline surges, coaching changes, or goaltending slumps before they show up in the standings."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where does the live NHL schedule, standings, and stats data come from?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Completed regular-season results, goals, shots on goal, power-play opportunities, and penalty minutes are fetched directly from the public ESPN NHL team schedule endpoints in your browser. As soon as each night's slate wraps up, the Playoff Picture, Power Rankings, Matchup Predictor, and Editorial Chart Studio update automatically without a manual page rebuild."
               }
             }
           ]
@@ -246,7 +665,7 @@
         <nav aria-label="Related Sports Analytics Tools" style="text-align: left; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; margin: 0 auto 3rem auto; max-width: 860px;">
             <h2 style="font-size: 1.3rem; color: var(--accent-cyan); margin: 0 0 1rem 0;">Explore Related Sports Analytics Tools</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem;">
-                <a href="/tools/nfl-trend-analyzer/" style="text-decoration: none; padding: 0.9rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-weight: 600; font-size: 0.9rem;">🏈 NFL Point Differential Analyzer &rarr;</a>
+                <a href="/tools/nfl-trend-analyzer/" style="text-decoration: none; padding: 0.9rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-weight: 600; font-size: 0.9rem;">🏈 NFL Playoff Picture &amp; Trend Analyzer &rarr;</a>
                 <a href="/tools/baseball-trend-analyzer/" style="text-decoration: none; padding: 0.9rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-weight: 600; font-size: 0.9rem;">⚾ MLB 162-Game Trend Analyzer (2016–2026) &rarr;</a>
                 <a href="/tools/postseason-baseball-analyzer/" style="text-decoration: none; padding: 0.9rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-weight: 600; font-size: 0.9rem;">⚾🔥 MLB Postseason Momentum Analyzer &rarr;</a>
                 <a href="/tools/umpire-simulator/" style="text-decoration: none; padding: 0.9rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-weight: 600; font-size: 0.9rem;">⚾🥽 3D MLB Umpire Pitch Simulator &rarr;</a>
@@ -267,4 +686,4 @@
 <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1"></script>
 <script src="/js/espn-client.js"></script>
-<script src="/js/nhl-trend-analyzer.js?v=1.12.2"></script>
+<script src="/js/nhl-trend-analyzer.js?v=1.13.3"></script>

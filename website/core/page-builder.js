@@ -628,12 +628,12 @@ export default class PageBuilder {
         const adSidebar = await this.loadPartial("ad-sidebar.html");
         const suggestionsCta = await this.loadPartial("suggestions-cta.html");
         
-        const title = "Free 2026 NHL Trend Analyzer — PDO & Goal Diff";
+        const title = "2026 NHL Playoff Picture, Power Rankings & Analyzer";
         let html = await this.wrapPage(
             this.renderer.render(template, { ad_sidebar: adSidebar, "suggestions-cta": suggestionsCta }),
             title,
             {
-                description: "Free 2026 NHL analyzer comparing all 32 teams across 25 metrics: Points Pace, 5-on-5 Goal Differential, PP%/PK% efficiency, PDO & Pythagorean wins.",
+                description: "Live 2026 NHL Playoff Picture (East & West Wild Card), animated Power Rankings, Head-to-Head Matchup Predictor, 25 team metrics (PDO, PP/PK, Goal Diff), and Chart Studio.",
                 path: "/tools/nhl-trend-analyzer/",
                 ogType: "website"
             }
