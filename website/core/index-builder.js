@@ -204,18 +204,232 @@ export default class IndexBuilder {
             .filter(x => x.metadata.type === "field-note" && x.metadata.status !== "draft")
             .sort((a, b) => new Date(b.metadata.created || 0) - new Date(a.metadata.created || 0));
 
-        const cardsHtml = fieldNotes
+        const fieldNoteCardsHtml = fieldNotes
             .map(note => this.components.fieldNoteCard(note))
             .join("\n");
 
+        const caseStudies = [
+            {
+                kind: "Case Study",
+                title: "Surviving the Akira Ransomware Attack: 14 Days of Bare-Metal Triage",
+                url: "/articles/my-story-with-the-akira-ransomware-attack",
+                desc: "Zero-ransom bare-metal recovery from an active ransomware attack at a remote mine site, from physical switch containment to clean reimaging.",
+                why: "Mine IT Coordinator · Disaster Recovery"
+            },
+            {
+                kind: "Architecture",
+                title: "The White-Box Server Blueprint: Replacing an $80,000 MSP Quote",
+                url: "/articles/sensible-infrastructure-and-white-box-servers",
+                desc: "Why commodity Proxmox nodes, ZFS replication, and shelf-ready warm spares beat bloated enterprise vendor lock-in.",
+                why: "Infrastructure Architecture · Cost Engineering"
+            },
+            {
+                kind: "Consulting",
+                title: "Rethinking Team Chat: Why Discord Often Beats Slack and Teams",
+                url: "/articles/discord-vs-corporate-comms",
+                desc: "A practical comparison of persistent channels, voice rooms, and webhook workflows for small technical teams.",
+                why: "Systems & IT Consulting · Comms Design"
+            },
+            {
+                kind: "Workshop",
+                title: "DIY Product Photography: Shooting Laser-Engraved Slate with a Sony a6400 and Darktable",
+                url: "/articles/diy-product-photography-sony-a6400-darktable",
+                desc: "Building a repeatable, glare-free tabletop product photography pipeline for EtchCentric on open-source Linux tools.",
+                why: "EtchCentric Studio · Production Workflow"
+            },
+            {
+                kind: "Workplace",
+                title: "The Quiet Cost of \"Low Support Needs\"",
+                url: "/articles/the-quiet-cost-of-low-support-needs",
+                desc: "How workplace rigidity turns reasonable accommodation requests into quiet burnout when someone is articulate enough to mask the strain.",
+                why: "Workplace Culture · Self-Advocacy"
+            }
+        ];
+
+        const caseStudyItemsHtml = caseStudies.map(item => `
+            <li>
+                <a href="${item.url}" class="fn-cs-item">
+                    <span class="fn-cs-kind">${escapeHtmlAttr(item.kind)}</span>
+                    <span class="fn-cs-body">
+                        <span class="fn-cs-title">${escapeHtmlAttr(item.title)}</span>
+                        <span class="fn-cs-desc">${escapeHtmlAttr(item.desc)}</span>
+                        <span class="fn-cs-why">${escapeHtmlAttr(item.why)}</span>
+                    </span>
+                    <span class="fn-cs-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+            </li>`).join("\n");
+
+        const combinedHtml = `
+            <div class="card-grid">
+                ${fieldNoteCardsHtml}
+            </div>
+
+            <section class="fn-case-studies-section" aria-labelledby="fn-case-studies-heading">
+                <div class="fn-cs-header">
+                    <div>
+                        <div class="fn-cs-eyebrow">Articles &cap; Resume &middot; Long-Form Case Studies</div>
+                        <h2 id="fn-case-studies-heading">Deep-Dive Case Studies from Real-World Work</h2>
+                        <p class="fn-cs-intro">Longer essays written directly out of enterprise IT incidents, infrastructure rebuilds, workplace realities, and studio production.</p>
+                    </div>
+                    <div class="fn-cs-pills">
+                        <a href="/articles/" class="fn-cs-pill">Articles &rarr;</a>
+                        <a href="/resume/" class="fn-cs-pill">Resume &rarr;</a>
+                        <a href="/hire/" class="fn-cs-pill">Work With Me &rarr;</a>
+                        <a href="/start/" class="fn-cs-pill">Start Here Map &rarr;</a>
+                    </div>
+                </div>
+                <ul class="fn-cs-list">
+                    ${caseStudyItemsHtml}
+                </ul>
+            </section>
+
+            <style>
+                .fn-case-studies-section {
+                    margin-top: 3.25rem;
+                    padding-top: 2.25rem;
+                    border-top: 1px solid var(--border-color);
+                }
+                .fn-cs-header {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: space-between;
+                    align-items: flex-end;
+                    gap: 1rem 1.5rem;
+                    margin-bottom: 1.5rem;
+                }
+                .fn-cs-eyebrow {
+                    font-family: var(--font-mono);
+                    font-size: 0.76rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.06em;
+                    color: var(--accent-blue);
+                    margin-bottom: 0.35rem;
+                }
+                .fn-cs-header h2 {
+                    font-family: var(--font-serif);
+                    font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+                    margin: 0 0 0.4rem 0;
+                    color: var(--text-bright);
+                }
+                .fn-cs-intro {
+                    margin: 0;
+                    font-size: 0.96rem;
+                    color: var(--text-muted);
+                    max-width: 620px;
+                    line-height: 1.6;
+                }
+                .fn-cs-pills {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 0.45rem;
+                }
+                .fn-cs-pill {
+                    display: inline-flex;
+                    align-items: center;
+                    font-family: var(--font-mono);
+                    font-size: 0.76rem;
+                    font-weight: 600;
+                    padding: 0.32rem 0.7rem;
+                    border-radius: var(--radius-sm);
+                    border: 1px solid var(--border-color);
+                    background: var(--bg-card);
+                    color: var(--text-main);
+                    text-decoration: none;
+                    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+                }
+                .fn-cs-pill:hover {
+                    border-color: var(--accent-cyan);
+                    color: var(--accent-cyan);
+                    background: var(--bg-card-hover);
+                }
+                .fn-cs-list {
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.85rem;
+                }
+                .fn-cs-item {
+                    display: grid;
+                    grid-template-columns: 112px 1fr auto;
+                    gap: 0.4rem 1.15rem;
+                    align-items: start;
+                    padding: 1.15rem 1.25rem;
+                    background: var(--bg-card);
+                    border: 1px solid var(--border-color);
+                    border-left: 3px solid var(--accent-blue);
+                    border-radius: var(--radius-md);
+                    text-decoration: none;
+                    transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+                }
+                .fn-cs-item:hover {
+                    border-color: var(--accent-cyan);
+                    background: var(--bg-card-hover);
+                    transform: translateY(-1px);
+                }
+                .fn-cs-kind {
+                    font-family: var(--font-mono);
+                    font-size: 0.72rem;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.05em;
+                    color: var(--accent-blue);
+                    padding-top: 0.2rem;
+                }
+                .fn-cs-body {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.3rem;
+                }
+                .fn-cs-title {
+                    font-family: var(--font-serif);
+                    font-size: 1.12rem;
+                    font-weight: 600;
+                    color: var(--text-bright);
+                    line-height: 1.3;
+                }
+                .fn-cs-desc {
+                    font-size: 0.91rem;
+                    color: var(--text-muted);
+                    line-height: 1.55;
+                }
+                .fn-cs-why {
+                    font-family: var(--font-mono);
+                    font-size: 0.75rem;
+                    color: var(--text-dim);
+                    margin-top: 0.15rem;
+                }
+                .fn-cs-arrow {
+                    font-family: var(--font-mono);
+                    font-size: 1rem;
+                    color: var(--text-dim);
+                    align-self: center;
+                }
+                .fn-cs-item:hover .fn-cs-arrow {
+                    color: var(--accent-cyan);
+                }
+                @media (max-width: 640px) {
+                    .fn-cs-item {
+                        grid-template-columns: 1fr auto;
+                    }
+                    .fn-cs-kind {
+                        grid-column: 1 / -1;
+                        padding-top: 0;
+                    }
+                }
+            </style>
+        `;
+
         await this.writeIndex(
             "field-notes",
-            "Field Notes",
+            "Field Notes & Case Studies",
             "field-note",
-            "Short, grounded lived experiences that bridge resume milestones, systems thinking, and longer essays.",
-            fieldNotes.length,
-            cardsHtml,
-            { noindex: fieldNotes.length === 0 }
+            "Short, grounded lived-experience vignettes and real-world IT & studio case studies that bridge resume milestones, topics, and long-form essays.",
+            fieldNotes.length + caseStudies.length,
+            combinedHtml,
+            { noindex: fieldNotes.length === 0 && caseStudies.length === 0 }
         );
 
     }
@@ -938,12 +1152,14 @@ export default class IndexBuilder {
         const headerPartial = await fs.readFile(path.join(this.partials, "header.html"), "utf8");
         const footerPartial = await fs.readFile(path.join(this.partials, "footer.html"), "utf8");
 
-        const cardsHtml = (type === "library" || folder === "shit-list" || folder === "projects" || folder === "articles") ? cards : `<div class="card-grid">${cards}</div>`;
+        const cardsHtml = (type === "library" || folder === "shit-list" || folder === "projects" || folder === "articles" || folder === "field-notes") ? cards : `<div class="card-grid">${cards}</div>`;
 
         const isExcludedGraph = folder === "shit-list" || folder === "library" || folder.startsWith("library/") || type === "library";
         let graphHint = "";
         if (type === "article") {
             graphHint = `<p style="margin: -0.35rem 0 1rem 0; font-size: 0.88rem; color: var(--text-muted);">Click any topic node to expand its articles, or double-click a topic to open its hub page.</p>`;
+        } else if (type === "field-note") {
+            graphHint = `<p style="margin: -0.35rem 0 1rem 0; font-size: 0.88rem; color: var(--text-muted);">Explore how field notes bridge resume milestones, topics, and long-form essays—click any node to inspect or open it.</p>`;
         } else if (type === "topic") {
             graphHint = `<p style="margin: -0.35rem 0 1rem 0; font-size: 0.88rem; color: var(--text-muted);">Click any topic node to expand its essays, field notes, and projects, or double-click a topic to open its hub page.</p>`;
         } else if (type === "theme") {

@@ -54,6 +54,19 @@
   status = 301
   force = true
 
+# Unified Field Notes hub (combines /start/field-notes/ into /field-notes/)
+[[redirects]]
+  from = "/start/field-notes"
+  to = "/field-notes/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/start/field-notes/*"
+  to = "/field-notes/"
+  status = 301
+  force = true
+
 # API Routes for Netlify Functions
 [[redirects]]
   from = "/api/submit-inquiry"

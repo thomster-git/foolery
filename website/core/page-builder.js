@@ -48,7 +48,7 @@ export default class PageBuilder {
         await fs.mkdir(this.output, { recursive: true });
 
         await this.buildHomepage(content);
-        await this.buildStartPage();
+        await this.buildStartPage(content);
         await this.buildUsesPage();
         await this.buildNowPage();
         await this.buildToolsPage();
@@ -2575,7 +2575,18 @@ export default class PageBuilder {
     // Start Page & Venn Intersection Pages
     //--------------------------------------------------
 
-    getStartVennData() {
+    getStartVennData(content = []) {
+        const publishedFieldNotes = (content || [])
+            .filter(x => x.metadata?.type === "field-note" && x.metadata?.status !== "draft")
+            .sort((a, b) => new Date(b.metadata?.created || 0) - new Date(a.metadata?.created || 0))
+            .map(note => ({
+                kind: "Field Note",
+                title: note.metadata?.title || note.metadata?.id || "Field Note",
+                url: `/field-notes/${note.metadata?.id}`,
+                desc: note.metadata?.description || note.metadata?.summary || "",
+                why: note.metadata?.created ? `Field Note · ${note.metadata.created}` : "Field Note"
+            }));
+
         return {
             articles: {
                 key: "articles",
@@ -2674,9 +2685,9 @@ export default class PageBuilder {
                 formula: "Articles ∩ Resume",
                 breadcrumb: "Field Notes",
                 title: "Field Notes & Case Studies",
-                description: "Essays written directly out of real enterprise IT incidents, infrastructure rebuilds, workplace realities, and studio production.",
-                intro: "These pieces sit where writing meets real-world work—first-hand incident response, white-box server economics, team communications consulting, workplace accommodations, and running a small laser-engraving studio.",
-                url: "/start/field-notes/",
+                description: "Short lived-experience field notes and long-form essays written directly out of real IT incidents, infrastructure rebuilds, workplace realities, and studio production—plus the interactive bridge map.",
+                intro: "These pieces sit where writing meets real-world work—short field notes, first-hand incident response, white-box server economics, team communications consulting, workplace accommodations, and studio production.",
+                url: "/field-notes/",
                 cta: "Open Field Notes",
                 parents: [
                     { label: "Articles", url: "/articles/" },
@@ -2684,6 +2695,7 @@ export default class PageBuilder {
                     { label: "Work With Me", url: "/hire/" }
                 ],
                 items: [
+                    ...publishedFieldNotes,
                     {
                         kind: "Case Study",
                         title: "Surviving the Akira Ransomware Attack: 14 Days of Bare-Metal Triage",
@@ -2908,13 +2920,13 @@ export default class PageBuilder {
         </svg>`;
     }
 
-    async buildStartPage() {
+    async buildStartPage(content = []) {
 
         const folder = path.join(this.output, "start");
         await fs.mkdir(folder, { recursive: true });
 
         const template = await this.loadLayout("start.html");
-        const vennData = this.getStartVennData();
+        const vennData = this.getStartVennData(content);
 
         const defaultPreviewItems = vennData.workbench.items.map(item => `
             <li>
@@ -2980,6 +2992,9 @@ export default class PageBuilder {
 
         for (const key of overlapKeys) {
             const region = vennData[key];
+            // Skip regions that map directly to a dedicated canonical hub (e.g. /field-notes/)
+            // so _redirects / netlify.toml handle legacy /start/<slug>/ URLs cleanly without static shadowing
+            if (!region.url || !region.url.startsWith("/start/")) continue;
             const folder = path.join(this.output, "start", region.slug);
             await fs.mkdir(folder, { recursive: true });
 

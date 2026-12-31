@@ -32,7 +32,11 @@
 /interests.html /interests/ 301
 /hire.html /hire/ 301
 /start.html /start/ 301
-/start/field-notes.html /start/field-notes/ 301
+/start/field-notes /field-notes/ 301
+/start/field-notes/ /field-notes/ 301
+/start/field-notes.html /field-notes/ 301
+/nfl /tools/nfl-trend-analyzer/ 301
+/nfl/ /tools/nfl-trend-analyzer/ 301
 /start/build-logs.html /start/build-logs/ 301
 /start/proof-of-work.html /start/proof-of-work/ 301
 /start/workbench.html /start/workbench/ 301

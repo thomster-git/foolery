@@ -94,7 +94,6 @@ export default class SitemapBuilder {
         const staticRoutes = [
             ["/", ["templates/layouts/homepage.html"], latestPublishedDate],
             ["/start/", ["templates/layouts/start.html"]],
-            ["/start/field-notes/", ["templates/layouts/start-intersection.html"]],
             ["/start/build-logs/", ["templates/layouts/start-intersection.html"]],
             ["/start/proof-of-work/", ["templates/layouts/start-intersection.html"]],
             ["/start/workbench/", ["templates/layouts/start-intersection.html"]],
