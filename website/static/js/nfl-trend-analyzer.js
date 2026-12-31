@@ -822,6 +822,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderPlayoffPicture();
         renderMatchupPredictor();
         renderPowerRankings();
+        renderChartStudio();
     }
 
     async function fetchRealData() {
@@ -1005,6 +1006,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             renderPlayoffPicture();
             renderMatchupPredictor();
             renderPowerRankings();
+            renderChartStudio();
             syncUrlParams();
 
             // Enrich initially highlighted teams with exact game summaries in the background
@@ -1567,7 +1569,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         ctx.fillText('THOMS FOOLERY | PROJECT ATLAS', 1530, 52);
         ctx.font = '400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         ctx.fillStyle = '#94a3b8';
-        ctx.fillText('thomsfoolery.com/tools/nfl-trend-analyzer', 1530, 76);
+        ctx.fillText('thomsfoolery.com/nfl', 1530, 76);
         ctx.textAlign = 'left';
 
         // Draw Chart
@@ -4322,6 +4324,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     let latestPowerRankingsRender = null;
+    let lastPowerRankRenderMeta = { week: null, confFilter: null };
 
     function renderPowerRankings() {
         if (!prTableWrap || !allTeamsData || allTeamsData.length === 0) return;
@@ -4375,7 +4378,29 @@ document.addEventListener('DOMContentLoaded', async () => {
             ? currentRanks
             : currentRanks.filter(r => r.leagueId === confFilter);
 
+        // FLIP Step 1 (First): Snapshot existing row vertical positions before updating DOM
+        const prefersReducedMotion = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+            && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const shouldAnimateTravel = !prefersReducedMotion
+            && lastPowerRankRenderMeta.week !== null
+            && lastPowerRankRenderMeta.week !== selectedPowerRankWeek
+            && lastPowerRankRenderMeta.confFilter === confFilter
+            && typeof prTableWrap.querySelectorAll === 'function'
+            && typeof requestAnimationFrame === 'function';
+
+        const oldTopByTeam = new Map();
+        if (shouldAnimateTravel) {
+            const prevRows = prTableWrap.querySelectorAll('tbody tr[data-pr-row-id]');
+            prevRows.forEach(tr => {
+                if (typeof tr.getBoundingClientRect === 'function') {
+                    const tid = tr.getAttribute('data-pr-row-id');
+                    if (tid) oldTopByTeam.set(tid, tr.getBoundingClientRect().top);
+                }
+            });
+        }
+
         const exportRows = [];
+        const maxFilteredPower = Math.max(6.4, ...filtered.map(r => Number(r.powerIndex) || 0));
 
         const rowsHtml = filtered.map(r => {
             let delta = 0;
@@ -4390,9 +4415,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
             const ptSign = r.netPtDiff > 0 ? '+' : '';
             const ptColor = r.netPtDiff > 0 ? '#10b981' : (r.netPtDiff < 0 ? '#ef4444' : 'var(--text-muted)');
-            const barWidth = Math.max(4, Math.min(100, Math.round(r.powerIndex * 10)));
+            const barWidth = Math.max(4, Math.min(100, Math.round((r.powerIndex / maxFilteredPower) * 100)));
 
             exportRows.push({
+                id: r.id,
                 rank: r.rank,
                 delta,
                 name: r.name,
@@ -4405,7 +4431,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
 
             return `
-                <tr style="border-bottom: 1px solid var(--border-color);">
+                <tr data-pr-row-id="${escapeHtmlText(r.id)}" style="border-bottom: 1px solid var(--border-color);">
                     <td style="padding: 0.55rem 0.6rem; font-family: var(--font-mono); font-weight: 800; color: var(--text-bright); white-space: nowrap;">#${r.rank}</td>
                     <td style="padding: 0.55rem 0.5rem; text-align: center; white-space: nowrap;">${deltaHtml}</td>
                     <th scope="row" style="padding: 0.55rem 0.65rem; text-align: left; font-weight: 600;">
@@ -4435,6 +4461,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             confFilter,
             rows: exportRows
         };
+        lastPowerRankRenderMeta = { week: selectedPowerRankWeek, confFilter };
 
         prTableWrap.innerHTML = `
             <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
@@ -4446,14 +4473,52 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <th style="padding: 0.55rem 0.6rem; text-align: left;">Record</th>
                         <th style="padding: 0.55rem 0.6rem; text-align: left;">Pt Diff</th>
                         <th style="padding: 0.55rem 0.6rem; text-align: left;">Pyth %</th>
-                        <th style="padding: 0.55rem 0.65rem; text-align: left;">Power (/10)</th>
+                        <th style="padding: 0.55rem 0.65rem; text-align: left;">Rating</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="pr-tbody">
                     ${rowsHtml}
                 </tbody>
             </table>
         `;
+
+        // FLIP Steps 2–4 (Last, Invert, Play): Teams travel smoothly up/down to their new rank
+        if (shouldAnimateTravel && oldTopByTeam.size > 0) {
+            const newRows = prTableWrap.querySelectorAll('tbody tr[data-pr-row-id]');
+            const movedRows = [];
+            newRows.forEach(tr => {
+                if (typeof tr.getBoundingClientRect !== 'function') return;
+                const tid = tr.getAttribute('data-pr-row-id');
+                if (!tid || !oldTopByTeam.has(tid)) return;
+                const oldTop = oldTopByTeam.get(tid);
+                const newTop = tr.getBoundingClientRect().top;
+                const deltaY = oldTop - newTop;
+                if (Math.abs(deltaY) > 1) {
+                    tr.style.transition = 'none';
+                    tr.style.transform = `translateY(${deltaY}px)`;
+                    tr.classList.add(deltaY > 0 ? 'pr-travel-up' : 'pr-travel-down');
+                    movedRows.push(tr);
+                }
+            });
+
+            if (movedRows.length > 0) {
+                // Force single reflow so inverted positions commit before transition plays
+                void prTableWrap.offsetHeight;
+                requestAnimationFrame(() => {
+                    movedRows.forEach(tr => {
+                        tr.style.transition = 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), background-color 640ms ease';
+                        tr.style.transform = 'translateY(0)';
+                    });
+                    setTimeout(() => {
+                        movedRows.forEach(tr => {
+                            tr.classList.remove('pr-travel-up', 'pr-travel-down');
+                            tr.style.transition = '';
+                            tr.style.transform = '';
+                        });
+                    }, 680);
+                });
+            }
+        }
     }
 
     // Actual Thoms Foolery cartographic TF logo (/images/logo.svg) with exact inline SVG data-URI fallback
@@ -4586,26 +4651,143 @@ document.addEventListener('DOMContentLoaded', async () => {
         ctx.closePath();
     }
 
-    function generatePowerRankingsCanvas() {
+    function blendHexColors(hexA, hexB, ratioB) {
+        const cleanA = String(hexA || '#292621').replace('#', '');
+        const cleanB = String(hexB || '#FAF8F3').replace('#', '');
+        if (cleanA.length !== 6 || cleanB.length !== 6) return hexA || '#292621';
+        const rA = parseInt(cleanA.slice(0, 2), 16), gA = parseInt(cleanA.slice(2, 4), 16), bA = parseInt(cleanA.slice(4, 6), 16);
+        const rB = parseInt(cleanB.slice(0, 2), 16), gB = parseInt(cleanB.slice(2, 4), 16), bB = parseInt(cleanB.slice(4, 6), 16);
+        const t = Math.max(0, Math.min(1, ratioB));
+        const r = Math.round(rA + (rB - rA) * t);
+        const g = Math.round(gA + (gB - gA) * t);
+        const b = Math.round(bA + (bB - bA) * t);
+        return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+    }
+
+    function liftColorForDarkSurface(hexColor) {
+        const lum = getHexLuminance(hexColor);
+        if (lum < 0.08) return blendHexColors(hexColor, '#C8C0B2', 0.48);
+        if (lum < 0.18) return blendHexColors(hexColor, '#C8C0B2', 0.34);
+        if (lum < 0.28) return blendHexColors(hexColor, '#E5DFD3', 0.18);
+        return hexColor;
+    }
+
+    function resolveExportIsDark(selectEl) {
+        if (selectEl && selectEl.value === 'dark') return true;
+        if (selectEl && selectEl.value === 'light') return false;
+        return typeof document !== 'undefined'
+            && document.documentElement
+            && typeof document.documentElement.getAttribute === 'function'
+            && document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+
+    function getEditorialPalette(isDark) {
+        if (isDark) {
+            return {
+                isDark: true,
+                outerBg: '#141311',
+                cardBg: '#1D1B18',
+                cardBorder: '#35312B',
+                cardShadow: 'rgba(0, 0, 0, 0.38)',
+                accentPrimary: '#E57A44',
+                accentSecondary: '#6BA6B5',
+                accentAmber: '#DFA03A',
+                accentMuted: '#9C9486',
+                tierBg: '#25221E',
+                tierBorder: '#38332C',
+                rowHeadlinerBg: '#23201C',
+                rowEliteBg: '#201E1A',
+                rowBaseBg: '#1D1B18',
+                rowDivider: '#2E2A24',
+                headerRule: '#464037',
+                avgLine: 'rgba(229, 122, 68, 0.56)',
+                inkStrong: '#F4F0E8',
+                inkMain: '#E5DFD3',
+                inkMuted: '#B5ADA0',
+                inkDim: '#9C9486',
+                inkSoft: '#8A8275',
+                pillBg: '#272420',
+                rankDarkPillBg: '#3A352E',
+                rankPillText: '#FAF8F3',
+                deltaUpBg: '#1B3328',
+                deltaUpBorder: '#33694E',
+                deltaUpText: '#6ED49F',
+                deltaDownBg: '#381E20',
+                deltaDownBorder: '#753439',
+                deltaDownText: '#F28B8B',
+                footerBg: '#100F0D',
+                gridLine: '#2E2A24',
+                axisLine: '#4A443B',
+                neutralBar: '#4C473F',
+                neutralBarText: '#B5ADA0'
+            };
+        }
+        return {
+            isDark: false,
+            outerBg: '#F5F1E8',
+            cardBg: '#FAF8F3',
+            cardBorder: '#DCD4C4',
+            cardShadow: 'rgba(24, 22, 19, 0.06)',
+            accentPrimary: '#A63A0E',
+            accentSecondary: '#2B697A',
+            accentAmber: '#C8871E',
+            accentMuted: '#8C8577',
+            tierBg: '#F3EEE2',
+            tierBorder: '#E2DAC6',
+            rowHeadlinerBg: '#FEFBF4',
+            rowEliteBg: '#FDF9F1',
+            rowBaseBg: '#FAF8F3',
+            rowDivider: '#E6DFCE',
+            headerRule: '#C7BFA9',
+            avgLine: 'rgba(166, 58, 14, 0.46)',
+            inkStrong: '#14120F',
+            inkMain: '#1E1B17',
+            inkMuted: '#4E4940',
+            inkDim: '#635D52',
+            inkSoft: '#544F46',
+            pillBg: '#F5F1E8',
+            rankDarkPillBg: '#292621',
+            rankPillText: '#FAF8F3',
+            deltaUpBg: '#E4F3EB',
+            deltaUpBorder: '#95CEB0',
+            deltaUpText: '#1E6040',
+            deltaDownBg: '#FDECEC',
+            deltaDownBorder: '#E9AFAF',
+            deltaDownText: '#A61B1B',
+            footerBg: '#EBE4D6',
+            gridLine: '#E7E0D0',
+            axisLine: '#BEB5A2',
+            neutralBar: '#B9B4AA',
+            neutralBarText: '#4E4940'
+        };
+    }
+
+    function generatePowerRankingsCanvas(themeOverride) {
         if (!latestPowerRankingsRender || !latestPowerRankingsRender.rows.length) {
             renderPowerRankings();
         }
         const data = latestPowerRankingsRender;
         if (!data || !data.rows.length) return null;
 
-        // Build display items with subtle color-keyed tier dividers
+        const prThemeSel = document.getElementById('pr-export-theme');
+        const isDark = themeOverride === 'dark'
+            ? true
+            : (themeOverride === 'light' ? false : resolveExportIsDark(prThemeSel));
+        const P = getEditorialPalette(isDark);
+
+        // Build display items with subtle color-keyed tier dividers (no redundant fill-hint copy)
         const isAll = data.confFilter === 'all';
         const tierBreaks = isAll
             ? [
-                { beforeIdx: 0, label: 'ELITE TIER · TOP 5', accent: '#A63A0E', hint: 'ROW FILL = POWER (0–10)' },
-                { beforeIdx: 5, label: 'PLAYOFF CONTENDERS · #6–#14', accent: '#2B697A' },
-                { beforeIdx: 14, label: 'PLAYOFF BUBBLE · #15–#22', accent: '#C8871E' },
-                { beforeIdx: 22, label: 'BOTTOM TIER · #23–#32', accent: '#8C8577' }
+                { beforeIdx: 0, label: 'ELITE TIER · TOP 5', accent: P.accentPrimary },
+                { beforeIdx: 5, label: 'PLAYOFF CONTENDERS · #6–#14', accent: P.accentSecondary },
+                { beforeIdx: 14, label: 'PLAYOFF BUBBLE · #15–#22', accent: P.accentAmber },
+                { beforeIdx: 22, label: 'BOTTOM TIER · #23–#32', accent: P.accentMuted }
             ]
             : [
-                { beforeIdx: 0, label: `${data.confFilter} ELITE · TOP 4`, accent: '#A63A0E', hint: 'ROW FILL = POWER (0–10)' },
-                { beforeIdx: 4, label: 'PLAYOFF CONTENDERS · #5–#8', accent: '#2B697A' },
-                { beforeIdx: 8, label: 'CHASING THE FIELD · #9–#16', accent: '#8C8577' }
+                { beforeIdx: 0, label: `${data.confFilter} ELITE · TOP 4`, accent: P.accentPrimary },
+                { beforeIdx: 4, label: 'PLAYOFF CONTENDERS · #5–#8', accent: P.accentSecondary },
+                { beforeIdx: 8, label: 'CHASING THE FIELD · #9–#16', accent: P.accentMuted }
             ];
         const tierMap = new Map(tierBreaks.map(t => [t.beforeIdx, t]));
 
@@ -4620,7 +4802,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Tour-poster / festival-bill visual weight scale:
         // Headliners (#1-#5) command big typography and vertical real estate,
         // falling off steeply into compact fine print for the bottom tier.
-        // Keeps the full 32-team graphic near a 3:4 portrait ratio (~880x1182) for uncropped X posts.
         const totalRows = data.rows.length;
         const getRowStyle = (idx) => {
             if (totalRows > 20) {
@@ -4629,18 +4810,17 @@ document.addEventListener('DOMContentLoaded', async () => {
                         tier: 'headliner',
                         rowH: 58,
                         nameFont: '700 24px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-                        nameColor: '#14120F',
-                        nameBaselineOffset: 8,
+                        nameColor: P.inkStrong,
                         recFont: '600 15.5px "IBM Plex Mono", ui-monospace, monospace',
-                        recColor: '#181613',
+                        recColor: P.inkStrong,
                         scoreFont: '700 20px "IBM Plex Mono", ui-monospace, monospace',
-                        scoreColor: '#A63A0E',
-                        rankPill: { w: 40, h: 28, r: 6, bg: '#A63A0E', font: '700 14.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 5 },
-                        badge: { w: 46, h: 28, r: 5, font: '700 12.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4.5 },
-                        delta: { pillW: 48, pillH: 22, font: '600 11.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4, allowPill: true },
+                        scoreColor: P.accentPrimary,
+                        rankPill: { w: 40, h: 28, r: 6, bg: P.accentPrimary, font: '700 14.5px "IBM Plex Mono", ui-monospace, monospace' },
+                        badge: { w: 46, h: 28, r: 5, font: '700 12.5px "IBM Plex Mono", ui-monospace, monospace' },
+                        delta: { pillW: 48, pillH: 22, font: '600 11.5px "IBM Plex Mono", ui-monospace, monospace', allowPill: true },
                         railH: 3,
                         tickH: 5,
-                        washBoost: 0.035,
+                        washBoost: 0.04,
                         isElite: true
                     };
                 }
@@ -4649,18 +4829,17 @@ document.addEventListener('DOMContentLoaded', async () => {
                         tier: 'coheadliner',
                         rowH: 47,
                         nameFont: '700 19.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-                        nameColor: '#181613',
-                        nameBaselineOffset: 6.5,
+                        nameColor: P.inkStrong,
                         recFont: '600 14px "IBM Plex Mono", ui-monospace, monospace',
-                        recColor: '#181613',
+                        recColor: P.inkMain,
                         scoreFont: '700 17px "IBM Plex Mono", ui-monospace, monospace',
-                        scoreColor: '#A63A0E',
-                        rankPill: { w: 36, h: 24, r: 5, bg: '#292621', font: '600 13px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4.5 },
-                        badge: { w: 42, h: 24, r: 4.5, font: '600 11.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4 },
-                        delta: { pillW: 46, pillH: 20, font: '600 11px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.8, allowPill: true },
+                        scoreColor: P.accentPrimary,
+                        rankPill: { w: 36, h: 24, r: 5, bg: P.rankDarkPillBg, font: '600 13px "IBM Plex Mono", ui-monospace, monospace' },
+                        badge: { w: 42, h: 24, r: 4.5, font: '600 11.5px "IBM Plex Mono", ui-monospace, monospace' },
+                        delta: { pillW: 46, pillH: 20, font: '600 11px "IBM Plex Mono", ui-monospace, monospace', allowPill: true },
                         railH: 2.5,
                         tickH: 4.5,
-                        washBoost: 0.015,
+                        washBoost: 0.02,
                         isElite: true
                     };
                 }
@@ -4669,18 +4848,17 @@ document.addEventListener('DOMContentLoaded', async () => {
                         tier: 'elite',
                         rowH: 41,
                         nameFont: '700 16.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-                        nameColor: '#181613',
-                        nameBaselineOffset: 5.5,
+                        nameColor: P.inkStrong,
                         recFont: '600 13px "IBM Plex Mono", ui-monospace, monospace',
-                        recColor: '#181613',
+                        recColor: P.inkMain,
                         scoreFont: '600 15.5px "IBM Plex Mono", ui-monospace, monospace',
-                        scoreColor: '#A63A0E',
-                        rankPill: { w: 34, h: 22, r: 5, bg: '#292621', font: '600 12px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4.2 },
-                        badge: { w: 38, h: 22, r: 4, font: '600 10.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.8 },
-                        delta: { pillW: 44, pillH: 19, font: '600 10.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.6, allowPill: true },
+                        scoreColor: P.accentPrimary,
+                        rankPill: { w: 34, h: 22, r: 5, bg: P.rankDarkPillBg, font: '600 12px "IBM Plex Mono", ui-monospace, monospace' },
+                        badge: { w: 38, h: 22, r: 4, font: '600 10.5px "IBM Plex Mono", ui-monospace, monospace' },
+                        delta: { pillW: 44, pillH: 19, font: '600 10.5px "IBM Plex Mono", ui-monospace, monospace', allowPill: true },
                         railH: 2.25,
                         tickH: 4,
-                        washBoost: 0.008,
+                        washBoost: 0.01,
                         isElite: true
                     };
                 }
@@ -4689,17 +4867,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                         tier: 'contender',
                         rowH: 29,
                         nameFont: '600 13px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-                        nameColor: '#1E1B17',
-                        nameBaselineOffset: 4.5,
+                        nameColor: P.inkMain,
                         recFont: '500 11.5px "IBM Plex Mono", ui-monospace, monospace',
-                        recColor: '#292621',
+                        recColor: P.inkMain,
                         scoreFont: '600 13px "IBM Plex Mono", ui-monospace, monospace',
                         scoreColor: null,
                         rankPill: null,
                         rankFont: '600 11.5px "IBM Plex Mono", ui-monospace, monospace',
-                        rankColor: '#292621',
-                        badge: { w: 34, h: 18, r: 3.5, font: '600 9.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.3 },
-                        delta: { pillW: 40, pillH: 16, font: '600 9.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.2, allowPill: true },
+                        rankColor: P.inkMain,
+                        badge: { w: 34, h: 18, r: 3.5, font: '600 9.5px "IBM Plex Mono", ui-monospace, monospace' },
+                        delta: { pillW: 40, pillH: 16, font: '600 9.5px "IBM Plex Mono", ui-monospace, monospace', allowPill: true },
                         railH: 1.75,
                         tickH: 3.2,
                         washBoost: 0,
@@ -4711,17 +4888,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                         tier: 'bubble',
                         rowH: 22.5,
                         nameFont: '500 11px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-                        nameColor: '#36322B',
-                        nameBaselineOffset: 3.8,
+                        nameColor: P.inkMuted,
                         recFont: '500 10px "IBM Plex Mono", ui-monospace, monospace',
-                        recColor: '#4E4940',
+                        recColor: P.inkMuted,
                         scoreFont: '500 11px "IBM Plex Mono", ui-monospace, monospace',
                         scoreColor: null,
                         rankPill: null,
                         rankFont: '600 10px "IBM Plex Mono", ui-monospace, monospace',
-                        rankColor: '#4E4940',
-                        badge: { w: 30, h: 15, r: 3, font: '600 8.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3 },
-                        delta: { pillW: 36, pillH: 14, font: '600 8.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 2.9, allowPill: true },
+                        rankColor: P.inkMuted,
+                        badge: { w: 30, h: 15, r: 3, font: '600 8.5px "IBM Plex Mono", ui-monospace, monospace' },
+                        delta: { pillW: 36, pillH: 14, font: '600 8.5px "IBM Plex Mono", ui-monospace, monospace', allowPill: true },
                         railH: 1.5,
                         tickH: 2.8,
                         washBoost: -0.01,
@@ -4732,17 +4908,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                     tier: 'bottom',
                     rowH: 17.5,
                     nameFont: '500 9.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-                    nameColor: '#544F46',
-                    nameBaselineOffset: 3.2,
+                    nameColor: P.inkSoft,
                     recFont: '500 9px "IBM Plex Mono", ui-monospace, monospace',
-                    recColor: '#635D52',
+                    recColor: P.inkDim,
                     scoreFont: '500 9.5px "IBM Plex Mono", ui-monospace, monospace',
-                    scoreColor: '#635D52',
+                    scoreColor: P.inkDim,
                     rankPill: null,
                     rankFont: '500 9px "IBM Plex Mono", ui-monospace, monospace',
-                    rankColor: '#635D52',
-                    badge: { w: 26, h: 12.5, r: 2.5, font: '600 7.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 2.6 },
-                    delta: { pillW: 32, pillH: 12, font: '600 8px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 2.7, allowPill: false },
+                    rankColor: P.inkDim,
+                    badge: { w: 26, h: 12.5, r: 2.5, font: '600 7.5px "IBM Plex Mono", ui-monospace, monospace' },
+                    delta: { pillW: 32, pillH: 12, font: '600 8px "IBM Plex Mono", ui-monospace, monospace', allowPill: false },
                     railH: 1.25,
                     tickH: 2.2,
                     washBoost: -0.02,
@@ -4755,18 +4930,17 @@ document.addEventListener('DOMContentLoaded', async () => {
                     tier: 'headliner',
                     rowH: 58,
                     nameFont: '700 24px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-                    nameColor: '#14120F',
-                    nameBaselineOffset: 8,
+                    nameColor: P.inkStrong,
                     recFont: '600 15.5px "IBM Plex Mono", ui-monospace, monospace',
-                    recColor: '#181613',
+                    recColor: P.inkStrong,
                     scoreFont: '700 20px "IBM Plex Mono", ui-monospace, monospace',
-                    scoreColor: '#A63A0E',
-                    rankPill: { w: 40, h: 28, r: 6, bg: '#A63A0E', font: '700 14.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 5 },
-                    badge: { w: 46, h: 28, r: 5, font: '700 12.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4.5 },
-                    delta: { pillW: 48, pillH: 22, font: '600 11.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4, allowPill: true },
+                    scoreColor: P.accentPrimary,
+                    rankPill: { w: 40, h: 28, r: 6, bg: P.accentPrimary, font: '700 14.5px "IBM Plex Mono", ui-monospace, monospace' },
+                    badge: { w: 46, h: 28, r: 5, font: '700 12.5px "IBM Plex Mono", ui-monospace, monospace' },
+                    delta: { pillW: 48, pillH: 22, font: '600 11.5px "IBM Plex Mono", ui-monospace, monospace', allowPill: true },
                     railH: 3,
                     tickH: 5,
-                    washBoost: 0.035,
+                    washBoost: 0.04,
                     isElite: true
                 };
             }
@@ -4775,18 +4949,17 @@ document.addEventListener('DOMContentLoaded', async () => {
                     tier: 'coheadliner',
                     rowH: 45,
                     nameFont: '700 18.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-                    nameColor: '#181613',
-                    nameBaselineOffset: 6,
+                    nameColor: P.inkStrong,
                     recFont: '600 13.5px "IBM Plex Mono", ui-monospace, monospace',
-                    recColor: '#181613',
+                    recColor: P.inkMain,
                     scoreFont: '700 16.5px "IBM Plex Mono", ui-monospace, monospace',
-                    scoreColor: '#A63A0E',
-                    rankPill: { w: 35, h: 23, r: 5, bg: '#292621', font: '600 12.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 4.3 },
-                    badge: { w: 40, h: 23, r: 4, font: '600 11px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.9 },
-                    delta: { pillW: 45, pillH: 19, font: '600 10.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.7, allowPill: true },
+                    scoreColor: P.accentPrimary,
+                    rankPill: { w: 35, h: 23, r: 5, bg: P.rankDarkPillBg, font: '600 12.5px "IBM Plex Mono", ui-monospace, monospace' },
+                    badge: { w: 40, h: 23, r: 4, font: '600 11px "IBM Plex Mono", ui-monospace, monospace' },
+                    delta: { pillW: 45, pillH: 19, font: '600 10.5px "IBM Plex Mono", ui-monospace, monospace', allowPill: true },
                     railH: 2.4,
                     tickH: 4.2,
-                    washBoost: 0.012,
+                    washBoost: 0.015,
                     isElite: true
                 };
             }
@@ -4795,17 +4968,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                     tier: 'contender',
                     rowH: 31,
                     nameFont: '600 13.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-                    nameColor: '#1E1B17',
-                    nameBaselineOffset: 4.5,
+                    nameColor: P.inkMain,
                     recFont: '500 12px "IBM Plex Mono", ui-monospace, monospace',
-                    recColor: '#292621',
+                    recColor: P.inkMain,
                     scoreFont: '600 13.5px "IBM Plex Mono", ui-monospace, monospace',
                     scoreColor: null,
                     rankPill: null,
                     rankFont: '600 12px "IBM Plex Mono", ui-monospace, monospace',
-                    rankColor: '#292621',
-                    badge: { w: 35, h: 19, r: 3.5, font: '600 9.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.4 },
-                    delta: { pillW: 40, pillH: 16, font: '600 9.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 3.2, allowPill: true },
+                    rankColor: P.inkMain,
+                    badge: { w: 35, h: 19, r: 3.5, font: '600 9.5px "IBM Plex Mono", ui-monospace, monospace' },
+                    delta: { pillW: 40, pillH: 16, font: '600 9.5px "IBM Plex Mono", ui-monospace, monospace', allowPill: true },
                     railH: 1.8,
                     tickH: 3.2,
                     washBoost: 0,
@@ -4816,17 +4988,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                 tier: 'bubble',
                 rowH: 22,
                 nameFont: '500 10.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-                nameColor: '#4E4940',
-                nameBaselineOffset: 3.6,
+                nameColor: P.inkMuted,
                 recFont: '500 9.5px "IBM Plex Mono", ui-monospace, monospace',
-                recColor: '#544F46',
+                recColor: P.inkSoft,
                 scoreFont: '500 10.5px "IBM Plex Mono", ui-monospace, monospace',
                 scoreColor: null,
                 rankPill: null,
                 rankFont: '500 9.5px "IBM Plex Mono", ui-monospace, monospace',
-                rankColor: '#544F46',
-                badge: { w: 28, h: 14, r: 2.5, font: '600 8px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 2.8 },
-                delta: { pillW: 34, pillH: 13, font: '600 8.5px "IBM Plex Mono", ui-monospace, monospace', baselineOffset: 2.8, allowPill: false },
+                rankColor: P.inkSoft,
+                badge: { w: 28, h: 14, r: 2.5, font: '600 8px "IBM Plex Mono", ui-monospace, monospace' },
+                delta: { pillW: 34, pillH: 13, font: '600 8.5px "IBM Plex Mono", ui-monospace, monospace', allowPill: false },
                 railH: 1.4,
                 tickH: 2.5,
                 washBoost: -0.015,
@@ -4853,9 +5024,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         const contentRight = cardX + cardW - innerPadX;
         const contentW = contentRight - contentLeft;
 
-        const mastheadH = 104;
+        const mastheadH = 102;
         const tableHeadH = 34;
-        const footerH = 74;
+        const footerH = 44;
 
         let bodyH = 0;
         layoutItems.forEach(item => {
@@ -4871,23 +5042,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         const ctx = canvas.getContext('2d');
         if (typeof ctx.scale === 'function') ctx.scale(dpr, dpr);
 
-        // 1. Outer Warm Paper Canvas (#F5F1E8 — --bg-dark)
-        ctx.fillStyle = '#F5F1E8';
+        // 1. Outer Canvas
+        ctx.fillStyle = P.outerBg;
         ctx.fillRect(0, 0, width, height);
 
-        // 2. Inner Editorial Card (#FAF8F3 — --bg-card) with crisp border
+        // 2. Inner Editorial Card with crisp border
         ctx.save();
-        ctx.shadowColor = 'rgba(24, 22, 19, 0.06)';
-        ctx.shadowBlur = 10;
+        ctx.shadowColor = P.cardShadow;
+        ctx.shadowBlur = 12;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 2;
         drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 8);
-        ctx.fillStyle = '#FAF8F3';
+        ctx.fillStyle = P.cardBg;
         ctx.fill();
         ctx.restore();
 
         drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 8);
-        ctx.strokeStyle = '#DCD4C4';
+        ctx.strokeStyle = P.cardBorder;
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
@@ -4896,16 +5067,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 8);
         if (typeof ctx.clip === 'function') ctx.clip();
 
-        // Top Brand Accent Rule (Kiln Copper #A63A0E + Atlantic Teal #2B697A)
-        ctx.fillStyle = '#A63A0E';
+        // Top Brand Accent Rule (Kiln Copper + Atlantic Teal)
+        ctx.fillStyle = P.accentPrimary;
         ctx.fillRect(cardX, cardY, cardW * 0.72, 5);
-        ctx.fillStyle = '#2B697A';
+        ctx.fillStyle = P.accentSecondary;
         ctx.fillRect(cardX + cardW * 0.72, cardY, cardW * 0.28, 5);
 
         // 3. Elevated Branded Masthead with Actual logo.svg Artwork
         const mastTop = cardY + 5;
         const logoSize = 46;
-        const logoX = contentLeft - 4; // Optical alignment of cartographic network to left column rail
+        const logoX = contentLeft - 4;
         const logoY = mastTop + 11;
 
         if (tfBrandLogoImg && tfBrandLogoImg.complete && tfBrandLogoImg.naturalWidth > 0) {
@@ -4914,85 +5085,85 @@ document.addEventListener('DOMContentLoaded', async () => {
             drawBrandLogoVector(ctx, logoX, logoY, logoSize);
         }
 
-        // Brand Eyebrow Wordmark
+        ctx.textBaseline = 'alphabetic';
         const titleLeft = contentLeft + 50;
-        ctx.fillStyle = '#A63A0E';
+        ctx.fillStyle = P.accentPrimary;
         ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
         ctx.fillText('THOMS FOOLERY  ·  SCOREBOOK', titleLeft, mastTop + 28);
 
-        // Main Editorial Serif Title
-        ctx.fillStyle = '#181613';
+        ctx.fillStyle = P.inkStrong;
         ctx.font = '700 26px "Newsreader", Georgia, serif';
         ctx.fillText('NFL Weekly Power Rankings', titleLeft, mastTop + 55);
 
-        // Clean Subtitle
-        ctx.fillStyle = '#4E4940';
+        ctx.fillStyle = P.inkMuted;
         ctx.font = '500 12.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
         const subMoveText = data.week > 1
             ? `Weekly Movement vs Week ${data.week - 1}`
             : 'Opening Week Baseline';
         ctx.fillText(
-            `7-Factor Weighted Composite (0–10 Scale, League Avg = 5.0)  ·  ${subMoveText}`,
+            `7-Factor Composite (League Avg = 5.0)  ·  ${subMoveText}`,
             contentLeft,
-            mastTop + 82
+            mastTop + 81
         );
 
-        // Refined Metadata Pill (Top-Right — generous clearance from title at 880px width)
-        const scopeLabel = isAll ? 'ALL 32 TEAMS' : `${data.confFilter} ONLY`;
-        const pillText = `WEEK ${data.week}  ·  ${scopeLabel}  ·  v1.13`;
-        ctx.font = '600 10.5px "IBM Plex Mono", ui-monospace, monospace';
-        const pillW = ctx.measureText(pillText).width + 24;
-        const pillH = 26;
+        // Clean Week Pill (Top-Right — no redundant team count or version tag)
+        const pillText = isAll ? `WEEK ${data.week}` : `WEEK ${data.week}  ·  ${data.confFilter}`;
+        ctx.font = '700 11.5px "IBM Plex Mono", ui-monospace, monospace';
+        const pillW = Math.max(88, ctx.measureText(pillText).width + 28);
+        const pillH = 28;
         const pillX = contentRight - pillW;
-        const pillY = mastTop + 22;
-        drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 13);
-        ctx.fillStyle = '#F5F1E8';
+        const pillY = mastTop + 21;
+        drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 14);
+        ctx.fillStyle = P.pillBg;
         ctx.fill();
-        ctx.strokeStyle = '#A63A0E';
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = P.accentPrimary;
+        ctx.lineWidth = 1.3;
         ctx.stroke();
-        ctx.fillStyle = '#A63A0E';
+        ctx.fillStyle = P.accentPrimary;
         ctx.textAlign = 'center';
-        ctx.fillText(pillText, pillX + pillW / 2, pillY + 16.5);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pillText, pillX + pillW / 2, pillY + pillH / 2 + 0.5);
         ctx.textAlign = 'left';
 
         // Masthead divider
         const tableTopY = cardY + mastheadH;
-        ctx.strokeStyle = '#DCD4C4';
+        ctx.strokeStyle = P.cardBorder;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(contentLeft, tableTopY);
         ctx.lineTo(contentRight, tableTopY);
         ctx.stroke();
 
-        // 4. Streamlined High-Signal Column Coordinates & Exact 5.0 AVG Axis
+        // 4. Precision-Centered Columns & Leader-Aligned Dynamic Fill Scale (zero trailing whitespace)
+        const maxRowPower = Math.max(...data.rows.map(r => Number(r.powerIndex) || 0), 5.0);
+        const barScaleMax = Math.max(6.4, maxRowPower);
         const colRankCenter = contentLeft + 24;
-        const colDeltaCenter = contentLeft + 74;
-        const colBadgeCenter = contentLeft + 129;
-        const colTeamX = contentLeft + 164;
+        const colDeltaCenter = contentLeft + 76;
+        const colBadgeCenter = contentLeft + 132;
+        const colTeamX = contentLeft + 168;
         const colRecRight = contentRight - 84;
         const colScoreRight = contentRight - 8;
-        const avgLineX = contentLeft + contentW * 0.5; // Exact 50% (5.0 / 10.0) across full row
+        const avgLineX = contentLeft + (5.0 / barScaleMax) * contentW;
 
-        // Table Header Row
-        const thY = tableTopY + 21;
-        ctx.fillStyle = '#635D52';
+        // Table Header Row (middle-baseline & dead-centered over rank, movement, and team blocks)
+        const bodyStartY = tableTopY + tableHeadH;
+        const thY = tableTopY + tableHeadH / 2;
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = P.inkDim;
         ctx.font = '600 10.5px "IBM Plex Mono", ui-monospace, monospace';
         ctx.textAlign = 'center';
         ctx.fillText('RNK', colRankCenter, thY);
         ctx.fillText(data.week > 1 ? `VS W${data.week - 1}` : 'MOVE', colDeltaCenter, thY);
-        ctx.textAlign = 'left';
-        ctx.fillText('TEAM', colBadgeCenter - 20, thY);
+        ctx.fillText('TEAM', colBadgeCenter, thY);
         ctx.textAlign = 'right';
         ctx.fillText('RECORD', colRecRight, thY);
-        ctx.fillText('PWR /10', colScoreRight, thY);
+        ctx.fillText('RATING', colScoreRight, thY);
 
         // Understated 5.0 AVG Micro-Label + Downward Pointer Tick on Header Axis
-        const bodyStartY = tableTopY + tableHeadH;
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#A63A0E';
+        ctx.fillStyle = P.accentPrimary;
         ctx.font = '600 10px "IBM Plex Mono", ui-monospace, monospace';
-        ctx.fillText('5.0 AVG', avgLineX, tableTopY + 19);
+        ctx.fillText('5.0 AVG', avgLineX, tableTopY + 13);
         ctx.beginPath();
         ctx.moveTo(avgLineX - 3.5, bodyStartY - 8);
         ctx.lineTo(avgLineX + 3.5, bodyStartY - 8);
@@ -5001,15 +5172,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         ctx.fill();
         ctx.textAlign = 'left';
 
-        ctx.strokeStyle = '#C7BFA9';
+        ctx.strokeStyle = P.headerRule;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(contentLeft, bodyStartY);
         ctx.lineTo(contentRight, bodyStartY);
         ctx.stroke();
 
-        // Precompute vertical positions with variable tour-poster row heights so Pass 1, Pass 1.5,
-        // and Pass 2 never overlap or muddle text
+        // Precompute vertical positions with variable tour-poster row heights
         let cursorY = bodyStartY;
         const positioned = layoutItems.map(item => {
             const topY = cursorY;
@@ -5025,15 +5195,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
         const bodyEndY = cursorY;
 
-        // 5A. PASS 1 — Tier Bands, Row Base Surfaces, Full-Row Translucent Power Bars & Bottom Precision Rails
+        // 5A. PASS 1 — Tier Bands, Row Base Surfaces, Leader-Normalized Power Bars & Bottom Precision Rails
         positioned.forEach(item => {
             if (item.type === 'tier') {
-                ctx.fillStyle = '#F3EEE2';
+                ctx.fillStyle = P.tierBg;
                 ctx.fillRect(contentLeft, item.topY, contentW, item.h);
-                ctx.fillStyle = item.accent || '#635D52';
+                ctx.fillStyle = item.accent || P.inkDim;
                 const barPad = Math.max(4, Math.round(item.h * 0.22));
                 ctx.fillRect(contentLeft, item.topY + barPad, 3, item.h - barPad * 2);
-                ctx.strokeStyle = '#E2DAC6';
+                ctx.strokeStyle = P.tierBorder;
                 ctx.lineWidth = 1;
                 ctx.beginPath();
                 ctx.moveTo(contentLeft, item.topY + item.h - 0.5);
@@ -5046,46 +5216,46 @@ document.addEventListener('DOMContentLoaded', async () => {
             const topY = item.topY;
             const h = item.h;
             const st = item.style;
-            const teamColor = r.color || '#2B697A';
-            const lum = getHexLuminance(teamColor);
+            const rawTeamColor = r.color || P.accentSecondary;
+            const barColor = isDark ? liftColorForDarkSurface(rawTeamColor) : rawTeamColor;
+            const lum = getHexLuminance(barColor);
 
-            // Subtle warm lift for Elite / Headliner tier
-            ctx.fillStyle = st.tier === 'headliner' ? '#FEFBF4' : (st.isElite ? '#FDF9F1' : '#FAF8F3');
+            ctx.fillStyle = st.tier === 'headliner'
+                ? P.rowHeadlinerBg
+                : (st.isElite ? P.rowEliteBg : P.rowBaseBg);
             ctx.fillRect(contentLeft, topY, contentW, h);
 
-            // Luminance-calibrated subtle full-row power bar (0.0 -> 10.0 across full row width)
-            const barRatio = Math.max(0.02, Math.min(1.0, (Number(r.powerIndex) || 0) / 10));
+            // Dynamic fill aligned flush to the #1 leader (no dead white space on the right)
+            const barRatio = Math.max(0.02, Math.min(1.0, (Number(r.powerIndex) || 0) / barScaleMax));
             const barW = Math.max(8, Math.min(contentW, Math.round(barRatio * contentW)));
-            const baseWash = lum < 0.14 ? 0.09 : (lum > 0.50 ? 0.17 : 0.11);
-            const washAlpha = Math.max(0.05, Math.min(0.24, baseWash + (st.washBoost || 0)));
-            const capAlpha = lum < 0.14 ? 0.20 : (lum > 0.50 ? 0.42 : 0.26);
-            const railAlpha = lum < 0.14 ? 0.72 : (lum > 0.50 ? 0.94 : 0.82);
+            const baseWash = isDark
+                ? (lum > 0.45 ? 0.16 : 0.22)
+                : (lum < 0.14 ? 0.09 : (lum > 0.50 ? 0.17 : 0.11));
+            const washAlpha = Math.max(0.06, Math.min(0.28, baseWash + (st.washBoost || 0)));
+            const capAlpha = isDark ? 0.44 : (lum < 0.14 ? 0.20 : (lum > 0.50 ? 0.42 : 0.26));
+            const railAlpha = isDark ? 0.90 : (lum < 0.14 ? 0.72 : (lum > 0.50 ? 0.94 : 0.82));
 
-            // Soft full-row wash
-            ctx.fillStyle = hexToRgba(teamColor, washAlpha);
+            ctx.fillStyle = hexToRgba(barColor, washAlpha);
             ctx.fillRect(contentLeft, topY, barW, h - 1);
 
-            // Whisper-crisp 1px vertical edge hairline
-            ctx.fillStyle = hexToRgba(teamColor, capAlpha);
+            ctx.fillStyle = hexToRgba(barColor, capAlpha);
             ctx.fillRect(contentLeft + barW - 1, topY, 1, Math.max(4, h - st.railH - st.tickH));
 
-            // Subtle full-width row divider hairline
-            ctx.strokeStyle = '#E6DFCE';
+            ctx.strokeStyle = P.rowDivider;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(contentLeft, topY + h - 0.5);
             ctx.lineTo(contentRight, topY + h - 0.5);
             ctx.stroke();
 
-            // Crisp bottom-edge precision bar ruler + architectural right end-tick
-            ctx.fillStyle = hexToRgba(teamColor, railAlpha);
+            ctx.fillStyle = hexToRgba(barColor, railAlpha);
             ctx.fillRect(contentLeft, topY + h - st.railH - 0.5, barW, st.railH);
             ctx.fillRect(contentLeft + barW - 2, topY + h - st.railH - st.tickH - 0.5, 2, st.tickH);
         });
 
-        // 5B. PASS 1.5 — Continuous Vertical Dashed 5.0 League Average Reference Line (behind foreground text)
+        // 5B. PASS 1.5 — Continuous Vertical Dashed 5.0 League Average Reference Line
         ctx.save();
-        ctx.strokeStyle = 'rgba(166, 58, 14, 0.46)';
+        ctx.strokeStyle = P.avgLine;
         ctx.lineWidth = 1.25;
         if (typeof ctx.setLineDash === 'function') ctx.setLineDash([4, 3]);
         ctx.beginPath();
@@ -5095,19 +5265,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         ctx.restore();
 
         // 5C. PASS 2 — Tour-Poster Foreground Typography, Rank Pills, Mover Badges, Team Badges & Tabular Numerals
+        ctx.textBaseline = 'middle';
         positioned.forEach(item => {
             if (item.type === 'tier') {
                 const fontSize = item.h >= 22 ? 9.5 : 8.5;
-                ctx.fillStyle = '#635D52';
+                ctx.fillStyle = P.inkDim;
                 ctx.font = `600 ${fontSize}px "IBM Plex Mono", ui-monospace, monospace`;
-                ctx.fillText(item.label, contentLeft + 10, item.topY + item.h * 0.65);
-                if (item.hint) {
-                    ctx.textAlign = 'right';
-                    ctx.fillStyle = '#8C8577';
-                    ctx.font = '500 9px "IBM Plex Mono", ui-monospace, monospace';
-                    ctx.fillText(item.hint, contentRight - 6, item.topY + item.h * 0.65);
-                    ctx.textAlign = 'left';
-                }
+                ctx.textAlign = 'left';
+                ctx.fillText(item.label, contentLeft + 10, item.topY + item.h / 2 + 0.5);
                 return;
             }
 
@@ -5115,194 +5280,145 @@ document.addEventListener('DOMContentLoaded', async () => {
             const topY = item.topY;
             const h = item.h;
             const st = item.style;
-            const midY = topY + (h - st.railH) / 2; // Optically centered above the bottom progress rail
-            const textY = midY + st.nameBaselineOffset;
-            const teamColor = r.color || '#2B697A';
+            const midY = topY + (h - st.railH) / 2;
+            const teamColor = r.color || P.accentSecondary;
 
-            // Rank (scaled Kiln Copper pill for #1, Deep Slate Ink pill for #2-#5, scaled mono for #6-#32)
+            // Rank (dead-centered on colRankCenter)
+            ctx.textAlign = 'center';
             if (st.rankPill) {
                 const rp = st.rankPill;
                 drawRoundedRect(ctx, colRankCenter - rp.w / 2, midY - rp.h / 2, rp.w, rp.h, rp.r);
                 ctx.fillStyle = rp.bg;
                 ctx.fill();
-                ctx.fillStyle = '#FAF8F3';
+                ctx.fillStyle = P.rankPillText;
                 ctx.font = rp.font;
-                ctx.textAlign = 'center';
-                ctx.fillText(`#${r.rank}`, colRankCenter, midY + rp.baselineOffset);
+                ctx.fillText(`#${r.rank}`, colRankCenter, midY + 0.5);
             } else {
                 ctx.fillStyle = st.rankColor;
                 ctx.font = st.rankFont;
-                ctx.textAlign = 'center';
-                ctx.fillText(`#${r.rank}`, colRankCenter, midY + st.delta.baselineOffset + 0.5);
+                ctx.fillText(`#${r.rank}`, colRankCenter, midY + 0.5);
             }
 
-            // Weekly Movement Delta (scaled pastel pills for big movers where row height allows, crisp compact text in bottom tier)
+            // Weekly Movement Delta (dead-centered on colDeltaCenter)
             const dl = st.delta;
             if (data.week > 1 && r.delta >= 3 && dl.allowPill) {
                 drawRoundedRect(ctx, colDeltaCenter - dl.pillW / 2, midY - dl.pillH / 2, dl.pillW, dl.pillH, dl.pillH / 2);
-                ctx.fillStyle = '#E4F3EB';
+                ctx.fillStyle = P.deltaUpBg;
                 ctx.fill();
-                ctx.strokeStyle = '#95CEB0';
+                ctx.strokeStyle = P.deltaUpBorder;
                 ctx.lineWidth = 1;
                 ctx.stroke();
-                ctx.fillStyle = '#1E6040';
+                ctx.fillStyle = P.deltaUpText;
                 ctx.font = dl.font;
-                ctx.fillText(`▲ ${r.delta}`, colDeltaCenter, midY + dl.baselineOffset);
+                ctx.fillText(`▲ ${r.delta}`, colDeltaCenter, midY + 0.5);
             } else if (data.week > 1 && r.delta <= -3 && dl.allowPill) {
                 drawRoundedRect(ctx, colDeltaCenter - dl.pillW / 2, midY - dl.pillH / 2, dl.pillW, dl.pillH, dl.pillH / 2);
-                ctx.fillStyle = '#FDECEC';
+                ctx.fillStyle = P.deltaDownBg;
                 ctx.fill();
-                ctx.strokeStyle = '#E9AFAF';
+                ctx.strokeStyle = P.deltaDownBorder;
                 ctx.lineWidth = 1;
                 ctx.stroke();
-                ctx.fillStyle = '#A61B1B';
+                ctx.fillStyle = P.deltaDownText;
                 ctx.font = dl.font;
-                ctx.fillText(`▼ ${Math.abs(r.delta)}`, colDeltaCenter, midY + dl.baselineOffset);
+                ctx.fillText(`▼ ${Math.abs(r.delta)}`, colDeltaCenter, midY + 0.5);
             } else if (data.week > 1 && r.delta > 0) {
-                ctx.fillStyle = '#236143';
+                ctx.fillStyle = P.deltaUpText;
                 ctx.font = dl.font;
-                ctx.fillText(`▲ ${r.delta}`, colDeltaCenter, midY + dl.baselineOffset);
+                ctx.fillText(`▲ ${r.delta}`, colDeltaCenter, midY + 0.5);
             } else if (data.week > 1 && r.delta < 0) {
-                ctx.fillStyle = '#A61B1B';
+                ctx.fillStyle = P.deltaDownText;
                 ctx.font = dl.font;
-                ctx.fillText(`▼ ${Math.abs(r.delta)}`, colDeltaCenter, midY + dl.baselineOffset);
+                ctx.fillText(`▼ ${Math.abs(r.delta)}`, colDeltaCenter, midY + 0.5);
             } else {
-                ctx.fillStyle = '#8C8577';
+                ctx.fillStyle = P.accentMuted;
                 ctx.font = dl.font;
-                ctx.fillText('—', colDeltaCenter, midY + dl.baselineOffset);
+                ctx.fillText('—', colDeltaCenter, midY + 0.5);
             }
-            ctx.textAlign = 'left';
 
-            // Centered Scaled Team-Color Abbreviation Badge
+            // Centered Scaled Team-Color Abbreviation Badge (dead-centered on colBadgeCenter)
             const bd = st.badge;
             const badgeLeft = colBadgeCenter - bd.w / 2;
             drawRoundedRect(ctx, badgeLeft, midY - bd.h / 2, bd.w, bd.h, bd.r);
             ctx.fillStyle = teamColor;
             ctx.fill();
-            ctx.strokeStyle = 'rgba(24, 22, 19, 0.14)';
-            ctx.lineWidth = 0.75;
+            ctx.strokeStyle = isDark && getHexLuminance(teamColor) < 0.2
+                ? 'rgba(244, 240, 232, 0.30)'
+                : (isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(24, 22, 19, 0.14)');
+            ctx.lineWidth = 0.85;
             ctx.stroke();
             ctx.fillStyle = getContrastTextColor(teamColor);
             ctx.font = bd.font;
             ctx.textAlign = 'center';
-            ctx.fillText(String(r.abbr || '').toUpperCase().slice(0, 3), colBadgeCenter, midY + bd.baselineOffset);
-            ctx.textAlign = 'left';
+            ctx.fillText(String(r.abbr || '').toUpperCase().slice(0, 3), colBadgeCenter, midY + 0.5);
 
-            // Full Team Name (Tour-Poster Scaled)
+            // Full Team Name
+            ctx.textAlign = 'left';
             ctx.fillStyle = st.nameColor;
             ctx.font = st.nameFont;
-            ctx.fillText(r.name, colTeamX, textY);
+            ctx.fillText(r.name, colTeamX, midY + 0.5);
 
-            // Right-Aligned Tabular Record & Power Score (/10)
+            // Right-Aligned Tabular Record & Rating
             ctx.textAlign = 'right';
             ctx.fillStyle = st.recColor;
             ctx.font = st.recFont;
-            ctx.fillText(r.recordStr, colRecRight, midY + Math.round(st.nameBaselineOffset * 0.75));
+            ctx.fillText(r.recordStr, colRecRight, midY + 0.5);
 
             const isAboveAvg = (Number(r.powerIndex) || 0) >= 5.0;
-            ctx.fillStyle = st.scoreColor || (isAboveAvg ? '#181613' : '#4E4940');
+            ctx.fillStyle = st.scoreColor || (isAboveAvg ? P.inkStrong : P.inkMuted);
             ctx.font = st.scoreFont;
-            ctx.fillText(r.powerIndex.toFixed(1), colScoreRight, midY + Math.round(st.nameBaselineOffset * 0.85));
+            ctx.fillText(r.powerIndex.toFixed(1), colScoreRight, midY + 0.5);
             ctx.textAlign = 'left';
         });
 
-        // 6. Two-Section Zero-Collision Footer Band (#EBE4D6 — --bg-footer)
+        // 6. Clean Single-Bar Brand Colophon Footer (short vanity URL, no weights block)
         const footerTopY = bodyEndY;
-        ctx.fillStyle = '#EBE4D6';
+        const footerMidY = footerTopY + footerH / 2 + 0.5;
+        ctx.fillStyle = P.footerBg;
         ctx.fillRect(cardX, footerTopY, cardW, footerH);
-        ctx.strokeStyle = '#DCD4C4';
+        ctx.strokeStyle = P.cardBorder;
         ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.moveTo(cardX, footerTopY);
         ctx.lineTo(cardX + cardW, footerTopY);
         ctx.stroke();
 
-        // Footer Section 1: Wrapped 7-Factor Model Weights (2 clean balanced lines, zero overflow)
-        ctx.fillStyle = '#635D52';
-        ctx.font = '600 9.5px "IBM Plex Mono", ui-monospace, monospace';
-        const weightsPrefix = 'WEIGHTS:';
-        ctx.fillText(weightsPrefix, contentLeft, footerTopY + 18);
-        const prefixW = ctx.measureText(weightsPrefix).width + 8;
-        ctx.fillStyle = '#4E4940';
-        ctx.font = '500 9.5px "IBM Plex Mono", ui-monospace, monospace';
-        ctx.fillText(
-            '28% Net Pt Diff/G · 20% Win % · 14% Pyth % · 12% Net Yds & YPP',
-            contentLeft + prefixW,
-            footerTopY + 18
-        );
-        ctx.fillText(
-            '10% Last-3G Form · 8% Turnover Diff · 8% Trench & Situational',
-            contentLeft,
-            footerTopY + 32
-        );
-
-        // Internal colophon hairline separator
-        ctx.strokeStyle = '#DCD4C4';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(contentLeft, footerTopY + 42);
-        ctx.lineTo(contentRight, footerTopY + 42);
-        ctx.stroke();
-
-        // Footer Section 2: Editorial Wordmark Left + Brand URL Right
-        ctx.fillStyle = '#181613';
-        ctx.font = '600 13px "Newsreader", Georgia, serif';
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = P.inkStrong;
+        ctx.font = '600 13.5px "Newsreader", Georgia, serif';
         const brandTitle = 'Thoms Foolery';
-        ctx.fillText(brandTitle, contentLeft, footerTopY + 61);
+        ctx.fillText(brandTitle, contentLeft, footerMidY);
         const brandTitleW = ctx.measureText(brandTitle).width;
 
-        ctx.fillStyle = '#8C8577';
+        ctx.fillStyle = P.accentMuted;
         ctx.font = '500 12.5px "Newsreader", Georgia, serif';
-        ctx.fillText('·', contentLeft + brandTitleW + 7, footerTopY + 61);
+        ctx.fillText('·', contentLeft + brandTitleW + 7, footerMidY);
 
-        ctx.fillStyle = '#4E4940';
+        ctx.fillStyle = P.inkMuted;
         ctx.font = 'italic 400 12.5px "Newsreader", Georgia, serif';
-        ctx.fillText('Everything is Connected.', contentLeft + brandTitleW + 17, footerTopY + 61);
+        ctx.fillText('Everything is Connected.', contentLeft + brandTitleW + 17, footerMidY);
 
         ctx.textAlign = 'right';
-        ctx.fillStyle = '#A63A0E';
-        ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
-        ctx.fillText('thomsfoolery.com/tools/nfl-trend-analyzer', contentRight, footerTopY + 61);
+        ctx.fillStyle = P.accentPrimary;
+        ctx.font = '600 11.5px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.fillText('thomsfoolery.com/nfl', contentRight, footerMidY);
         ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
 
         ctx.restore();
 
         const confSuffix = data.confFilter === 'all' ? 'nfl' : data.confFilter.toLowerCase();
+        const themeSuffix = isDark ? 'dark' : 'light';
         return {
             canvas,
-            filename: `nfl-power-rankings-week-${data.week}-${confSuffix}.jpg`
+            filename: `nfl-power-rankings-week-${data.week}-${confSuffix}-${themeSuffix}.jpg`
         };
     }
 
-    async function downloadPowerRankingsJpg(btn) {
-        await ensureExportAssetsReady();
-        const result = generatePowerRankingsCanvas();
-        if (!result) return;
-        const { canvas, filename } = result;
-        const link = document.createElement('a');
-        link.download = filename;
-        link.href = canvas.toDataURL('image/jpeg', 0.94);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        if (btn) {
-            const orig = btn.innerHTML;
-            btn.innerHTML = '<span>✓ Saved JPG!</span>';
-            setTimeout(() => { btn.innerHTML = orig; }, 2200);
-        }
-    }
-
-    async function copyPowerRankingsJpg(btn) {
-        await ensureExportAssetsReady();
-        const result = generatePowerRankingsCanvas();
-        if (!result) return;
-        const { canvas, filename } = result;
-
+    async function exportCanvasAsJpg(canvas, filename, copyToClipboard, btn) {
         let copied = false;
-        if (navigator.clipboard && window.ClipboardItem) {
+        if (copyToClipboard && navigator.clipboard && window.ClipboardItem) {
             try {
-                // Re-encode through JPEG so visual appearance matches the JPG output, then place as PNG in ClipboardItem (required by browser Clipboard API)
                 const jpegUrl = canvas.toDataURL('image/jpeg', 0.94);
                 const img = new Image();
                 await new Promise((resolve, reject) => {
@@ -5325,7 +5441,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         }
 
-        if (!copied) {
+        if (!copyToClipboard || !copied) {
             const link = document.createElement('a');
             link.download = filename;
             link.href = canvas.toDataURL('image/jpeg', 0.94);
@@ -5336,25 +5452,82 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (btn) {
             const orig = btn.innerHTML;
-            btn.innerHTML = copied ? '<span>✓ JPG Copied!</span>' : '<span>✓ JPG Downloaded!</span>';
-            setTimeout(() => { btn.innerHTML = orig; }, 2400);
+            btn.innerHTML = copyToClipboard
+                ? (copied ? '<span>✓ JPG Copied!</span>' : '<span>✓ JPG Downloaded!</span>')
+                : '<span>✓ Saved JPG!</span>';
+            setTimeout(() => { btn.innerHTML = orig; }, 2300);
         }
+    }
+
+    async function downloadPowerRankingsJpg(btn) {
+        await ensureExportAssetsReady();
+        const result = generatePowerRankingsCanvas();
+        if (!result) return;
+        await exportCanvasAsJpg(result.canvas, result.filename, false, btn);
+    }
+
+    async function copyPowerRankingsJpg(btn) {
+        await ensureExportAssetsReady();
+        const result = generatePowerRankingsCanvas();
+        if (!result) return;
+        await exportCanvasAsJpg(result.canvas, result.filename, true, btn);
+    }
+
+    // Play-through season travel animation state
+    let prPlayTimer = null;
+    const prPlayBtn = document.getElementById('pr-play-btn');
+
+    function stopPowerRankingsPlayback() {
+        if (prPlayTimer !== null) {
+            clearInterval(prPlayTimer);
+            prPlayTimer = null;
+        }
+        if (prPlayBtn) {
+            prPlayBtn.innerHTML = '&#9654; Play';
+        }
+    }
+
+    if (prPlayBtn) {
+        prPlayBtn.addEventListener('click', () => {
+            if (prPlayTimer !== null) {
+                stopPowerRankingsPlayback();
+                return;
+            }
+            const maxW = (latestPowerRankingsRender && latestPowerRankingsRender.maxAvailableWeek) || 1;
+            if (maxW <= 1) return;
+            if ((selectedPowerRankWeek || maxW) >= maxW) {
+                selectedPowerRankWeek = 1;
+                renderPowerRankings();
+            }
+            prPlayBtn.innerHTML = '&#10074;&#10074; Pause';
+            prPlayTimer = setInterval(() => {
+                if ((selectedPowerRankWeek || 1) >= maxW) {
+                    stopPowerRankingsPlayback();
+                    return;
+                }
+                selectedPowerRankWeek += 1;
+                renderPowerRankings();
+            }, 850);
+        });
     }
 
     if (prWeekSelect) {
         prWeekSelect.addEventListener('change', () => {
+            stopPowerRankingsPlayback();
             selectedPowerRankWeek = parseInt(prWeekSelect.value, 10) || 1;
             renderPowerRankings();
         });
     }
     if (prWeekSlider) {
         prWeekSlider.addEventListener('input', () => {
+            stopPowerRankingsPlayback();
             selectedPowerRankWeek = parseInt(prWeekSlider.value, 10) || 1;
             renderPowerRankings();
         });
     }
     if (prPrevWeekBtn) {
         prPrevWeekBtn.addEventListener('click', () => {
+            stopPowerRankingsPlayback();
             if (selectedPowerRankWeek > 1) {
                 selectedPowerRankWeek -= 1;
                 renderPowerRankings();
@@ -5363,12 +5536,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     if (prNextWeekBtn) {
         prNextWeekBtn.addEventListener('click', () => {
+            stopPowerRankingsPlayback();
             selectedPowerRankWeek = (selectedPowerRankWeek || 1) + 1;
             renderPowerRankings();
         });
     }
     if (prConfFilter) {
         prConfFilter.addEventListener('change', () => {
+            stopPowerRankingsPlayback();
             renderPowerRankings();
         });
     }
@@ -5394,6 +5569,909 @@ document.addEventListener('DOMContentLoaded', async () => {
                 node = node.parentNode;
             }
         });
+    }
+
+    // =========================================================================
+    // EDITORIAL CHART STUDIO (Team Comparison Bars & Ranked League Spotlights)
+    // =========================================================================
+    const studioCanvasEl = document.getElementById('studio-preview-canvas');
+    const studioTabGrouped = document.getElementById('studio-tab-grouped');
+    const studioTabSpotlight = document.getElementById('studio-tab-spotlight');
+    const studioControlsGrouped = document.getElementById('studio-controls-grouped');
+    const studioControlsSpotlight = document.getElementById('studio-controls-spotlight');
+    const studioGroupTeam = document.getElementById('studio-group-team');
+    const studioGroupCompare = document.getElementById('studio-group-compare');
+    const studioGroupTeam2Wrap = document.getElementById('studio-group-team2-wrap');
+    const studioGroupTeam2 = document.getElementById('studio-group-team2');
+    const studioGroupPack = document.getElementById('studio-group-pack');
+    const studioSpotMetric = document.getElementById('studio-spot-metric');
+    const studioSpotTeam = document.getElementById('studio-spot-team');
+    const studioSpotScope = document.getElementById('studio-spot-scope');
+    const studioThemeSelect = document.getElementById('studio-export-theme');
+    const studioCopyJpgBtn = document.getElementById('studio-copy-jpg-btn');
+    const studioDownloadJpgBtn = document.getElementById('studio-download-jpg-btn');
+
+    let studioActiveMode = 'grouped';
+    let studioPopulated = false;
+
+    function ordinalSuffix(n) {
+        const s = ['th', 'st', 'nd', 'rd'];
+        const v = n % 100;
+        return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    function aggregateGamesSlice(games) {
+        const gp = games.length;
+        let wins = 0, losses = 0, ties = 0;
+        let pf = 0, pa = 0;
+        let totalYds = 0, passYds = 0, rushYds = 0, ydsAg = 0, plays = 0;
+        let thirdMade = 0, thirdAtt = 0, fourthMade = 0, fourthAtt = 0;
+        let rzMade = 0, rzAtt = 0, sacksMade = 0, sacksAllowed = 0;
+        let takeaways = 0, giveaways = 0;
+
+        games.forEach(g => {
+            pf += (g.pf || 0);
+            pa += (g.pa || 0);
+            if ((g.pf || 0) > (g.pa || 0)) wins += 1;
+            else if ((g.pf || 0) < (g.pa || 0)) losses += 1;
+            else ties += 1;
+            totalYds += (g.totalYards || 0);
+            passYds += (g.passingYards || 0);
+            rushYds += (g.rushingYards || 0);
+            ydsAg += (g.yardsAllowed || 0);
+            plays += (g.plays || 0);
+            thirdMade += (g.thirdMade || 0);
+            thirdAtt += (g.thirdAtt || 0);
+            fourthMade += (g.fourthMade || 0);
+            fourthAtt += (g.fourthAtt || 0);
+            rzMade += (g.rzMade || 0);
+            rzAtt += (g.rzAtt || 0);
+            sacksMade += (g.sacksMade || 0);
+            sacksAllowed += (g.sacksAllowed || 0);
+            takeaways += (g.takeaways || 0);
+            giveaways += (g.giveaways || 0);
+        });
+
+        const pfExp = Math.pow(Math.max(0, pf), 2.37);
+        const paExp = Math.pow(Math.max(0, pa), 2.37);
+        return {
+            gp,
+            wins,
+            losses,
+            ties,
+            recordStr: ties > 0 ? `${wins}-${losses}-${ties}` : `${wins}-${losses}`,
+            winPct: gp > 0 ? ((wins + 0.5 * ties) / gp) * 100 : 50,
+            pythPct: (pfExp + paExp) > 0 ? (pfExp / (pfExp + paExp)) * 100 : 50,
+            ppg: gp > 0 ? pf / gp : 0,
+            papg: gp > 0 ? pa / gp : 0,
+            ptDiff: Math.round(pf - pa),
+            netPtPG: gp > 0 ? (pf - pa) / gp : 0,
+            totalYdsPG: gp > 0 ? totalYds / gp : 0,
+            passYdsPG: gp > 0 ? passYds / gp : 0,
+            rushYdsPG: gp > 0 ? rushYds / gp : 0,
+            ydsAgPG: gp > 0 ? ydsAg / gp : 0,
+            netYdsPG: gp > 0 ? (totalYds - ydsAg) / gp : 0,
+            ypp: plays > 0 ? totalYds / plays : 0,
+            thirdPct: thirdAtt > 0 ? (thirdMade / thirdAtt) * 100 : 0,
+            fourthPct: fourthAtt > 0 ? (fourthMade / fourthAtt) * 100 : 0,
+            rzPct: rzAtt > 0 ? (rzMade / rzAtt) * 100 : 0,
+            sacksPG: gp > 0 ? sacksMade / gp : 0,
+            toDiff: takeaways - giveaways,
+            toDiffPG: gp > 0 ? (takeaways - giveaways) / gp : 0
+        };
+    }
+
+    function computeRankLookup(entries, key, lowerIsBetter) {
+        const sorted = [...entries].sort((a, b) => {
+            const va = Number(a[key]) || 0;
+            const vb = Number(b[key]) || 0;
+            return lowerIsBetter ? va - vb : vb - va;
+        });
+        const rankMap = new Map();
+        const pctMap = new Map();
+        const n = sorted.length;
+        sorted.forEach((item, idx) => {
+            let r = idx + 1;
+            const v = Number(item[key]) || 0;
+            if (idx > 0 && Math.abs(v - (Number(sorted[idx - 1][key]) || 0)) < 1e-6) {
+                r = rankMap.get(String(sorted[idx - 1].id)).rank;
+            }
+            const tied = sorted.filter(x => Math.abs((Number(x[key]) || 0) - v) < 1e-6).length > 1;
+            rankMap.set(String(item.id), {
+                rank: r,
+                label: `${tied ? 'T-' : ''}${ordinalSuffix(r)}`
+            });
+            const pct = n > 1 ? Math.round(((n - r) / (n - 1)) * 100) : 50;
+            pctMap.set(String(item.id), pct);
+        });
+        return { rankMap, pctMap };
+    }
+
+    function drawTopRoundedBar(ctx, x, y, w, h, r) {
+        if (h <= 0.5 || w <= 0.5) return;
+        const rad = Math.min(r, w / 2, h);
+        ctx.beginPath();
+        ctx.moveTo(x, y + h);
+        ctx.lineTo(x, y + rad);
+        ctx.arcTo(x, y, x + rad, y, rad);
+        ctx.lineTo(x + w - rad, y);
+        ctx.arcTo(x + w, y, x + w, y + rad, rad);
+        ctx.lineTo(x + w, y + h);
+        ctx.closePath();
+    }
+
+    function drawRightRoundedBar(ctx, x, y, w, h, r) {
+        if (h <= 0.5 || w <= 0.5) return;
+        const rad = Math.min(r, w, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.arcTo(x + w, y, x + w, y + rad, rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.arcTo(x + w, y + h, x + w - rad, y + h, rad);
+        ctx.lineTo(x, y + h);
+        ctx.closePath();
+    }
+
+    function drawStudioHeaderAndFooter(ctx, width, height, cardX, cardY, cardW, cardH, contentLeft, contentRight, P, titleText, sub1, sub2) {
+        ctx.fillStyle = P.outerBg;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.save();
+        ctx.shadowColor = P.cardShadow;
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 2;
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 8);
+        ctx.fillStyle = P.cardBg;
+        ctx.fill();
+        ctx.restore();
+
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 8);
+        ctx.strokeStyle = P.cardBorder;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.save();
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 8);
+        if (typeof ctx.clip === 'function') ctx.clip();
+
+        // Top Brand Accent Rule
+        ctx.fillStyle = P.accentPrimary;
+        ctx.fillRect(cardX, cardY, cardW * 0.72, 5);
+        ctx.fillStyle = P.accentSecondary;
+        ctx.fillRect(cardX + cardW * 0.72, cardY, cardW * 0.28, 5);
+
+        // Top-right crisp brand badge (like Screenshot 1 & 2)
+        const logoSize = 36;
+        const brandBlockRight = contentRight;
+        const logoX = brandBlockRight - 140;
+        const logoY = cardY + 20;
+        if (tfBrandLogoImg && tfBrandLogoImg.complete && tfBrandLogoImg.naturalWidth > 0) {
+            ctx.drawImage(tfBrandLogoImg, logoX, logoY, logoSize, logoSize);
+        } else {
+            drawBrandLogoVector(ctx, logoX, logoY, logoSize);
+        }
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = P.inkStrong;
+        ctx.font = '700 11.5px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.fillText('THOMS', logoX + 42, logoY + 15);
+        ctx.fillStyle = P.accentPrimary;
+        ctx.fillText('FOOLERY', logoX + 42, logoY + 29);
+
+        // Editorial Headline & Subtitle (auto-fit font size to guarantee clearance from top-right brand mark)
+        ctx.fillStyle = P.inkStrong;
+        const maxTitleW = Math.max(300, logoX - contentLeft - 18);
+        let titlePx = 25;
+        ctx.font = `700 ${titlePx}px "Newsreader", Georgia, serif`;
+        while (titlePx > 17 && ctx.measureText(titleText).width > maxTitleW) {
+            titlePx -= 1;
+            ctx.font = `700 ${titlePx}px "Newsreader", Georgia, serif`;
+        }
+        ctx.fillText(titleText, contentLeft, cardY + 42);
+
+        ctx.fillStyle = P.inkMuted;
+        ctx.font = '500 13px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(sub1, contentLeft, cardY + 67);
+        if (sub2) {
+            ctx.fillStyle = P.inkDim;
+            ctx.font = '400 12px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            ctx.fillText(sub2, contentLeft, cardY + 86);
+        }
+
+        // Single-bar footer colophon
+        const footerH = 42;
+        const footerTopY = cardY + cardH - footerH;
+        const footerMidY = footerTopY + footerH / 2 + 0.5;
+        ctx.fillStyle = P.footerBg;
+        ctx.fillRect(cardX, footerTopY, cardW, footerH);
+        ctx.strokeStyle = P.cardBorder;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(cardX, footerTopY);
+        ctx.lineTo(cardX + cardW, footerTopY);
+        ctx.stroke();
+
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = P.inkStrong;
+        ctx.font = '600 13px "Newsreader", Georgia, serif';
+        const brandTitle = 'Thoms Foolery';
+        ctx.fillText(brandTitle, contentLeft, footerMidY);
+        const bw = ctx.measureText(brandTitle).width;
+        ctx.fillStyle = P.accentMuted;
+        ctx.font = '500 12px "Newsreader", Georgia, serif';
+        ctx.fillText('·', contentLeft + bw + 7, footerMidY);
+        ctx.fillStyle = P.inkMuted;
+        ctx.font = 'italic 400 12px "Newsreader", Georgia, serif';
+        ctx.fillText('Everything is Connected.', contentLeft + bw + 17, footerMidY);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = P.accentPrimary;
+        ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
+        ctx.fillText('thomsfoolery.com/nfl', contentRight, footerMidY);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+    }
+
+    function generateStudioGroupedCanvas(P) {
+        const teamId = studioGroupTeam ? studioGroupTeam.value : String(allTeamsData[0].id);
+        const compareMode = studioGroupCompare ? studioGroupCompare.value : 'recent_shift';
+        const team2Id = studioGroupTeam2 ? studioGroupTeam2.value : String((allTeamsData[1] || allTeamsData[0]).id);
+        const pack = studioGroupPack ? studioGroupPack.value : 'rates';
+
+        const focusTeam = allTeamsData.find(t => String(t.id) === String(teamId)) || allTeamsData[0];
+        const compTeam = allTeamsData.find(t => String(t.id) === String(team2Id)) || allTeamsData[1] || allTeamsData[0];
+
+        const seasonEntries = allTeamsData.map(t => ({ id: t.id, team: t, ...aggregateGamesSlice(t.rawGames || []) }));
+        const recentEntries = allTeamsData.map(t => ({ id: t.id, team: t, ...aggregateGamesSlice((t.rawGames || []).slice(-4)) }));
+
+        const focusSeason = seasonEntries.find(e => String(e.id) === String(focusTeam.id)) || seasonEntries[0];
+        const focusRecent = recentEntries.find(e => String(e.id) === String(focusTeam.id)) || recentEntries[0];
+        const compSeason = seasonEntries.find(e => String(e.id) === String(compTeam.id)) || seasonEntries[0];
+        const focusHome = aggregateGamesSlice((focusTeam.rawGames || []).filter(g => g.homeAway === 'home'));
+        const focusAway = aggregateGamesSlice((focusTeam.rawGames || []).filter(g => g.homeAway === 'away'));
+
+        const leagueAvg = {};
+        ['winPct', 'pythPct', 'ppg', 'papg', 'totalYdsPG', 'passYdsPG', 'rushYdsPG', 'ydsAgPG', 'netYdsPG', 'ypp', 'thirdPct', 'fourthPct', 'rzPct', 'toDiff'].forEach(k => {
+            const sum = seasonEntries.reduce((s, e) => s + (Number(e[k]) || 0), 0);
+            leagueAvg[k] = seasonEntries.length > 0 ? sum / seasonEntries.length : 0;
+        });
+
+        const shortName = (team) => {
+            const parts = String(team.name || '').trim().split(/\s+/);
+            return parts[parts.length - 1] || team.abbr || team.name;
+        };
+
+        const focusColor = P.isDark ? liftColorForDarkSurface(focusTeam.color || P.accentPrimary) : (focusTeam.color || P.accentPrimary);
+        const compColor = compareMode === 'vs_team'
+            ? (P.isDark ? liftColorForDarkSurface(compTeam.color || P.accentSecondary) : (compTeam.color || P.accentSecondary))
+            : P.neutralBar;
+
+        let legendA = 'Full Season';
+        let legendB = 'Last 4 Games';
+        let headline = '';
+        let sub1 = '';
+        let sub2 = 'NFL ranks compare all 32 clubs · 1st = best';
+
+        const maxWk = (latestPowerRankingsRender && latestPowerRankingsRender.maxAvailableWeek) || focusSeason.gp || 1;
+        if (compareMode === 'recent_shift') {
+            legendA = `Full Season (${focusSeason.recordStr})`;
+            legendB = `Last 4 Games (${focusRecent.recordStr})`;
+            headline = `How the ${shortName(focusTeam)}’ profile has shifted`;
+            sub1 = `${focusTeam.name} full season (Weeks 1–${maxWk}) vs. most recent 4 games`;
+        } else if (compareMode === 'vs_league') {
+            legendA = 'NFL League Average';
+            legendB = `${focusTeam.name} (${focusSeason.recordStr})`;
+            headline = `${focusTeam.name} vs. the NFL average`;
+            sub1 = `Season-to-date profile across all ${focusSeason.gp} completed games`;
+        } else if (compareMode === 'home_away') {
+            legendA = `Road Games (${focusAway.recordStr})`;
+            legendB = `Home Games (${focusHome.recordStr})`;
+            headline = `${focusTeam.name}: Road vs. Home splits`;
+            sub1 = `Comparing performance away (${focusAway.gp}G) vs. at home (${focusHome.gp}G)`;
+            sub2 = 'Labels show exact split values and home-field difference';
+        } else {
+            legendA = `${compTeam.name} (${compSeason.recordStr})`;
+            legendB = `${focusTeam.name} (${focusSeason.recordStr})`;
+            headline = `${shortName(focusTeam)} vs. ${shortName(compTeam)} — Season Profile`;
+            sub1 = `Side-by-side statistical comparison through Week ${maxWk}`;
+        }
+
+        const metricsDef = pack === 'rates'
+            ? [
+                { key: 'thirdPct', label: '3rd Down', lowerIsBetter: false, unit: '%', fmt: v => `${v.toFixed(1)}%` },
+                { key: 'rzPct', label: 'Red Zone TD', lowerIsBetter: false, unit: '%', fmt: v => `${v.toFixed(1)}%` },
+                { key: 'fourthPct', label: '4th Down', lowerIsBetter: false, unit: '%', fmt: v => `${v.toFixed(1)}%` },
+                { key: 'winPct', label: 'Win Rate', lowerIsBetter: false, unit: '%', fmt: v => `${v.toFixed(1)}%` },
+                { key: 'pythPct', label: 'Pyth Win %', lowerIsBetter: false, unit: '%', fmt: v => `${v.toFixed(1)}%` }
+            ]
+            : (pack === 'yardage'
+                ? [
+                    { key: 'totalYdsPG', label: 'Total Off', lowerIsBetter: false, unit: 'yds', fmt: v => `${v.toFixed(0)}` },
+                    { key: 'passYdsPG', label: 'Passing Off', lowerIsBetter: false, unit: 'yds', fmt: v => `${v.toFixed(0)}` },
+                    { key: 'rushYdsPG', label: 'Rushing Off', lowerIsBetter: false, unit: 'yds', fmt: v => `${v.toFixed(0)}` },
+                    { key: 'ydsAgPG', label: 'Yds Allowed', lowerIsBetter: true, unit: 'yds', fmt: v => `${v.toFixed(0)}` }
+                ]
+                : [
+                    { key: 'ppg', label: 'Scoring Off', lowerIsBetter: false, unit: 'pct', fmt: v => `${v.toFixed(1)} pts` },
+                    { key: 'papg', label: 'Scoring Def', lowerIsBetter: true, unit: 'pct', fmt: v => `${v.toFixed(1)} pa` },
+                    { key: 'ypp', label: 'Yards / Play', lowerIsBetter: false, unit: 'pct', fmt: v => `${v.toFixed(2)}` },
+                    { key: 'netYdsPG', label: 'Net Yds/G', lowerIsBetter: false, unit: 'pct', fmt: v => `${v >= 0 ? '+' : ''}${v.toFixed(0)}` },
+                    { key: 'toDiff', label: 'Turnover Diff', lowerIsBetter: false, unit: 'pct', fmt: v => `${v >= 0 ? '+' : ''}${Math.round(v)}` }
+                ]);
+
+        const bars = metricsDef.map(m => {
+            const seasonRankInfo = computeRankLookup(seasonEntries, m.key, m.lowerIsBetter);
+            const recentRankInfo = computeRankLookup(recentEntries, m.key, m.lowerIsBetter);
+
+            let rawA = 0, rawB = 0, plotA = 0, plotB = 0;
+            let subLine1 = '', subLine2 = '';
+
+            if (compareMode === 'recent_shift') {
+                rawA = Number(focusSeason[m.key]) || 0;
+                rawB = Number(focusRecent[m.key]) || 0;
+                plotA = m.unit === 'pct' ? (seasonRankInfo.pctMap.get(String(focusTeam.id)) || 50) : rawA;
+                plotB = m.unit === 'pct' ? (recentRankInfo.pctMap.get(String(focusTeam.id)) || 50) : rawB;
+                const rA = seasonRankInfo.rankMap.get(String(focusTeam.id));
+                const rB = recentRankInfo.rankMap.get(String(focusTeam.id));
+                subLine1 = `NFL rank: ${rA ? rA.label : '—'},`;
+                subLine2 = `now ${rB ? rB.label : '—'}`;
+            } else if (compareMode === 'vs_league') {
+                rawA = Number(leagueAvg[m.key]) || 0;
+                rawB = Number(focusSeason[m.key]) || 0;
+                plotA = m.unit === 'pct' ? 50 : rawA;
+                plotB = m.unit === 'pct' ? (seasonRankInfo.pctMap.get(String(focusTeam.id)) || 50) : rawB;
+                const rB = seasonRankInfo.rankMap.get(String(focusTeam.id));
+                subLine1 = `NFL rank: ${rB ? rB.label : '—'}`;
+                subLine2 = `of 32 teams`;
+            } else if (compareMode === 'home_away') {
+                rawA = Number(focusAway[m.key]) || 0;
+                rawB = Number(focusHome[m.key]) || 0;
+                if (m.unit === 'pct') {
+                    const maxAbs = Math.max(1, ...seasonEntries.map(e => Math.abs(Number(e[m.key]) || 0)));
+                    const norm = (val) => {
+                        const lo = Math.min(...seasonEntries.map(e => Number(e[m.key]) || 0));
+                        const hi = Math.max(...seasonEntries.map(e => Number(e[m.key]) || 0));
+                        if (Math.abs(hi - lo) < 1e-6) return 50;
+                        const p = ((val - lo) / (hi - lo)) * 100;
+                        return Math.max(4, Math.min(100, m.lowerIsBetter ? 100 - p : p));
+                    };
+                    plotA = norm(rawA);
+                    plotB = norm(rawB);
+                    void maxAbs;
+                } else {
+                    plotA = rawA;
+                    plotB = rawB;
+                }
+                const diff = rawB - rawA;
+                const sign = diff >= 0 ? '+' : '';
+                subLine1 = `Home split:`;
+                subLine2 = `${sign}${m.unit === '%' ? diff.toFixed(1) + '%' : (m.key === 'ypp' ? diff.toFixed(2) : diff.toFixed(1))}`;
+            } else {
+                rawA = Number(compSeason[m.key]) || 0;
+                rawB = Number(focusSeason[m.key]) || 0;
+                plotA = m.unit === 'pct' ? (seasonRankInfo.pctMap.get(String(compTeam.id)) || 50) : rawA;
+                plotB = m.unit === 'pct' ? (seasonRankInfo.pctMap.get(String(focusTeam.id)) || 50) : rawB;
+                const rA = seasonRankInfo.rankMap.get(String(compTeam.id));
+                const rB = seasonRankInfo.rankMap.get(String(focusTeam.id));
+                subLine1 = `${compTeam.abbr}: ${rA ? rA.label : '—'}`;
+                subLine2 = `${focusTeam.abbr}: ${rB ? rB.label : '—'}`;
+            }
+
+            return {
+                label: m.label,
+                valLabelA: m.fmt(rawA),
+                valLabelB: m.fmt(rawB),
+                plotA: Math.max(0, plotA),
+                plotB: Math.max(0, plotB),
+                subLine1,
+                subLine2
+            };
+        });
+
+        const dpr = 2;
+        const width = 940;
+        const height = 600;
+        const outerPad = 16;
+        const cardX = outerPad, cardY = outerPad;
+        const cardW = width - outerPad * 2, cardH = height - outerPad * 2;
+        const contentLeft = cardX + 30;
+        const contentRight = cardX + cardW - 30;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        const ctx = canvas.getContext('2d');
+        if (typeof ctx.scale === 'function') ctx.scale(dpr, dpr);
+
+        drawStudioHeaderAndFooter(ctx, width, height, cardX, cardY, cardW, cardH, contentLeft, contentRight, P, headline, sub1, sub2);
+
+        // Inline Legend Row (matching Screenshot 1)
+        const legendY = cardY + 114;
+        drawRoundedRect(ctx, contentLeft, legendY - 10, 14, 14, 3);
+        ctx.fillStyle = compColor;
+        ctx.fill();
+        ctx.fillStyle = P.inkMain;
+        ctx.font = '600 12.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(legendA, contentLeft + 21, legendY + 1);
+        const legAW = ctx.measureText(legendA).width;
+
+        const legBX = contentLeft + 21 + legAW + 28;
+        drawRoundedRect(ctx, legBX, legendY - 10, 14, 14, 3);
+        ctx.fillStyle = focusColor;
+        ctx.fill();
+        ctx.fillStyle = P.inkStrong;
+        ctx.fillText(legendB, legBX + 21, legendY + 1);
+
+        // Plot Area
+        const plotLeft = contentLeft + 52;
+        const plotRight = contentRight - 10;
+        const plotTop = cardY + 150;
+        const plotBottom = cardY + cardH - 118;
+        const plotW = plotRight - plotLeft;
+        const plotH = plotBottom - plotTop;
+
+        const maxData = Math.max(10, ...bars.flatMap(b => [b.plotA, b.plotB]));
+        const yMax = pack === 'percentiles'
+            ? 100
+            : (pack === 'rates'
+                ? Math.min(100, Math.max(50, Math.ceil((maxData + 8) / 10) * 10))
+                : Math.ceil((maxData + 35) / 50) * 50);
+        const tickCount = pack === 'percentiles' ? 5 : (pack === 'rates' ? Math.round(yMax / 10) : 5);
+        const step = yMax / tickCount;
+
+        // Horizontal gridlines & Y-axis labels
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.font = '500 11px "IBM Plex Mono", ui-monospace, monospace';
+        for (let i = 0; i <= tickCount; i++) {
+            const val = i * step;
+            const y = plotBottom - (val / yMax) * plotH;
+            ctx.strokeStyle = i === 0 ? P.axisLine : P.gridLine;
+            ctx.lineWidth = i === 0 ? 1.5 : 1;
+            ctx.beginPath();
+            ctx.moveTo(plotLeft, y);
+            ctx.lineTo(plotRight, y);
+            ctx.stroke();
+
+            ctx.fillStyle = P.inkDim;
+            const tickStr = pack === 'rates' ? `${Math.round(val)}%` : (pack === 'percentiles' ? `${Math.round(val)}th` : `${Math.round(val)}`);
+            ctx.fillText(tickStr, plotLeft - 10, y);
+        }
+
+        // Rotated Y-axis label
+        ctx.save();
+        ctx.translate(contentLeft + 8, plotTop + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = P.inkMuted;
+        ctx.font = '600 11.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const yAxisTitle = pack === 'rates' ? 'Rate / Percentage' : (pack === 'percentiles' ? 'NFL Percentile (100 = 1st)' : 'Yards Per Game');
+        ctx.fillText(yAxisTitle, 0, 0);
+        ctx.restore();
+
+        // Grouped Vertical Bars
+        const groupW = plotW / bars.length;
+        const barW = Math.min(52, Math.max(30, Math.floor(groupW * 0.31)));
+        const barGap = 4;
+
+        bars.forEach((b, idx) => {
+            const centerX = plotLeft + groupW * (idx + 0.5);
+            const xA = centerX - barW - barGap / 2;
+            const xB = centerX + barGap / 2;
+
+            const hA = Math.max(2, (Math.min(yMax, b.plotA) / yMax) * plotH);
+            const hB = Math.max(2, (Math.min(yMax, b.plotB) / yMax) * plotH);
+            const yA = plotBottom - hA;
+            const yB = plotBottom - hB;
+
+            // Bar A (Baseline)
+            drawTopRoundedBar(ctx, xA, yA, barW, hA, 5);
+            ctx.fillStyle = compColor;
+            ctx.fill();
+
+            // Bar B (Focus)
+            drawTopRoundedBar(ctx, xB, yB, barW, hB, 5);
+            ctx.fillStyle = focusColor;
+            ctx.fill();
+
+            // Value Labels above bars
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.font = '700 12px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            ctx.fillStyle = P.inkMuted;
+            ctx.fillText(b.valLabelA, xA + barW / 2, yA - 6);
+            ctx.fillStyle = P.inkStrong;
+            ctx.fillText(b.valLabelB, xB + barW / 2, yB - 6);
+
+            // Category Title + NFL Rank sub-labels beneath axis
+            ctx.textBaseline = 'top';
+            ctx.fillStyle = P.inkStrong;
+            ctx.font = '700 13.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            ctx.fillText(b.label, centerX, plotBottom + 12);
+
+            ctx.fillStyle = P.inkDim;
+            ctx.font = '500 11px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            ctx.fillText(b.subLine1, centerX, plotBottom + 32);
+            ctx.fillText(b.subLine2, centerX, plotBottom + 47);
+        });
+
+        ctx.restore();
+        const themeSuffix = P.isDark ? 'dark' : 'light';
+        return {
+            canvas,
+            filename: `nfl-${String(focusTeam.abbr || 'team').toLowerCase()}-${compareMode}-${pack}-${themeSuffix}.jpg`
+        };
+    }
+
+    function generateStudioSpotlightCanvas(P) {
+        const metric = studioSpotMetric ? studioSpotMetric.value : 'blowouts';
+        const spotTeamId = studioSpotTeam ? studioSpotTeam.value : 'auto';
+        const scope = studioSpotScope ? studioSpotScope.value : 'top12';
+
+        const maxWk = (latestPowerRankingsRender && latestPowerRankingsRender.maxAvailableWeek) || 1;
+        const prRanks = computePowerRankingsForWeek(allTeamsData, maxWk);
+        const prMap = new Map(prRanks.map(r => [String(r.id), r]));
+        const teamById = new Map(allTeamsData.map(t => [String(t.id), t]));
+        const spotTeamObj = spotTeamId !== 'auto' ? teamById.get(String(spotTeamId)) : null;
+
+        let headline = '';
+        let sub1 = '';
+        let sub2 = '';
+        let rows = [];
+        let xAxisFormatter = (v) => v.toFixed(1);
+        let maxVal = 10;
+
+        if (metric === 'blowouts') {
+            // Deduplicate completed games and rank largest single-game winning margins
+            const seenGames = new Set();
+            const margins = [];
+            allTeamsData.forEach(t => {
+                (t.rawGames || []).forEach(g => {
+                    const diff = (g.pf || 0) - (g.pa || 0);
+                    if (diff <= 0) return;
+                    const gKey = g.gameId ? String(g.gameId) : `${g.week}-${Math.min(Number(t.id), Number(g.oppId))}-${Math.max(Number(t.id), Number(g.oppId))}`;
+                    if (seenGames.has(gKey)) return;
+                    seenGames.add(gKey);
+                    const opp = teamById.get(String(g.oppId));
+                    const shortW = String(t.name || '').split(/\s+/).pop();
+                    const shortL = opp ? String(opp.name || '').split(/\s+/).pop() : 'Opp';
+                    const loc = g.homeAway === 'away' ? `${shortW} at ${shortL}` : `${shortW} vs. ${shortL}`;
+                    margins.push({
+                        teamId: String(t.id),
+                        oppId: String(g.oppId || ''),
+                        teamColor: t.color,
+                        label: `${loc}, Wk ${g.week}`,
+                        value: diff,
+                        note: `${diff} · W ${g.pf}–${g.pa}`,
+                        isHighlight: spotTeamObj
+                            ? (String(t.id) === String(spotTeamObj.id) || String(g.oppId) === String(spotTeamObj.id))
+                            : false
+                    });
+                });
+            });
+            margins.sort((a, b) => b.value - a.value);
+            if (margins.length > 0 && !spotTeamObj) margins[0].isHighlight = true;
+
+            const ranked = margins.map((m, idx) => {
+                let rank = idx + 1;
+                if (idx > 0 && margins[idx - 1].value === m.value) {
+                    rank = margins.findIndex(x => x.value === m.value) + 1;
+                }
+                const tied = margins.filter(x => x.value === m.value).length > 1;
+                return { ...m, rankLabel: `${tied ? 'T-' : ''}${ordinalSuffix(rank)}` };
+            });
+
+            const count = scope === 'AFC' || scope === 'NFC' ? 14 : 12;
+            rows = scope === 'bottom12' ? ranked.slice(-12) : ranked.slice(0, count);
+            if (spotTeamObj && !rows.some(r => r.isHighlight)) {
+                const match = ranked.find(r => r.isHighlight);
+                if (match) rows.push({ separator: true }, match);
+            }
+
+            const top = rows[0];
+            headline = spotTeamObj
+                ? `${spotTeamObj.name} among the season’s biggest blowouts`
+                : `Biggest single-game margins of the NFL season`;
+            sub1 = `Top winning point margins through Week ${maxWk} · ranked by final score differential`;
+            sub2 = top ? `Season high: ${top.label} (+${top.value} pts)` : '';
+            maxVal = Math.max(10, ...rows.filter(r => !r.separator).map(r => r.value));
+            xAxisFormatter = (v) => `${Math.round(v)}`;
+        } else {
+            const cfgMap = {
+                powerRating: { title: 'Weekly Power Rating', lower: false, getVal: (s, pr) => pr ? pr.powerIndex : 5.0, fmt: v => v.toFixed(1), xFmt: v => v.toFixed(1) },
+                pointDiff: { title: 'Season Point Differential', lower: false, getVal: (s) => s.ptDiff, fmt: v => `${v >= 0 ? '+' : ''}${Math.round(v)}`, xFmt: v => `${Math.round(v)}` },
+                pointsScored: { title: 'Points Scored Per Game', lower: false, getVal: (s) => s.ppg, fmt: v => v.toFixed(1), xFmt: v => v.toFixed(0) },
+                pointsAllowed: { title: 'Points Allowed Per Game (Fewest)', lower: true, getVal: (s) => s.papg, fmt: v => v.toFixed(1), xFmt: v => v.toFixed(0) },
+                yardsPerPlay: { title: 'Yards Per Play', lower: false, getVal: (s) => s.ypp, fmt: v => v.toFixed(2), xFmt: v => v.toFixed(1) },
+                netYardsPG: { title: 'Net Yards Per Game', lower: false, getVal: (s) => s.netYdsPG, fmt: v => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`, xFmt: v => `${Math.round(v)}` },
+                thirdDownPct: { title: '3rd Down Conversion %', lower: false, getVal: (s) => s.thirdPct, fmt: v => `${v.toFixed(1)}%`, xFmt: v => `${Math.round(v)}%` },
+                redZonePct: { title: 'Red Zone TD %', lower: false, getVal: (s) => s.rzPct, fmt: v => `${v.toFixed(1)}%`, xFmt: v => `${Math.round(v)}%` },
+                turnoverDiff: { title: 'Turnover Differential', lower: false, getVal: (s) => s.toDiff, fmt: v => `${v >= 0 ? '+' : ''}${Math.round(v)}`, xFmt: v => `${Math.round(v)}` },
+                sacksMade: { title: 'Sacks Made Per Game', lower: false, getVal: (s) => s.sacksPG, fmt: v => v.toFixed(2), xFmt: v => v.toFixed(1) },
+                pythPct: { title: 'Pythagorean Expected Win %', lower: false, getVal: (s) => s.pythPct, fmt: v => `${v.toFixed(1)}%`, xFmt: v => `${Math.round(v)}%` }
+            };
+            const cfg = cfgMap[metric] || cfgMap.powerRating;
+            const entries = allTeamsData.map(t => {
+                const s = aggregateGamesSlice(t.rawGames || []);
+                const pr = prMap.get(String(t.id));
+                return {
+                    teamId: String(t.id),
+                    leagueId: t.leagueId,
+                    teamColor: t.color,
+                    label: t.name,
+                    recordStr: s.recordStr,
+                    value: Number(cfg.getVal(s, pr)) || 0
+                };
+            });
+
+            entries.sort((a, b) => cfg.lower ? a.value - b.value : b.value - a.value);
+            const ranked = entries.map((e, idx) => {
+                const firstIdx = entries.findIndex(x => Math.abs(x.value - e.value) < 1e-6);
+                const rank = firstIdx + 1;
+                const tied = entries.filter(x => Math.abs(x.value - e.value) < 1e-6).length > 1;
+                return {
+                    ...e,
+                    rank,
+                    rankLabel: `${tied ? 'T-' : ''}${ordinalSuffix(rank)}`,
+                    note: `${cfg.fmt(e.value)} · ${e.recordStr}`,
+                    isHighlight: spotTeamObj ? e.teamId === String(spotTeamObj.id) : idx === 0
+                };
+            });
+
+            if (scope === 'AFC' || scope === 'NFC') {
+                rows = ranked.filter(r => r.leagueId === scope);
+            } else if (scope === 'bottom12') {
+                rows = ranked.slice(-12);
+            } else {
+                rows = ranked.slice(0, 12);
+            }
+
+            if (spotTeamObj && !rows.some(r => r.isHighlight)) {
+                const match = ranked.find(r => r.isHighlight);
+                if (match) rows.push({ separator: true }, match);
+            }
+
+            const targetEntry = spotTeamObj ? ranked.find(r => r.teamId === String(spotTeamObj.id)) : ranked[0];
+            headline = targetEntry
+                ? `${targetEntry.label} rank ${targetEntry.rankLabel} in ${cfg.title}`
+                : `NFL Leaders: ${cfg.title}`;
+            sub1 = `All 32 NFL clubs ranked through Week ${maxWk} · showing ${scope === 'top12' ? 'Top 12' : (scope === 'bottom12' ? 'Bottom 12' : `${scope} Conference`)}`;
+            sub2 = targetEntry ? `Spotlight: ${targetEntry.label} (${targetEntry.note})` : '';
+
+            const vals = rows.filter(r => !r.separator).map(r => r.value);
+            const minV = Math.min(0, ...vals);
+            const maxV = Math.max(0.5, ...vals);
+            maxVal = Math.max(Math.abs(minV), Math.abs(maxV));
+            xAxisFormatter = cfg.xFmt;
+        }
+
+        const rowH = 31;
+        const dpr = 2;
+        const width = 940;
+        const topAreaH = 120;
+        const axisAreaH = 36;
+        const footerH = 42;
+        const outerPad = 16;
+        const bodyH = rows.length * rowH;
+        const cardH = topAreaH + bodyH + axisAreaH + footerH + 14;
+        const height = outerPad * 2 + cardH;
+
+        const cardX = outerPad, cardY = outerPad;
+        const cardW = width - outerPad * 2;
+        const contentLeft = cardX + 30;
+        const contentRight = cardX + cardW - 30;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        const ctx = canvas.getContext('2d');
+        if (typeof ctx.scale === 'function') ctx.scale(dpr, dpr);
+
+        drawStudioHeaderAndFooter(ctx, width, height, cardX, cardY, cardW, cardH, contentLeft, contentRight, P, headline, sub1, sub2);
+
+        // Bar Area Coordinates (matching Screenshot 2)
+        const rankLeft = contentLeft;
+        const labelRight = contentLeft + 245;
+        const barStartX = labelRight + 14;
+        const barAreaW = contentRight - barStartX - 155;
+        const plotTop = cardY + topAreaH;
+        const plotBottom = plotTop + bodyH;
+
+        const rawValues = rows.filter(r => !r.separator).map(r => r.value);
+        const hasNeg = rawValues.some(v => v < 0);
+        const minDomain = hasNeg ? Math.min(...rawValues, 0) : 0;
+        const maxDomain = Math.max(...rawValues, hasNeg ? 0 : 1);
+        const span = Math.max(1e-6, maxDomain - minDomain);
+        const zeroX = barStartX + ((0 - minDomain) / span) * barAreaW;
+
+        // Vertical gridlines & bottom X-axis ticks
+        const tickCount = 4;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.font = '500 11px "IBM Plex Mono", ui-monospace, monospace';
+        for (let i = 0; i <= tickCount; i++) {
+            const val = minDomain + (span * i) / tickCount;
+            const x = barStartX + (barAreaW * i) / tickCount;
+            ctx.strokeStyle = Math.abs(val) < 1e-6 ? P.axisLine : P.gridLine;
+            ctx.lineWidth = Math.abs(val) < 1e-6 ? 1.25 : 1;
+            ctx.beginPath();
+            ctx.moveTo(x, plotTop - 4);
+            ctx.lineTo(x, plotBottom + 4);
+            ctx.stroke();
+
+            ctx.fillStyle = P.inkDim;
+            ctx.fillText(xAxisFormatter(val), x, plotBottom + 10);
+        }
+
+        // Horizontal Ranked Rows
+        ctx.textBaseline = 'middle';
+        rows.forEach((r, idx) => {
+            const topY = plotTop + idx * rowH;
+            const midY = topY + rowH / 2;
+
+            if (r.separator) {
+                ctx.fillStyle = P.inkDim;
+                ctx.textAlign = 'center';
+                ctx.font = '600 12px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.fillText('· · ·', barStartX + barAreaW / 2, midY);
+                return;
+            }
+
+            const hlColor = P.isDark ? liftColorForDarkSurface(r.teamColor || P.accentPrimary) : (r.teamColor || P.accentPrimary);
+
+            // Rank Left (1st, 2nd, T-4th)
+            ctx.textAlign = 'left';
+            ctx.fillStyle = r.isHighlight ? P.inkStrong : P.inkDim;
+            ctx.font = `${r.isHighlight ? '700' : '500'} 12px "IBM Plex Mono", ui-monospace, monospace`;
+            ctx.fillText(r.rankLabel, rankLeft, midY);
+
+            // Label Right-Aligned against Bar Axis
+            ctx.textAlign = 'right';
+            ctx.fillStyle = r.isHighlight ? P.inkStrong : P.inkMain;
+            ctx.font = `${r.isHighlight ? '700' : '500'} 13.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+            ctx.fillText(r.label, labelRight, midY);
+
+            // Horizontal Bar
+            const barH = 17;
+            const barY = midY - barH / 2;
+            const endX = barStartX + ((r.value - minDomain) / span) * barAreaW;
+            const x0 = Math.min(zeroX, endX);
+            const w = Math.max(4, Math.abs(endX - zeroX));
+            drawRightRoundedBar(ctx, x0, barY, w, barH, 4);
+            ctx.fillStyle = r.isHighlight ? hlColor : P.neutralBar;
+            ctx.fill();
+
+            // Value + Context Note right of bar
+            ctx.textAlign = 'left';
+            ctx.fillStyle = r.isHighlight ? P.inkStrong : P.inkMuted;
+            ctx.font = `${r.isHighlight ? '700' : '500'} 12.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+            ctx.fillText(r.note, Math.max(zeroX, endX) + 9, midY);
+        });
+
+        ctx.restore();
+        const themeSuffix = P.isDark ? 'dark' : 'light';
+        return {
+            canvas,
+            filename: `nfl-spotlight-${metric}-${scope}-${themeSuffix}.jpg`
+        };
+    }
+
+    function generateStudioCanvas(themeOverride) {
+        if (!allTeamsData || allTeamsData.length === 0) return null;
+        const isDark = themeOverride === 'dark'
+            ? true
+            : (themeOverride === 'light' ? false : resolveExportIsDark(studioThemeSelect));
+        const P = getEditorialPalette(isDark);
+        return studioActiveMode === 'spotlight'
+            ? generateStudioSpotlightCanvas(P)
+            : generateStudioGroupedCanvas(P);
+    }
+
+    function populateStudioSelectors() {
+        if (studioPopulated || !allTeamsData || allTeamsData.length === 0) return;
+        const sortedTeams = [...allTeamsData].sort((a, b) => a.name.localeCompare(b.name));
+        const maxWk = (latestPowerRankingsRender && latestPowerRankingsRender.maxAvailableWeek) || 1;
+        const prRanks = computePowerRankingsForWeek(allTeamsData, maxWk);
+        const top1Id = prRanks[0] ? String(prRanks[0].id) : String(sortedTeams[0].id);
+        const top2Id = prRanks[1] ? String(prRanks[1].id) : String((sortedTeams[1] || sortedTeams[0]).id);
+
+        if (studioGroupTeam) {
+            studioGroupTeam.innerHTML = '';
+            sortedTeams.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = String(t.id);
+                opt.textContent = t.name;
+                studioGroupTeam.appendChild(opt);
+            });
+            studioGroupTeam.value = top1Id;
+        }
+        if (studioGroupTeam2) {
+            studioGroupTeam2.innerHTML = '';
+            sortedTeams.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = String(t.id);
+                opt.textContent = t.name;
+                studioGroupTeam2.appendChild(opt);
+            });
+            studioGroupTeam2.value = top2Id;
+        }
+        if (studioSpotTeam) {
+            studioSpotTeam.innerHTML = '<option value="auto" selected>Auto (#1 Leader)</option>';
+            sortedTeams.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = String(t.id);
+                opt.textContent = t.name;
+                studioSpotTeam.appendChild(opt);
+            });
+        }
+        studioPopulated = true;
+    }
+
+    function renderChartStudio() {
+        if (!studioCanvasEl || !allTeamsData || allTeamsData.length === 0) return;
+        populateStudioSelectors();
+
+        if (studioGroupTeam2Wrap && studioGroupCompare) {
+            studioGroupTeam2Wrap.style.display = studioGroupCompare.value === 'vs_team' ? 'block' : 'none';
+        }
+        const result = generateStudioCanvas();
+        if (!result || !result.canvas) return;
+        const src = result.canvas;
+        studioCanvasEl.width = src.width;
+        studioCanvasEl.height = src.height;
+        const pCtx = studioCanvasEl.getContext('2d');
+        if (pCtx && typeof pCtx.drawImage === 'function') {
+            pCtx.clearRect(0, 0, src.width, src.height);
+            pCtx.drawImage(src, 0, 0);
+        }
+    }
+
+    function setStudioMode(mode) {
+        studioActiveMode = mode === 'spotlight' ? 'spotlight' : 'grouped';
+        if (studioTabGrouped) {
+            studioTabGrouped.classList.toggle('active', studioActiveMode === 'grouped');
+            studioTabGrouped.setAttribute('aria-selected', String(studioActiveMode === 'grouped'));
+        }
+        if (studioTabSpotlight) {
+            studioTabSpotlight.classList.toggle('active', studioActiveMode === 'spotlight');
+            studioTabSpotlight.setAttribute('aria-selected', String(studioActiveMode === 'spotlight'));
+        }
+        if (studioControlsGrouped) studioControlsGrouped.style.display = studioActiveMode === 'grouped' ? 'grid' : 'none';
+        if (studioControlsSpotlight) studioControlsSpotlight.style.display = studioActiveMode === 'spotlight' ? 'grid' : 'none';
+        renderChartStudio();
+    }
+
+    if (studioTabGrouped) studioTabGrouped.addEventListener('click', () => setStudioMode('grouped'));
+    if (studioTabSpotlight) studioTabSpotlight.addEventListener('click', () => setStudioMode('spotlight'));
+    [studioGroupTeam, studioGroupCompare, studioGroupTeam2, studioGroupPack, studioSpotMetric, studioSpotTeam, studioSpotScope, studioThemeSelect].forEach(el => {
+        if (el) el.addEventListener('change', () => renderChartStudio());
+    });
+    if (studioCopyJpgBtn) {
+        studioCopyJpgBtn.addEventListener('click', async () => {
+            await ensureExportAssetsReady();
+            const res = generateStudioCanvas();
+            if (res) await exportCanvasAsJpg(res.canvas, res.filename, true, studioCopyJpgBtn);
+        });
+    }
+    if (studioDownloadJpgBtn) {
+        studioDownloadJpgBtn.addEventListener('click', async () => {
+            await ensureExportAssetsReady();
+            const res = generateStudioCanvas();
+            if (res) await exportCanvasAsJpg(res.canvas, res.filename, false, studioDownloadJpgBtn);
+        });
+    }
+
+    // Re-render Chart Studio preview automatically when user toggles site Dark/Light theme
+    if (typeof MutationObserver === 'function' && document.documentElement) {
+        const themeObserver = new MutationObserver(() => {
+            if (!studioThemeSelect || studioThemeSelect.value === 'auto') {
+                renderChartStudio();
+            }
+        });
+        themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
 
     const copyChartBtn = document.getElementById('copy-chart-btn');

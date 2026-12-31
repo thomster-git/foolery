@@ -97,6 +97,7 @@
                 <a href="#playoff-picture-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: rgba(6, 182, 212, 0.12); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); border-radius: 4px; text-decoration: none; font-weight: 600;">🏆 Playoff Picture (AFC &amp; NFC)</a>
                 <a href="#matchup-predictor-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid #10b981; border-radius: 4px; text-decoration: none; font-weight: 600;">🏈 Matchup Predictor</a>
                 <a href="#power-rankings-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: rgba(245, 158, 11, 0.12); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 4px; text-decoration: none; font-weight: 600;">📊 Weekly Power Rankings (W1–W18)</a>
+                <a href="#graphic-studio-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: rgba(168, 85, 247, 0.12); color: var(--accent-purple); border: 1px solid var(--accent-purple); border-radius: 4px; text-decoration: none; font-weight: 600;">🎨 Editorial Chart Studio</a>
                 <a href="#methodology-section" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-family: var(--font-mono); background: var(--bg-main); color: var(--text-muted); border: 1px solid var(--border-color); border-radius: 4px; text-decoration: none; font-weight: 500;">📐 Methodology &amp; FAQ</a>
             </div>
         </nav>
@@ -354,6 +355,12 @@
                         <option value="1">Week 1</option>
                     </select>
                     <button id="pr-next-week-btn" type="button" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.45rem 0.75rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer;" title="Next Week">Next &rarr;</button>
+                    <button id="pr-play-btn" type="button" style="background: rgba(245, 158, 11, 0.14); color: var(--accent-amber); border: 1px solid var(--accent-amber); padding: 0.45rem 0.75rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap;" title="Animate teams traveling week-by-week through the season">&#9654; Play</button>
+                    <select id="pr-export-theme" aria-label="Power Rankings Export Theme" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.45rem 0.65rem; border-radius: var(--radius-md); font-weight: 600; font-size: 0.8rem;" title="Choose theme for copied/saved JPG (defaults to your current site theme)">
+                        <option value="auto" selected>Theme: Active</option>
+                        <option value="dark">Theme: Dark</option>
+                        <option value="light">Theme: Light</option>
+                    </select>
                     <button id="pr-copy-jpg-btn" type="button" style="background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid #10b981; padding: 0.45rem 0.8rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;" title="Copy full Power Rankings image for the selected week to clipboard">
                         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                         <span>Copy JPG</span>
@@ -382,6 +389,40 @@
                 </div>
             </div>
 
+            <style>
+                #power-rankings-table-wrap tbody tr {
+                    position: relative;
+                    will-change: transform;
+                }
+                #power-rankings-table-wrap tbody tr.pr-travel-up {
+                    z-index: 3;
+                    background-color: rgba(16, 185, 129, 0.14);
+                }
+                #power-rankings-table-wrap tbody tr.pr-travel-down {
+                    z-index: 1;
+                    background-color: rgba(239, 68, 68, 0.11);
+                }
+                .studio-tab-btn {
+                    background: var(--bg-main);
+                    color: var(--text-muted);
+                    border: 1px solid var(--border-color);
+                    padding: 0.5rem 0.95rem;
+                    border-radius: var(--radius-md);
+                    font-weight: 700;
+                    font-size: 0.84rem;
+                    cursor: pointer;
+                    transition: all 0.18s ease;
+                }
+                .studio-tab-btn.active {
+                    background: rgba(166, 58, 14, 0.14);
+                    color: var(--accent-cyan);
+                    border-color: var(--accent-cyan);
+                }
+                [data-theme="dark"] .studio-tab-btn.active {
+                    background: rgba(229, 122, 68, 0.18);
+                }
+            </style>
+
             <div id="power-rankings-table-wrap" style="overflow-x: auto;">
                 <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Calculating weighted weekly power rankings...</p>
             </div>
@@ -401,6 +442,111 @@
                     <li><strong>8% Trench &amp; Situational Blend</strong> — net sack differential plus 3rd-down &amp; red-zone execution</li>
                 </ul>
             </details>
+        </section>
+
+        <!-- Editorial Chart Studio (Grouped Team Comparisons & Ranked League Spotlights) -->
+        <section id="graphic-studio-card" aria-labelledby="graphic-studio-heading" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 3rem; text-align: left;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+                <div>
+                    <h2 id="graphic-studio-heading" style="font-size: 1.55rem; margin: 0 0 0.35rem 0; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem;">
+                        <span>🎨 Editorial Chart Studio</span>
+                    </h2>
+                    <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted); max-width: 720px;">
+                        Build publication-ready comparison charts and ranked league spotlights directly from live season data. Switch modes, pick any team or metric, and copy or save straight for X in Dark or Light mode.
+                    </p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                    <select id="studio-export-theme" aria-label="Chart Studio Export Theme" style="background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.45rem 0.65rem; border-radius: var(--radius-md); font-weight: 600; font-size: 0.8rem;" title="Choose theme for preview and JPG export">
+                        <option value="auto" selected>Theme: Active</option>
+                        <option value="dark">Theme: Dark</option>
+                        <option value="light">Theme: Light</option>
+                    </select>
+                    <button id="studio-copy-jpg-btn" type="button" style="background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid #10b981; padding: 0.45rem 0.8rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;" title="Copy Editorial Chart JPG to clipboard">
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Copy JPG</span>
+                    </button>
+                    <button id="studio-download-jpg-btn" type="button" style="background: rgba(6, 182, 212, 0.14); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); padding: 0.45rem 0.8rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;" title="Download Editorial Chart as JPG">
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>Save JPG</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mode Tabs -->
+            <div role="tablist" aria-label="Chart Studio Modes" style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1rem;">
+                <button id="studio-tab-grouped" type="button" role="tab" aria-selected="true" class="studio-tab-btn active">📊 Team Comparison Bars (Before / After &amp; Splits)</button>
+                <button id="studio-tab-spotlight" type="button" role="tab" aria-selected="false" class="studio-tab-btn">🏆 Ranked League Spotlight (Horizontal Bars)</button>
+            </div>
+
+            <!-- Grouped Comparison Controls -->
+            <div id="studio-controls-grouped" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem; padding: 1rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                <div>
+                    <label for="studio-group-team" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Focus Team</label>
+                    <select id="studio-group-team" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;"></select>
+                </div>
+                <div>
+                    <label for="studio-group-compare" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Compare Split</label>
+                    <select id="studio-group-compare" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;">
+                        <option value="recent_shift" selected>Full Season vs. Last 4 Games</option>
+                        <option value="vs_league">NFL Average vs. Team</option>
+                        <option value="home_away">Away vs. Home Split</option>
+                        <option value="vs_team">Head-to-Head vs. Another Team</option>
+                    </select>
+                </div>
+                <div id="studio-group-team2-wrap" style="display: none;">
+                    <label for="studio-group-team2" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Compare Against</label>
+                    <select id="studio-group-team2" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;"></select>
+                </div>
+                <div>
+                    <label for="studio-group-pack" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Stat Profile Pack</label>
+                    <select id="studio-group-pack" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;">
+                        <option value="rates" selected>Conversion &amp; Win Rates (%)</option>
+                        <option value="percentiles">5-Pillar League Percentiles (0–100)</option>
+                        <option value="yardage">Offense vs. Defense Yardage (Yds/G)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Ranked Spotlight Controls -->
+            <div id="studio-controls-spotlight" style="display: none; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem; padding: 1rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                <div>
+                    <label for="studio-spot-metric" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Ranked Metric</label>
+                    <select id="studio-spot-metric" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;">
+                        <option value="blowouts" selected>Biggest Single-Game Margins (Season)</option>
+                        <option value="powerRating">Weekly Power Rating (/10)</option>
+                        <option value="pointDiff">Season Point Differential</option>
+                        <option value="pointsScored">Points Scored / Game</option>
+                        <option value="pointsAllowed">Points Allowed / Game (Lowest Best)</option>
+                        <option value="yardsPerPlay">Yards Per Play</option>
+                        <option value="netYardsPG">Net Yards / Game</option>
+                        <option value="thirdDownPct">3rd Down Conversion %</option>
+                        <option value="redZonePct">Red Zone TD %</option>
+                        <option value="turnoverDiff">Turnover Differential</option>
+                        <option value="sacksMade">Sacks Made / Game</option>
+                        <option value="pythPct">Pythagorean Expected Win %</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="studio-spot-team" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Spotlight Team</label>
+                    <select id="studio-spot-team" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;">
+                        <option value="auto" selected>Auto (#1 Leader)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="studio-spot-scope" style="display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Rows Shown</label>
+                    <select id="studio-spot-scope" style="width: 100%; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;">
+                        <option value="top12" selected>Top 12</option>
+                        <option value="bottom12">Bottom 12</option>
+                        <option value="AFC">AFC (16 Teams)</option>
+                        <option value="NFC">NFC (16 Teams)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Live High-DPI Graphic Preview -->
+            <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem; text-align: center; overflow-x: auto;">
+                <canvas id="studio-preview-canvas" style="max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto;"></canvas>
+            </div>
         </section>
 
         <div id="methodology-section" style="text-align: left; max-width: 800px; margin: 0 auto 4rem auto; line-height: 1.7; color: var(--text-main);">

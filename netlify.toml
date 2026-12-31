@@ -41,6 +41,19 @@
   status = 301
   force = true
 
+# Short vanity link for NFL Trend Analyzer (printed on shareable social graphics)
+[[redirects]]
+  from = "/nfl"
+  to = "/tools/nfl-trend-analyzer/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nfl/*"
+  to = "/tools/nfl-trend-analyzer/"
+  status = 301
+  force = true
+
 # API Routes for Netlify Functions
 [[redirects]]
   from = "/api/submit-inquiry"
