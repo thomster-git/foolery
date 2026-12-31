@@ -4431,19 +4431,19 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
 
             return `
-                <tr data-pr-row-id="${escapeHtmlText(r.id)}" style="border-bottom: 1px solid var(--border-color);">
-                    <td style="padding: 0.55rem 0.6rem; font-family: var(--font-mono); font-weight: 800; color: var(--text-bright); white-space: nowrap;">#${r.rank}</td>
-                    <td style="padding: 0.55rem 0.5rem; text-align: center; white-space: nowrap;">${deltaHtml}</td>
-                    <th scope="row" style="padding: 0.55rem 0.65rem; text-align: left; font-weight: 600;">
+                <tr data-pr-row-id="${escapeHtmlText(r.id)}">
+                    <td style="padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border-color); font-family: var(--font-mono); font-weight: 800; color: var(--text-bright); white-space: nowrap;">#${r.rank}</td>
+                    <td style="padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--border-color); text-align: center; white-space: nowrap;">${deltaHtml}</td>
+                    <th scope="row" style="padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--border-color); text-align: left; font-weight: 600;">
                         <button type="button" class="pr-team-btn" data-pr-team-id="${escapeHtmlText(r.id)}" style="background: none; border: none; padding: 0; color: var(--text-bright); font: inherit; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; text-align: left;" title="Highlight ${escapeHtmlText(r.name)} on the trend chart">
                             <span style="width: 10px; height: 10px; border-radius: 50%; background: ${escapeHtmlText(r.color)}; flex-shrink: 0;"></span>
                             <span>${escapeHtmlText(r.name)}</span>
                         </button>
                     </th>
-                    <td style="padding: 0.55rem 0.6rem; font-family: var(--font-mono); font-size: 0.84rem; color: var(--text-main); white-space: nowrap;">${escapeHtmlText(r.recordStr)}</td>
-                    <td style="padding: 0.55rem 0.6rem; font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: ${ptColor}; white-space: nowrap;">${ptSign}${r.netPtDiff}</td>
-                    <td style="padding: 0.55rem 0.6rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); white-space: nowrap;">${(r.pythPct * 100).toFixed(1)}%</td>
-                    <td style="padding: 0.55rem 0.65rem; min-width: 130px;">
+                    <td style="padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border-color); font-family: var(--font-mono); font-size: 0.84rem; color: var(--text-main); white-space: nowrap;">${escapeHtmlText(r.recordStr)}</td>
+                    <td style="padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border-color); font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: ${ptColor}; white-space: nowrap;">${ptSign}${r.netPtDiff}</td>
+                    <td style="padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border-color); font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); white-space: nowrap;">${(r.pythPct * 100).toFixed(1)}%</td>
+                    <td style="padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--border-color); min-width: 130px;">
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <div style="flex: 1; height: 7px; background: var(--bg-main); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-color);">
                                 <div style="width: ${barWidth}%; height: 100%; background: ${escapeHtmlText(r.color)};"></div>
@@ -4464,16 +4464,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         lastPowerRankRenderMeta = { week: selectedPowerRankWeek, confFilter };
 
         prTableWrap.innerHTML = `
-            <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+            <table style="width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem;">
                 <thead>
-                    <tr style="border-bottom: 2px solid var(--border-color); font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim);">
-                        <th style="padding: 0.55rem 0.6rem; text-align: left;">Rank</th>
-                        <th style="padding: 0.55rem 0.5rem; text-align: center;">vs W${Math.max(1, selectedPowerRankWeek - 1)}</th>
-                        <th style="padding: 0.55rem 0.65rem; text-align: left;">Team</th>
-                        <th style="padding: 0.55rem 0.6rem; text-align: left;">Record</th>
-                        <th style="padding: 0.55rem 0.6rem; text-align: left;">Pt Diff</th>
-                        <th style="padding: 0.55rem 0.6rem; text-align: left;">Pyth %</th>
-                        <th style="padding: 0.55rem 0.65rem; text-align: left;">Rating</th>
+                    <tr style="font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim);">
+                        <th style="padding: 0.55rem 0.6rem; border-bottom: 2px solid var(--border-color); text-align: left;">Rank</th>
+                        <th style="padding: 0.55rem 0.5rem; border-bottom: 2px solid var(--border-color); text-align: center;">vs W${Math.max(1, selectedPowerRankWeek - 1)}</th>
+                        <th style="padding: 0.55rem 0.65rem; border-bottom: 2px solid var(--border-color); text-align: left;">Team</th>
+                        <th style="padding: 0.55rem 0.6rem; border-bottom: 2px solid var(--border-color); text-align: left;">Record</th>
+                        <th style="padding: 0.55rem 0.6rem; border-bottom: 2px solid var(--border-color); text-align: left;">Pt Diff</th>
+                        <th style="padding: 0.55rem 0.6rem; border-bottom: 2px solid var(--border-color); text-align: left;">Pyth %</th>
+                        <th style="padding: 0.55rem 0.65rem; border-bottom: 2px solid var(--border-color); text-align: left;">Rating</th>
                     </tr>
                 </thead>
                 <tbody id="pr-tbody">
@@ -4485,7 +4485,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         // FLIP Steps 2–4 (Last, Invert, Play): Teams travel smoothly up/down to their new rank
         if (shouldAnimateTravel && oldTopByTeam.size > 0) {
             const newRows = prTableWrap.querySelectorAll('tbody tr[data-pr-row-id]');
-            const movedRows = [];
+            const movedItems = [];
             newRows.forEach(tr => {
                 if (typeof tr.getBoundingClientRect !== 'function') return;
                 const tid = tr.getAttribute('data-pr-row-id');
@@ -4494,29 +4494,53 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const newTop = tr.getBoundingClientRect().top;
                 const deltaY = oldTop - newTop;
                 if (Math.abs(deltaY) > 1) {
-                    tr.style.transition = 'none';
-                    tr.style.transform = `translateY(${deltaY}px)`;
-                    tr.classList.add(deltaY > 0 ? 'pr-travel-up' : 'pr-travel-down');
-                    movedRows.push(tr);
+                    movedItems.push({ tr, deltaY, up: deltaY > 0 });
                 }
             });
 
-            if (movedRows.length > 0) {
-                // Force single reflow so inverted positions commit before transition plays
-                void prTableWrap.offsetHeight;
-                requestAnimationFrame(() => {
-                    movedRows.forEach(tr => {
-                        tr.style.transition = 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), background-color 640ms ease';
-                        tr.style.transform = 'translateY(0)';
+            if (movedItems.length > 0) {
+                const useWaapi = typeof movedItems[0].tr.animate === 'function';
+                if (useWaapi) {
+                    movedItems.forEach(({ tr, deltaY, up }) => {
+                        const tint = up ? 'rgba(16, 185, 129, 0.16)' : 'rgba(239, 68, 68, 0.12)';
+                        tr.classList.add(up ? 'pr-travel-up' : 'pr-travel-down');
+                        const anim = tr.animate(
+                            [
+                                { transform: `translateY(${deltaY}px)`, backgroundColor: tint },
+                                { transform: 'translateY(0px)', backgroundColor: tint, offset: 0.72 },
+                                { transform: 'translateY(0px)', backgroundColor: 'transparent' }
+                            ],
+                            { duration: 580, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                        );
+                        if (anim && typeof anim.addEventListener === 'function') {
+                            anim.addEventListener('finish', () => tr.classList.remove('pr-travel-up', 'pr-travel-down'));
+                        } else {
+                            setTimeout(() => tr.classList.remove('pr-travel-up', 'pr-travel-down'), 620);
+                        }
                     });
-                    setTimeout(() => {
-                        movedRows.forEach(tr => {
-                            tr.classList.remove('pr-travel-up', 'pr-travel-down');
-                            tr.style.transition = '';
-                            tr.style.transform = '';
+                } else {
+                    movedItems.forEach(({ tr, deltaY, up }) => {
+                        tr.style.transition = 'none';
+                        tr.style.transform = `translateY(${deltaY}px)`;
+                        tr.classList.add(up ? 'pr-travel-up' : 'pr-travel-down');
+                    });
+                    void prTableWrap.offsetHeight;
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            movedItems.forEach(({ tr }) => {
+                                tr.style.transition = 'transform 540ms cubic-bezier(0.22, 1, 0.36, 1), background-color 640ms ease';
+                                tr.style.transform = 'translateY(0)';
+                            });
+                            setTimeout(() => {
+                                movedItems.forEach(({ tr }) => {
+                                    tr.classList.remove('pr-travel-up', 'pr-travel-down');
+                                    tr.style.transition = '';
+                                    tr.style.transform = '';
+                                });
+                            }, 680);
                         });
-                    }, 680);
-                });
+                    });
+                }
             }
         }
     }
@@ -4675,10 +4699,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     function resolveExportIsDark(selectEl) {
         if (selectEl && selectEl.value === 'dark') return true;
         if (selectEl && selectEl.value === 'light') return false;
-        return typeof document !== 'undefined'
+        const attr = typeof document !== 'undefined'
             && document.documentElement
             && typeof document.documentElement.getAttribute === 'function'
-            && document.documentElement.getAttribute('data-theme') === 'dark';
+            ? document.documentElement.getAttribute('data-theme')
+            : null;
+        if (attr === 'dark') return true;
+        if (attr === 'light') return false;
+        try {
+            const stored = localStorage.getItem('atlas_theme') || localStorage.getItem('atlas-theme');
+            return stored === 'dark';
+        } catch (e) {
+            return false;
+        }
     }
 
     function getEditorialPalette(isDark) {
@@ -6472,6 +6505,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
         themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+    if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+            if (allTeamsData && allTeamsData.length > 0) renderChartStudio();
+        }).catch(() => {});
     }
 
     const copyChartBtn = document.getElementById('copy-chart-btn');
