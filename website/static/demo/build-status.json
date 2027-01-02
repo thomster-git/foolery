@@ -3,6 +3,6 @@
   "ready": true,
   "version": "0.1.0",
   "updated": "Jan 1, 2027",
-  "entry": "/demo/play/index.html",
+  "entry": "/demo/play/",
   "notes": "Development officially kicked off on January 1, 2027 (midnight Central Time). The browser playtest host is live and waiting for the first playable vertical slice of ai-printer-sim. Check back soon or follow along live while the core loop comes together."
 }
