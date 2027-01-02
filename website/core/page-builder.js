@@ -81,6 +81,8 @@ export default class PageBuilder {
         await this.buildOsrsBankSkilling();
         await this.buildGtaVTracker();
         await this.buildSponsorsPage();
+        await this.buildAsmonsAiGameJamPage();
+        await this.buildDemoPage();
         
         await this.buildWishlistPage(content.filter(x => x.metadata.type === "wishlist"));
 
@@ -1056,6 +1058,61 @@ export default class PageBuilder {
             {
                 description: "Turnkey, zero-password custom email & DMARC setup for content creators on Google Workspace, Microsoft 365 (Outlook), Fastmail, or Zoho Mail.",
                 path: "/creator-email/",
+                ogType: "website"
+            }
+        );
+
+        await fs.writeFile(
+            path.join(folder, "index.html"),
+            html
+        );
+    }
+
+    //--------------------------------------------------
+    // Asmongold's AI Game Jam 2027 Devlog & Hub Page
+    //--------------------------------------------------
+
+    async buildAsmonsAiGameJamPage() {
+        const folder = path.join(this.output, "asmonsaigamejam");
+        await fs.mkdir(folder, { recursive: true });
+
+        const template = await this.loadLayout("asmonsaigamejam.html");
+        const newsletter = await this.loadPartial("newsletter.html");
+
+        const title = "Asmongold's AI Game Jam 2027: ai-printer-sim Solo Devlog & Rules";
+        const html = await this.wrapPage(
+            this.renderer.render(template, { newsletter }),
+            title,
+            {
+                description: "Follow Jonathan Thoms' 28-day solo devlog (ai-printer-sim) for Asmongold's $100,000 AI Game Jam (Jan 1 – Feb 1, 2027), plus official rules, jam comparison, and browser playtest.",
+                path: "/asmonsaigamejam/",
+                ogType: "website"
+            }
+        );
+
+        await fs.writeFile(
+            path.join(folder, "index.html"),
+            html
+        );
+    }
+
+    //--------------------------------------------------
+    // ai-printer-sim Browser Playtest Demo Host
+    //--------------------------------------------------
+
+    async buildDemoPage() {
+        const folder = path.join(this.output, "demo");
+        await fs.mkdir(folder, { recursive: true });
+
+        const template = await this.loadLayout("demo.html");
+
+        const title = "ai-printer-sim — Browser Playtest Demo (AI Game Jam 2027)";
+        const html = await this.wrapPage(
+            this.renderer.render(template, {}),
+            title,
+            {
+                description: "Playtest ai-printer-sim free in your browser—Jonathan Thoms' solo game built from scratch for Asmongold's $100,000 AI Game Jam 2027. Zero install, zero login.",
+                path: "/demo/",
                 ogType: "website"
             }
         );

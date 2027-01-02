@@ -107,6 +107,8 @@ export default class SitemapBuilder {
             ["/now/", ["templates/layouts/now.html"]],
             ["/sponsors/", ["templates/layouts/sponsors.html"]],
             ["/live/", ["templates/layouts/live.html"]],
+            ["/asmonsaigamejam/", ["templates/layouts/asmonsaigamejam.html"]],
+            ["/demo/", ["templates/layouts/demo.html"]],
             ["/wishlist/", ["templates/layouts/wishlist.html"], latestWishlistDate],
             ["/tools/", ["templates/layouts/tools.html"]],
             ["/tools/f1-championship-calculator/", ["templates/layouts/f1-championship-calculator.html"]],

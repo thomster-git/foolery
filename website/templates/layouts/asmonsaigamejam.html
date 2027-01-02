@@ -1,0 +1,2123 @@
+<div class="page-container">
+  <div class="content-wrapper jam-page">
+
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb" style="margin-bottom: 1.5rem;">
+      <a href="/">Home</a> &gt;
+      <span>Asmongold's AI Game Jam</span>
+    </nav>
+
+    <!-- Editorial Hero + Live Competition Clock -->
+    <header class="hero jam-hero">
+      <div class="jam-hero-grid">
+        <div class="jam-hero-copy">
+          <div class="jam-kicker">28-Day Solo Devlog · Jan 1 – Feb 1, 2027 · #asmongamejam</div>
+          <h1>Asmongold's AI Game Jam 2027: Solo Devlog &amp; Competition Breakdown</h1>
+          <p class="jam-lead">
+            I'm entering <a href="https://joinaigamejam.com/" target="_blank" rel="noopener noreferrer" class="inline-tool-link">Asmongold's $100,000 AI Game Jam</a> as a solo developer—building a brand-new browser-playable game from scratch under project name <code>ai-printer-sim</code>. This page is the living development log, a plain-English breakdown of the official rules, how this jam differs from a traditional 48-hour jam, and where you can playtest builds as they ship.
+          </p>
+        </div>
+
+        <aside class="jam-clock-card" id="jam-clock-card" aria-live="polite" aria-label="Competition countdown">
+          <div class="jam-clock-head">
+            <span class="jam-clock-dot" id="jam-clock-dot" aria-hidden="true"></span>
+            <span class="jam-clock-phase" id="jam-clock-phase">BUILD WINDOW OPEN</span>
+          </div>
+          <div class="jam-clock-title" id="jam-clock-title">Entry Deadline Countdown</div>
+          <div class="jam-clock-value" id="jam-clock-value">Jan 28, 2027 · 11:59 PM CT</div>
+          <div class="jam-clock-local" id="jam-clock-local">Official clock anchored to Central Time (America/Chicago)</div>
+        </aside>
+      </div>
+
+      <div class="jam-action-bar">
+        <a href="/demo/" class="jam-btn jam-btn--primary">Playtest ai-printer-sim (/demo) &rarr;</a>
+        <a href="#devlog" class="jam-btn jam-btn--secondary">Jump to Devlog &darr;</a>
+        <a href="#rules" class="jam-btn jam-btn--secondary">Official Rules &amp; Prizes</a>
+        <a href="/live/" class="jam-btn jam-btn--secondary">Watch Build Streams (/live)</a>
+        <a href="https://joinaigamejam.com/" target="_blank" rel="noopener noreferrer" class="jam-btn jam-btn--ghost">joinaigamejam.com &#8599;</a>
+        <button
+          type="button"
+          class="share-btn jam-btn jam-btn--ghost"
+          data-title="Asmongold's AI Game Jam 2027 — ai-printer-sim Solo Devlog"
+          data-text="Following Jonathan Thoms' 28-day solo devlog (ai-printer-sim) for Asmongold's $100,000 AI Game Jam, plus a full rules breakdown and browser playtest."
+          data-url="https://thomsfoolery.com/asmonsaigamejam/"
+        >Share Devlog</button>
+      </div>
+    </header>
+
+    <!-- Quick Jump Navigation -->
+    <nav class="jam-toc" aria-label="Page sections">
+      <a href="#project-spotlight">Project: ai-printer-sim</a>
+      <a href="#devlog">Development Log</a>
+      <a href="#solo-dev">Solo Dev Strategy</a>
+      <a href="#vs-regular-jam">AI Jam vs. Regular Jam</a>
+      <a href="#rules">Official Rules &amp; Prizes</a>
+      <a href="#jam-faq">Competition FAQ</a>
+    </nav>
+
+    <!-- Section 1: Project Spotlight — ai-printer-sim -->
+    <section id="project-spotlight" class="jam-section">
+      <div class="jam-section-head">
+        <div class="jam-section-kicker">01 / THE ENTRY</div>
+        <h2>Project Spotlight: <code>ai-printer-sim</code></h2>
+        <p class="jam-section-lead">
+          One solo developer, 28 days, zero carried-over prototypes, and a public browser playtest hosted right here on Thoms Foolery.
+        </p>
+      </div>
+
+      <div class="jam-two-col">
+        <article class="jam-card jam-card--accent">
+          <div class="jam-card-meta">
+            <span class="jam-badge jam-badge--live">Active · Day 1 of 28</span>
+            <span class="jam-badge">Solo Entry</span>
+            <span class="jam-badge">Browser-First</span>
+          </div>
+          <h3>Building <code>ai-printer-sim</code> From a Clean Slate</h3>
+          <p>
+            All game-specific design, code, assets, and iteration for <strong><code>ai-printer-sim</code></strong> start strictly on or after <strong>January 1, 2027 at 12:00 AM Central Time (06:00 UTC)</strong> to stay 100% compliant with the competition's fresh-start rule.
+          </p>
+          <ul class="jam-checklist">
+            <li><strong>Playable Browser Host:</strong> Live builds are deployed to <a href="/demo/" class="inline-tool-link">thomsfoolery.com/demo</a> so readers and stream viewers can playtest immediately with zero downloads, zero installs, and zero logins.</li>
+            <li><strong>15+ Minute Gameplay Target:</strong> Designed around a complete arc with a clear beginning and ending (with replayable runs and procedural/systemic depth that comfortably clears the 15-minute minimum).</li>
+            <li><strong>Dual-Platform Submission Ready:</strong> Architected so the exact same build can ship cleanly as a standalone free <strong>itch.io ZIP</strong> (well below the 512 MiB compressed / 2 GiB unpacked cap) or a hosted <strong>Spawn</strong> browser game.</li>
+            <li><strong>Trailer-Ready Visual Clarity:</strong> Built from Day 1 to read crisply in a 60-second YouTube/Vimeo trailer with at least 30 seconds of unedited gameplay footage.</li>
+          </ul>
+          <div class="jam-card-footer">
+            <a href="/demo/" class="jam-btn jam-btn--primary">Open /demo Playtest Host &rarr;</a>
+          </div>
+        </article>
+
+        <aside class="jam-card">
+          <div class="jam-card-meta">
+            <span class="jam-badge">Transparency Ledger</span>
+            <span class="jam-badge">Updated Continuously</span>
+          </div>
+          <h3>AI &amp; Asset Disclosure Log</h3>
+          <p class="jam-muted">
+            Asmongold's AI Game Jam makes AI optional, but requires full disclosure of every AI tool used—including brainstorming, autocomplete, debugging, code, art, writing, audio, cover art, and trailers. I'm logging mine publicly as I go:
+          </p>
+          <dl class="jam-ledger">
+            <div>
+              <dt>Code &amp; Debugging</dt>
+              <dd>AI-assisted coding &amp; refactoring (logged privately with dated git commits &amp; prompts)</dd>
+            </div>
+            <div>
+              <dt>Design &amp; Writing</dt>
+              <dd>Solo human direction; any AI brainstorming/copy assistance disclosed at submission</dd>
+            </div>
+            <div>
+              <dt>Art, UI &amp; Audio</dt>
+              <dd>Tracked per asset with source &amp; license notes; third-party packs credited explicitly</dd>
+            </div>
+            <div>
+              <dt>Cover &amp; Trailer</dt>
+              <dd>Original gameplay capture (&#8805;30s unedited); any AI editing/thumbnail tools disclosed</dd>
+            </div>
+          </dl>
+
+          <div class="jam-callout">
+            <strong>Fair-Play &amp; Safety Guardrail:</strong> Per <code>joinaigamejam.com</code> community safety rules, <a href="/demo/" class="inline-tool-link">thomsfoolery.com/demo</a> is strictly for website visitors and stream followers. No builds, download links, QR codes, or playtest requests will ever be posted in the official jam Discord or inside the official submission trailer or description.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Development Log -->
+    <section id="devlog" class="jam-section">
+      <div class="jam-section-head">
+        <div class="jam-section-kicker">02 / PROGRESS TRACKER</div>
+        <h2>Development Log &amp; 28-Day Sprint Roadmap</h2>
+        <p class="jam-section-lead">
+          Follow along from Day 1 kickoff through submission lock, trailer voting, and the February 1 live finals. New entries are appended in reverse chronological order as milestones ship.
+        </p>
+      </div>
+
+      <!-- 4-Week Sprint Strip -->
+      <ol class="jam-roadmap" aria-label="28-day development milestones">
+        <li class="jam-roadmap-step jam-roadmap-step--active">
+          <span class="jam-step-tag">Week 1 · Active</span>
+          <h3>Jan 1 – Jan 7</h3>
+          <p>Fresh-start repo, core gameplay loop in <code>ai-printer-sim</code>, first playable browser push to <code>/demo</code>.</p>
+        </li>
+        <li class="jam-roadmap-step">
+          <span class="jam-step-tag">Week 2 · Planned</span>
+          <h3>Jan 8 – Jan 14</h3>
+          <p>Progression arc, clear start-to-finish ending, systemic depth to clear the 15-minute gameplay bar.</p>
+        </li>
+        <li class="jam-roadmap-step">
+          <span class="jam-step-tag">Week 3 · Planned</span>
+          <h3>Jan 15 – Jan 21</h3>
+          <p>Audio/SFX pass, UI readability, balance tuning, replayability hooks, and performance profiling.</p>
+        </li>
+        <li class="jam-roadmap-step">
+          <span class="jam-step-tag">Week 4 · Lock</span>
+          <h3>Jan 22 – Jan 28</h3>
+          <p>Playtest bug squashing, itch.io ZIP / Spawn verification, cover image, AI disclosures, and &#8804;60s trailer.</p>
+        </li>
+      </ol>
+
+      <!-- Devlog Entries (Newest First) -->
+      <!--
+        HOW TO APPEND A NEW DEVLOG ENTRY:
+        Copy an <article class="jam-log-entry"> block below, paste it at the TOP of .jam-log-list,
+        increment the Day / Build Log number, and update the "Last Updated" date in the bottom metadata box.
+      -->
+      <div class="jam-log-list">
+        <article class="jam-log-entry" id="log-day-01">
+          <div class="jam-log-rail">
+            <time datetime="2027-01-01" class="jam-log-date">Jan 1, 2027</time>
+            <span class="jam-log-num">Day 01 · Log #01</span>
+          </div>
+          <div class="jam-log-body">
+            <div class="jam-log-tags">
+              <span class="jam-badge jam-badge--live">Kickoff</span>
+              <span class="jam-badge">Rules Audit</span>
+              <span class="jam-badge">Infrastructure</span>
+            </div>
+            <h3>Competition Kickoff, Official Rules Audit &amp; Staging the <code>/demo</code> Playtest Host</h3>
+            <p>
+              The global build clock officially opened at <strong>January 1, 2027, 12:00 AM Central Time (06:00 UTC / 2:30 AM NST here in Newfoundland)</strong>. Before writing a single line of gameplay code for <code>ai-printer-sim</code>, I spent Day 1 auditing every official requirement on <code>joinaigamejam.com</code> and building the public infrastructure so anyone following along can track progress without friction.
+            </p>
+            <ul>
+              <li><strong>Verified the actual rules (not secondhand summaries):</strong> Confirmed the <strong>15-minute minimum gameplay</strong> bar with a clear start and ending, the strict <strong>60-second maximum trailer</strong> (with &#8805;30 seconds of unedited gameplay), the December 1, 2026 Discord account age cutoff, and the exact itch.io ZIP limits (512 MiB compressed, 2 GiB unpacked, 10,000 entries max, SHA-256 scanned) versus Spawn browser hosting.</li>
+              <li><strong>Stood up this devlog hub at <code>/asmonsaigamejam/</code>:</strong> Built a permanent project headquarters with a Central Time live countdown, transparent AI disclosure ledger, competition comparison table, and devlog timeline.</li>
+              <li><strong>Staged the playtest host at <a href="/demo/" class="inline-tool-link">/demo/</a>:</strong> Wired a zero-install, fullscreen-capable browser viewport backed by a JSON build manifest so dropping in new compiled builds of <code>ai-printer-sim</code> updates the live playtest page immediately.</li>
+              <li><strong>Initialized clean Day 1 tracking:</strong> Set up private dated commit history, design notes, and an itemized AI-tool log so start-date verification and final submission disclosures are airtight.</li>
+            </ul>
+            <div class="jam-log-next">
+              <strong>Up Next (Days 2–4):</strong> Lock the core gameplay loop inside <code>ai-printer-sim</code>, validate input feel and readability at 16:9, and ship the first interactive build to <a href="/demo/" class="inline-tool-link">thomsfoolery.com/demo</a>.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: How I'm Solo Dev'ing an Entry -->
+    <section id="solo-dev" class="jam-section">
+      <div class="jam-section-head">
+        <div class="jam-section-kicker">03 / SOLO ENGINEERING</div>
+        <h2>How I'm Solo Dev'ing a Submission in 28 Days</h2>
+        <p class="jam-section-lead">
+          There is no separate "solo" bracket in Asmongold's AI Game Jam—one-person projects compete directly against studios and teams of any size. Winning attention as a solo dev comes down to ruthless scope control, fast iteration loops, and shipping something unmistakably fun.
+        </p>
+      </div>
+
+      <div class="jam-pillars-grid">
+        <article class="jam-pillar">
+          <div class="jam-pillar-num">01 / CLEAN SLATE</div>
+          <h3>Strict Fresh-Start Discipline</h3>
+          <p>
+            No salvaged side-projects, no December prototypes, and no recycled GDDs. Everything specific to <code>ai-printer-sim</code> begins on or after January 1 CT, with dated private git commits, build snapshots, and notes preserved in case organizers request start-date verification.
+          </p>
+        </article>
+
+        <article class="jam-pillar">
+          <div class="jam-pillar-num">02 / FORCE MULTIPLIER</div>
+          <h3>AI-Assisted Velocity, Human Taste</h3>
+          <p>
+            I'm treating AI as an engineering and iteration multiplier—speeding up boilerplate, state-machine scaffolding, debugging, and tooling—while keeping game feel, pacing, humor, and systems balance firmly human-directed. Every tool used is tracked in the disclosure log.
+          </p>
+        </article>
+
+        <article class="jam-pillar">
+          <div class="jam-pillar-num">03 / ZERO FRICTION</div>
+          <h3>Browser-First Architecture</h3>
+          <p>
+            Targeting the browser solves three problems at once: instant playtesting at <a href="/demo/" class="inline-tool-link">/demo/</a>, zero extra runtime installers or logins for jam reviewers, and a tiny footprint that packages cleanly for either Spawn or an itch.io standalone ZIP.
+          </p>
+        </article>
+
+        <article class="jam-pillar">
+          <div class="jam-pillar-num">04 / DUAL AUDIENCE</div>
+          <h3>Building for Trailers &amp; Judges</h3>
+          <p>
+            Community voters only see a 60-second trailer—so every core mechanic needs immediate visual punch in unedited gameplay. Judges actually play the build against a 5-part rubric weighted 40% toward Fun &amp; Gameplay, so the 15+ minute loop has to hold up past minute one.
+          </p>
+        </article>
+
+        <article class="jam-pillar">
+          <div class="jam-pillar-num">05 / SHIPPING CADENCE</div>
+          <h3>Vertical Slice Early, Polish Late</h3>
+          <p>
+            A finished, crisp 15-minute game beats an ambitious half-built RPG every time. The goal is a playable end-to-end loop in Week 1, full content arc in Week 2, audio/UX polish in Week 3, and a full final week dedicated to testing, packaging, and cutting an honest, killer 60-second trailer.
+          </p>
+        </article>
+
+        <article class="jam-pillar">
+          <div class="jam-pillar-num">06 / BUILD IN PUBLIC</div>
+          <h3>Devlogs &amp; Live Streams</h3>
+          <p>
+            Progress flows directly into this devlog, <a href="/now/" class="inline-tool-link">/now</a>, and weekday <a href="/live/" class="inline-tool-link">Morning Review streams</a>—giving viewers a front-row seat to the bugs, breakthroughs, and design pivots while keeping private submission credentials off screen.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: What Makes It Different From a Regular Game Jam -->
+    <section id="vs-regular-jam" class="jam-section">
+      <div class="jam-section-head">
+        <div class="jam-section-kicker">04 / COMPETITION ANALYSIS</div>
+        <h2>What Makes Asmongold's AI Game Jam Different From a Regular Game Jam?</h2>
+        <p class="jam-section-lead">
+          Classic jams like Ludum Dare, GMTK, or Global Game Jam optimize for 48-hour creative sprints and peer-rated prototypes. Asmongold's AI Game Jam flips almost every assumption—turning a weekend jam into a month-long, high-stakes product sprint judged via trailers first and playable builds second.
+        </p>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="jam-compare-caption" class="jam-table-wrapper">
+        <table class="jam-compare-table">
+          <caption id="jam-compare-caption">Side-by-side comparison: Traditional Game Jams vs. Asmongold's AI Game Jam (2027)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col">Regular Game Jam (Ludum Dare / GMTK)</th>
+              <th scope="col">Asmongold's AI Game Jam (2027)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Build Window</th>
+              <td>48–72 hours (or up to 1 week)</td>
+              <td><strong>28 full days</strong> (Jan 1 – Jan 28, 2027 CT)—enough runway for complete loops, audio, and real polish.</td>
+            </tr>
+            <tr>
+              <th scope="row">Theme Constraint</th>
+              <td>Secret theme announced at kickoff; entries are rated on theme interpretation</td>
+              <td><strong>Open theme.</strong> Any genre, engine, art style, or player count—only directive is to build the most fun game you can.</td>
+            </tr>
+            <tr>
+              <th scope="row">AI Tool Policy</th>
+              <td>Often banned, heavily restricted, or quarantined into separate tracks</td>
+              <td><strong>AI is optional, unified pool.</strong> Handmade and AI-assisted entries compete head-to-head; every AI tool used must be disclosed.</td>
+            </tr>
+            <tr>
+              <th scope="row">Prize Pool &amp; Stakes</th>
+              <td>Usually non-cash—community recognition, rankings, or small indie bundles</td>
+              <td><strong>$100,000 cash + 5,000 gifted subs</strong> ($50K / $25K / $15K community vote, $10K Judges' Choice, 5,000 subs Best Creator Game).</td>
+            </tr>
+            <tr>
+              <th scope="row">Community Voting</th>
+              <td>Entrants download and play each other's builds to earn rating karma</td>
+              <td><strong>Trailers-only public voting.</strong> Voters never download files—Jan 29–31 trailer gallery picks Top 30, then a fresh Feb 1 live-finals vote chooses the top 3.</td>
+            </tr>
+            <tr>
+              <th scope="row">Playtime &amp; Scope</th>
+              <td>2–5 minute experimental prototypes and rough vertical slices are normal</td>
+              <td><strong>At least 15 minutes of gameplay</strong> with a clear beginning and ending (roguelike runs, repeated matches, and procedural loops count).</td>
+            </tr>
+            <tr>
+              <th scope="row">Security &amp; Packaging</th>
+              <td>Open itch.io uploads with minimal automated screening</td>
+              <td><strong>Isolated review &amp; strict packaging.</strong> itch.io single standalone ZIP (&#8804;512 MiB compressed, SHA-256 scanned) or verified hosted Spawn build; no build links in jam Discord.</td>
+            </tr>
+            <tr>
+              <th scope="row">Eligibility &amp; Anti-Bot</th>
+              <td>Open to most ages and freshly created accounts</td>
+              <td><strong>18+ (and local legal age)</strong> with a Discord account created <strong>before Dec 1, 2026 (12:00 AM CT)</strong> to deter alt-account vote manipulation.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Complete Official Rules, Schedule & Prizes -->
+    <section id="rules" class="jam-section">
+      <div class="jam-section-head">
+        <div class="jam-section-kicker">05 / OFFICIAL RULEBOOK SUMMARY</div>
+        <h2>Rules, Schedule, Prize Pool &amp; Judging Rubric</h2>
+        <p class="jam-section-lead">
+          Distilled directly from <a href="https://joinaigamejam.com/" target="_blank" rel="noopener noreferrer" class="inline-tool-link">joinaigamejam.com</a> (operated by Cross Realm, Inc.). Always confirm final terms on the official portal before locking your submission.
+        </p>
+      </div>
+
+      <!-- Official 4-Date Schedule -->
+      <div class="jam-subhead">Official Schedule (Central Time · America/Chicago)</div>
+      <div class="jam-schedule-grid">
+        <article class="jam-date-card">
+          <div class="jam-date-badge">JAN 01, 2027</div>
+          <h3>Development Starts</h3>
+          <p>Game-specific work opens globally at <strong>12:00 AM CT (06:00 UTC)</strong>. Pre-existing games, prototypes, and prior design docs are ineligible.</p>
+          <div class="jam-local-stamp" data-iso="2027-01-01T06:00:00Z">Your time: Jan 1, 2027 (06:00 UTC)</div>
+        </article>
+        <article class="jam-date-card">
+          <div class="jam-date-badge">JAN 28, 2027</div>
+          <h3>Entry Deadline</h3>
+          <p>Submit finished playable build (itch.io ZIP or Spawn), cover image, &#8804;60s trailer, and full AI/asset disclosures by <strong>11:59 PM CT</strong>.</p>
+          <div class="jam-local-stamp" data-iso="2027-01-29T05:59:00Z">Your time: Jan 29, 2027 (05:59 UTC)</div>
+        </article>
+        <article class="jam-date-card">
+          <div class="jam-date-badge">JAN 29 – 31</div>
+          <h3>Trailer Gallery Voting</h3>
+          <p>Verified jam Discord members watch trailers and upvote/downvote approved entries. Standings remain hidden; the <strong>Top 30</strong> advance.</p>
+          <div class="jam-local-stamp" data-iso="2027-01-29T06:00:00Z">Opens: Jan 29, 2027 (06:00 UTC)</div>
+        </article>
+        <article class="jam-date-card">
+          <div class="jam-date-badge">FEB 01, 2027</div>
+          <h3>Live Finals Showcase</h3>
+          <p>Top 30 showcase live on <a href="https://www.twitch.tv/zackrawrr" target="_blank" rel="noopener noreferrer" class="inline-tool-link">Twitch (zackrawrr)</a> &amp; <a href="https://kick.com/asmongold" target="_blank" rel="noopener noreferrer" class="inline-tool-link">Kick (asmongold)</a>. Votes reset; voters pick up to 3 finalists.</p>
+          <div class="jam-local-stamp">Broadcast: Twitch &amp; Kick</div>
+        </article>
+      </div>
+
+      <!-- Prize Pool + Rubric -->
+      <div class="jam-two-col" style="margin-top: 1.5rem;">
+        <article class="jam-card">
+          <div class="jam-subhead" style="margin-top: 0;">Prize Pool ($100,000 Cash + 5,000 Gifted Subs)</div>
+          <p class="jam-muted" style="margin-top: 0;">
+            Cash prizes have <strong>zero follower minimum</strong>, and one game can win multiple awards.
+          </p>
+          <ul class="jam-prize-list">
+            <li>
+              <span class="jam-prize-place">1st Place</span>
+              <span class="jam-prize-method">Community final vote</span>
+              <strong class="jam-prize-amount">$50,000</strong>
+            </li>
+            <li>
+              <span class="jam-prize-place">2nd Place</span>
+              <span class="jam-prize-method">Community final vote</span>
+              <strong class="jam-prize-amount">$25,000</strong>
+            </li>
+            <li>
+              <span class="jam-prize-place">3rd Place</span>
+              <span class="jam-prize-method">Community final vote</span>
+              <strong class="jam-prize-amount">$15,000</strong>
+            </li>
+            <li>
+              <span class="jam-prize-place">Judges' Choice</span>
+              <span class="jam-prize-method">Independent panel rubric</span>
+              <strong class="jam-prize-amount">$10,000</strong>
+            </li>
+            <li>
+              <span class="jam-prize-place">Best Creator Game</span>
+              <span class="jam-prize-method">500+ followers/subs on 1 eligible Twitch, Kick, or YouTube channel (non-Top-30 eligible)</span>
+              <strong class="jam-prize-amount">5,000 Subs</strong>
+            </li>
+          </ul>
+        </article>
+
+        <article class="jam-card">
+          <div class="jam-subhead" style="margin-top: 0;">Judges' Choice Scoring Rubric</div>
+          <p class="jam-muted" style="margin-top: 0;">
+            Organizers review submitted builds, trailers, and descriptions. The judging panel scores finalists (and breaks ties) using these exact weights:
+          </p>
+          <dl class="jam-rubric">
+            <div class="jam-rubric-row">
+              <dt>Fun &amp; Gameplay</dt>
+              <dd>
+                <div class="jam-bar" role="presentation"><span style="width: 40%;"></span></div>
+                <strong>40%</strong>
+              </dd>
+            </div>
+            <div class="jam-rubric-row">
+              <dt>Originality &amp; Creativity</dt>
+              <dd>
+                <div class="jam-bar" role="presentation"><span style="width: 20%;"></span></div>
+                <strong>20%</strong>
+              </dd>
+            </div>
+            <div class="jam-rubric-row">
+              <dt>Execution &amp; Polish</dt>
+              <dd>
+                <div class="jam-bar" role="presentation"><span style="width: 15%;"></span></div>
+                <strong>15%</strong>
+              </dd>
+            </div>
+            <div class="jam-rubric-row">
+              <dt>Visual &amp; Audio Presentation</dt>
+              <dd>
+                <div class="jam-bar" role="presentation"><span style="width: 15%;"></span></div>
+                <strong>15%</strong>
+              </dd>
+            </div>
+            <div class="jam-rubric-row">
+              <dt>Replayability</dt>
+              <dd>
+                <div class="jam-bar" role="presentation"><span style="width: 10%;"></span></div>
+                <strong>10%</strong>
+              </dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+
+      <!-- Core Rules 2x2 Matrix -->
+      <div class="jam-rules-grid" style="margin-top: 1.5rem;">
+        <article class="jam-card">
+          <h3>Eligibility &amp; Teams</h3>
+          <ul class="jam-checklist">
+            <li>Free to enter with no overall entry cap; solo or team of any size.</li>
+            <li>Strict limit of <strong>one game per person</strong> (cannot contribute to two entries).</li>
+            <li>Every entrant and voter must be <strong>18+</strong> and of legal age locally.</li>
+            <li>Requires a Discord account created <strong>before Dec 1, 2026 at 12:00 AM CT</strong> and verified jam server membership.</li>
+            <li>Team roster, project, and store listings lock on first submission (withdrawing does not open a second slot).</li>
+          </ul>
+        </article>
+
+        <article class="jam-card">
+          <h3>Fresh Work, IP &amp; AI Rules</h3>
+          <ul class="jam-checklist">
+            <li>All game-specific work starts <strong>Jan 1, 2027 12:00 AM CT</strong>. Old prototypes, GDDs, and December AI mockups cannot carry over.</li>
+            <li>Generic engines, libraries, and licensed asset packs are allowed if credited and disclosed.</li>
+            <li><strong>AI is optional</strong>—disclose every AI tool used across ideas, code, debugging, art, audio, writing, cover art, and trailer (or select None).</li>
+            <li>Keep private dated git commits, screenshots, and notes for verification.</li>
+            <li>Original characters inspired by Asmongold are fine, but no name, likeness, voice, AI clone, or trademarks without written permission.</li>
+          </ul>
+        </article>
+
+        <article class="jam-card">
+          <h3>Build &amp; Platform Limits</h3>
+          <ul class="jam-checklist">
+            <li><strong>Option A — itch.io:</strong> Public free page dated Jan 1+ with one standalone ZIP (max <strong>512 MiB</strong> compressed, <strong>2 GiB</strong> unpacked, 512 MiB/file, 10,000 entries, no nested archives, not tagged as a demo). SHA-256 scanned.</li>
+            <li><strong>Option B — Spawn:</strong> Public free hosted browser game dated Jan 1+, verified via publisher post; no ZIP or itch.io account required.</li>
+            <li>Must deliver <strong>&#8805;15 minutes of gameplay</strong> with a clear beginning and ending.</li>
+            <li>Must run on Windows PC or browser with no extra runtime installers, webcam, VR headset, or separate login; livestream-safe.</li>
+          </ul>
+        </article>
+
+        <article class="jam-card">
+          <h3>Trailer, Voting &amp; Safety</h3>
+          <ul class="jam-checklist">
+            <li>YouTube or Vimeo trailer lasting <strong>no more than 60 seconds total</strong> (titles &amp; credits included).</li>
+            <li>Must contain <strong>at least 30 seconds of unedited gameplay</strong> (multiple uncut clips can add up to 30s). Cover image required.</li>
+            <li>No download links, QR codes, store pointers, or "DM for build" prompts anywhere in trailers, descriptions, thumbnails, or end cards.</li>
+            <li>No builds, download links, or playtest solicitations in the jam Discord.</li>
+            <li>Self-voting and honest viewer outreach are allowed; no vote swaps, rewards, bots, or alt accounts.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Follow Along + Newsletter Bridge -->
+    <section class="jam-follow-band" aria-label="Follow development progress">
+      <div class="jam-follow-copy">
+        <div class="jam-section-kicker">FOLLOW THE BUILD</div>
+        <h2>Track <code>ai-printer-sim</code> All Month Long</h2>
+        <p>
+          Catch weekday builds live on Twitch and Kick, drop feedback after trying <a href="/demo/" class="inline-tool-link">/demo/</a>, or subscribe to <strong>The Monday Dispatch</strong> for weekly devlog recaps straight to your inbox.
+        </p>
+        <div class="jam-social-strip">
+          <a href="/demo/" class="jam-btn jam-btn--primary">Playtest /demo &rarr;</a>
+          <a href="/live/" class="jam-btn jam-btn--secondary">Watch Live (/live)</a>
+          <a href="https://discord.gg/84c7ut6cg6" target="_blank" rel="noopener noreferrer" class="jam-btn jam-btn--secondary">Thoms Foolery Discord</a>
+          <a href="https://x.com/ThomsFoolery" target="_blank" rel="noopener noreferrer" class="jam-btn jam-btn--secondary">X / @ThomsFoolery</a>
+          <a href="https://www.youtube.com/@Thoms.Foolery" target="_blank" rel="noopener noreferrer" class="jam-btn jam-btn--secondary">YouTube VODs</a>
+        </div>
+      </div>
+      <div class="jam-newsletter-wrap">
+        {{newsletter}}
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SEO REFERENCE, FAQ ACCORDION & PAGE METADATA (BOTTOM)
+         ============================================================ -->
+
+    <!-- Static Competition Guide & Search Context -->
+    <section class="jam-seo-prose" aria-labelledby="seo-guide-heading">
+      <h2 id="seo-guide-heading">Complete Guide to Asmongold's AI Game Jam 2027 &amp; the <code>ai-printer-sim</code> Solo Devlog</h2>
+      <p>
+        <strong>Asmongold's AI Game Jam 2027</strong> (hosted at <a href="https://joinaigamejam.com/" target="_blank" rel="noopener noreferrer" class="inline-tool-link">joinaigamejam.com</a>) is a 28-day open-theme game development competition running from <strong>January 1 to January 28, 2027 (Central Time)</strong>, followed by community trailer voting on <strong>January 29–31</strong> and a live Top 30 finals broadcast on <strong>February 1, 2027</strong>. With <strong>$100,000 in cash prizes</strong> ($50,000 for 1st, $25,000 for 2nd, $15,000 for 3rd, and $10,000 for Judges' Choice) plus <strong>5,000 gifted livestream subscriptions</strong> for the Best Creator Game award, it is one of the largest community-voted indie game jams on the calendar.
+      </p>
+      <h3>Why Follow a Solo Devlog for <code>ai-printer-sim</code>?</h3>
+      <p>
+        Because solo developers and multi-person teams compete in the same unified bracket—and because handmade and AI-assisted games are judged side by side—documenting the entire build of <code>ai-printer-sim</code> from Day 1 shows what realistic solo scope, honest AI tool disclosure, and browser-first shipping look like under a strict 28-day deadline. Every milestone, design pivot, and playable release is logged on this page and deployed directly to <a href="/demo/" class="inline-tool-link">thomsfoolery.com/demo</a> so players can test builds in any desktop browser without installing runtimes or creating an account.
+      </p>
+      <h3>Key Takeaways for Entrants, Playtesters &amp; Voters</h3>
+      <p>
+        Unlike traditional weekend game jams where participants download dozens of unverified executables to earn voting karma, Asmongold's AI Game Jam separates build verification from public voting. Organizers isolate and review submitted <strong>itch.io ZIP</strong> archives (up to 512 MiB compressed and 2 GiB unpacked, with automated SHA-256 integrity checks) and hosted <strong>Spawn</strong> browser games, while the public votes strictly on <strong>60-second gameplay trailers</strong> containing at least <strong>30 seconds of unedited footage</strong>. Voters only need an eligible pre-December 2026 Discord account—never a download—making the competition safer for viewers while raising the bar for clean visual communication and genuine 15-minute gameplay depth.
+      </p>
+    </section>
+
+    <!-- Accessible FAQ Accordion (Non-exclusive <details> + Expand/Collapse All) -->
+    <section class="jam-accordion" id="jam-faq" aria-labelledby="jam-faq-heading">
+      <div class="jam-accordion-head">
+        <div>
+          <h2 id="jam-faq-heading">Asmongold's AI Game Jam &amp; <code>ai-printer-sim</code> — FAQ</h2>
+          <p class="jam-muted" style="margin: 0.25rem 0 0 0;">
+            Quick answers covering official rules, prizes, AI disclosure requirements, trailer voting, and playtesting <code>ai-printer-sim</code>.
+          </p>
+        </div>
+        <button type="button" class="jam-toggle-all-btn" commandfor="jam-faq" command="--toggle-all" aria-expanded="false">
+          <span class="expand">Expand all</span>
+          <span class="collapse">Collapse all</span>
+        </button>
+      </div>
+
+      <details>
+        <summary>What is Asmongold's AI Game Jam 2027 and when does it take place?</summary>
+        <div class="jam-faq-answer">
+          <p>Asmongold's AI Game Jam 2027 is a 28-day open-theme game development competition hosted at joinaigamejam.com. Game-specific development begins globally on January 1, 2027 at 12:00 AM Central Time (06:00 UTC) and submissions close January 28, 2027 at 11:59 PM CT. Community trailer voting runs January 29–31, and the Top 30 live finals broadcast airs February 1, 2027 on Twitch (zackrawrr) and Kick (asmongold).</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Do you have to use AI tools to compete in Asmongold's AI Game Jam?</summary>
+        <div class="jam-faq-answer">
+          <p>No. AI is completely optional and there is no minimum AI percentage. Handmade games and AI-assisted games compete together in one pool. However, every entrant must disclose every AI tool used and how it was used—including brainstorming, autocomplete, debugging, code, art, writing, audio, cover art, and trailers—or explicitly select None.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What is the prize pool for Asmongold's AI Game Jam 2027?</summary>
+        <div class="jam-faq-answer">
+          <p>The total prize pool is $100,000 in cash plus 5,000 gifted livestream subscriptions. Community final voting awards $50,000 for 1st place, $25,000 for 2nd place, and $15,000 for 3rd place. An independent judging panel awards $10,000 for Judges' Choice based on a 5-part rubric (40% Fun &amp; Gameplay, 20% Originality, 15% Execution &amp; Polish, 15% Visual &amp; Audio, 10% Replayability). The separate Best Creator Game award grants 5,000 gifted subs to an eligible creator channel with 500+ followers or YouTube subscribers. One game can win multiple awards, and cash prizes require zero following.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How does community voting work—do voters need to download games?</summary>
+        <div class="jam-faq-answer">
+          <p>No downloads are required or allowed for public voting. Both rounds of community voting are based exclusively on gameplay trailers embedded on joinaigamejam.com so voters never risk running unverified executables. Eligible jam Discord members (18+, with a Discord account created before December 1, 2026 at midnight CT) upvote or downvote trailers from January 29–31 to select the Top 30, then cast a fresh ballot picking up to three finalists during the February 1 live showcase.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What are the gameplay length and trailer length requirements?</summary>
+        <div class="jam-faq-answer">
+          <p>Submitted games must offer at least 15 minutes of gameplay with a clear beginning and ending (repeated matches, roguelike runs, and procedural runs count). Trailers must be hosted on YouTube or Vimeo, run no longer than 60 seconds total including titles and credits, and include at least 30 seconds of unedited gameplay footage (multiple uncut clips can combine to reach 30 seconds). Trailers, cover art, and descriptions must not contain download links, QR codes, or playtest instructions.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What makes Asmongold's AI Game Jam different from a regular game jam?</summary>
+        <div class="jam-faq-answer">
+          <p>Unlike typical 48–72 hour jams with a secret theme, peer-downloaded voting, and non-cash bragging rights, Asmongold's AI Game Jam gives developers 28 full days, an open theme, a $100,000 cash prize pool plus 5,000 gifted subs, a unified pool where AI is optional with full disclosure, a 15-minute minimum gameplay bar, strict SHA-256 itch.io ZIP scanning or Spawn hosting review, and trailers-only public voting with a pre-December 2026 Discord account gate.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What is ai-printer-sim and where can I playtest it?</summary>
+        <div class="jam-faq-answer">
+          <p>ai-printer-sim is Jonathan Thoms' solo entry built from scratch starting January 1, 2027 for Asmongold's AI Game Jam. Playable browser builds are hosted for website readers and stream viewers at thomsfoolery.com/demo with zero downloads, zero extra runtimes, and zero login required.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How can I follow the ai-printer-sim devlog and watch live development?</summary>
+        <div class="jam-faq-answer">
+          <p>Bookmark thomsfoolery.com/asmonsaigamejam for reverse-chronological devlog entries, check thomsfoolery.com/demo for playable builds, tune into weekday Morning Review streams at thomsfoolery.com/live (Twitch and Kick), or subscribe to The Monday Dispatch newsletter for weekly engineering recaps.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Technical Page Info & SEO Metadata Fact Sheet -->
+    <section class="jam-meta-box" aria-labelledby="jam-meta-heading">
+      <h2 id="jam-meta-heading">Page Information &amp; Project Metadata</h2>
+      <dl class="jam-meta-grid">
+        <div>
+          <dt>Project Name</dt>
+          <dd><code>ai-printer-sim</code></dd>
+        </div>
+        <div>
+          <dt>Developer</dt>
+          <dd>Jonathan Thoms (Solo · Carbonear, Newfoundland)</dd>
+        </div>
+        <div>
+          <dt>Competition</dt>
+          <dd><a href="https://joinaigamejam.com/" target="_blank" rel="noopener noreferrer" class="inline-tool-link">Asmongold's AI Game Jam 2027</a></dd>
+        </div>
+        <div>
+          <dt>Canonical Devlog URL</dt>
+          <dd><a href="/asmonsaigamejam/" class="inline-tool-link">thomsfoolery.com/asmonsaigamejam/</a></dd>
+        </div>
+        <div>
+          <dt>Playtest Demo URL</dt>
+          <dd><a href="/demo/" class="inline-tool-link">thomsfoolery.com/demo/</a></dd>
+        </div>
+        <div>
+          <dt>Official Build Window</dt>
+          <dd>Jan 1, 2027 (12:00 AM CT) – Jan 28, 2027 (11:59 PM CT)</dd>
+        </div>
+        <div>
+          <dt>Voting &amp; Live Finals</dt>
+          <dd>Trailers: Jan 29–31 · Finals: Feb 1, 2027</dd>
+        </div>
+        <div>
+          <dt>Entry Cost &amp; Playtest Access</dt>
+          <dd>Free to play (Browser-native, zero login)</dd>
+        </div>
+        <div>
+          <dt>Event Hashtag</dt>
+          <dd><code>#asmongamejam</code></dd>
+        </div>
+        <div>
+          <dt>Current Devlog Status</dt>
+          <dd>Active — Day 1 Kickoff (Updated <time datetime="2027-01-01">January 1, 2027</time>)</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Related Internal Cross-Links -->
+    <nav class="jam-related-nav" aria-label="Explore related pages on Thoms Foolery">
+      <h2>Explore More on Thoms Foolery</h2>
+      <div class="jam-related-grid">
+        <a href="/demo/" class="jam-related-card">
+          <strong>Playtest ai-printer-sim (/demo) &rarr;</strong>
+          <span>Browser-native playtest host &amp; build status</span>
+        </a>
+        <a href="/live/" class="jam-related-card">
+          <strong>Live Build Streams (/live) &rarr;</strong>
+          <span>Weekday Morning Review dev streams on Twitch &amp; Kick</span>
+        </a>
+        <a href="/now/" class="jam-related-card">
+          <strong>What I'm Doing Now (/now) &rarr;</strong>
+          <span>Current desk priorities &amp; Q1 workshop log</span>
+        </a>
+        <a href="/tools/" class="jam-related-card">
+          <strong>Interactive Browser Tools (/tools) &rarr;</strong>
+          <span>13 local-first zero-account web apps &amp; simulators</span>
+        </a>
+        <a href="/projects/" class="jam-related-card">
+          <strong>Projects Archive (/projects) &rarr;</strong>
+          <span>Project Atlas, Keel Systems &amp; past builds</span>
+        </a>
+        <a href="/start/" class="jam-related-card">
+          <strong>Start Here Map (/start) &rarr;</strong>
+          <span>Interactive 3-circle guide to essays, tools &amp; field notes</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Structured Data: TechArticle + VideoGame + Event -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://thomsfoolery.com/asmonsaigamejam/#webpage",
+          "url": "https://thomsfoolery.com/asmonsaigamejam/",
+          "name": "Asmongold's AI Game Jam 2027: ai-printer-sim Solo Devlog & Rules Breakdown",
+          "description": "Solo development log for ai-printer-sim built for Asmongold's $100,000 AI Game Jam (Jan 1 – Feb 1, 2027), with official competition rules, jam comparison, and browser playtest host.",
+          "isPartOf": { "@id": "https://thomsfoolery.com/#website" },
+          "datePublished": "2027-01-01",
+          "dateModified": "2027-01-01",
+          "inLanguage": "en",
+          "about": [
+            { "@id": "https://thomsfoolery.com/asmonsaigamejam/#game" },
+            { "@id": "https://thomsfoolery.com/asmonsaigamejam/#event" }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://thomsfoolery.com/asmonsaigamejam/#devlog",
+          "headline": "Asmongold's AI Game Jam 2027: Solo Devlog & Competition Breakdown",
+          "description": "28-day solo developer build log for ai-printer-sim alongside a verified breakdown of Asmongold's AI Game Jam rules, $100,000 prize pool, and how it differs from traditional game jams.",
+          "url": "https://thomsfoolery.com/asmonsaigamejam/",
+          "image": "https://thomsfoolery.com/images/og-card.jpg",
+          "datePublished": "2027-01-01",
+          "dateModified": "2027-01-01",
+          "author": {
+            "@type": "Person",
+            "@id": "https://thomsfoolery.com/#author",
+            "name": "Jonathan Thoms",
+            "url": "https://thomsfoolery.com/"
+          },
+          "publisher": {
+            "@type": "Person",
+            "@id": "https://thomsfoolery.com/#author",
+            "name": "Jonathan Thoms"
+          },
+          "keywords": [
+            "Asmongold AI Game Jam",
+            "joinaigamejam",
+            "asmongamejam",
+            "ai-printer-sim",
+            "solo game devlog",
+            "indie game jam 2027",
+            "browser game playtest"
+          ],
+          "mainEntityOfPage": { "@id": "https://thomsfoolery.com/asmonsaigamejam/#webpage" }
+        },
+        {
+          "@type": "VideoGame",
+          "@id": "https://thomsfoolery.com/asmonsaigamejam/#game",
+          "name": "ai-printer-sim",
+          "description": "A browser-playable solo indie game built from scratch in 28 days for Asmongold's AI Game Jam 2027.",
+          "url": "https://thomsfoolery.com/demo/",
+          "applicationCategory": "Game",
+          "operatingSystem": "Web Browser (Windows, macOS, Linux)",
+          "gamePlatform": ["Web Browser", "PC"],
+          "playMode": "SinglePlayer",
+          "author": {
+            "@type": "Person",
+            "@id": "https://thomsfoolery.com/#author",
+            "name": "Jonathan Thoms",
+            "url": "https://thomsfoolery.com/"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/OnlineOnly",
+            "url": "https://thomsfoolery.com/demo/"
+          }
+        },
+        {
+          "@type": "Event",
+          "@id": "https://thomsfoolery.com/asmonsaigamejam/#event",
+          "name": "Asmongold's AI Game Jam 2027",
+          "description": "A 28-day open-theme game jam competing for $100,000 in cash prizes and 5,000 gifted livestream subscriptions.",
+          "startDate": "2027-01-01T00:00:00-06:00",
+          "endDate": "2027-02-01T23:59:00-06:00",
+          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "location": {
+            "@type": "VirtualLocation",
+            "url": "https://joinaigamejam.com/"
+          },
+          "organizer": {
+            "@type": "Organization",
+            "name": "Cross Realm, Inc.",
+            "url": "https://joinaigamejam.com/"
+          },
+          "url": "https://joinaigamejam.com/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data: FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Asmongold's AI Game Jam 2027 and when does it take place?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Asmongold's AI Game Jam 2027 is a 28-day open-theme game development competition hosted at joinaigamejam.com. Game-specific development begins globally on January 1, 2027 at 12:00 AM Central Time (06:00 UTC) and submissions close January 28, 2027 at 11:59 PM CT. Community trailer voting runs January 29-31, and the Top 30 live finals broadcast airs February 1, 2027 on Twitch (zackrawrr) and Kick (asmongold)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you have to use AI tools to compete in Asmongold's AI Game Jam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AI is completely optional and there is no minimum AI percentage. Handmade games and AI-assisted games compete together in one pool. However, every entrant must disclose every AI tool used and how it was used—including brainstorming, autocomplete, debugging, code, art, writing, audio, cover art, and trailers—or explicitly select None."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the prize pool for Asmongold's AI Game Jam 2027?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The total prize pool is $100,000 in cash plus 5,000 gifted livestream subscriptions. Community final voting awards $50,000 for 1st place, $25,000 for 2nd place, and $15,000 for 3rd place. An independent judging panel awards $10,000 for Judges' Choice based on a 5-part rubric (40% Fun & Gameplay, 20% Originality, 15% Execution & Polish, 15% Visual & Audio, 10% Replayability). The separate Best Creator Game award grants 5,000 gifted subs to an eligible creator channel with 500+ followers or YouTube subscribers. One game can win multiple awards, and cash prizes require zero following."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does community voting work—do voters need to download games?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No downloads are required or allowed for public voting. Both rounds of community voting are based exclusively on gameplay trailers embedded on joinaigamejam.com so voters never risk running unverified executables. Eligible jam Discord members (18+, with a Discord account created before December 1, 2026 at midnight CT) upvote or downvote trailers from January 29-31 to select the Top 30, then cast a fresh ballot picking up to three finalists during the February 1 live showcase."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the gameplay length and trailer length requirements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Submitted games must offer at least 15 minutes of gameplay with a clear beginning and ending (repeated matches, roguelike runs, and procedural runs count). Trailers must be hosted on YouTube or Vimeo, run no longer than 60 seconds total including titles and credits, and include at least 30 seconds of unedited gameplay footage (multiple uncut clips can combine to reach 30 seconds). Trailers, cover art, and descriptions must not contain download links, QR codes, or playtest instructions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What makes Asmongold's AI Game Jam different from a regular game jam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unlike typical 48-72 hour jams with a secret theme, peer-downloaded voting, and non-cash bragging rights, Asmongold's AI Game Jam gives developers 28 full days, an open theme, a $100,000 cash prize pool plus 5,000 gifted subs, a unified pool where AI is optional with full disclosure, a 15-minute minimum gameplay bar, strict SHA-256 itch.io ZIP scanning or Spawn hosting review, and trailers-only public voting with a pre-December 2026 Discord account gate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is ai-printer-sim and where can I playtest it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ai-printer-sim is Jonathan Thoms' solo entry built from scratch starting January 1, 2027 for Asmongold's AI Game Jam. Playable browser builds are hosted for website readers and stream viewers at thomsfoolery.com/demo with zero downloads, zero extra runtimes, and zero login required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I follow the ai-printer-sim devlog and watch live development?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bookmark thomsfoolery.com/asmonsaigamejam for reverse-chronological devlog entries, check thomsfoolery.com/demo for playable builds, tune into weekday Morning Review streams at thomsfoolery.com/live (Twitch and Kick), or subscribe to The Monday Dispatch newsletter for weekly engineering recaps."
+          }
+        }
+      ]
+    }
+    </script>
+
+  </div>
+</div>
+
+<style>
+  .jam-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 0.5rem 3rem;
+  }
+
+  .jam-hero {
+    padding: 1.5rem 0 1.5rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .jam-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(270px, 0.72fr);
+    gap: 1.75rem;
+    align-items: start;
+    margin-bottom: 1.35rem;
+  }
+
+  .jam-kicker,
+  .jam-section-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    margin-bottom: 0.4rem;
+  }
+
+  .jam-hero h1 {
+    margin: 0 0 0.75rem 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+    line-height: 1.15;
+    color: var(--text-bright);
+  }
+
+  .jam-lead {
+    margin: 0;
+    font-size: 1.04rem;
+    line-height: 1.68;
+    color: var(--text-muted);
+  }
+
+  .jam-clock-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-cyan);
+    border-radius: var(--radius-md);
+    padding: 1.05rem 1.2rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .jam-clock-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .jam-clock-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent-emerald);
+    flex-shrink: 0;
+  }
+
+  .jam-clock-phase {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-emerald);
+  }
+
+  .jam-clock-title {
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: var(--text-bright);
+    line-height: 1.25;
+  }
+
+  .jam-clock-value {
+    font-family: var(--font-mono);
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-top: 0.4rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jam-clock-local {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-top: 0.3rem;
+    line-height: 1.45;
+  }
+
+  .jam-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .jam-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.98rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: var(--transition-fast);
+    border: 1px solid var(--border-color);
+  }
+
+  .jam-btn--primary {
+    background: var(--accent-indigo);
+    border-color: var(--accent-indigo);
+    color: #ffffff;
+  }
+
+  .jam-btn--primary:hover {
+    opacity: 0.92;
+    color: #ffffff;
+  }
+
+  .jam-btn--secondary {
+    background: var(--bg-card);
+    color: var(--text-bright);
+  }
+
+  .jam-btn--secondary:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    background: var(--bg-card-hover);
+  }
+
+  .jam-btn--ghost {
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .jam-btn--ghost:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+  }
+
+  .jam-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 2.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .jam-toc a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .jam-toc a:hover {
+    color: var(--accent-cyan);
+    text-decoration: underline;
+  }
+
+  .jam-section {
+    margin-bottom: 3rem;
+    scroll-margin-top: 84px;
+  }
+
+  .jam-section-head {
+    margin-bottom: 1.35rem;
+  }
+
+  .jam-section h2 {
+    margin: 0 0 0.45rem 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.3vw, 1.85rem);
+    color: var(--text-bright);
+    line-height: 1.2;
+  }
+
+  .jam-section-lead {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.62;
+    max-width: 78ch;
+  }
+
+  .jam-subhead {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin: 0 0 0.85rem 0;
+  }
+
+  .jam-muted {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.58;
+  }
+
+  .jam-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+    align-items: stretch;
+  }
+
+  .jam-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.45rem 1.55rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .jam-card--accent {
+    border-top: 3px solid var(--accent-cyan);
+  }
+
+  .jam-card h3 {
+    margin: 0 0 0.65rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--text-bright);
+  }
+
+  .jam-card p {
+    margin: 0 0 0.85rem 0;
+    line-height: 1.62;
+  }
+
+  .jam-card-meta,
+  .jam-log-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .jam-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.16rem 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-dark);
+    color: var(--text-dim);
+  }
+
+  .jam-badge--live {
+    border-color: var(--accent-emerald);
+    color: var(--accent-emerald);
+  }
+
+  .jam-checklist {
+    margin: 0 0 0.5rem 0;
+    padding-left: 1.15rem;
+    color: var(--text-main);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .jam-checklist li {
+    margin-bottom: 0.5rem;
+  }
+
+  .jam-card-footer {
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  .jam-ledger {
+    margin: 0 0 1rem 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .jam-ledger > div {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .jam-ledger dt {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-bright);
+  }
+
+  .jam-ledger dd {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .jam-callout {
+    margin-top: auto;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--accent-amber);
+    background: var(--bg-dark);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  /* Sprint Roadmap */
+  .jam-roadmap {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .jam-roadmap-step {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.05rem;
+  }
+
+  .jam-roadmap-step--active {
+    border-color: var(--accent-cyan);
+    border-top: 3px solid var(--accent-cyan);
+  }
+
+  .jam-step-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-cyan);
+    margin-bottom: 0.3rem;
+  }
+
+  .jam-roadmap-step h3 {
+    margin: 0 0 0.35rem 0;
+    font-size: 1rem;
+    color: var(--text-bright);
+  }
+
+  .jam-roadmap-step p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* Devlog Timeline */
+  .jam-log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .jam-log-entry {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .jam-log-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    border-right: 1px solid var(--border-color);
+    padding-right: 1rem;
+  }
+
+  .jam-log-date {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-bright);
+  }
+
+  .jam-log-num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--accent-cyan);
+    font-weight: 600;
+  }
+
+  .jam-log-body h3 {
+    margin: 0 0 0.6rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    color: var(--text-bright);
+    line-height: 1.25;
+  }
+
+  .jam-log-body p {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .jam-log-body ul {
+    margin: 0 0 0.9rem 0;
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+    line-height: 1.62;
+  }
+
+  .jam-log-body li {
+    margin-bottom: 0.45rem;
+  }
+
+  .jam-log-next {
+    padding: 0.7rem 0.9rem;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* Solo Dev Pillars */
+  .jam-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .jam-pillar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.3rem;
+  }
+
+  .jam-pillar-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--accent-cyan);
+    margin-bottom: 0.35rem;
+  }
+
+  .jam-pillar h3 {
+    margin: 0 0 0.45rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    color: var(--text-bright);
+  }
+
+  .jam-pillar p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.58;
+  }
+
+  /* Responsive Comparison Table (Modern Web Guidance container-query stacked pattern) */
+  .jam-table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+
+  .jam-table-wrapper:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+  }
+
+  .jam-compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    --label-2: "Regular Game Jam";
+    --label-3: "Asmongold's AI Game Jam (2027)";
+  }
+
+  .jam-compare-table caption {
+    text-align: left;
+    padding: 0.85rem 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-dark);
+  }
+
+  .jam-compare-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+
+  .jam-compare-table thead th {
+    text-align: left;
+    padding: 0.8rem 1rem;
+    background: var(--bg-dark);
+    color: var(--text-bright);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .jam-compare-table tbody th,
+  .jam-compare-table tbody td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+  }
+
+  .jam-compare-table tbody tr:last-child th,
+  .jam-compare-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .jam-compare-table tbody th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-bright);
+    background: var(--bg-card);
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    width: 19%;
+  }
+
+  .jam-compare-table tbody td:nth-child(2) {
+    color: var(--text-muted);
+    width: 35%;
+  }
+
+  .jam-compare-table tbody td:nth-child(3) {
+    color: var(--text-main);
+    width: 46%;
+  }
+
+  @container (width < 640px) {
+    .jam-compare-table,
+    .jam-compare-table thead,
+    .jam-compare-table tbody,
+    .jam-compare-table tr,
+    .jam-compare-table th,
+    .jam-compare-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .jam-compare-table thead {
+      display: none;
+    }
+
+    .jam-compare-table tbody tr {
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.4rem;
+    }
+
+    .jam-compare-table tbody th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.65rem 0.9rem;
+    }
+
+    .jam-compare-table tbody td {
+      border-bottom: none;
+      padding: 0.55rem 0.9rem;
+    }
+
+    .jam-compare-table tbody td:nth-child(2)::before {
+      content: var(--label-2) ": ";
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.15rem;
+    }
+
+    .jam-compare-table tbody td:nth-child(3)::before {
+      content: var(--label-3) ": ";
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 0.15rem;
+    }
+  }
+
+  /* Schedule, Prizes & Rubric */
+  .jam-schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.95rem;
+  }
+
+  .jam-date-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .jam-date-badge {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 0.35rem;
+  }
+
+  .jam-date-card h3 {
+    margin: 0 0 0.45rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--text-bright);
+  }
+
+  .jam-date-card p {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .jam-local-stamp {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .jam-prize-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .jam-prize-list li {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.88rem;
+  }
+
+  .jam-prize-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .jam-prize-place {
+    font-weight: 600;
+    color: var(--text-bright);
+  }
+
+  .jam-prize-method {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  .jam-prize-amount {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    color: var(--accent-cyan);
+    white-space: nowrap;
+  }
+
+  .jam-rubric {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .jam-rubric-row dt {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-bright);
+    margin-bottom: 0.25rem;
+  }
+
+  .jam-rubric-row dd {
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .jam-bar {
+    height: 10px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .jam-bar span {
+    display: block;
+    height: 100%;
+    background: var(--accent-cyan);
+    border-radius: 999px;
+  }
+
+  .jam-rubric-row strong {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    text-align: right;
+    color: var(--text-main);
+  }
+
+  .jam-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  /* Follow Band */
+  .jam-follow-band {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-indigo);
+    border-radius: var(--radius-md);
+    padding: 1.65rem 1.75rem;
+    margin-bottom: 3rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .jam-follow-copy h2 {
+    margin: 0 0 0.5rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    color: var(--text-bright);
+  }
+
+  .jam-follow-copy p {
+    margin: 0 0 1rem 0;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .jam-social-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .jam-newsletter-wrap {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .jam-newsletter-wrap .newsletter-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .jam-newsletter-wrap .newsletter-text {
+    flex: 1;
+    min-width: 240px;
+    text-align: left;
+  }
+
+  .jam-newsletter-wrap .newsletter-form {
+    flex: 1 1 280px;
+    max-width: 420px;
+    margin-left: 0 !important;
+    width: 100%;
+  }
+
+  .jam-newsletter-wrap .newsletter-icon {
+    display: none;
+  }
+
+  /* Bottom SEO Prose */
+  .jam-seo-prose {
+    max-width: 880px;
+    margin: 0 auto 2.5rem auto;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    line-height: 1.72;
+    color: var(--text-main);
+  }
+
+  .jam-seo-prose h2 {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    color: var(--text-bright);
+    margin: 0 0 0.85rem 0;
+  }
+
+  .jam-seo-prose h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--text-bright);
+    margin: 1.35rem 0 0.45rem 0;
+  }
+
+  .jam-seo-prose p {
+    margin: 0 0 0.9rem 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  /* Accessible Accordion (Modern Web Guidance pattern) */
+  .jam-accordion {
+    max-width: 880px;
+    margin: 0 auto 2.5rem auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.55rem 1.65rem;
+    box-shadow: var(--shadow-card);
+    scroll-margin-top: 84px;
+  }
+
+  .jam-accordion-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.15rem;
+  }
+
+  .jam-accordion h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: var(--text-bright);
+  }
+
+  .jam-toggle-all-btn {
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-dark);
+    color: var(--text-bright);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .jam-toggle-all-btn:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+  }
+
+  .jam-toggle-all-btn[aria-expanded="true"] .expand,
+  .jam-toggle-all-btn[aria-expanded="false"] .collapse {
+    display: none;
+  }
+
+  .jam-accordion > details {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-dark);
+    margin-bottom: 0.65rem;
+  }
+
+  .jam-accordion > details:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .jam-accordion > details > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--text-bright);
+    cursor: pointer;
+  }
+
+  .jam-accordion > details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .jam-accordion > details > summary::before {
+    content: "";
+    inline-size: 0.85em;
+    block-size: 0.85em;
+    flex-shrink: 0;
+    background-color: var(--accent-cyan);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+  }
+
+  .jam-accordion > details[open] > summary::before {
+    rotate: 0deg;
+  }
+
+  .jam-accordion > details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .jam-accordion > details:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .jam-accordion > details > summary::before {
+      transition: rotate 0.2s ease;
+    }
+
+    .jam-accordion > details::details-content {
+      transition: block-size 0.28s ease-in-out, content-visibility 0.28s allow-discrete, display 0.28s allow-discrete;
+    }
+  }
+
+  .jam-faq-answer {
+    padding: 0 1rem 0.95rem 2.3rem;
+  }
+
+  .jam-faq-answer p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* SEO Metadata Fact Sheet */
+  .jam-meta-box {
+    max-width: 880px;
+    margin: 0 auto 2.5rem auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.6rem;
+  }
+
+  .jam-meta-box h2 {
+    margin: 0 0 1rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+  }
+
+  .jam-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1.5rem;
+    margin: 0;
+  }
+
+  .jam-meta-grid > div {
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .jam-meta-grid dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    margin-bottom: 0.15rem;
+  }
+
+  .jam-meta-grid dd {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-bright);
+  }
+
+  /* Related Navigation */
+  .jam-related-nav {
+    max-width: 880px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.6rem;
+  }
+
+  .jam-related-nav h2 {
+    margin: 0 0 1rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--text-bright);
+  }
+
+  .jam-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .jam-related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.85rem 1rem;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: var(--transition-fast);
+  }
+
+  .jam-related-card:hover {
+    border-color: var(--accent-cyan);
+    background: var(--bg-card-hover);
+  }
+
+  .jam-related-card strong {
+    color: var(--text-bright);
+    font-size: 0.9rem;
+  }
+
+  .jam-related-card span {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 960px) {
+    .jam-hero-grid,
+    .jam-two-col,
+    .jam-rules-grid,
+    .jam-pillars-grid,
+    .jam-roadmap,
+    .jam-schedule-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .jam-log-entry {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .jam-log-rail {
+      border-right: none;
+      border-bottom: 1px solid var(--border-color);
+      padding-right: 0;
+      padding-bottom: 0.6rem;
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .jam-meta-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script type="module">
+(async function () {
+  // 1. Accessible Expand/Collapse All for FAQ Accordion (invoker commands + fallback)
+  const faqSection = document.getElementById('jam-faq');
+  const toggleBtn = faqSection?.querySelector('[command="--toggle-all"]');
+
+  function syncToggleAllState() {
+    if (!faqSection || !toggleBtn) return;
+    const items = faqSection.querySelectorAll(':scope > details');
+    const allOpen = items.length > 0 && Array.prototype.every.call(items, (d) => d.open);
+    toggleBtn.setAttribute('aria-expanded', String(allOpen));
+  }
+
+  function runToggleAll() {
+    if (!faqSection || !toggleBtn) return;
+    const expand = toggleBtn.getAttribute('aria-expanded') !== 'true';
+    for (const details of faqSection.querySelectorAll(':scope > details')) {
+      details.open = expand;
+    }
+    syncToggleAllState();
+  }
+
+  if (faqSection && toggleBtn) {
+    if (Object.hasOwn(HTMLButtonElement.prototype, 'commandForElement')) {
+      faqSection.addEventListener('command', (event) => {
+        if (event.command !== '--toggle-all') return;
+        runToggleAll();
+      });
+    } else {
+      toggleBtn.addEventListener('click', runToggleAll);
+    }
+
+    faqSection.addEventListener('toggle', (event) => {
+      if (event.target.matches('#jam-faq > details')) {
+        syncToggleAllState();
+      }
+    }, { capture: true });
+  }
+
+  // 2. Localize Schedule Stamps
+  const stampFmt = new Intl.DateTimeFormat(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short'
+  });
+  for (const el of document.querySelectorAll('.jam-local-stamp[data-iso]')) {
+    const dt = new Date(el.getAttribute('data-iso'));
+    if (!Number.isNaN(dt.getTime())) {
+      el.textContent = 'Your time: ' + stampFmt.format(dt);
+    }
+  }
+
+  // 3. Central Time Competition Countdown using Temporal (with temporal-polyfill fallback)
+  const phaseEl = document.getElementById('jam-clock-phase');
+  const titleEl = document.getElementById('jam-clock-title');
+  const valEl = document.getElementById('jam-clock-value');
+  const localEl = document.getElementById('jam-clock-local');
+  if (!phaseEl || !titleEl || !valEl || !localEl) return;
+
+  if (typeof globalThis.Temporal === 'undefined') {
+    try {
+      const mod = await import('https://esm.sh/temporal-polyfill');
+      globalThis.Temporal = mod.Temporal;
+    } catch {
+      // Offline or blocked CDN: keep accurate static Central Time display in place
+      return;
+    }
+  }
+
+  const T = globalThis.Temporal;
+  const tz = 'America/Chicago';
+  const makeCT = (dateStr, timeStr) =>
+    T.PlainDate.from(dateStr).toPlainDateTime(timeStr).toZonedDateTime(tz);
+
+  const buildStart = makeCT('2027-01-01', '00:00:00');
+  const entryDeadline = makeCT('2027-01-28', '23:59:00');
+  const voteEnd = makeCT('2027-01-31', '23:59:00');
+  const finalsEnd = makeCT('2027-02-01', '23:59:00');
+
+  const formatDuration = (dur) => {
+    if (typeof dur.toLocaleString === 'function' && typeof Intl.DurationFormat === 'function') {
+      return dur.toLocaleString(undefined, { style: 'short' });
+    }
+    const parts = [];
+    if (dur.days) parts.push(dur.days + 'd');
+    if (dur.hours || parts.length) parts.push(dur.hours + 'h');
+    if (dur.minutes || parts.length) parts.push(dur.minutes + 'm');
+    parts.push(dur.seconds + 's');
+    return parts.join(' ');
+  };
+
+  function updateClock() {
+    const now = T.Now.zonedDateTimeISO(tz);
+    let target = null;
+    let phaseLabel = '';
+    let heading = '';
+    let localNote = '';
+
+    if (T.ZonedDateTime.compare(now, buildStart) < 0) {
+      target = buildStart;
+      phaseLabel = 'UPCOMING · JAN 1 START';
+      heading = 'Build Window Opens In';
+      localNote = 'Starts locally: ' + stampFmt.format(new Date(buildStart.epochMilliseconds));
+    } else if (T.ZonedDateTime.compare(now, entryDeadline) < 0) {
+      target = entryDeadline;
+      phaseLabel = 'BUILD WINDOW OPEN';
+      heading = 'Entry Deadline In';
+      localNote = 'Deadline locally: ' + stampFmt.format(new Date(entryDeadline.epochMilliseconds));
+    } else if (T.ZonedDateTime.compare(now, voteEnd) < 0) {
+      target = voteEnd;
+      phaseLabel = 'TRAILER VOTING OPEN';
+      heading = 'Qualifying Voting Closes In';
+      localNote = 'Voting closes locally: ' + stampFmt.format(new Date(voteEnd.epochMilliseconds));
+    } else if (T.ZonedDateTime.compare(now, finalsEnd) < 0) {
+      phaseLabel = 'LIVE FINALS DAY';
+      heading = 'Top 30 Showcase & Final Vote';
+      valEl.textContent = 'Live on Twitch & Kick';
+      localEl.textContent = 'Feb 1, 2027 · joinaigamejam.com';
+      phaseEl.textContent = phaseLabel;
+      titleEl.textContent = heading;
+      return;
+    } else {
+      phaseLabel = 'JAM COMPLETE';
+      heading = '2027 Competition Wrapped';
+      valEl.textContent = 'Jan 1 – Feb 1, 2027';
+      localEl.textContent = 'Archive & devlog preserved below';
+      phaseEl.textContent = phaseLabel;
+      titleEl.textContent = heading;
+      return;
+    }
+
+    const remaining = now.until(target, { largestUnit: 'day', smallestUnit: 'second' });
+    phaseEl.textContent = phaseLabel;
+    titleEl.textContent = heading;
+    valEl.textContent = formatDuration(remaining);
+    localEl.textContent = localNote;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+})();
+</script>

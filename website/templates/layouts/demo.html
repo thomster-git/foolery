@@ -1,0 +1,868 @@
+<div class="page-container">
+  <div class="content-wrapper demo-page">
+
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb" style="margin-bottom: 1.5rem;">
+      <a href="/">Home</a> &gt;
+      <a href="/asmonsaigamejam/">Asmongold's AI Game Jam</a> &gt;
+      <span>Playtest Demo (ai-printer-sim)</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="hero demo-hero">
+      <div class="demo-hero-top">
+        <div>
+          <div class="demo-kicker">Playable Browser Host · Asmongold's AI Game Jam 2027</div>
+          <h1><code>ai-printer-sim</code> — Browser Playtest Demo</h1>
+          <p class="demo-lead">
+            Playtest the latest web build of <strong><code>ai-printer-sim</code></strong>—Jonathan Thoms' solo entry for <a href="https://joinaigamejam.com/" target="_blank" rel="noopener noreferrer" class="inline-tool-link">Asmongold's AI Game Jam</a>—directly in your browser with zero installs and zero accounts. Follow daily updates on the <a href="/asmonsaigamejam/" class="inline-tool-link">full development log</a>.
+          </p>
+        </div>
+        <div class="demo-header-actions">
+          <a href="/asmonsaigamejam/" class="demo-btn demo-btn--secondary">&larr; Back to Devlog</a>
+          <a href="/live/" class="demo-btn demo-btn--secondary">Watch Build Streams</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Game Stage -->
+    <section class="demo-stage-shell" aria-label="ai-printer-sim playable game viewport">
+      <div class="demo-stage-toolbar">
+        <div class="demo-stage-meta">
+          <span class="demo-status-dot" id="demo-status-dot" aria-hidden="true"></span>
+          <strong id="demo-build-label">Project: ai-printer-sim</strong>
+          <span class="demo-build-pill" id="demo-build-version">Staging · Day 1</span>
+          <span class="demo-build-date" id="demo-build-updated">Updated Jan 1, 2027</span>
+        </div>
+        <div class="demo-stage-controls">
+          <button type="button" id="demo-reload-btn" class="demo-ctrl-btn" disabled>Reload Build</button>
+          <button type="button" id="demo-fullscreen-btn" class="demo-ctrl-btn">Fullscreen</button>
+        </div>
+      </div>
+
+      <div class="demo-viewport" id="demo-viewport">
+        <!-- Fallback / Day 1 Staging Screen (automatically replaced when /demo/build-status.json sets ready: true) -->
+        <div class="demo-standby" id="demo-standby">
+          <div class="demo-standby-badge">PLAYTEST BAY STAGED · DAY 1 OF 28</div>
+          <h2>First Playable Build of <code>ai-printer-sim</code> Incoming</h2>
+          <p id="demo-standby-notes">
+            Development officially kicked off on January 1, 2027 (midnight Central Time). The browser playtest host is live and waiting for the first playable vertical slice of <code>ai-printer-sim</code>. Check back soon or follow along live while the core loop comes together.
+          </p>
+          <div class="demo-standby-specs">
+            <div><span>Target Format</span><strong>HTML5 / Browser-Native</strong></div>
+            <div><span>Runtime Requirements</span><strong>None (Zero Install, Zero Login)</strong></div>
+            <div><span>Target Playtime</span><strong>15+ Min Loop w/ Clear Ending</strong></div>
+            <div><span>Save Storage</span><strong>Local Browser Storage Only</strong></div>
+          </div>
+          <div class="demo-standby-actions">
+            <a href="/asmonsaigamejam/#devlog" class="demo-btn demo-btn--primary">Read the Development Log &rarr;</a>
+            <a href="/live/" class="demo-btn demo-btn--secondary">Watch Live Dev Stream</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playtester Guide & Feedback Grid -->
+    <div class="demo-info-grid">
+      <section class="demo-card">
+        <div class="demo-kicker">PLAYTESTER NOTES</div>
+        <h2>How to Playtest &amp; Report Bugs</h2>
+        <ul class="demo-list">
+          <li><strong>Browser Support:</strong> Tested for modern desktop Chrome, Edge, Firefox, and Safari. Click inside the viewport once loaded so keyboard and mouse inputs focus cleanly.</li>
+          <li><strong>Zero Account, Local-Only:</strong> No login, API key, or download is required. Progress and settings stay locally in your browser.</li>
+          <li><strong>Send Feedback:</strong> Spotted a bug, softlock, balance issue, or pacing snag? Drop a note in the <a href="https://discord.gg/84c7ut6cg6" target="_blank" rel="noopener noreferrer" class="inline-tool-link">Thoms Foolery Discord</a>, reach out via <a href="/contact/" class="inline-tool-link">/contact</a>, or catch me live on <a href="/live/" class="inline-tool-link">/live</a>.</li>
+        </ul>
+      </section>
+
+      <aside class="demo-card demo-card--notice">
+        <div class="demo-kicker">COMPETITION COMPLIANCE</div>
+        <h2>Fair-Play &amp; Jam Safety Note</h2>
+        <p>
+          This browser playtest is hosted on <code>thomsfoolery.com</code> exclusively for website visitors and stream viewers following the build.
+        </p>
+        <p>
+          In accordance with <a href="https://joinaigamejam.com/" target="_blank" rel="noopener noreferrer" class="inline-tool-link">joinaigamejam.com</a> community safety rules, <strong>please do not share this URL, solicit playtests, or post download links inside the official AI Game Jam Discord</strong>. Official public voting (January 29–31, 2027) is based strictly on embedded gameplay trailers on the jam website.
+        </p>
+        <a href="/asmonsaigamejam/#rules" class="inline-tool-link" style="font-weight: 600;">Read the full official rules breakdown &rarr;</a>
+      </aside>
+    </div>
+
+    <!-- ============================================================
+         SEO REFERENCE, FAQ ACCORDION & PAGE METADATA (BOTTOM)
+         ============================================================ -->
+    <section class="demo-seo-prose" aria-labelledby="demo-about-heading">
+      <h2 id="demo-about-heading">About the <code>ai-printer-sim</code> Browser Playtest</h2>
+      <p>
+        <strong><code>ai-printer-sim</code></strong> is a solo indie game project being built from scratch between <strong>January 1 and January 28, 2027</strong> for <strong>Asmongold's AI Game Jam</strong>. Hosting live web builds at <strong>thomsfoolery.com/demo</strong> keeps the feedback loop tight—allowing desktop players to test mechanics, pacing, and edge cases directly in the browser before the final itch.io ZIP or Spawn submission locks on January 28 at 11:59 PM Central Time.
+      </p>
+      <p>
+        For the complete 28-day build journal, AI tool disclosure ledger, prize pool breakdown ($100,000 cash + 5,000 gifted subs), and side-by-side comparison of how Asmongold's AI Game Jam differs from regular game jams, visit the main project page at <a href="/asmonsaigamejam/" class="inline-tool-link">thomsfoolery.com/asmonsaigamejam</a>.
+      </p>
+    </section>
+
+    <section class="demo-accordion" id="demo-faq" aria-labelledby="demo-faq-heading">
+      <h2 id="demo-faq-heading">Playtest Demo — FAQ</h2>
+
+      <details>
+        <summary>Is ai-printer-sim free to playtest in the browser?</summary>
+        <div class="demo-faq-answer">
+          <p>Yes. ai-printer-sim is 100% free to playtest at thomsfoolery.com/demo with no downloads, no browser plugins, and no account sign-up required.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Why is the game hosted as a browser build?</summary>
+        <div class="demo-faq-answer">
+          <p>Building browser-first eliminates installer friction for playtesters and aligns cleanly with Asmongold's AI Game Jam platform rules, which require games to run on Windows PC or in a web browser without extra runtime installers, webcams, VR headsets, or separate logins.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>When will new playtest builds go live on thomsfoolery.com/demo?</summary>
+        <div class="demo-faq-answer">
+          <p>Development runs from January 1 through January 28, 2027. Playable milestones are pushed to this page throughout the 28-day sprint, with every update documented on the main devlog at thomsfoolery.com/asmonsaigamejam.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I vote for ai-printer-sim in Asmongold's AI Game Jam?</summary>
+        <div class="demo-faq-answer">
+          <p>Official voting takes place exclusively on joinaigamejam.com using embedded gameplay trailers—not here. Qualifying trailer voting runs January 29–31, 2027, followed by the Top 30 live finals vote on February 1, 2027. Voters only need an eligible jam Discord account created before December 1, 2026.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="demo-meta-box" aria-labelledby="demo-meta-heading">
+      <h2 id="demo-meta-heading">Playtest Host Metadata</h2>
+      <dl class="demo-meta-grid">
+        <div>
+          <dt>Game Project</dt>
+          <dd><code>ai-printer-sim</code></dd>
+        </div>
+        <div>
+          <dt>Playtest URL</dt>
+          <dd><a href="/demo/" class="inline-tool-link">thomsfoolery.com/demo/</a></dd>
+        </div>
+        <div>
+          <dt>Main Devlog &amp; Rules Hub</dt>
+          <dd><a href="/asmonsaigamejam/" class="inline-tool-link">thomsfoolery.com/asmonsaigamejam/</a></dd>
+        </div>
+        <div>
+          <dt>Developer</dt>
+          <dd>Jonathan Thoms (Solo Entry)</dd>
+        </div>
+        <div>
+          <dt>Platform &amp; Cost</dt>
+          <dd>Web Browser · Free ($0 USD)</dd>
+        </div>
+        <div>
+          <dt>Competition</dt>
+          <dd><a href="https://joinaigamejam.com/" target="_blank" rel="noopener noreferrer" class="inline-tool-link">Asmongold's AI Game Jam 2027</a></dd>
+        </div>
+      </dl>
+    </section>
+
+    <nav class="demo-related-nav" aria-label="Related pages">
+      <h2>Keep Exploring</h2>
+      <div class="demo-related-grid">
+        <a href="/asmonsaigamejam/" class="demo-related-card">
+          <strong>Main AI Game Jam Devlog &rarr;</strong>
+          <span>Daily progress, official rules &amp; prize breakdown</span>
+        </a>
+        <a href="/live/" class="demo-related-card">
+          <strong>Live Dev Streams (/live) &rarr;</strong>
+          <span>Watch ai-printer-sim get built live on Twitch &amp; Kick</span>
+        </a>
+        <a href="/tools/" class="demo-related-card">
+          <strong>Interactive Tools (/tools) &rarr;</strong>
+          <span>Other zero-account browser simulators &amp; trackers</span>
+        </a>
+        <a href="/now/" class="demo-related-card">
+          <strong>What I'm Doing Now (/now) &rarr;</strong>
+          <span>Current projects &amp; desk whiteboard</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Structured Data: VideoGame + FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "VideoGame",
+          "@id": "https://thomsfoolery.com/demo/#game",
+          "name": "ai-printer-sim",
+          "description": "Free browser playtest host for ai-printer-sim, Jonathan Thoms' solo game entry for Asmongold's AI Game Jam 2027.",
+          "url": "https://thomsfoolery.com/demo/",
+          "image": "https://thomsfoolery.com/images/og-card.jpg",
+          "applicationCategory": "Game",
+          "operatingSystem": "Web Browser (Windows, macOS, Linux)",
+          "gamePlatform": ["Web Browser", "PC"],
+          "playMode": "SinglePlayer",
+          "author": {
+            "@type": "Person",
+            "@id": "https://thomsfoolery.com/#author",
+            "name": "Jonathan Thoms",
+            "url": "https://thomsfoolery.com/"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/OnlineOnly",
+            "url": "https://thomsfoolery.com/demo/"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is ai-printer-sim free to playtest in the browser?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. ai-printer-sim is 100% free to playtest at thomsfoolery.com/demo with no downloads, no browser plugins, and no account sign-up required."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why is the game hosted as a browser build?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Building browser-first eliminates installer friction for playtesters and aligns cleanly with Asmongold's AI Game Jam platform rules, which require games to run on Windows PC or in a web browser without extra runtime installers, webcams, VR headsets, or separate logins."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "When will new playtest builds go live on thomsfoolery.com/demo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Development runs from January 1 through January 28, 2027. Playable milestones are pushed to this page throughout the 28-day sprint, with every update documented on the main devlog at thomsfoolery.com/asmonsaigamejam."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I vote for ai-printer-sim in Asmongold's AI Game Jam?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Official voting takes place exclusively on joinaigamejam.com using embedded gameplay trailers—not here. Qualifying trailer voting runs January 29-31, 2027, followed by the Top 30 live finals vote on February 1, 2027. Voters only need an eligible jam Discord account created before December 1, 2026."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+  </div>
+</div>
+
+<style>
+  .demo-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 0.5rem 3rem;
+  }
+
+  .demo-hero {
+    padding: 1.25rem 0 1.35rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .demo-hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .demo-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-cyan);
+    margin-bottom: 0.35rem;
+  }
+
+  .demo-hero h1 {
+    margin: 0 0 0.6rem 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.35rem);
+    color: var(--text-bright);
+    line-height: 1.18;
+  }
+
+  .demo-lead {
+    margin: 0;
+    max-width: 72ch;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .demo-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+  }
+
+  .demo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--border-color);
+    transition: var(--transition-fast);
+  }
+
+  .demo-btn--primary {
+    background: var(--accent-indigo);
+    border-color: var(--accent-indigo);
+    color: #ffffff;
+  }
+
+  .demo-btn--primary:hover {
+    opacity: 0.92;
+    color: #ffffff;
+  }
+
+  .demo-btn--secondary {
+    background: var(--bg-card);
+    color: var(--text-bright);
+  }
+
+  .demo-btn--secondary:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    background: var(--bg-card-hover);
+  }
+
+  /* Stage Shell */
+  .demo-stage-shell {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-cyan);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 2rem;
+  }
+
+  .demo-stage-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.75rem 1.15rem;
+    background: var(--bg-dark);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .demo-stage-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.86rem;
+    color: var(--text-bright);
+  }
+
+  .demo-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent-amber);
+    flex-shrink: 0;
+  }
+
+  .demo-status-dot.is-ready {
+    background: var(--accent-emerald);
+  }
+
+  .demo-build-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.14rem 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--accent-cyan);
+  }
+
+  .demo-build-date {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-dim);
+  }
+
+  .demo-stage-controls {
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  .demo-ctrl-btn {
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-bright);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+  }
+
+  .demo-ctrl-btn:hover:not(:disabled) {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+  }
+
+  .demo-ctrl-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .demo-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 360px;
+    background: #141311;
+    color: #E5DFD3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .demo-viewport iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000000;
+  }
+
+  .demo-standby {
+    padding: 2rem 1.75rem;
+    max-width: 720px;
+    text-align: center;
+  }
+
+  .demo-standby-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #E57A44;
+    border: 1px solid #35312B;
+    background: #1D1B18;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.9rem;
+  }
+
+  .demo-standby h2 {
+    margin: 0 0 0.65rem 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    color: #F4F0E8;
+  }
+
+  .demo-standby p {
+    margin: 0 0 1.35rem 0;
+    color: #B5ADA0;
+    font-size: 0.94rem;
+    line-height: 1.62;
+  }
+
+  .demo-standby-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-bottom: 1.4rem;
+    text-align: left;
+  }
+
+  .demo-standby-specs > div {
+    background: #1D1B18;
+    border: 1px solid #35312B;
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.85rem;
+  }
+
+  .demo-standby-specs span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #9C9486;
+    margin-bottom: 0.15rem;
+  }
+
+  .demo-standby-specs strong {
+    font-size: 0.86rem;
+    color: #F4F0E8;
+  }
+
+  .demo-standby-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+
+  .demo-standby .demo-btn--secondary {
+    background: #1D1B18;
+    border-color: #35312B;
+    color: #F4F0E8;
+  }
+
+  .demo-standby .demo-btn--secondary:hover {
+    border-color: #E57A44;
+    color: #E57A44;
+  }
+
+  /* Info Grid */
+  .demo-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .demo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .demo-card--notice {
+    border-left: 3px solid var(--accent-amber);
+  }
+
+  .demo-card h2 {
+    margin: 0 0 0.65rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--text-bright);
+  }
+
+  .demo-card p {
+    margin: 0 0 0.8rem 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .demo-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  .demo-list li {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Bottom SEO Section */
+  .demo-seo-prose {
+    max-width: 880px;
+    margin: 0 auto 2.25rem auto;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    line-height: 1.7;
+  }
+
+  .demo-seo-prose h2 {
+    margin: 0 0 0.75rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--text-bright);
+  }
+
+  .demo-seo-prose p {
+    margin: 0 0 0.85rem 0;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+  }
+
+  .demo-accordion {
+    max-width: 880px;
+    margin: 0 auto 2.25rem auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.45rem 1.6rem;
+  }
+
+  .demo-accordion h2 {
+    margin: 0 0 1rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--text-bright);
+  }
+
+  .demo-accordion > details {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .demo-accordion > details:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .demo-accordion > details > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    font-weight: 600;
+    font-size: 0.93rem;
+    color: var(--text-bright);
+    cursor: pointer;
+  }
+
+  .demo-accordion > details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .demo-accordion > details > summary::before {
+    content: "";
+    inline-size: 0.85em;
+    block-size: 0.85em;
+    flex-shrink: 0;
+    background-color: var(--accent-cyan);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+  }
+
+  .demo-accordion > details[open] > summary::before {
+    rotate: 0deg;
+  }
+
+  .demo-accordion > details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .demo-accordion > details:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-accordion > details > summary::before {
+      transition: rotate 0.2s ease;
+    }
+
+    .demo-accordion > details::details-content {
+      transition: block-size 0.28s ease-in-out, content-visibility 0.28s allow-discrete, display 0.28s allow-discrete;
+    }
+  }
+
+  .demo-faq-answer {
+    padding: 0 1rem 0.9rem 2.3rem;
+  }
+
+  .demo-faq-answer p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.62;
+  }
+
+  .demo-meta-box {
+    max-width: 880px;
+    margin: 0 auto 2.25rem auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.55rem;
+  }
+
+  .demo-meta-box h2 {
+    margin: 0 0 0.9rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+  }
+
+  .demo-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem 1.4rem;
+    margin: 0;
+  }
+
+  .demo-meta-grid > div {
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .demo-meta-grid dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.12rem;
+  }
+
+  .demo-meta-grid dd {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-bright);
+  }
+
+  .demo-related-nav {
+    max-width: 880px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.45rem 1.55rem;
+  }
+
+  .demo-related-nav h2 {
+    margin: 0 0 0.95rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    color: var(--text-bright);
+  }
+
+  .demo-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .demo-related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    padding: 0.8rem 0.95rem;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: var(--transition-fast);
+  }
+
+  .demo-related-card:hover {
+    border-color: var(--accent-cyan);
+    background: var(--bg-card-hover);
+  }
+
+  .demo-related-card strong {
+    color: var(--text-bright);
+    font-size: 0.88rem;
+  }
+
+  .demo-related-card span {
+    color: var(--text-dim);
+    font-size: 0.79rem;
+  }
+
+  @media (max-width: 860px) {
+    .demo-info-grid,
+    .demo-standby-specs,
+    .demo-meta-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .demo-viewport {
+      aspect-ratio: auto;
+      min-height: 440px;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  const viewport = document.getElementById('demo-viewport');
+  const standby = document.getElementById('demo-standby');
+  const dot = document.getElementById('demo-status-dot');
+  const versionEl = document.getElementById('demo-build-version');
+  const updatedEl = document.getElementById('demo-build-updated');
+  const notesEl = document.getElementById('demo-standby-notes');
+  const reloadBtn = document.getElementById('demo-reload-btn');
+  const fsBtn = document.getElementById('demo-fullscreen-btn');
+
+  let activeEntryUrl = null;
+  let activeFrame = null;
+
+  function mountBuild(entryUrl) {
+    if (!viewport || !entryUrl) return;
+    if (standby) standby.hidden = true;
+    if (activeFrame) activeFrame.remove();
+
+    const frame = document.createElement('iframe');
+    frame.title = 'ai-printer-sim playable browser demo';
+    frame.src = entryUrl;
+    frame.allow = 'fullscreen; autoplay; gamepad';
+    frame.allowFullscreen = true;
+    viewport.appendChild(frame);
+    activeFrame = frame;
+    if (reloadBtn) reloadBtn.disabled = false;
+  }
+
+  if (reloadBtn) {
+    reloadBtn.addEventListener('click', function () {
+      if (activeFrame && activeEntryUrl) {
+        const sep = activeEntryUrl.includes('?') ? '&' : '?';
+        activeFrame.src = activeEntryUrl + sep + 'r=' + Date.now();
+      }
+    });
+  }
+
+  if (fsBtn && viewport) {
+    fsBtn.addEventListener('click', function () {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(function () {});
+      } else if (viewport.requestFullscreen) {
+        viewport.requestFullscreen().catch(function () {});
+      }
+    });
+  }
+
+  fetch('/demo/build-status.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data) return;
+      if (versionEl && data.version) versionEl.textContent = data.ready ? 'Build ' + data.version : 'Staging · ' + data.version;
+      if (updatedEl && data.updated) updatedEl.textContent = 'Updated ' + data.updated;
+      if (notesEl && data.notes && !data.ready) notesEl.textContent = data.notes;
+      if (data.ready && data.entry) {
+        activeEntryUrl = data.entry;
+        if (dot) dot.classList.add('is-ready');
+        mountBuild(data.entry);
+      }
+    })
+    .catch(function () {});
+})();
+</script>
